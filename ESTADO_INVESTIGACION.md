@@ -34,6 +34,8 @@ En [antepasadas ordenadas](depuracion/revision20261210/ANTEPASADAS_ORDENADAS.md)
 
 ## Frentes abiertos
 
+Para la fase 2, Omar dejó [Ratón con Collatz](FASE_2_RATON_CON_COLLATZ.md) como idea pendiente de precisar.
+
 En Perdices quedan [mezcla excepcional](depuracion/perdices20261025/FRECUENCIAS_TEMPORALES.md), el [reloj P](depuracion/perdices20261007/congruencias_codex20261016/RUTA_CODEX.md), las [concatenaciones](depuracion/perdices20261007/COMPLEJIDAD.md) y las [matrices](depuracion/perdices20261026/CONSTANTES_F_INVERTIBLE.md). El [balance ternario](depuracion/perdices20261025/OBSERVABILIDAD_TERNARIA.md) y 1391 [ventanas](depuracion/perdices20261007/congruencias_codex20261016/VENTANAS_SIMULTANEAS.md) admiten 23.
 
 [Judas/J2](depuracion/judas20261016/J2_MECANISMOS.md), [YAH](depuracion/judas20261016/escalera/yah/INFORME_YAH.md) y [Nashida](depuracion/ccchallenge20261019/NASHIDA_ANALIZAR.md) conservan sus límites. En Riemann/Alpöge el [reloj modular](depuracion/exploracionriemann20261122/RETORNOS_CON_TRES_DIVISORES.md) fuerza tres divisores. La [compresión](depuracion/exploracionriemann20261122/COMPRESION_POR_ESCALAS.md) deja ≤238X^(19/20) [alturas excepcionales](depuracion/exploracionriemann20261122/UMBRALES_PUROS.md).
