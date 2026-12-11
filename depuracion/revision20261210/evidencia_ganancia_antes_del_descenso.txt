@@ -1,0 +1,16 @@
+python3 -B depuracion/revision20261210/cotejar_ganancia_antes_del_descenso.py --impares 4097 --contraste 8192
+Contraste por destino y recurrencia del aditivo hasta el origen 8192.
+Grado máximo 4097, cota de origen menor 31284487.
+3786513 parejas candidatas, radio máximo 9, máximo peso observado en la excursión del menor 188.
+0 inversiones estrictas, sin límite de blanco ni de reloj.
+
+python3 -B depuracion/revision20261210/cotejar_ganancia_antes_del_descenso.py --impares 4097 --contraste 8192 --metodo ventanas
+Contraste por destino y recurrencia del aditivo hasta el origen 8192.
+Grado máximo 4097, cota de origen menor 31284487.
+32 encuentros con ventana aún abierta. Comparador por aditivos.
+0 inversiones estrictas, sin límite de blanco ni de reloj.
+
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasGananciaAntesDelDescenso.producto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasGananciaAntesDelDescenso.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasGananciaAntesDelDescenso.comparador' depends on axioms: [propext, Classical.choice, Quot.sound]

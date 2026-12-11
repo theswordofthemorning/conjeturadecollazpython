@@ -2,6 +2,7 @@
 
 Para continuar, leer [ESTADO_INVESTIGACION.md](ESTADO_INVESTIGACION.md).
 
+- **10-12, visitas de menores.** La cobertura se reduce a dos restos. Las familias con visita probada y las ventanas sin menores se reúnen en la [revisión del día](depuracion/revision20261210/REVISION_DE_RUTAS.md). Queda abierta la visita para cada miembro de esos restos.
 - **13-09, contexto:** entradas breves y copias literales indexadas en
   [archivo/contexto_20260913](archivo/contexto_20260913/LEEME.md).
 - **13-09, depuración:** [acta](depuracion/coherencia20260913/LEEME.md),

@@ -1,0 +1,25 @@
+python3 -B depuracion/revision20261210/cotejar_umbral_de_la_rampa.py --palabras 8 --relojes 8 12 18 24
+Separación escalada en 1≤u≤127: 2/3 por arriba, 4/9 por abajo. Base y razón para enlazar con Rhin en u≥128 verificadas.
+4599 combinaciones de sitio y palabra hasta 8 pasos, incluidas palabras de origen racional.
+Árbol literal de la ventana: 238 sitios distintos, cuatro hasta 2x.
+737902/6385, H=D=8, M=4, menor positivo x=143359.
+Árbol literal de la ventana: 238 sitios distintos, cuatro hasta 2x.
+784445/11513, H=D=8, M=4, menor positivo x=143359.
+Árbol literal de la ventana: 1067 sitios distintos, cuatro hasta 2x.
+737902/6385, H=D=12, M=6, menor positivo x=9764863.
+Árbol literal de la ventana: 1067 sitios distintos, cuatro hasta 2x.
+784445/11513, H=D=12, M=6, menor positivo x=9764863.
+Árbol literal de la ventana: 8485 sitios distintos, cuatro hasta 2x.
+737902/6385, H=D=18, M=9, menor positivo x=23085449215.
+Árbol literal de la ventana: 8485 sitios distintos, cuatro hasta 2x.
+784445/11513, H=D=18, M=9, menor positivo x=23085449215.
+Árbol literal de la ventana: 61688 sitios distintos, cuatro hasta 2x.
+737902/6385, H=D=24, M=12, menor positivo x=47575621173247.
+Árbol literal de la ventana: 61688 sitios distintos, cuatro hasta 2x.
+784445/11513, H=D=24, M=12, menor positivo x=47575621173247.
+
+lean depuracion/revision20261210/VicunasUmbralRampa.lean
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasUmbralRampa.cotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasUmbralRampa.supera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasUmbralRampa.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -241,3 +241,5 @@ aritmética de 2 y 3. Es la familia de problemas «enteros en conjuntos
 fractales», donde la nota de Alpöge y Tao emplean ideas de Fourier. Es una
 pista bibliográfica, no un método comprobado. Ningún criterio de reapertura
 queda satisfecho.
+
+La [revisión del 9 de diciembre](MULTIPLICIDAD_EN_UNA_ORBITA.md) prueba el mcd de los prefijos de una única órbita y calcula la divisibilidad de las diferencias entre ventanas repetidas.

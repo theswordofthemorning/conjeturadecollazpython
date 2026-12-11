@@ -1,0 +1,33 @@
+python3 -B depuracion/revision20261210/cotejar_presupuesto_antepasadas.py --escalas 8 12 16 20 --octavas 128 1024 4096 --cantidad 4 --presupuestos 4 7 10 13 18 25 --registros 3 5 7 8
+r=3, módulo 27: 3 aumentos del máximo, 1 certificados por separación, 3 reducen la mínima en el primer representante.
+r=5, módulo 243: 10 aumentos del máximo, 10 certificados por separación, 10 reducen la mínima en el primer representante.
+r=7, módulo 2187: 46 aumentos del máximo, 43 certificados por separación, 46 reducen la mínima en el primer representante.
+r=8, módulo 6561: 101 aumentos del máximo, 97 certificados por separación, 101 reducen la mínima en el primer representante.
+b=8, (escala, salto, excepciones)=[], marcas=256, plazo probado=0, máximo físico=0.
+b=12, (escala, salto, excepciones)=[(12, 1, 1113), (11, 1, 632), (10, 1, 316), (9, 1, 196)], marcas=1382, plazo probado=42, máximo físico=20.
+b=16, (escala, salto, excepciones)=[(16, 1, 13682), (15, 1, 6841), (14, 1, 4040), (13, 1, 2226), (12, 1, 1113), (11, 1, 632), (10, 1, 316), (9, 1, 196)], marcas=14796, plazo probado=100, máximo físico=39.
+b=20, (escala, salto, excepciones)=[(20, 1, 150153), (19, 1, 83252), (18, 1, 41626), (17, 1, 24675), (16, 1, 13682), (15, 1, 6841), (14, 1, 4040), (13, 1, 2226), (12, 2, 1858)], marcas=165629, plazo probado=144, máximo físico=60.
+[128,256), s=4: desacuerdos por longitud [15, 20, 20, 23] de 128.
+[128,256), s=7: desacuerdos por longitud [11, 12, 13, 13] de 128.
+[128,256), s=10: desacuerdos por longitud [6, 7, 7, 7] de 128.
+[128,256), s=13: desacuerdos por longitud [3, 3, 3, 3] de 128.
+[128,256), s=18: desacuerdos por longitud [2, 2, 2, 2] de 128.
+[128,256), s=25: desacuerdos por longitud [1, 1, 1, 1] de 128.
+[128,256), dos ventanas 11,12, s₀=4: 7 fuentes grandes verifican ambas desigualdades.
+[128,256), mayor presupuesto necesario para k=4: 36, ejemplo y=244.
+[1024,2048), s=4: desacuerdos por longitud [80, 116, 150, 192] de 1024.
+[1024,2048), s=7: desacuerdos por longitud [38, 50, 71, 98] de 1024.
+[1024,2048), s=10: desacuerdos por longitud [20, 29, 40, 52] de 1024.
+[1024,2048), s=13: desacuerdos por longitud [16, 21, 27, 30] de 1024.
+[1024,2048), s=18: desacuerdos por longitud [9, 11, 14, 15] de 1024.
+[1024,2048), s=25: desacuerdos por longitud [6, 6, 8, 8] de 1024.
+[1024,2048), dos ventanas 14,15, s₀=7: 79 fuentes grandes verifican ambas desigualdades.
+[1024,2048), mayor presupuesto necesario para k=4: 52, ejemplo y=1256.
+[4096,8192), s=4: desacuerdos por longitud [361, 505, 626, 763] de 4096.
+[4096,8192), s=7: desacuerdos por longitud [167, 254, 337, 431] de 4096.
+[4096,8192), s=10: desacuerdos por longitud [92, 140, 204, 259] de 4096.
+[4096,8192), s=13: desacuerdos por longitud [57, 81, 132, 172] de 4096.
+[4096,8192), s=18: desacuerdos por longitud [36, 46, 68, 87] de 4096.
+[4096,8192), s=25: desacuerdos por longitud [15, 20, 30, 39] de 4096.
+[4096,8192), dos ventanas 16,18, s₀=8: 314 fuentes grandes verifican ambas desigualdades.
+[4096,8192), mayor presupuesto necesario para k=4: 53, ejemplo y=5024.

@@ -1,0 +1,27 @@
+python3 -B depuracion/revision20261210/cotejar_ventanas_sin_menores.py --relojes 8 20 32 50 100 250 512 1000 4096 --pasos 100000 --exponente-hasta 100 --arbol-hasta 32 --ejemplos 367,8 6559,10
+L=8, primer representante sobre el período: 27 bits, llegada al 1=142. x=67991551.
+Árbol literal de la ventana: 238 sitios distintos, cuatro hasta 2x.
+Familia con T^B(x)=2^k: B=11, k de 30 bits, orden módulo 3^(B+L+1) de 32 bits.
+L=20, primer representante sobre el período: 57 bits, llegada al 1=244. x=116638963132792831.
+Árbol literal de la ventana: 16612 sitios distintos, cuatro hasta 2x.
+Familia con T^B(x)=2^k: B=23, k de 69 bits, orden módulo 3^(B+L+1) de 70 bits.
+L=32, primer representante sobre el período: 89 bits, llegada al 1=426.
+Árbol literal de la ventana: 802301 sitios distintos, cuatro hasta 2x.
+Familia con T^B(x)=2^k: B=35, k de 107 bits, orden módulo 3^(B+L+1) de 108 bits.
+L=50, primer representante sobre el período: 135 bits, llegada al 1=940.
+Familia con T^B(x)=2^k: B=53, k de 163 bits, orden módulo 3^(B+L+1) de 165 bits.
+L=100, primer representante sobre el período: 264 bits, llegada al 1=1762.
+Familia con T^B(x)=2^k: B=103, k de 319 bits, orden módulo 3^(B+L+1) de 323 bits.
+L=250, primer representante sobre el período: 652 bits, llegada al 1=3912.
+L=512, primer representante sobre el período: 1329 bits, llegada al 1=8187.
+L=1000, primer representante sobre el período: 2590 bits, llegada al 1=16186.
+L=4096, primer representante sobre el período: 10594 bits, llegada al 1=65736.
+Árbol literal de la ventana: 211 sitios distintos, cuatro hasta 2x.
+x=367, visita primera por reloj del destino (j,h,a,y)=(9, 1, 349, 524), llegada al 1 en 31.
+Árbol literal de la ventana: 498 sitios distintos, cuatro hasta 2x.
+x=6559, visita primera por reloj del destino (j,h,a,y)=(13, 0, 5254, 5254), llegada al 1 en 35.
+
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasCosteRacional.corte_escalado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCosteRacional.caja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCosteRacional.familia_convergente' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,7 +8,9 @@ from playwright.sync_api import sync_playwright
 # Nombre buscado -> pieza que debe quedar elegida (Focas es alias de Queltehues).
 BUSQUEDAS = {'Perras': 'perras', 'Gatas': 'gatas', 'Jirafas': 'jirafas', 'Pumas': 'pumas', 'Ocelotas': 'ocelotas',
              'Perdices': 'perdices', 'Focas': 'queltehues', 'Corzas': 'corzas', 'Chinchillas': 'chinchillas',
-             'Loras': 'loras', 'Ballenas': 'ballenas'}
+             'Loras': 'loras', 'Ballenas': 'ballenas', 'Pingüinas': 'pinguinas', 'Flamencas': 'flamencas',
+             'Vicuñas': 'vicunas', 'Luciérnagas': 'luciernagas',
+             'Cobertura por visitas de menores': 'vicunas_cobertura', 'Primer representante de las clases': 'vicunas_altura'}
 
 
 def verificar():
@@ -25,7 +27,7 @@ def verificar():
                 pagina.on('request', lambda peticion: solicitudes.append(peticion.url))
                 ruta = Path(__file__).with_name('MapaDependencias' + modo + '.html')
                 pagina.goto(ruta.as_uri())
-                assert pagina.evaluate("cy.nodes('.pieza').length") == 123
+                assert pagina.evaluate("cy.nodes('.pieza').length") == pagina.evaluate("D.piezas.length")
                 for nombre, pieza in BUSQUEDAS.items():
                     pagina.locator('#buscar').fill(nombre)
                     pagina.locator('#buscar').press('Enter')
@@ -41,10 +43,18 @@ def verificar():
                 pagina.locator('#ver-todo').click()
                 assert pagina.evaluate("cy.nodes('.tenue').length") == 0
                 pagina.locator('#ir-actual').click()
-                assert 'repeticiones' in pagina.locator('#panel h2').inner_text()
+                assert pagina.evaluate("fijado === D.actual")
+                assert pagina.evaluate("piezas.get(D.actual).titulo") in pagina.locator('#panel h2').inner_text()
+                pagina.evaluate("elegir('vicunas')")
+                pagina.locator('#panel [data-ir="vicunas_altura"]').first.click()
+                assert pagina.evaluate("fijado === 'vicunas_altura'")
+                assert pagina.evaluate("ancestros(fijado).has('schlickewei') && ancestros(fijado).has('rhin')")
+                assert not pagina.evaluate("descendientes(fijado).has('vicunas')")
+                if modo == 'Complex':
+                    assert pagina.locator('#panel details a[href$="UMBRAL_DE_LA_RAMPA.md"]').count()
                 pagina.locator('#ver-todo').click()
                 pagina.locator('[data-vista="nombres"]').click()
-                assert pagina.locator('#inventario tbody tr').count() == 70
+                assert pagina.locator('#inventario tbody tr').count() == pagina.evaluate("D.inventario.length")
                 assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Nombres desbordan'
                 pagina.locator('#buscar').fill('Lurrus')
                 assert pagina.locator('#inventario tbody tr').count() == 1
@@ -53,18 +63,19 @@ def verificar():
                 assert pagina.locator('#vista-alarmas .tarjeta').count() >= 5
                 if modo == 'Complex':
                     pagina.locator('[data-vista="afirmaciones"]').click()
-                    assert pagina.locator('#lista-afirmaciones .af').count() == 343
+                    assert pagina.locator('#lista-afirmaciones .af').count() == pagina.evaluate("D.afirmaciones.length")
                     assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'Afirmaciones desbordan'
                     pagina.locator('#estado-af').select_option('refutado')
-                    assert pagina.locator('#lista-afirmaciones .af').count() == 9
+                    assert pagina.locator('#lista-afirmaciones .af').count() == pagina.evaluate("D.conteo.refutado")
                     pagina.locator('[data-vista="correcciones"]').click()
-                    assert pagina.locator('#lista-correcciones .af').count() == 85
+                    assert pagina.locator('#lista-correcciones .af').count() == pagina.evaluate("D.correcciones.length")
                 pagina.locator('[data-vista="arbol"]').click()
                 assert not errores, errores
                 assert not [url for url in solicitudes if url.startswith(('http:', 'https:'))], solicitudes
                 assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
                 resultados.append({'modo': modo, 'ancho': ancho, 'alto': alto, 'errores': errores,
-                                   'busquedas': len(BUSQUEDAS), 'inventario': 70})
+                                   'busquedas': len(BUSQUEDAS), 'frente': pagina.evaluate('D.actual'),
+                                   'inventario': pagina.evaluate('D.inventario.length')})
                 contexto.close()
         navegador.close()
     return resultados

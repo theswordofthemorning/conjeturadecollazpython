@@ -54,9 +54,19 @@ def auditar(respaldo=None):
                     conservacion[tabla] = {'filas': len(nuevas), 'sha256_filas': huella(nuevas)}
                 previos = dict((n, (e, d)) for n, e, d in antes.execute('SELECT * FROM nodos'))
                 actuales = dict((n, (e, d)) for n, e, d in db.execute('SELECT * FROM nodos'))
+                assert previos.keys() == actuales.keys()
                 cambios = sorted(n for n in actuales if previos[n] != actuales[n])
-                assert cambios == ['aranas_sombra', 'cebras_lyapunov', 'ocelotas'], cambios
+                assert not cambios or cambios == ['aranas_sombra', 'cebras_lyapunov', 'ocelotas'], cambios
                 conservacion['nodos_corregidos'] = cambios
+                if antes.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mapa_afirmaciones'").fetchone():
+                    consulta = 'SELECT afirmacion_id, referencia, pieza FROM mapa_afirmaciones ORDER BY afirmacion_id'
+                    antiguas, nuevas = antes.execute(consulta).fetchall(), db.execute(consulta).fetchall()
+                    assert [f[:2] for f in antiguas] == [f[:2] for f in nuevas]
+                    traslados = Counter((a[2], n[2]) for a, n in zip(antiguas, nuevas) if a[2] != n[2])
+                    conservacion['asignaciones_reubicadas'] = [
+                        {'desde': d, 'hasta': h, 'afirmaciones': total}
+                        for (d, h), total in sorted(traslados.items())
+                    ]
     # Inventario independiente: la tabla conservada y las 68 revisiones en Git.
     historico = (RAIZ / 'archivo/contexto_20260913/RutaTeoremas.md.txt').read_text(encoding='utf-8').splitlines()
     nombres_historicos = []
@@ -101,6 +111,8 @@ def auditar(respaldo=None):
         assert incrustado
         d = json.loads(incrustado.group(1))
         assert {p['id'] for p in d['piezas']} == set(piezas)
+        assert d['actual'] == datos['actual'] and d['recorrido'] == datos['recorrido']
+        assert len(d['relaciones']) == len(datos['relaciones'])
         assert len(d['afirmaciones']) == len(filas)
         assert len(d['inventario']) == len(datos['inventario'])
         assert len(d['correcciones']) == len(correcciones)

@@ -1,0 +1,30 @@
+python3 -B cotejar_salida_rampa.py --pares 40 --representantes 100 --bits 18
+Semillas con la identidad de la mitad en el período: 65536
+impares 4 divisiones 2 encuentros 100 primer m y a 15 13
+impares 7 divisiones 4 encuentros 100 primer m y a 4479 3189
+impares 11 divisiones 6 encuentros 100 primer m y a 366591 330305
+impares 14 divisiones 8 encuentros 100 primer m y a 7487487 5692231
+impares 18 divisiones 10 encuentros 100 primer m y a 333709311 321084819
+impares 21 divisiones 12 encuentros 100 primer m y a 23880269823 19386725573
+impares 24 divisiones 14 encuentros 100 primer m y a 597554102271 409313671909
+impares 28 divisiones 16 encuentros 100 primer m y a 25963345739775 22508404978803
+impares 31 divisiones 18 encuentros 100 primer m y a 1128380250456063 825378830880803
+impares 35 divisiones 20 encuentros 100 primer m y a 33694087156596735 31192960087964875
+impares 38 divisiones 22 encuentros 100 primer m y a 2710808809764290559 2117461725029812197
+impares 42 divisiones 24 encuentros 100 primer m y a 100740004115906559999 99591824727276872909
+impares 45 divisiones 26 encuentros 100 primer m y a 4664764141813809283071 3891035572161922576945
+impares 48 divisiones 28 encuentros 100 primer m y a 209865887433893613666303 147703623318398554343505
+impares 52 divisiones 30 encuentros 100 primer m y a 12071013145781893983109119 10752218092489473463564037
+impares 55 divisiones 32 encuentros 100 primer m y a 135394285855989757118513151 101757976824598025616185371
+impares 59 divisiones 34 encuentros 100 primer m y a 25733104378416116771533619199 24477403903984494606213112407
+impares 62 divisiones 36 encuentros 100 primer m y a 133802808264470201877579956223 107387117966790387602367757415
+impares 65 divisiones 38 encuentros 100 primer m y a 1635946032365761528366983282687 1107821315509710786515099985979
+impares 69 divisiones 40 encuentros 100 primer m y a 507132989806281890401519855992831 434637958595880257005846684790541
+
+lean VicunasCorte.lean (con VicunasMenores en la ruta de importación)
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasMenores.traslado' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.corte_llegada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMenores.costo_estricto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMenores.racha_construida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMenores.encuentro_mitad' depends on axioms: [propext, Classical.choice, Quot.sound]

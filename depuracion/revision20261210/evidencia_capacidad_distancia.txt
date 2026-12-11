@@ -1,0 +1,27 @@
+python3 -B depuracion/revision20261210/cotejar_capacidad_distancia.py --bits 3 6 9 --mezcla 64 257 4096
+k=3, bloque desde 0, E|diferencia|=15/16.
+k=3, bloque desde 245, E|diferencia|=15/16.
+k=3, parte impar -5, 8 prefijos comunes cotejados.
+k=3, parte impar 1, 8 prefijos comunes cotejados.
+k=3, parte impar 9, 8 prefijos comunes cotejados.
+k=6, bloque desde 0, E|diferencia|=693/512.
+k=6, bloque desde 6563, E|diferencia|=693/512.
+k=6, parte impar -5, 64 prefijos comunes cotejados.
+k=6, parte impar 1, 64 prefijos comunes cotejados.
+k=6, parte impar 9, 64 prefijos comunes cotejados.
+k=9, bloque desde 0, E|diferencia|=109395/65536.
+k=9, bloque desde 177149, E|diferencia|=109395/65536.
+k=9, parte impar -5, 512 prefijos comunes cotejados.
+k=9, parte impar 1, 512 prefijos comunes cotejados.
+k=9, parte impar 9, 512 prefijos comunes cotejados.
+k=64, módulo 8, 2 residuos; cada uno cumple 1/P+2 veces la masa modal.
+k=257, módulo 16, 4 residuos; cada uno cumple 1/P+2 veces la masa modal.
+k=4096, módulo 64, 16 residuos; cada uno cumple 1/P+2 veces la masa modal.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasDistancias.lean, Lean 4.32.2.
+'CigarrasDistancias.suma_de_parejas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasDistancias.distancia_en_una_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasDistancias.prefijo_compartido' depends on axioms: [propext, Quot.sound]
+'CigarrasDistancias.margenes_ventana' depends on axioms: [propext]

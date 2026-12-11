@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The largest labelled Collatz image of a translated dyadic interval},pdfauthor={Omar Javier Said Duran}}
+\newtheorem{theorem}{Theorem}
+\title{The largest labelled Collatz image of a translated dyadic interval}
+\author{Omar Javier Said Duran\\\small Independent Researcher\\\small ORCID 0009-0009-1418-2558}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At time $k$, label a nonnegative seed by its shortcut Collatz image and the number of odd steps taken. We compute the largest number $M(k)$ of distinct labels on any interval of $2^k$ consecutive nonnegative integers. This is the diagonal $G_k(2^k)$ of Weaver's labelled interval statistic. A cut through one aligned block accounts exactly for the effect of every translation. The first and last positions of each label give both the maximum and the mean over all cut positions. At $k=20$ the maximum is $246924$, first attained at the interval beginning at $297221$. We give the sequence and least maximizing residues through $k=20$.
+\end{abstract}
+
+\section{The translation question}
+On the nonnegative integers let $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Put $L_k(x)=(T^k(x),S_k(x))$, where $S_k(x)$ counts odd inputs before step $k$. Define $N=2^k$ and
+\[
+ F_k(a,m)=\#\{L_k(x):a\le x<a+m\},\quad
+ A(k)=F_k(0,N),\quad M(k)=\sup_{a\ge0}F_k(a,N),
+\]
+where $a,m$ are integers and $m>0$. At $k=0$ these two sequences start at one. Weaver defines $G_h(m)=\sup_a F_h(a,m)$ and proves an asymptotic compression result \cite{weaver}; here we evaluate the diagonal at finite indices. Earlier interval-sparsity results of Garcia and Tal concern the underlying dynamical problem \cite{gt}. The first difference between $A(k)$ and $M(k)$ occurs at $k=3$.
+
+\section{One cut represents every translate}
+For each distinct label $\ell$ in the initial block $0,\dots,N-1$, let $f_\ell$ and $l_\ell$ be its first and last positions there. For $0\le r<N$ let
+\[
+ B_k(r)=\#\{\ell:f_\ell<r\le l_\ell\}.
+\]
+\begin{theorem}
+For integers $b\ge1$, $a\ge0$, and $r=a\bmod N$, one has
+\[
+ F_k(a,bN)=bA(k)+B_k(r).
+\]
+In particular $M(k)=A(k)+\max_{0\le r<N} B_k(r)$, and a maximizing interval begins at a residue that attains this finite maximum.
+\end{theorem}
+\begin{proof}
+For $0\le x<N$, if $L_k(x)=(y,s)$, then $L_k(x+uN)=(y+u3^s,s)$ for $u\ge0$. At step $i<k$ the increment is $u2^{k-i}3^{S_i(x)}$, hence is even and preserves the next parity. Moreover $0\le y<3^s$. This follows by induction on $k$: in the next dyadic block the inputs to its last step are $y$ and $y+3^s$, of opposite parity and both below $2\cdot3^s$. Halving an even one gives a value below $3^s$. The odd step gives a value at most $3^{s+1}-1$.
+
+Within a fixed weight $s$, different aligned blocks therefore put their outputs into disjoint ranges $[u3^s,(u+1)3^s)$. Distinct weights are themselves distinct labels. An interval of length $bN$ has a suffix at its left end, a prefix at its right end, and $b-1$ full blocks between them, with the convention that at $r=0$ the suffix is full and the prefix empty. For a given base label one of its occurrences lies in at least one of the two end pieces. It occurs at both ends exactly when $f_\ell<r\le l_\ell$. In this case the translated labels at the ends are distinct since $b\ge1$. Counting the full blocks proves the formula.
+\end{proof}
+
+The mean over a complete period of starts is also exact:
+\[
+ \frac1N\sum_{r=0}^{N-1}F_k(r,bN)
+ = bA(k)+\frac1N\sum_\ell(l_\ell-f_\ell).
+\]
+Indeed a label contributes at exactly $l_\ell-f_\ell$ cuts. This count treats a label with several separated occurrences just once at each cut it straddles. Every such label uses at least one extra occurrence beyond its first, so $B_k(r)\le N-A(k)$; it is also at most $A(k)$. The finite data below give the actual excess for each $k$.
+
+\section{Example and exact values}
+At $k=3$ the initial block has seven labels. The only repeated one is $(2,1)$, at starts 4 and 5. It straddles exactly the cut $r=5$, so $F_3(5,8)=8$ and $F_3(r,8)=7$ at the other seven residues. The same argument gives $7b+1$ on intervals of length $8b$ starting at $5\bmod8$, and $7b$ on the others.
+
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule $k$&$M(k)$&$r_*$&$k$&$M(k)$&$r_*$&$k$&$M(k)$&$r_*$\\\midrule
+0&1&0&7&71&19&14&5432&10703\\
+1&2&0&8&130&73&15&10225&2344\\
+2&4&0&9&239&146&16&19283&9331\\
+3&8&5&10&442&146&17&36412&70557\\
+4&13&3&11&824&1103&18&68845&141113\\
+5&23&19&12&1540&1103&19&130317&433335\\
+6&40&19&13&2889&1167&20&246924&297221\\\bottomrule
+\end{tabular}
+\end{center}
+Here $r_*$ is the least maximizing residue. At $k=20$ the aligned count is $246912$; the largest excess is 12 and the mean excess is $6801382/1048576$. Thus twelve extra labels suffice to account for the worst translation at this index. The formula for the maximum is exact for every $k$; the tabulated excesses concern the indicated finite range.
+
+\section{Reproduction}
+Compute the labels in the base block and record their first and last positions. Start with a zero difference array $d$ indexed from 0 to $N$. For each label add one to $d[f_\ell+1]$ and subtract one from $d[l_\ell+1]$. The running sum through entry $r$ is then $B_k(r)$. The endpoint at $N$ is a sentinel; it cannot be a new maximizing residue. Initializing both the maximum and its first position at zero handles $k=0$ and all ties.
+
+The accompanying files provide two ways to build the block. \texttt{calcular.py} uses the dyadic translation identity. \texttt{cotejar\_cortes.py} iterates every start directly. They agree through $k=20$ on both $A$ and $M$. As an independent check of the cut identity, all starting residues are also tested by direct interval enumeration through $k=9$ in \texttt{calcular.py}. Run
+\begin{verbatim}
+python3 -B cotejar_cortes.py --hasta 20
+\end{verbatim}
+The five columns are $k,A(k),M(k),r_*$ and the sum of the label spans. The index--value file \texttt{maximo-traslaciones-b.txt} gives the two columns appropriate for a sequence entry. AI assistance (OpenAI Codex) was used in developing the computation and preparing the text under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{weaver} Lyapunov Weaver, \emph{A power improvement for uniform Collatz interval compression}, \href{https://rstation.ai/problems/collatz/papers/28/v3}{rStation 28, v3} (2026), equation (1).
+\bibitem{gt} M. Garcia and F. Tal, \emph{A note on the generalized $3n+1$ problem}, Acta Arith. 90 (1999), 245--250, \href{https://doi.org/10.4064/aa-90-3-245-250}{doi:10.4064/aa-90-3-245-250}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+python3 -B depuracion/revision20261210/cotejar_tres_trayectorias.py --horizontes 0 1 4 8 12 16
+D=-1, n=0: tres clases 1/1, centro separado de ambos 1/1; dos comparaciones de vecinos 1/1 cada una.
+D=+1, n=0: tres clases 1/1, centro separado de ambos 1/1; dos comparaciones de vecinos 1/1 cada una.
+D=-1, n=1: tres clases 2/2, centro separado de ambos 2/2; dos comparaciones de vecinos 2/2 cada una.
+D=+1, n=1: tres clases 2/2, centro separado de ambos 2/2; dos comparaciones de vecinos 2/2 cada una.
+D=-1, n=4: tres clases 16/16, centro separado de ambos 16/16; dos comparaciones de vecinos 16/16 cada una.
+D=+1, n=4: tres clases 16/16, centro separado de ambos 16/16; dos comparaciones de vecinos 16/16 cada una.
+D=-1, n=8: tres clases 238/256, centro separado de ambos 238/256; dos comparaciones de vecinos 247/256 cada una.
+D=+1, n=8: tres clases 218/256, centro separado de ambos 218/256; dos comparaciones de vecinos 237/256 cada una.
+D=-1, n=12: tres clases 3493/4096, centro separado de ambos 3496/4096; dos comparaciones de vecinos 3796/4096 cada una.
+D=+1, n=12: tres clases 3267/4096, centro separado de ambos 3271/4096; dos comparaciones de vecinos 3682/4096 cada una.
+D=-1, n=16: tres clases 52441/65536, centro separado de ambos 52631/65536; dos comparaciones de vecinos 59049/65536 cada una.
+D=+1, n=16: tres clases 49472/65536, centro separado de ambos 49747/65536; dos comparaciones de vecinos 57578/65536 cada una.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasTresPesos.lean, Lean 4.32.2.
+'CigarrasTresPesos.bordes_bit' does not depend on any axioms
+'CigarrasTresPesos.cota_umbral' depends on axioms: [propext, Classical.choice, Quot.sound]

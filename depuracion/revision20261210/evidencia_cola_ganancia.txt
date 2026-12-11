@@ -1,0 +1,16 @@
+python3 -B depuracion/revision20261210/cotejar_cola_ganancia.py --hasta 10 --cotejo 7
+h=1: 2 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=5/12; raíces con máximo >2: 0/3.
+h=2: 3 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=5/16; raíces con máximo >2: 1/9.
+h=3: 5 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=19/72; raíces con máximo >2: 3/27.
+h=4: 7 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=197/768; raíces con máximo >2: 9/81.
+h=5: 9 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=121/512; raíces con máximo >2: 33/243.
+h=6: 12 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=73583/331776; raíces con máximo >2: 99/729.
+h=7: 15 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=93185/442368; raíces con máximo >2: 297/2187.
+h=8: 18 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=7277/36864; raíces con máximo >2: 936/6561.
+h=9: 22 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=35789065/191102976; raíces con máximo >2: 2808/19683.
+h=10: 26 ganancias máximas distintas; E[G_h²]−E[G_(h−1)²]=11489579/63700992; raíces con máximo >2: 8883/59049.
+
+VicunasGananciaMaxima.lean, Lean 4.32.2.
+'VicunasGananciaMaxima.defecto_cuadratico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasGananciaMaxima.masa_palabra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasGananciaMaxima.margen_incremento_diez' depends on axioms: [propext, Classical.choice, Quot.sound]

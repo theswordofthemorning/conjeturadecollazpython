@@ -1,0 +1,17 @@
+python3 -B depuracion/revision20261210/cotejar_prefijos_del_maximo.py --grados 0 1 2 3 4 5 6 7 --rampa
+Grado 0: 1 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 1: 3 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 2: 9 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 3: 27 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 4: 81 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 5: 243 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 6: 729 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 7: 2187 raíces, tres fracciones, coincidencia de las listas completas.
+Grado 151, α=1, máximo 27/8, 1 palabras; 253 pruebas de aditivo frente a 445668.
+Grado 151, α=1/16, máximo 27/8, 63 palabras; 136076 pruebas de aditivo frente a 4008307.
+
+Lean 4.32.2
+'VicunasMaximoPorGrados.ganancia_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMaximoPorGrados.prefijo_superviviente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMaximoPorGrados.una_fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMaximoPorGrados.nuevo_padre' depends on axioms: [propext, Classical.choice, Quot.sound]

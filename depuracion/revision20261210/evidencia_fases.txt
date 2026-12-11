@@ -1,0 +1,22 @@
+Vicuñas. Modelos −5, −7 y −10 y quinta división. Cotejos locales.
+python3 -B depuracion/revision20261210/cotejar_fases.py --hasta 30 --cocientes 7 19 114
+Árboles inversos completos para 1≤t≤30, cocientes [7, 19, 114], tres fases, modelos con signo y todos los horizontes desde cero.
+Único segundo origen: x+1 en la fase −10 desde j=5.
+python3 -B depuracion/revision20261210/cotejar_quinta_division.py --tope-raices 3001 --tope-pasos 1000 --bloques 30 300 301 1200
+Cuatro divisiones: ningún origen equilibrado menor. Quinta: (13, 14, 15, 30, 31, 33, 35)
+Raíces hasta 3001, máximo de pasos de clasificación=112, altura=413344, suma directa e inversa=343239003/1342177280, cola≤60/3001.
+Desde b=300, supervivencia antes de la quinta división ≥719889 por millón.
+b=30 primera cita equilibrada en 95, siete vecinos comprobados.
+b=300 primera cita equilibrada en 905, siete vecinos comprobados.
+b=301 primera cita equilibrada en 908, siete vecinos comprobados.
+b=1200 primera cita equilibrada en 3605, siete vecinos comprobados.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasFases.paso_inferior' depends on axioms: [propext, Quot.sound]
+'VicunasFases.paso_superior' depends on axioms: [propext, Quot.sound]
+'VicunasFases.origen_en_el_primer_contacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.ningun_origen_mayor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.fases_cortas' does not depend on any axioms
+'VicunasFases.margenes_ventana' depends on axioms: [propext]
+'VicunasFases.siete_vecinos_en_la_base' depends on axioms: [propext, Quot.sound]
+'VicunasFases.testigo_al_doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.altura_en_quinta' depends on axioms: [propext]

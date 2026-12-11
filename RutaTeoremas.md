@@ -5,6 +5,13 @@ Este índice se abre sólo cuando hace falta localizar una dependencia.
 
 | Necesidad | Fuente que consultar |
 |---|---|
+| Mapa de dependencias y afirmaciones | [Mapa completo](depuracion/mapa20261011/MapaDependenciasComplex.html) · [Registro y regeneración](depuracion/mapa20261011/LEEME.md) |
+| Cobertura por visitas y dos restos pendientes | [Criterio y partición](depuracion/revision20261210/COBERTURA_DE_VISITAS.md#una-partición-que-cubre-todos-los-positivos) · [Recorrido del 10 de diciembre](depuracion/revision20261210/REVISION_DE_RUTAS.md) |
+| Intersección de familias y convergencia certificada | [Cruces entre progresiones](depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md) · [Citas en potencias de dos](depuracion/revision20261210/CITAS_EN_POTENCIAS_DE_DOS.md) |
+| Coste del visitante y reducción a semillas | [Óptimo 64x+35](depuracion/revision20261210/OPTIMO_DE_LA_PROGRESION.md) · [Semillas de intersección](depuracion/revision20261210/SEMILLAS_DE_INTERSECCION.md) |
+| Ventana sin menores, precisión y tamaño | [Primer fallo posible](depuracion/revision20261210/RELOJ_DEL_PRIMER_TRIT_LIBRE.md) · [Primer representante](depuracion/revision20261210/UMBRAL_DE_LA_RAMPA.md) · [Altura de las clases](depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md) |
+| Plazo de descenso y posibles fugas | [Primer cruce de Ocelotas](depuracion/cst20260930/PLAZO_UNIFORME.md) · [Corrector de Pandas](depuracion/revision20261209/PANDAS_FUGA.md) |
+| Retornos en una órbita | [Tres divisores](depuracion/exploracionriemann20261122/RETORNOS_CON_TRES_DIVISORES.md) · [Alturas excepcionales](depuracion/exploracionriemann20261122/UMBRALES_PUROS.md) |
 | P1, reloj de una excursión; P2, ventana W | [Matematica.md](depuracion/coherencia20260913/Matematica.md), §3–4 |
 | Transiciones exactas y ancla | `cadenakc.lean`; `estratoscadena.py`, función `transicion` |
 | Rachas y reloj de mixtos | [Mangostas.md](depuracion/frente20260910/Mangostas.md); `rachas.py/.lean` en esa carpeta |
@@ -12,7 +19,7 @@ Este índice se abre sólo cuando hace falta localizar una dependencia.
 | Ruta uniforme descartada | [Erizas.md](depuracion/frente20260910/Erizas.md) |
 | Invariantes y balance | [Frente](depuracion/frente20260910/LEEME.md); [Castoras](depuracion/frente20260910/Castoras.md) |
 | Correcciones, SQLite y reproducción | [Auditoría](depuracion/coherencia20260913/LEEME.md) |
-| Datos y publicación | [Plan de zootheorem](../zootheorem/PLAN_INVESTIGACION.md) |
+| Datos y publicación | [Minería del laboratorio](mineria.md) · [Plan de zootheorem](../zootheorem/PLAN_INVESTIGACION.md) |
 | Estratos: por qué `j` es par; confluencia | [Garzas](depuracion/oeis20260924/Garzas.md); `garzas.py` en esa carpeta |
 | Rango útil de CF_H y CF_F; umbrales de m | [Cigarras](depuracion/gao20260924/Cigarras.md); `parametros_cff.py` |
 | Pocas entradas y CF_F en Lean; pares reales | [Lagartijas](depuracion/gao20260920/Lagartijas.md); `formal/Lagartijas.lean` |
@@ -24,7 +31,7 @@ Este índice se abre sólo cuando hace falta localizar una dependencia.
 | Ruta transversal: pregunta de Gao y Pandas, Wu 1 con Nashida, predecesores; lista de ccchallenge | [Transversal](depuracion/transversal20260927/LEEME.md); `pandas_gao.py`, `ccchallenge_lista.py` en esa carpeta |
 | Segunda opinión: CST, término aditivo y residuos; familias infinitas y criterio para cambiar de frente | [Evaluación del 28-09](depuracion/transversal20260927/SEGUNDA_OPINION_20260928.md); `atacacst.lean` |
 | Plan histórico por sesiones: Nashida, Pandas, Wirsching, CST | [Plan del 28-09](depuracion/transversal20260927/PLAN_SESIONES_20260928.md) |
-| Ruta actual, traslado a segmentos paradójicos y límite del intercambio `01/10` | [Ruta del 10-10](depuracion/casa20261004/RUTA_20261010.md); [Jinetas](depuracion/jinetas20261010/LEEME.md) |
+| Ruta de octubre, traslado a segmentos paradójicos y límite del intercambio `01/10` | [Ruta del 10-10](depuracion/casa20261004/RUTA_20261010.md); [Jinetas](depuracion/jinetas20261010/LEEME.md) |
 | Prefijos de una misma semilla: intervalo exacto, retorno a CST y límite de la poda | [Jinetas: prefijos](depuracion/jinetas20261010/PREFIJOS.md); `JinetasPrefijos.lean` en esa carpeta |
 | Reinicio por rachas: compensación del descenso, suelo exacto y familia sin cruce de longitud arbitraria | [Jinetas: rachas](depuracion/jinetas20261010/RACHAS.md); `JinetasRachas.lean` en esa carpeta |
 | Sexta raíz y casi fugitivos: regresos con exponente 4/25 y constantes explícitas | [Perdices: cruce](depuracion/perdices20261007/CRUCE.md); `PerdicesCruce.lean` en esa carpeta |

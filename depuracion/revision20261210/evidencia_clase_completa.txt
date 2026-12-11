@@ -1,0 +1,16 @@
+python3 -B depuracion/revision20261210/cotejar_clase_completa.py --horizontes 0 1 4 8 12 16 --fisico-hasta 8
+h=0: 1 clases; tamaño medio por semilla 1; mediana inferior 1; máximo 1.
+h=1: 2 clases; tamaño medio por semilla 1; mediana inferior 1; máximo 1.
+h=4: 12 clases; tamaño medio por semilla 3/2; mediana inferior 1; máximo 2.
+h=8: 127 clases; tamaño medio por semilla 179/64; mediana inferior 3; máximo 6.
+h=12: 1535 clases; tamaño medio por semilla 5369/1024; mediana inferior 4; máximo 18.
+h=16: 19275 clases; tamaño medio por semilla 346149/32768; mediana inferior 6; máximo 48.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasClaseCompleta.lean, Lean 4.32.2.
+'CigarrasClaseCompleta.telescopio_par' depends on axioms: [propext]
+'CigarrasClaseCompleta.telescopio_impar' depends on axioms: [propext, Quot.sound]
+'CigarrasClaseCompleta.fusion_aditivos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.fusion_y_suma_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.diferencia_concatenada' depends on axioms: [propext, Quot.sound]

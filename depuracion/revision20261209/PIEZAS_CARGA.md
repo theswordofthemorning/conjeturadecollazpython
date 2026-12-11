@@ -1,0 +1,23 @@
+# Alpacas. Longitud máxima y número de piezas de una carga
+
+Frinkle y Nikzad preguntan en la conclusión de su artículo cuántas piezas separadas de una misma carga aparecen en una franja diádica creciente. Una pieza es aquí un tramo maximal de enteros consecutivos que terminan en 1 con la carga dada, recortado a la ventana de observación. Una interrupción puede deberse a otra carga o a una semilla que no termina. Trabajamos con el mapa abreviado positivo T. Si n llega a 1 por primera vez a tiempo E tras O entradas impares, su carga es λ(n)=E−2O. [Frinkle–Nikzad, §9](https://hexagonmath.org/pdf/2612.00891v1).
+
+**Cota universal de longitud.** Sea Y≥2⁶⁴ y b=⌊log₂Y⌋. Dentro de [Y,2Y), toda pieza de una carga cualquiera tiene longitud estrictamente menor que ⌈24Y/b⌉. El resultado vale en todos los enteros positivos que terminan. Su prueba es elemental y no utiliza leyes de densidad ni presupone la conjetura de Collatz.
+
+**Testigo de interrupción.** Ponga M=⌊b/4⌋. Por aproximación de Dirichlet aplicada a A=log₂3 hay enteros o,e con 1≤o≤M y |Ao−e|≤1/M. Basta repartir en M intervalos iguales las M+1 partes fraccionarias de jA con 0≤j≤M. Como 3/2<A<5/3 y M≥16, se tiene o<e<2o. Ponga r=3ᵒ/2ᵉ. Por convexidad 2ˣ≤1+x en 0≤x≤1, luego |r−1|≤1/M. Además 2ᵉ≤2^(2M)≤√Y≤Y/b.
+
+Considere el prefijo con o pasos impares y e−o pasos pares. Lo siguen todos los x=2ᵒk−1 tales que 3ᵒk≡1 mod 2^(e−o). Existe una clase de estos x módulo 2ᵉ. En esa clase el sucesor después de e pasos es
+
+    y = (3ᵒk−1)/2^(e−o) = r(x+1)−2^(o−e).
+
+Por tanto |y−x|≤2Y/M+2≤10Y/b+2 si x está en la octava. Sea J un subintervalo entero en ella de longitud L≥⌈24Y/b⌉, considerado semiabierto y con extremo inicial entero. Escoja el x de esa clase más próximo al punto medio de J. Su distancia al punto medio es ≤2ᵉ/2≤Y/(2b). Tanto x como y quedan estrictamente dentro de J, pues 10Y/b+2+Y/(2b)<12Y/b. Todos los estados hasta y son ≥x/2ᵉ>1. Si x termina, y también, y λ(x)−λ(y)=e−2o≠0. Si x no termina, J tampoco puede estar contenido en una pieza terminante. En cualquier caso J no es homogéneo. La misma pareja tiene E(x)−E(y)=e y altura ordinaria H(x)−H(y)=e+o. Por eso la cota universal también alcanza cualquier racha de una sola altura o un solo tiempo abreviado. Aplicar el argumento al intervalo entero de índices de una supuesta pieza prueba la cota (sólo los enteros x dentro del intervalo deben ser <2Y).
+
+**Número de piezas.** Con los insumos de la [ley de ventanas](VENTANAS_CARGA.md), ya hay ≥cY/√ln Y inicios de carga q en [Y,1,065Y), uniformemente para |q|≤K√ln Y. La suma de las longitudes de sus piezas es ese conteo. Al dividir por la cota anterior resultan al menos c′√ln Y piezas distintas para cada una de esas cargas, tanto en esa ventana como en [Y,2Y). Los c y c′ son positivos y dependen de K. Para cualquier longitud fija ℓ todas esas estimaciones inferiores de número de piezas siguen valiendo contando únicamente piezas que contienen un bloque completo de ℓ con contadores (E,O) idénticos y cuyo inicio pertenece a una progresión fija módulo 2ᵘ3ᵛ. Se aplica la [cota de rachas](RACHAS_CARGA.md) al numerador y la misma cota universal de longitud al número de inicios que puede aportar una pieza. Componentes distintas en la ventana restringida siguen separadas dentro de la octava. No se obtiene un equivalente del número de piezas ni su distribución de longitudes.
+
+**Conteo de contraste.** Entre 131072 y 139591 inclusive, las nueve semillas de carga −12 forman seis piezas, de longitud máxima dos. Las 39 de carga cero forman 21 piezas, de longitud máxima cuatro. Las 57 de carga 12 forman 41 piezas, de longitud máxima cinco. La prueba asintótica y estos conteos emplean el mismo criterio de extremos.
+
+**Ejemplo de certificado.** Para b=64, o=12 y e=19 dan 3¹²=531441 y 2¹⁹=524288. El mismo prefijo produce y cercano a x en cada clase seleccionada, con λ(x)−λ(y)=−5 siempre que la trayectoria termine. La relación de carga y los dos extremos de la trayectoria se comprueban mediante aritmética entera en el [verificador](verificar_rachas.py). En un ejemplo de tamaño menor con el mismo prefijo, 593919 llega a 602023 y sus cargas difieren en −5. El certificado de tamaño grande no necesita recorrer la trayectoria completa de una semilla de 64 bits.
+
+El caso de longitudes crecientes o(√log Y) que ocupan casi toda la cuenca, en sentido de densidad, se trata en la nota de rachas y es compatible con esta cota superior para la racha más larga.
+
+Comparar los conteos de las semillas pares entre octavas da una [cota mayor para casi todas las cargas centrales](PIEZAS_DOBLADOS.md). Un [transporte entre impares](PIEZAS_CADA_CARGA.md) extiende la conclusión a cada carga central.

@@ -1,0 +1,7 @@
+python3 -B cotejar_ventanas_una_orbita.py --longitud 12 --bits 6
+L 12 clases 4096 bits libres 6 semillas con factor 40960 rupturas físicas cotejadas 40656 extremos iguales 2
+
+lean --version y lean VentanasUnaOrbita.lean, con Mathlib y los módulos locales VicunasMenores y VicunasCorte en LEAN_PATH
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VentanasUnaOrbita.ruptura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanasUnaOrbita.duracion' depends on axioms: [propext, Quot.sound]

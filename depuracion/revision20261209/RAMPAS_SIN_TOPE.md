@@ -1,0 +1,37 @@
+# Vicuñas. Cuántos candidatos sobreviven a todos los alumnos durante una subida
+
+Un alumno puede empezar en **cualquier** entero positivo a<m y dar cuantos pasos quiera. El candidato da t pasos del atajo positivo T. Si un alumno visita alguno de los sitios m,T(m),…,Tᵗ(m), el candidato queda tachado. Una rampa de longitud t significa que los primeros t pasos parten de impares. Tomamos t≥1, 3|m y m≡−1 mod 2ᵗ. Esta progresión supera el descenso y queda fuera de las dos familias 9X±1 del inventario.
+
+**Resultado.** En esta progresión, entre **97,0279 % y 97,8313 %** sobreviven a todos los alumnos durante la rampa, en densidad natural para cada t fijo. Mirando sólo el primer paso del candidato, entre **2,1687 % y 2,6530 %** reciben visita. Los sitios posteriores añaden, en conjunto, a lo sumo **0,3191 puntos porcentuales**. Los mismos límites exteriores valen en ventanas [Y,cY), c>1 fijo, cuando 1≤t≤(log₂Y)/200, en el sentido de límites inferior y superior. Se trata de la población que empieza esa subida. Para el conjunto de todos los candidatos la consecuencia que se demuestra abajo es distinta.
+
+Weaver estudió la supervivencia en rampas sin fijar la clase ternaria. Aquí se exige 3|m. [Antecedente y alcance](AUDITORIA_EXTERNAS.md).
+
+## El primer paso
+
+Un múltiplo de tres m sólo puede recibir visitas directas desde sus duplicaciones. Un visitante menor que llegue a (3m+1)/2 debe por tanto venir de y=3m+1. En el límite de enteros grandes, una palabra de longitud finita hacia y trae un a<m si y sólo si su pendiente 3ˢ/2ʲ supera 3. La igualdad sería s=1, j=0 y es imposible. Entre los m de nuestra progresión, y es uniforme en 1 módulo 9 en los dígitos ternarios libres. Condicionar cualquier cantidad fija de bits compatibles conserva esa ley. La [cota de llegadas tardías](VISITAS_SIN_TOPE.md) permite quitar el plazo en enteros ordinarios.
+
+Para el primer prefijo inverso con pendiente >3 se enumeran los restos compatibles hasta 20 impares. La unión exacta, dividida por la población 1 módulo 9, da 8402114/387420489. Para palabras adicionales de hasta 320 bits se suma la masa de los cilindros nuevos con multiplicidad. Se cuentan de dos maneras, por extensión de los prefijos que siguen vivos y por resta de las palabras que cruzaron antes. Después del segundo impar el resto módulo 9 ya está fijado. Para cruces posteriores a 320 se usa el peso auxiliar 3ˢ/4ʲ del [primer cruce](ANTEPASADOS_POR_FACTOR.md). Por cada palabra terminal el peso supera 9/3ˢ, que incluye el coste de condicionar a 1 módulo 9. La masa auxiliar aún viva es ≤180/10¹⁰. Redondeando hacia fuera se obtiene el intervalo del primer paso. El artículo que motivó este cálculo usa un visitante más pequeño, 2a+1<m, y obtiene otro intervalo. [Código y dos recuentos](densidad_primer_paso.py) · [Lean Assurance Lab, §3](https://rstation.ai/problems/collatz/papers/229/v1).
+
+## Desviaciones que alcanzan un sitio posterior
+
+En el sitio h de la rampa, yₕ=(3/2)ʰ(m+1)−1. Si es el primero que recibe visita, el paso de entrada debe ser par, pues la entrada impar pasaría por el sitio anterior. Al visitar desde abajo se puede empezar con un impar, suprimiendo las mitades iniciales del visitante. En sentido inverso escriba cada tramo que termina en un padre impar como Iₑ(x)=(2ᵉx−1)/3, e≥1. La primera entrada par exige e₁≥2. El [lema de presupuesto](VicunasMenores.lean) exige más de h impares.
+
+Los primeros h tramos inversos son legales al aplicarlos al entero de referencia −1, porque yₕ≡−1 mod 3ʰ. El primer e es impar y al menos 3. Al terminar se llega a −z con z≥3 impar. En el sentido directo los enteros positivos de esta referencia siguen la regla impar que divide 3z−1 por toda su potencia de dos. Vuelven por primera vez a 1 tras h salidas impares. En efecto, tras la primera desviación, cada nuevo padre entero (2ᵉx+1)/3 de un x≥3 sigue siendo impar ≥3. Cada z tiene a lo sumo un tal recorrido, incluso al sumar sobre todos los h.
+
+Si S es la suma de los h exponentes y E=S−h≥2, en el candidato real el padre tras esos h tramos es 2ᴱ(m+1)−z. Los tramos restantes deben aportar pendiente >2ᴱ para m grande. Como hemos usado una desviación, una igualdad de pendiente para la palabra completa exigiría h impares en h pasos, incompatible con esa desviación. El resto de este padre módulo 3 es r=(2ᴱ−z) mod 3. Tras condicionar a 3|m los dígitos superiores son uniformes. Si r=0 ya no hay otro padre impar. Para r=1 o 2 condicione al exponente del siguiente tramo, donde 2ᵉr≡1 mod 3. Los dígitos posteriores vuelven a ser uniformes. Como 3/2ᵉ<2ᴱ, la cota cuadrática del cruce da, sumando en e, un mayorante cᵣ·4⁻ᴱ. Las constantes son c₀=0, c₁=3/5 y c₂=12/5, las dos últimas de sumar 9/4ᵉ sobre exponentes pares o impares.
+
+Sea z=z₀,…,zₕ=1 el recorrido de referencia. Todos los zᵢ anteriores a 1 son ≥3. Por tanto
+
+    4^(h−S) = z⁻² (4/9)ʰ ∏[1−1/(3zᵢ)]⁻² ≤ z⁻² (9/16)ʰ.
+
+Se suma cᵣ·4^(h−S) para h≥2, z≤400000 y h≤50. Fuera del rectángulo la masa sin cᵣ es ≤(9/16)/400000+(9/16)⁵¹, por la cola de la suma de 1/z². El cálculo racional, cotejado construyendo el árbol en sentido inverso hasta S=24, da ≤3191/10⁶ incluyendo ambas colas y el mayor cᵣ. Al añadir el primer sitio se obtiene la cota anunciada, con todos los solapamientos contados en el sentido seguro. [Cálculo de las desviaciones](masa_rampa_impar.py) · [Evidencia](evidencia_visitas_sin_tope.txt).
+
+## Si crecen el plazo y la ventana
+
+Tome L=⌊(log₂Y)/2⌋. Si el alumno tiene a lo sumo L pasos, por encima de O(2ᴸ3ᵗ+2ᵗ3ᴸ+110·6ᵗ) cada prueba está decidida por el resto módulo Q=2ᵗ3^max(2,L), por las [fronteras afines](ENCUENTROS_CON_MENORES.md). En nuestra rampa, una unión de esos restos tiene error relativo a la población de la rampa O(Q/Y) al pasar a la ventana, uniformemente en la unión. Tanto la frontera como Q son o(Y) en el rango anunciado. Toda unión finita de visitas respeta los mayorantes anteriores. Para la cota inferior de las visitas basta la unión del primer sitio hasta 20 impares, que requiere un plazo físico fijo.
+
+Quien sólo aparece después de L aporta, respecto de Y/2ᵗ, un error de orden O((L+1)6ᵗqᴸ+(L+1)4ᵗ((3/2)ᴸ+1)/Y), por la [imagen pequeña](VISITAS_SIN_TOPE.md). Tiende a cero porque 6q¹⁰⁰<1 para q=981/1000. La progresión tiene (c−1)Y/(3·2ᵗ)+O(1) miembros. Esto prueba las cotas uniformes y da una reserva explícita de candidatos para la criba conjunta.
+
+**Ley del mínimo orbital, condicional a Petojević–Tamura y Leen.** En la población completa que supera el descenso y ambos encuentros triangulares hasta t y todas las visitas de menores a sus t+1 sitios, la ley del mínimo futuro converge en variación total a la ley global de Leen si t=o(log Y). Para demostrarlo tome L=⌊√((t+1+ln ln Y)ln Y)⌋. La selección con este tope es una unión de clases de módulo Y^o(1) por encima de una frontera Y^o(1). La rampa da al menos una constante por Y/2ᵗ miembros incluso después de quitar el tope (para t=0 sirven todos los múltiplos de tres). Como t=o(L), la cota anterior descarta o(Y/2ᵗ) candidatos a tiempos tardíos. El cambio relativo de la población es o(1). Se aplica la [transferencia para uniones arbitrarias](DESTINOS_TRAS_LA_CRIBA.md), que usa los preprints de Petojević–Tamura y Leen. La cota de supervivencia en la rampa tiene prueba escrita independiente de esos dos preprints. La ley para un t proporcional a log Y sigue abierta.
+
+La [salida de la rampa](DESPUES_DE_LA_RAMPA.md) localiza la primera visita cuando siguen dos divisiones y suma el resultado sobre todas las longitudes.

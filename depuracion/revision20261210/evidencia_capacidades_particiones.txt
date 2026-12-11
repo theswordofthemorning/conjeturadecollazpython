@@ -1,0 +1,48 @@
+python3 -B depuracion/revision20261210/cotejar_capacidades_particiones.py --plazos 0 4 8 12 16 --fisico-hasta 12
+h=0, 1 familias canónicas; cotas en milésimas hacia fuera.
+  A   [0, 28047]
+  B   [0, 28047]
+  AB  [0, 28047]
+  E   [0, 29313]
+  AE  [0, 28047]
+  BE  [0, 28047]
+  ABE [0, 28047]
+  f(0,2)+f(0,3)-f(0,5) ≥ 0/1000.
+h=4, 16 familias canónicas; cotas en milésimas hacia fuera.
+  A   [0, 22446]
+  B   [0, 24299]
+  AB  [0, 19382]
+  E   [0, 22388]
+  AE  [0, 22410]
+  BE  [0, 23202]
+  ABE [0, 24105]
+  f(0,2)+f(0,3)-f(0,5) ≥ 0/1000.
+h=8, 252 familias canónicas; cotas en milésimas hacia fuera.
+  A   [18, 16653]
+  B   [0, 21586]
+  AB  [18, 13753]
+  E   [68, 19294]
+  AE  [15, 16996]
+  BE  [0, 17761]
+  ABE [0, 18824]
+  f(0,2)+f(0,3)-f(0,5) ≥ 67/1000.
+h=12, 3382 familias canónicas; cotas en milésimas hacia fuera.
+  A   [87, 14776]
+  B   [77, 19533]
+  AB  [53, 11672]
+  E   [134, 17483]
+  AE  [71, 14747]
+  BE  [52, 15913]
+  ABE [88, 17000]
+  f(0,2)+f(0,3)-f(0,5) ≥ 319/1000.
+h=16, 37952 familias canónicas; cotas en milésimas hacia fuera.
+  A   [137, 13733]
+  B   [167, 18297]
+  AB  [85, 10551]
+  E   [202, 16308]
+  AE  [125, 13374]
+  BE  [96, 14620]
+  ABE [150, 15861]
+  f(0,2)+f(0,3)-f(0,5) ≥ 526/1000.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.

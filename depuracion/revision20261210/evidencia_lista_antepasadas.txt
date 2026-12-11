@@ -1,0 +1,30 @@
+python3 -B depuracion/revision20261210/cotejar_lista_antepasadas.py --cantidad 4 --hasta 120 --grados 0 1 2 3 6 9 --octavas 128 1024 4096 --blanco 100000000000000000000000000000000000039 --impares 127 --rangos-largos --coste-rampas
+y=1, s=7, k=120: árbol inverso exhaustivo hasta el origen de rango 120.
+y=2, s=9, k=128: árbol inverso exhaustivo hasta el origen de rango 128.
+y=13, s=12, k=100: árbol inverso exhaustivo hasta el origen de rango 100.
+y=27, s=8, k=256: árbol inverso exhaustivo hasta el origen de rango 256.
+y=41, s=4, k=128: árbol inverso exhaustivo hasta el origen de rango 128.
+t=2048, s=2049: separación mínima en d=665, basta m≥15646062.
+t=4096, s=4097: separación mínima en d=665, basta m≥31284488.
+s=0, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+s=1, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+s=2, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+s=3, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+s=6, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+s=9, k=4: 120 listas y sus relojes coinciden con la búsqueda directa.
+[128,256), presupuesto igual al número de bits, aciertos por longitud: [119, 117, 117, 117].
+Primer desacuerdo completo: (137, [(27, 12), (31, 9), (41, 11), (47, 8)], [(31, 9), (41, 11), (47, 8), (62, 10)]).
+[1024,2048), presupuesto igual al número de bits, aciertos por longitud: [1005, 997, 987, 976].
+Primer desacuerdo completo: (1067, [(711, 1), (1051, 19), (1067, 0), (1183, 16)], [(711, 1), (1067, 0), (1183, 16), (1422, 2)]).
+[4096,8192), presupuesto igual al número de bits, aciertos por longitud: [4039, 4015, 3964, 3924].
+Primer desacuerdo completo: (4120, [(4120, 0), (5493, 2), (8240, 1), (10011, 52)], [(4120, 0), (5493, 2), (8240, 1), (10287, 14)]).
+Blanco 100000000000000000000000000000000000039, s=127: [(88888888888888888888888888888888888923, 3), (100000000000000000000000000000000000039, 0), (133333333333333333333333333333333333385, 2), (177777777777777777777777777777777777846, 4)].
+
+lean --version
+lean depuracion/revision20261210/VicunasAntepasadasOrdenadas.lean (incluye las dependencias del laboratorio en LEAN_PATH)
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasAntepasadasOrdenadas.pendiente_fisica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasAntepasadasOrdenadas.fraccion_del_maximo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasAntepasadasOrdenadas.baja_de_octava' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasAntepasadasOrdenadas.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasAntepasadasOrdenadas.coste_mayor' depends on axioms: [propext, Classical.choice, Quot.sound]

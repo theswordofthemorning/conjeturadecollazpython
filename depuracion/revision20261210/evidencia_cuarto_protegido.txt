@@ -1,0 +1,32 @@
+python3 -B depuracion/revision20261210/cotejar_cuarto_protegido.py --vueltas 0 1 5 20 --impares 0 1 50
+B=3967519, k=0, t=10, J=34, n=0: D=35, 1 mitades finales, signos verificados.
+B=4114975, k=0, t=10, J=34, n=0: D=35, 1 mitades finales, signos verificados.
+B=3967519, k=0, t=10, J=34, n=1: D=37, 2 mitades finales, signos verificados.
+B=4114975, k=0, t=10, J=34, n=1: D=37, 2 mitades finales, signos verificados.
+B=3967519, k=0, t=10, J=34, n=50: D=115, 31 mitades finales, signos verificados.
+B=4114975, k=0, t=10, J=34, n=50: D=115, 31 mitades finales, signos verificados.
+B=3967519, k=1, t=8, J=54, n=0: D=56, 2 mitades finales, signos verificados.
+B=4114975, k=1, t=8, J=54, n=0: D=56, 2 mitades finales, signos verificados.
+B=3967519, k=1, t=8, J=54, n=1: D=58, 3 mitades finales, signos verificados.
+B=4114975, k=1, t=8, J=54, n=1: D=58, 3 mitades finales, signos verificados.
+B=3967519, k=1, t=8, J=54, n=50: D=135, 31 mitades finales, signos verificados.
+B=4114975, k=1, t=8, J=54, n=50: D=135, 31 mitades finales, signos verificados.
+B=3967519, k=5, t=8, J=134, n=0: D=138, 4 mitades finales, signos verificados.
+B=4114975, k=5, t=8, J=134, n=0: D=138, 4 mitades finales, signos verificados.
+B=3967519, k=5, t=8, J=134, n=1: D=140, 5 mitades finales, signos verificados.
+B=4114975, k=5, t=8, J=134, n=1: D=140, 5 mitades finales, signos verificados.
+B=3967519, k=5, t=8, J=134, n=50: D=218, 34 mitades finales, signos verificados.
+B=4114975, k=5, t=8, J=134, n=50: D=218, 34 mitades finales, signos verificados.
+B=3967519, k=20, t=8, J=434, n=0: D=447, 13 mitades finales, signos verificados.
+B=4114975, k=20, t=8, J=434, n=0: D=447, 13 mitades finales, signos verificados.
+B=3967519, k=20, t=8, J=434, n=1: D=449, 14 mitades finales, signos verificados.
+B=4114975, k=20, t=8, J=434, n=1: D=449, 14 mitades finales, signos verificados.
+B=3967519, k=20, t=8, J=434, n=50: D=527, 43 mitades finales, signos verificados.
+B=4114975, k=20, t=8, J=434, n=50: D=527, 43 mitades finales, signos verificados.
+
+Lean 4.32.2, VicunasCuartoProtegido.lean.
+'VicunasCuartoProtegido.ancla_primera' does not depend on any axioms
+'VicunasCuartoProtegido.ancla_segunda' does not depend on any axioms
+'VicunasCuartoProtegido.ramas_positivas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCuartoProtegido.bloque_impar_negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCuartoProtegido.exclusion_afin' depends on axioms: [propext, Classical.choice, Quot.sound]

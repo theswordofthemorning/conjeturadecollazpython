@@ -31,7 +31,9 @@ def verificar_catalogo():
     args = [fuente[n] for n in ('AFIRMACIONES', 'CORRECCIONES', 'NODOS', 'DEPENDENCIAS')]
     archivo = RAIZ / 'depuracion/coherencia20260913/registro.json'
     filas, corr, nodos, deps, claves, version = aplicar_registro(*args, archivo)
-    assert len(filas) == 349 and version == '2026-10-16'
+    registro = json.loads(archivo.read_text(encoding='utf-8'))
+    assert len(filas) == len(args[0]) + len(registro['altas'])
+    assert len(filas) >= 349 and version == registro['version']
     # Una edición accidental de la base antigua no se aplica a IDs desplazados.
     alteradas = list(args[0]); alteradas[0] = ('alterado',) + alteradas[0][1:]
     try:
@@ -47,6 +49,7 @@ def verificar_catalogo():
         assert db.execute('SELECT nombre,estado,descripcion FROM nodos ORDER BY rowid').fetchall() == nodos
         assert db.execute('SELECT hijo,padre FROM dependencias ORDER BY rowid').fetchall() == deps
         assert db.execute('SELECT clave,afirmacion_id FROM claves_actuales ORDER BY rowid').fetchall() == claves
+        assert db.execute("SELECT valor FROM metadatos WHERE clave='version_registro'").fetchone() == (version,)
         assert db.execute('PRAGMA integrity_check').fetchall() == [('ok',)]
     db.close()
     print(f'OK: registro {version}, {len(filas)} afirmaciones, {len(nodos)} nodos, {len(deps)} dependencias.')

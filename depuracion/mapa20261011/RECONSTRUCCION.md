@@ -1,5 +1,7 @@
 # Reconstrucción del arca — 11-10-2026
 
+El [mapa vigente](LEEME.md) incorpora las revisiones posteriores. Las cifras y decisiones que siguen corresponden a la reconstrucción del 11 de octubre.
+
 ## Qué fallaba y qué se reconstruyó
 
 El generador anterior usaba 63 nodos y 96 dependencias de una etapa del

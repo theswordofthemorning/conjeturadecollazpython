@@ -1,5 +1,9 @@
 # Artículos: Gao, Garner y Wu
 
+La cosecha de diciembre añadió dos preprints de Vicuñas con PDF, fuentes y certificados reproducibles. [Tres vecinos](https://doi.org/10.5281/zenodo.25075274) · [Cota óptima](https://doi.org/10.5281/zenodo.25075358) · [estado de las secuencias](../mineria.md) Los dos preprints sobre las sucesiones también están publicados. [Bloque inicial](https://doi.org/10.5281/zenodo.25075500) · [Intervalos trasladados](https://doi.org/10.5281/zenodo.25075511)
+
+10-12-2026. El IV se envió a *Research in Number Theory* el 12 de octubre y se publicó en Zenodo el 9 de diciembre. Los originales y el historial de los envíos de septiembre y octubre se conservan abajo. [Preprint IV](https://doi.org/10.5281/zenodo.25028197) · [inventario actual de preprints y secuencias](../mineria.md)
+
 27-09-2026. **Publicados en Zenodo y enviados a *Annals of Formalized
 Mathematics*.** Detalle en [zenodo/LEEME.md](zenodo/LEEME.md).
 

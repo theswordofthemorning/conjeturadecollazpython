@@ -1,0 +1,18 @@
+Referencia positiva. Controles locales, 10-12-2026.
+python3 -B depuracion/revision20261210/cotejar_referencia_positiva.py --casos 375231:27 480495:38 501759:31 521343:20 523807:36 --digitos-ternarios 1 --pares-extra 9
+m₀=375231 t=6 sector=7 origen máximo=375232 J=27 D=51 peso=19 objetivo=3249335 testigos=49 menor testigo=(77031, 58, 40) primera física=27 v=1 pares extra=9 supervivencia por millón≥746886
+m₀=480495 t=4 sector=7 origen máximo=480496 J=38 D=40 peso=24 objetivo=493697 testigos=48 menor testigo=(74991, 48, 32) primera física=38 v=1 pares extra=9 supervivencia por millón≥734592
+m₀=501759 t=11 sector=7 origen máximo=501760 J=31 D=32 peso=20 objetivo=814688 testigos=10 menor testigo=(214567, 6, 5) primera física=31 v=1 pares extra=9 supervivencia por millón≥761954
+m₀=521343 t=7 sector=3 origen máximo=521344 J=20 D=21 peso=13 objetivo=792686 testigos=16 menor testigo=(164955, 12, 9) primera física=20 v=1 pares extra=9 supervivencia por millón≥762042
+m₀=523807 t=5 sector=3 origen máximo=523808 J=36 D=53 peso=23 objetivo=717599 testigos=16 menor testigo=(223995, 11, 8) primera física=36 v=1 pares extra=9 supervivencia por millón≥224617
+python3 -B depuracion/revision20261210/cotejar_peso_inverso.py --casos 375231:27 480495:38 501759:31 521343:20 523807:36 --digitos-ternarios 1 --pares-extra 9
+Referencia 375231, sitio 6498670, 20 tramos, ambos pesos racionales coinciden.
+Referencia 480495, sitio 987394, 25 tramos, ambos pesos racionales coinciden.
+Referencia 501759, sitio 1629376, 21 tramos, ambos pesos racionales coinciden.
+Referencia 521343, sitio 1585372, 14 tramos, ambos pesos racionales coinciden.
+Referencia 523807, sitio 1435198, 24 tramos, ambos pesos racionales coinciden.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasMenores.cota_testigo_referencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMenores.transporte_estricto' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.transporte_empatado' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.citas_en_referencias' does not depend on any axioms

@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-14",
+  "version": "2026-12-10",
   "raiz": {
     "id": "collatz",
     "titulo": "El arca del laboratorio",
@@ -7,7 +7,7 @@
     "estado": "abierto",
     "limite": "Collatz sigue abierto en este laboratorio. Cada rama aporta resultados con un alcance concreto."
   },
-  "actual": "perdices_palabras",
+  "actual": "vicunas_cobertura",
   "ramas": [
     {
       "id": "fundamentos",
@@ -39,10 +39,10 @@
     },
     {
       "id": "gao",
-      "titulo": "Gao, Garner y Wu: resultados de densidad y familias",
-      "resumen": "Ensayos finitos → Lagartijas → Martas → Tejonas; de allí salen Gao y otras consecuencias.",
+      "titulo": "Gao, Garner y Wu · densidad, familias y visitas",
+      "resumen": "Ensayos finitos → Lagartijas → Martas → Tejonas; de allí salen Gao y otras consecuencias. Vicuñas estudia la cobertura de los enteros por visitas de menores.",
       "limite": "Revisión humana pendiente. Densidad 1 no significa todos los números.",
-      "siguiente": "Revisión humana de los enunciados y puentes con la literatura."
+      "siguiente": "Seguir las clases residuales de 3 y 7 mod 12. Continúa pendiente la revisión humana de los enunciados de densidad."
     },
     {
       "id": "descenso",
@@ -60,7 +60,7 @@
     },
     {
       "id": "perdices",
-      "titulo": "Perdices y Jinetas: frontera actual",
+      "titulo": "Perdices y Jinetas · colisiones, paridades y retornos",
       "resumen": "Colisiones, mínimos, complejidad de paridades y el retorno H estrechan las posibilidades.",
       "limite": "La fuga pura, los ciclos no triviales y la persistencia de H siguen abiertos.",
       "siguiente": "Estudiar las diferencias completas de constantes en matrices con ruta activa y sin recta natural común."
@@ -1159,17 +1159,35 @@
       "animal": "Alpacas",
       "alias": [],
       "rama": "gao",
-      "resumen": "Construye rachas arbitrariamente largas de consecutivos que llegan a 1 con igual altura y tiempo total.",
-      "limite": "Son familias construidas; no se prueba la llegada a 1 de cada entero dado. Revisión humana pendiente.",
+      "resumen": "Construye rachas arbitrariamente largas de consecutivos que llegan a 1 con igual altura y tiempo total. En la ruta de carga controla las vecindades de mayoría local y las piezas contiguas a un cambio.",
+      "limite": "Son familias construidas; no se prueba la llegada a 1 de cada entero dado. Revisión humana pendiente. En cargas queda abierta la longitud media a carga fija.",
       "situacion": "vigente",
       "fuentes": [
-        "depuracion/garner20260926/Alpacas.md"
+        "depuracion/garner20260926/Alpacas.md",
+        "depuracion/revision20261209/RACHAS_CARGA.md",
+        "depuracion/revision20261209/PIEZAS_CARGA.md",
+        "depuracion/revision20261209/PIEZAS_DOBLADOS.md",
+        "depuracion/revision20261209/PIEZAS_CADA_CARGA.md",
+        "depuracion/revision20261209/PIEZAS_LEY_DEBIL.md",
+        "depuracion/revision20261209/LONGITUDES_PIEZAS.md",
+        "depuracion/revision20261209/ORIENTACION_PIEZAS.md",
+        "depuracion/revision20261210/VECINDADES_DE_CARGA.md",
+        "depuracion/revision20261210/MAYORIA_LOCAL_Y_PIEZAS.md"
       ],
       "nodos": [
         "alpacas"
       ],
       "afirmaciones": [
-        "alpacas_garner"
+        "alpacas_garner",
+        "alpacas_rachas_carga_prescrita",
+        "alpacas_piezas_carga_interrupcion",
+        "alpacas_piezas_por_doblados",
+        "alpacas_piezas_por_cada_carga",
+        "alpacas_piezas_ley_debil",
+        "alpacas_longitud_media_bandas",
+        "alpacas_orientacion_pieza_impar",
+        "alpacas_vecindades_de_carga",
+        "alpacas_mayoria_local_y_piezas"
       ]
     },
     {
@@ -1198,11 +1216,18 @@
       "animal": "Pandas",
       "alias": [],
       "rama": "gao",
-      "resumen": "Une igualdad de altura y tiempo de parada bajo cotas del residuo; también da una consecuencia en densidad.",
+      "resumen": "Une igualdad de altura y tiempo de parada bajo cotas del residuo; también da una consecuencia en densidad. En una órbita positiva inyectiva que escapa, el producto corrector queda por debajo de 19/16.",
       "limite": "El puente antiguo de igualdad de densidades fue corregido. Las hipótesis de cada versión permanecen visibles.",
       "situacion": "vigente",
       "fuentes": [
-        "depuracion/pandas20260930/LEEME.md"
+        "depuracion/pandas20260930/LEEME.md",
+        "depuracion/revision20261209/PANDAS_RESIDUOS.md",
+        "depuracion/revision20261209/PANDAS_SIN_RECORDS.md",
+        "depuracion/revision20261209/PANDAS_MINIMOS_SUFIJO.md",
+        "depuracion/revision20261209/PANDAS_ENTRADAS.md",
+        "depuracion/revision20261209/PANDAS_CARGA_Y_RESIDUO.md",
+        "depuracion/revision20261209/PANDAS_RELOJ_EXTREMO.md",
+        "depuracion/revision20261209/PANDAS_FUGA.md"
       ],
       "nodos": [
         "pandas"
@@ -1210,7 +1235,14 @@
       "afirmaciones": [
         "historica:50",
         "pandas_gao_lean",
-        "pandas_gao_densidad"
+        "pandas_gao_densidad",
+        "pandas_altura_por_impares_y_filas",
+        "pandas_balance_sin_records",
+        "pandas_minimos_sufijo",
+        "pandas_entradas_tres_medios",
+        "pandas_cierre_residuos_carga",
+        "pandas_reloj_extremo_cuatro_tercios",
+        "pandas_producto_fuga_colisiones"
       ]
     },
     {
@@ -1238,7 +1270,7 @@
       "animal": "Ocelotas",
       "alias": [],
       "rama": "descenso",
-      "resumen": "CST hasta 83 rachas bajo LMN o Rhin y cobertura externa de Roosendaal. Puente desde tiempos clasicos formalizado; hasta 24 bajo LMN solo y 46 con censo propio.",
+      "resumen": "CST hasta 83 rachas bajo LMN o Rhin y cobertura externa de Roosendaal. Puente desde tiempos clasicos formalizado; hasta 24 bajo LMN solo y 46 con censo propio. El primer cruce multiplicativo implica descenso en ese mismo paso si ocurre hasta el paso 13132.",
       "limite": "Primer cruce finito supuesto. La cobertura externa hasta 46645791847966786687 con delay<=2480 y el teorema trascendente elegido permanecen como hipotesis. No prueba Collatz. Prioridad y revision humana pendientes. Rhin original p160 cotejado: H>=2, exponente 13.3 y factor 1; su prueba y calculos auxiliares no formalizados ni reproducidos.",
       "situacion": "vigente",
       "fuentes": [
@@ -1246,7 +1278,8 @@
         "depuracion/cst20260930/SETENTA_Y_SIETE_LEAN.md",
         "depuracion/cst20260930/PESOS_RACHAS.md",
         "depuracion/cst20260930/CICLOS_CALIBRACION.md",
-        "depuracion/cst20260930/revision_rozier_20261016/REVISION.md"
+        "depuracion/cst20260930/revision_rozier_20261016/REVISION.md",
+        "depuracion/cst20260930/PLAZO_UNIFORME.md"
       ],
       "nodos": [
         "ocelotas"
@@ -1286,7 +1319,8 @@
         "ocelotas_ciclos_calibracion_lean",
         "ocelotas_83_lmn_o_rhin_delay_lean",
         "ocelotas_puente_delay_cst_2480_lean",
-        "ocelotas_cola_rhin_parametrica_lean"
+        "ocelotas_cola_rhin_parametrica_lean",
+        "ocelotas_plazo_uniforme_farey"
       ]
     },
     {
@@ -1757,17 +1791,44 @@
       "alias": [],
       "nodos": [],
       "afirmaciones": [
-        "historica:196"
+        "historica:196",
+        "cigarras_cotas_capacidades",
+        "cigarras_brecha_triangulos",
+        "cigarras_relojes_triangulos",
+        "cigarras_cola_uniforme_fusion",
+        "cigarras_cuantiles_distancia_creciente",
+        "cigarras_tres_trayectorias",
+        "cigarras_reloj_de_discordancias",
+        "cigarras_capacidades_particiones",
+        "cigarras_capacidad_y_distancia",
+        "cigarras_clase_completa_fusion",
+        "cigarras_tasas_de_clases",
+        "cigarras_descenso_primer_menor",
+        "cigarras_exponente_primer_menor",
+        "cigarras_tasa_de_los_bloques"
       ],
       "titulo": "Cigarras",
       "animal": "Cigarras",
       "rama": "gao",
-      "resumen": "Conserva dos etapas: rachas medidas en agosto y el enorme tamaño necesario para que CF_F sea informativa en septiembre.",
-      "limite": "Las mediciones antiguas no prueban dominación universal; un límite demostrado puede empezar a informar muy tarde.",
+      "resumen": "Conserva dos etapas: rachas medidas en agosto y el enorme tamaño necesario para que CF_F sea informativa en septiembre. En los encuentros equilibrados también acota la cola del primer reloj común por orden inverso a la raíz.",
+      "limite": "Las mediciones antiguas no prueban dominación universal; un límite demostrado puede empezar a informar muy tarde. La cota de cola se refiere a la ley y a los estados iniciales especificados.",
       "situacion": "vigente",
       "fuentes": [
         "depuracion/gao20260924/Cigarras.md",
-        "rachasreales.py"
+        "rachasreales.py",
+        "depuracion/revision20261209/COTAS_CAPACIDADES.md",
+        "depuracion/revision20261209/BRECHA_TRIANGULOS.md",
+        "depuracion/revision20261209/RELOJES_TRIANGULOS.md",
+        "depuracion/revision20261210/CIGARRAS_ORDEN_DE_LA_COLA.md",
+        "depuracion/revision20261210/CIGARRAS_DISTANCIAS_CRECENTES.md",
+        "depuracion/revision20261210/TRES_TRAYECTORIAS.md",
+        "depuracion/revision20261210/RELOJ_DE_DISCORDANCIAS.md",
+        "depuracion/revision20261210/CAPACIDADES_DE_PARTICIONES.md",
+        "depuracion/revision20261210/CAPACIDAD_Y_DISTANCIA.md",
+        "depuracion/revision20261210/CLASE_COMPLETA_DE_FUSION.md",
+        "depuracion/revision20261210/TASAS_DE_LAS_CLASES.md",
+        "depuracion/revision20261210/DESCENSO_Y_PRIMER_MENOR.md",
+        "depuracion/revision20261210/EXPONENTE_DEL_PRIMER_MENOR.md"
       ]
     },
     {
@@ -2327,11 +2388,26 @@
         "perdices_defecto_contexto_bilateral",
         "perdices_compensacion_relativa_insuficiente",
         "perdices_denominador_global_insuficiente",
-        "perdices_ventanas_simultaneas_optimo_relajado"
+        "perdices_ventanas_simultaneas_optimo_relajado",
+        "perdices_mcd_prefijos_una_orbita",
+        "perdices_factor_ventana_movil",
+        "perdices_llegadas_comunes",
+        "perdices_media_llegadas_comunes",
+        "perdices_franja_tres",
+        "perdices_oscilacion_cuadratica",
+        "perdices_ocupacion_reentradas",
+        "perdices_cruces_escala",
+        "perdices_reloj_retornos_precisos",
+        "perdices_fragmentos_retornos_precisos",
+        "perdices_cadenas_minimos_futuros",
+        "perdices_alturas_ultima_salida",
+        "perdices_divisores_una_diferencia",
+        "perdices_color_modular_retornos",
+        "perdices_compresion_etiquetas_plazo_lineal"
       ],
       "titulo": "Perdices · repeticiones y complejidad",
       "rama": "perdices",
-      "resumen": "Presupuesto K=2*ell con epsilon=1/13 para hasta tres cambios; 7/17 hasta dos. Con cuatro, las cotas admiten un modelo excesivo, excluido como orbita por una congruencia modulo 9.",
+      "resumen": "Presupuesto K=2*ell con epsilon=1/13 para hasta tres cambios; 7/17 hasta dos. Con cuatro, las cotas admiten un modelo excesivo, excluido como orbita por una congruencia modulo 9. Los retornos de una misma órbita fuerzan tres divisores y la compresión acota alturas excepcionales.",
       "limite": "Presupuesto con cambios arbitrarios y salida universal 1/110 abiertos. El modelo solo refuta la suficiencia de las cotas enumeradas. Lean certifica cierres y testigos; cotas orbitales y exclusion aritmetica escritas.",
       "fuentes": [
         "depuracion/perdices20261007/COMPLEJIDAD.md",
@@ -2351,7 +2427,22 @@
         "depuracion/perdices20261007/congruencias_codex20261016/CONTEXTO_INTERIOR.md",
         "depuracion/perdices20261007/congruencias_codex20261016/COMPENSACION_RELATIVA.md",
         "depuracion/perdices20261007/congruencias_codex20261016/DENOMINADOR_GLOBAL.md",
-        "depuracion/perdices20261007/congruencias_codex20261016/VENTANAS_SIMULTANEAS.md"
+        "depuracion/perdices20261007/congruencias_codex20261016/VENTANAS_SIMULTANEAS.md",
+        "depuracion/exploracionriemann20261122/MULTIPLICIDAD_EN_UNA_ORBITA.md",
+        "depuracion/exploracionriemann20261122/VENTANAS_DE_UNA_ORBITA.md",
+        "depuracion/exploracionriemann20261122/LLEGADAS_COMUNES.md",
+        "depuracion/exploracionriemann20261122/MEDIA_LLEGADAS_COMUNES.md",
+        "depuracion/exploracionriemann20261122/FRANJA_TRES.md",
+        "depuracion/exploracionriemann20261122/FRANJAS_CUADRATICAS.md",
+        "depuracion/exploracionriemann20261122/OCUPACION_CON_REENTRADAS.md",
+        "depuracion/exploracionriemann20261122/CRUCES_DE_ESCALA.md",
+        "depuracion/exploracionriemann20261122/RELOJ_RETORNOS_PRECISOS.md",
+        "depuracion/exploracionriemann20261122/FRAGMENTOS_EN_RETORNOS.md",
+        "depuracion/exploracionriemann20261122/CADENAS_Y_MINIMOS_FUTUROS.md",
+        "depuracion/exploracionriemann20261122/UMBRALES_PUROS.md",
+        "depuracion/exploracionriemann20261122/DIVISORES_DE_UNA_DIFERENCIA.md",
+        "depuracion/exploracionriemann20261122/RETORNOS_CON_TRES_DIVISORES.md",
+        "depuracion/exploracionriemann20261122/COMPRESION_POR_ESCALAS.md"
       ],
       "situacion": "vigente",
       "padre": "perdices"
@@ -2569,6 +2660,413 @@
         "depuracion/perdices20261007/SOPORTES_MATRICES_H.md",
         "depuracion/perdices20261007/PerdicesSoportesMatrices.lean"
       ]
+    },
+    {
+      "id": "pinguinas",
+      "titulo": "Pingüinas",
+      "animal": "Pingüinas",
+      "alias": [],
+      "rama": "gao",
+      "padre": "pandas",
+      "resumen": "Siempre más al sur. Bajo la ley gaussiana de Leen, la carga de primera llegada λ=E−2O alcanza cada entero negativo y su mínimo desciende sin límite.",
+      "limite": "La deducción usa la ley de Leen en la cuenca de primera llegada.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261209/FRONTERA_CARGA.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "pandas_frontera_carga_leen"
+      ]
+    },
+    {
+      "id": "flamencas",
+      "titulo": "Flamencas",
+      "animal": "Flamencas",
+      "alias": [],
+      "rama": "gao",
+      "padre": "pandas",
+      "resumen": "Vuelven a la misma laguna cada temporada. Cada carga fija reaparece en todo intervalo [Y, 1,065Y) suficientemente alto de la progresión considerada.",
+      "limite": "Se usan la ley local de Leen y la hipótesis de densidad positiva de predecesores.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261209/VENTANAS_CARGA.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "pandas_ventanas_de_carga"
+      ]
+    },
+    {
+      "id": "vicunas",
+      "titulo": "Vicuñas",
+      "animal": "Vicuñas",
+      "alias": [],
+      "rama": "gao",
+      "padre": "alpacas",
+      "resumen": "Relaciona los encuentros con un vecino y las visitas de cualquier menor antes del descenso. Sus fichas reúnen el criterio de cobertura, los cruces entre progresiones, el coste, las semillas y las ventanas sin menores.",
+      "limite": "La cobertura individual sigue abierta en 3 y 7 mod 12. La densidad de antepasados directos tiene antecedente en Weaver. La ley del mínimo tras la criba usa hipótesis de Petojević–Tamura y Leen. El coste de Wren emplea W=20, con reproducción local hasta W=16 en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+        "depuracion/revision20261209/TERNA_COMUN.md",
+        "depuracion/revision20261209/TACHADORES.md",
+        "depuracion/revision20261209/DESTINOS_TRAS_LA_CRIBA.md",
+        "depuracion/revision20261209/ADELANTO_TRIANGULAR.md",
+        "depuracion/revision20261209/LIMITES_PREDECESORAS.md",
+        "depuracion/revision20261209/VENTANAS_TACHADORES.md",
+        "depuracion/revision20261209/ENCUENTROS_CON_MENORES.md",
+        "depuracion/revision20261209/ANTEPASADOS_POR_FACTOR.md",
+        "depuracion/revision20261209/BORDES_ENCUENTROS.md",
+        "depuracion/revision20261209/DOS_LEYES_PRIMER_CRUCE.md",
+        "depuracion/revision20261209/INVENTARIO_POR_CANDIDATO.md",
+        "depuracion/revision20261209/VISITAS_SIN_TOPE.md",
+        "depuracion/revision20261209/COSTO_PRIMER_PASO.md",
+        "depuracion/revision20261209/RAMPAS_SIN_TOPE.md",
+        "depuracion/revision20261209/VISITAS_POR_VALORACION.md",
+        "depuracion/revision20261209/DESPUES_DE_LA_RAMPA.md",
+        "depuracion/revision20261209/AUDITORIA_EXTERNAS.md",
+        "depuracion/revision20261209/UNA_DIVISION.md",
+        "depuracion/revision20261209/SEGUNDA_SUBIDA.md",
+        "depuracion/revision20261209/ALUMNOS_SINCRONOS.md",
+        "depuracion/revision20261209/ALUMNO_MENOS_TRES.md",
+        "depuracion/revision20261209/RADIO_ANTES_DEL_DESCENSO.md",
+        "depuracion/revision20261210/REVISION_DE_RUTAS.md",
+        "depuracion/revision20261210/VISITA_CONSTRUIDA.md",
+        "depuracion/revision20261210/CITAS_TARDIAS.md",
+        "depuracion/revision20261210/EXCLUSION_DEL_TRIO.md",
+        "depuracion/revision20261210/PRIMER_VISITANTE_ABSOLUTO.md",
+        "depuracion/revision20261210/RADIO_SUBLINEAL.md",
+        "depuracion/revision20261210/QUINTA_DIVISION.md",
+        "depuracion/revision20261210/LIMITE_QUINTA_DIVISION.md",
+        "depuracion/revision20261210/VECINO_TRECE.md",
+        "depuracion/revision20261210/SALIDAS_DEL_CICLO.md",
+        "depuracion/revision20261210/CUENCAS_Y_VECINOS.md",
+        "depuracion/revision20261210/EXPONENTES_VISITANTES.md",
+        "depuracion/revision20261210/RADIO_DE_EXPONENTES.md",
+        "depuracion/revision20261210/INTERVALO_DE_VISITANTES.md",
+        "depuracion/revision20261210/POSICION_EN_EL_INTERVALO.md",
+        "depuracion/revision20261210/PAREJAS_DE_EXPONENTES.md",
+        "depuracion/revision20261210/HUECO_DE_DOS.md",
+        "depuracion/revision20261210/DOCE_VECINOS_ANTES_DEL_DESCENSO.md",
+        "depuracion/revision20261210/VENTANAS_DE_VECINOS.md",
+        "depuracion/revision20261210/FRONTERAS_DE_EXPONENTES.md",
+        "depuracion/revision20261210/COLA_EXACTA_GANANCIA.md",
+        "depuracion/revision20261210/RAICES_DE_GANANCIA_ALTA.md",
+        "depuracion/revision20261210/DECODIFICACION_TERNARIA.md",
+        "depuracion/revision20261210/LISTAS_DE_HISTORIAS.md",
+        "depuracion/revision20261210/CUANTAS_RAMAS_SUPERAN_EL_UMBRAL.md",
+        "depuracion/revision20261210/LEY_DEL_NUMERO_DE_RAMAS.md",
+        "depuracion/revision20261210/PRECISION_DE_LAS_RAICES_ALTAS.md",
+        "depuracion/revision20261210/ANTEPASADA_MINIMA_EN_OCTAVAS.md",
+        "depuracion/revision20261210/CUARTO_PROTEGIDO_HASTA_EL_DESCENSO.md",
+        "depuracion/revision20261210/CICLO_DEL_TRIO_PROTEGIDO.md",
+        "depuracion/revision20261210/RAMPAS_LARGAS_DEL_CUARTO.md",
+        "depuracion/revision20261210/MAXIMO_INVERSO_POR_RESIDUO.md",
+        "depuracion/revision20261210/SALTO_DE_UNO_A_ONCE.md",
+        "depuracion/revision20261210/MAXIMO_INVERSO_POR_GRADOS.md",
+        "depuracion/revision20261210/PRIMERAS_VISITAS_CON_VARIAS_SUBIDAS.md",
+        "depuracion/revision20261210/COBERTURA_DE_VISITAS.md",
+        "depuracion/revision20261210/ANTEPASADAS_ORDENADAS.md",
+        "depuracion/revision20261210/PRESUPUESTO_DE_LAS_ANTEPASADAS.md",
+        "depuracion/revision20261210/MINIMA_FISICA_Y_GANANCIA.md",
+        "depuracion/revision20261210/GANANCIA_ANTES_DEL_DESCENSO.md",
+        "depuracion/revision20261210/DESFASE_EN_LA_FUSION.md",
+        "depuracion/revision20261210/PENULTIMO_Y_GANANCIA.md",
+        "depuracion/revision20261210/UMBRAL_DOS_EN_EL_PENULTIMO.md",
+        "depuracion/revision20261210/LEY_DE_RAMPAS_SIN_VISITA.md",
+        "depuracion/revision20261210/UNA_PROGRESION_SUFICIENTE.md",
+        "depuracion/revision20261210/ANCLAS_ENTERAS_DE_VISITA.md",
+        "depuracion/revision20261210/VicunasCoberturaUniversal.lean",
+        "depuracion/revision20261210/ENLACE_A_CINCO_PASOS.md",
+        "depuracion/revision20261210/VISITA_DESDE_UNA_PROGRESION.md",
+        "depuracion/revision20261210/FLUJO_AL_UNO.md",
+        "depuracion/revision20261210/PRIMERAS_INTERSECCIONES.md",
+        "depuracion/revision20261210/COSTE_DE_CONFLUENCIA.md",
+        "depuracion/revision20261210/DOS_ORIGENES_EN_LA_RAMPA.md",
+        "depuracion/revision20261210/COBERTURA_TERNARIA_ADAPTATIVA.md",
+        "depuracion/revision20261210/ESCALON_SESENTA_Y_CUATRO.md",
+        "depuracion/revision20261210/SEMILLAS_DE_INTERSECCION.md",
+        "depuracion/revision20261210/OPTIMO_DE_LA_PROGRESION.md",
+        "depuracion/revision20261210/VENTANAS_SIN_MENORES.md",
+        "depuracion/revision20261210/ABUNDANCIA_DEL_ESCALON.md",
+        "depuracion/revision20261210/PRECISION_DEL_COSTE_OPTIMO.md",
+        "depuracion/revision20261210/PRIMERA_UNION_CON_MENORES.md",
+        "depuracion/revision20261210/RELOJ_DEL_PRIMER_TRIT_LIBRE.md",
+        "depuracion/revision20261210/DENSIDAD_DEL_PRIMER_FALLO.md",
+        "depuracion/revision20261210/PRESUPUESTO_INVERSO_UNIFORME.md",
+        "depuracion/revision20261210/HOLGURA_DEL_RELOJ.md",
+        "depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md",
+        "depuracion/revision20261210/CITAS_EN_POTENCIAS_DE_DOS.md",
+        "depuracion/revision20261210/UMBRAL_DE_LA_RAMPA.md",
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "alpacas_fronteras_separadas",
+        "cigarras_certificados_triangulares",
+        "vicunas_terna_comun",
+        "vicunas_tachadores_por_candidato",
+        "vicunas_destinos_despues_de_criba",
+        "vicunas_adelanto_antes_descenso",
+        "vicunas_limites_criba_inversa",
+        "vicunas_ventanas_a_un_paso_por_bit",
+        "vicunas_encuentros_con_todo_menor",
+        "vicunas_factor_de_antepasados",
+        "vicunas_bordes_por_entero",
+        "vicunas_dos_leyes_primer_cruce",
+        "vicunas_inventario_por_candidato",
+        "vicunas_visitas_sin_tope",
+        "vicunas_costo_primer_paso",
+        "vicunas_rampas_sin_tope",
+        "vicunas_visitas_por_valoracion",
+        "vicunas_primer_encuentro_salida_rampa",
+        "vicunas_visitas_al_volver_a_subir",
+        "vicunas_proteccion_segunda_subida",
+        "vicunas_alumnos_sincronos_inventario",
+        "vicunas_rampa_tres_alumnos_cigarras",
+        "vicunas_radio_tres_antes_del_descenso",
+        "vicunas_cuarto_inventario_treinta",
+        "vicunas_visita_construida_cuarto",
+        "vicunas_citas_tardias_cuarto",
+        "vicunas_exclusion_trio_fecha",
+        "vicunas_primer_visitante_absoluto",
+        "vicunas_fases_radio_sublineal",
+        "vicunas_quinta_division_absoluta",
+        "vicunas_limite_temporal_quinta",
+        "vicunas_vecino_trece_antes_descenso",
+        "vicunas_salidas_ciclo_lejanas",
+        "vicunas_cuencas_vecinos_periodicos",
+        "vicunas_ventana_exponentes_visitantes",
+        "vicunas_radio_global_exponentes",
+        "vicunas_intervalo_exponentes",
+        "vicunas_posicion_uniforme_intervalo",
+        "vicunas_parejas_de_exponentes",
+        "vicunas_hueco_dos_momentos",
+        "vicunas_doce_vecinos",
+        "vicunas_ventanas_todos_los_vecinos",
+        "vicunas_fronteras_exponentes",
+        "vicunas_cola_exacta_ganancia",
+        "vicunas_raices_ganancia_alta",
+        "vicunas_decodificacion_ternaria",
+        "vicunas_listas_de_historias",
+        "vicunas_cuantas_ramas_superan_ganancia",
+        "vicunas_ley_numero_ramas",
+        "vicunas_precision_raices_altas",
+        "vicunas_antepasada_minima_octavas",
+        "vicunas_cuarto_protegido_hasta_descenso",
+        "vicunas_ciclo_trio_protegido",
+        "vicunas_cuarto_absoluto_rampas_largas",
+        "vicunas_maximo_inverso_por_residuo",
+        "vicunas_del_unico_a_once",
+        "vicunas_maximo_por_grados",
+        "vicunas_absolutas_varias_subidas",
+        "vicunas_antepasadas_ordenadas",
+        "vicunas_presupuesto_antepasadas",
+        "vicunas_minima_fisica_y_ganancia",
+        "vicunas_ganancia_antes_del_descenso",
+        "vicunas_desfase_primera_fusion",
+        "vicunas_penultimo_y_ganancia",
+        "vicunas_umbral_dos_penultimo",
+        "vicunas_ley_rampas_sin_visita"
+      ]
+    },
+    {
+      "id": "luciernagas",
+      "titulo": "Luciérnagas",
+      "animal": "Luciérnagas",
+      "alias": [],
+      "rama": "gao",
+      "padre": "cigarras",
+      "resumen": "Ponen luz en los datos ajenos. Reanálisis del piloto de Ladin para las salidas medias de parejas consecutivas y de las dos familias de Cerdá.",
+      "limite": "Los intervalos de muestreo son conjuntos al 99 % bajo el modelo de bits independientes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261209/MUESTREO_CAPACIDADES.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "cigarras_muestreo_capacidades"
+      ]
+    },
+    {
+      "id": "vicunas_cobertura",
+      "titulo": "Vicuñas · Cobertura por visitas de menores",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "Para demostrar Collatz basta que cada entero 3 o 7 mod 12 encuentre la trayectoria de un menor. Entre 2 y 100000, 51120 reciben la primera visita antes de descender y 48879 al descender.",
+      "limite": "Queda demostrar la visita para cada miembro de ambos restos. El censo determina la primera unión sólo en su rango.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/COBERTURA_DE_VISITAS.md",
+        "depuracion/revision20261210/FLUJO_AL_UNO.md",
+        "depuracion/revision20261210/PRIMERAS_INTERSECCIONES.md",
+        "depuracion/revision20261210/PRIMERA_UNION_CON_MENORES.md",
+        "depuracion/revision20261210/VicunasCoberturaUniversal.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_cobertura_dos_restos",
+        "vicunas_cobertura_visitas",
+        "vicunas_flujo_al_uno",
+        "vicunas_primeras_intersecciones",
+        "vicunas_primera_union_con_menores"
+      ]
+    },
+    {
+      "id": "vicunas_progresiones",
+      "titulo": "Vicuñas · Cruces entre progresiones",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "En toda progresión de destinos hay una subprogresión con visitantes arbitrariamente menores de cada familia de una lista finita prescrita. También hay potencias de dos que reciben visitas de todas ellas.",
+      "limite": "La subprogresión y los relojes dependen de las familias y de la separación pedida. Queda abierta la cobertura de cada entero de la clase inicial.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/UNA_PROGRESION_SUFICIENTE.md",
+        "depuracion/revision20261210/PRESUPUESTO_INVERSO_UNIFORME.md",
+        "depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md",
+        "depuracion/revision20261210/CITAS_EN_POTENCIAS_DE_DOS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_una_progresion_suficiente",
+        "vicunas_presupuesto_inverso_uniforme",
+        "vicunas_cruces_entre_progresiones",
+        "vicunas_citas_en_potencias_de_dos"
+      ]
+    },
+    {
+      "id": "vicunas_coste",
+      "titulo": "Vicuñas · Coste del visitante de 3 mod 24",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "Cada positivo x coprimo con tres recibe un visitante de 3 mod 24 de tamaño ≤64x+35, en alguno de sus cinco primeros pasos o en x y con hasta 37 pasos del visitante. Dos referencias dan el óptimo a relojes uniformes.",
+      "limite": "El visitante construido puede superar x. La optimalidad compara los menores visitantes de esa progresión con relojes fijos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/ANCLAS_ENTERAS_DE_VISITA.md",
+        "depuracion/revision20261210/ENLACE_A_CINCO_PASOS.md",
+        "depuracion/revision20261210/VISITA_DESDE_UNA_PROGRESION.md",
+        "depuracion/revision20261210/COSTE_DE_CONFLUENCIA.md",
+        "depuracion/revision20261210/COBERTURA_TERNARIA_ADAPTATIVA.md",
+        "depuracion/revision20261210/OPTIMO_DE_LA_PROGRESION.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_anclas_enteras_de_visita",
+        "vicunas_enlace_a_cinco_pasos",
+        "vicunas_visita_desde_una_progresion",
+        "vicunas_coste_de_confluencia",
+        "vicunas_cobertura_ternaria_adaptativa",
+        "vicunas_optimo_de_la_progresion"
+      ]
+    },
+    {
+      "id": "vicunas_semillas",
+      "titulo": "Vicuñas · Semillas y descenso por un factor 64",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "La tabla de visitantes reduce la convergencia a un conjunto decidible de semillas de densidad cero. Se acota la abundancia de las parejas que requieren el escalón adicional.",
+      "limite": "Falta probar la caída para todas las semillas y cubrir el escalón adicional en posibles ciclos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/ESCALON_SESENTA_Y_CUATRO.md",
+        "depuracion/revision20261210/SEMILLAS_DE_INTERSECCION.md",
+        "depuracion/revision20261210/ABUNDANCIA_DEL_ESCALON.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_escalon_sesenta_y_cuatro",
+        "vicunas_semillas_de_interseccion",
+        "vicunas_abundancia_del_escalon"
+      ]
+    },
+    {
+      "id": "vicunas_ventanas",
+      "titulo": "Vicuñas · Ventanas sin visitante menor",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "Para dos relojes fijos hay infinitos destinos convergentes con sólo cuatro visitantes hasta 2x. En las dos clases de referencia se calcula cuándo aparece el primer fallo posible y qué fracción de la clase lo admite.",
+      "limite": "Se distinguen el reloj del destino, el del visitante y la densidad dentro de la progresión. Fuera de la ventana puede haber más visitas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/DOS_ORIGENES_EN_LA_RAMPA.md",
+        "depuracion/revision20261210/VENTANAS_SIN_MENORES.md",
+        "depuracion/revision20261210/PRECISION_DEL_COSTE_OPTIMO.md",
+        "depuracion/revision20261210/RELOJ_DEL_PRIMER_TRIT_LIBRE.md",
+        "depuracion/revision20261210/DENSIDAD_DEL_PRIMER_FALLO.md",
+        "depuracion/revision20261210/HOLGURA_DEL_RELOJ.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_dos_origenes_en_la_rampa",
+        "vicunas_ventanas_sin_menores",
+        "vicunas_precision_del_coste_optimo",
+        "vicunas_reloj_primer_trit_libre",
+        "vicunas_densidad_primer_fallo",
+        "vicunas_holgura_reloj"
+      ]
+    },
+    {
+      "id": "vicunas_altura",
+      "titulo": "Vicuñas · Primer representante de las clases",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "padre": "vicunas",
+      "resumen": "Con H≥2, D≥8 y H≥D−1, las garantías asintóticas de las dos referencias valen desde el primer positivo. Si se fijan B bits y M cifras ternarias, ambos crecientes, el logaritmo del mínimo es asintótico al de 2ᴮ3ᴹ.",
+      "limite": "La comparación física y la estimación de altura tienen demostraciones distintas. El umbral asintótico de altura es inefectivo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/revision20261210/UMBRAL_DE_LA_RAMPA.md",
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "vicunas_umbral_rampa",
+        "vicunas_altura_clases"
+      ]
+    },
+    {
+      "id": "rhin",
+      "titulo": "Separación de potencias de Rhin",
+      "animal": null,
+      "alias": [],
+      "rama": "descenso",
+      "resumen": "La ecuación (7) de Rhin acota por abajo las formas lineales en logaritmos que separan potencias de dos y de tres.",
+      "limite": "Se cotejó el original. La prueba de Rhin es externa al código Lean del laboratorio.",
+      "situacion": "contexto",
+      "fuentes": [
+        "depuracion/cst20260930/revision_rozier_20261016/REVISION.md",
+        "depuracion/revision20261210/ANTEPASADAS_ORDENADAS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": []
+    },
+    {
+      "id": "schlickewei",
+      "titulo": "Teorema de los subespacios de Schlickewei",
+      "animal": null,
+      "alias": [],
+      "rama": "gao",
+      "resumen": "El teorema p-ádico de los subespacios controla los enteros pequeños que podrían satisfacer simultáneamente las congruencias de las dos referencias.",
+      "limite": "La aplicación es escrita y el umbral es inefectivo. La ficha de altura contiene las formas lineales elegidas y el enlace a la fuente.",
+      "situacion": "contexto",
+      "fuentes": [
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ],
+      "nodos": [],
+      "afirmaciones": []
     }
   ],
   "relaciones": [
@@ -4485,6 +4983,174 @@
       "fuentes": [
         "depuracion/cst20260930/CICLOS_CALIBRACION.md"
       ]
+    },
+    {
+      "desde": "cigarras",
+      "hasta": "vicunas",
+      "tipo": "usa",
+      "detalle": "Vicuñas aplica la fusión equilibrada a los certificados vecinos de Cerdá.",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "luciernagas",
+      "tipo": "usa",
+      "detalle": "Luciérnagas usa los dos estados iniciales identificados por Vicuñas para seleccionar trayectorias del piloto de Ladin.",
+      "fuentes": [
+        "depuracion/revision20261209/MUESTREO_CAPACIDADES.md"
+      ]
+    },
+    {
+      "desde": "perdices_colisiones",
+      "hasta": "pandas",
+      "tipo": "usa",
+      "detalle": "La identidad de Colisiones permite aplicar el certificado de Pandas al límite de una órbita positiva inyectiva y a cada uno de sus reinicios.",
+      "fuentes": [
+        "depuracion/revision20261209/PANDAS_FUGA.md"
+      ]
+    },
+    {
+      "desde": "casa_plano",
+      "hasta": "vicunas",
+      "tipo": "contrasta",
+      "detalle": "El censo compara el encuentro triangular y el descenso real por un mismo candidato al menor contraejemplo de la casa.",
+      "fuentes": [
+        "depuracion/revision20261209/TACHADORES.md"
+      ]
+    },
+    {
+      "desde": "pandas",
+      "hasta": "vicunas",
+      "tipo": "usa",
+      "detalle": "El producto corrector de Pandas acota la diferencia entre descenso real y multiplicativo al contar candidatos en ventanas logarítmicas.",
+      "fuentes": [
+        "depuracion/revision20261209/VENTANAS_TACHADORES.md"
+      ]
+    },
+    {
+      "desde": "perdices_palabras",
+      "hasta": "vicunas",
+      "tipo": "usa",
+      "detalle": "El mínimo de cada etiqueta de fecha y peso da el alumno menor que Vicuñas cruza con su inventario a 32 pasos.",
+      "fuentes": [
+        "depuracion/exploracionriemann20261122/COMPRESION_POR_ESCALAS.md",
+        "depuracion/revision20261209/ALUMNOS_SINCRONOS.md"
+      ]
+    },
+    {
+      "desde": "definiciones",
+      "hasta": "vicunas_cobertura",
+      "tipo": "usa",
+      "detalle": "El criterio usa que dos trayectorias comparten el futuro desde el primer sitio común y aplica inducción fuerte al menor de los dos orígenes.",
+      "fuentes": [
+        "depuracion/revision20261210/COBERTURA_DE_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "vicunas_cobertura",
+      "tipo": "usa",
+      "detalle": "El balance de cobertura incorpora los certificados de visita antes del descenso y sus límites en las rampas estudiadas.",
+      "fuentes": [
+        "depuracion/revision20261210/COBERTURA_DE_VISITAS.md",
+        "depuracion/revision20261210/SALIDAS_DEL_CICLO.md"
+      ]
+    },
+    {
+      "desde": "definiciones",
+      "hasta": "vicunas_progresiones",
+      "tipo": "usa",
+      "detalle": "La construcción conserva las paridades al invertir una palabra y levanta las rectas de origen por congruencias.",
+      "fuentes": [
+        "depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md"
+      ]
+    },
+    {
+      "desde": "vicunas_progresiones",
+      "hasta": "vicunas_cobertura",
+      "tipo": "contrasta",
+      "detalle": "Una subprogresión con visitas dentro de cada familia aporta ejemplos. El criterio universal exige una visita para cada entero de ambos restos.",
+      "fuentes": [
+        "depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md",
+        "depuracion/revision20261210/COBERTURA_DE_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "definiciones",
+      "hasta": "vicunas_coste",
+      "tipo": "usa",
+      "detalle": "La tabla de confluencia compara las pendientes y los términos aditivos de palabras del atajo.",
+      "fuentes": [
+        "depuracion/revision20261210/COBERTURA_TERNARIA_ADAPTATIVA.md"
+      ]
+    },
+    {
+      "desde": "vicunas_coste",
+      "hasta": "vicunas_semillas",
+      "tipo": "usa",
+      "detalle": "La tabla fija un visitante a para cada unidad candidata b. La criba sigue ambas trayectorias y retiene parejas con un suelo común.",
+      "fuentes": [
+        "depuracion/revision20261210/SEMILLAS_DE_INTERSECCION.md"
+      ]
+    },
+    {
+      "desde": "vicunas_coste",
+      "hasta": "vicunas_ventanas",
+      "tipo": "usa",
+      "detalle": "Los cortes racionales del óptimo permiten inventariar todos los orígenes hasta 2x y separar el primer gasto de las cifras fijadas.",
+      "fuentes": [
+        "depuracion/revision20261210/OPTIMO_DE_LA_PROGRESION.md",
+        "depuracion/revision20261210/VENTANAS_SIN_MENORES.md"
+      ]
+    },
+    {
+      "desde": "vicunas_ventanas",
+      "hasta": "vicunas_altura",
+      "tipo": "usa",
+      "detalle": "El primer fallo y la holgura dan las garantías asintóticas y la precisión cuya altura se estudia.",
+      "fuentes": [
+        "depuracion/revision20261210/RELOJ_DEL_PRIMER_TRIT_LIBRE.md",
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ]
+    },
+    {
+      "desde": "vicunas_progresiones",
+      "hasta": "vicunas_altura",
+      "tipo": "usa",
+      "detalle": "El presupuesto inverso da una cota inferior lineal en el reloj para la precisión conjunta mínima de las clases.",
+      "fuentes": [
+        "depuracion/revision20261210/PRESUPUESTO_INVERSO_UNIFORME.md",
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ]
+    },
+    {
+      "desde": "rhin",
+      "hasta": "vicunas_altura",
+      "tipo": "usa",
+      "detalle": "La comparación física desde el primer positivo usa la separación de potencias en la cola u≥128.",
+      "fuentes": [
+        "depuracion/revision20261210/UMBRAL_DE_LA_RAMPA.md"
+      ]
+    },
+    {
+      "desde": "schlickewei",
+      "hasta": "vicunas_altura",
+      "tipo": "usa",
+      "detalle": "Las formas en los lugares real, 2 y 3 acotan los mínimos excepcionalmente pequeños.",
+      "fuentes": [
+        "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md"
+      ]
+    },
+    {
+      "desde": "rhin",
+      "hasta": "ocelotas",
+      "tipo": "usa",
+      "detalle": "Una de las dos pruebas del cierre a 83 rachas usa Rhin junto con la cobertura externa. La alternativa usa LMN.",
+      "fuentes": [
+        "depuracion/cst20260930/revision_rozier_20261016/REVISION.md"
+      ]
     }
   ],
   "inventario": [
@@ -5066,6 +5732,38 @@
       "fuentes": [
         "archivo/contexto_20260913/RutaTeoremas.md.txt"
       ]
+    },
+    {
+      "nombre": "Pingüinas",
+      "pieza": "pinguinas",
+      "alias": [],
+      "fuentes": [
+        "depuracion/revision20261209/FRONTERA_CARGA.md"
+      ]
+    },
+    {
+      "nombre": "Flamencas",
+      "pieza": "flamencas",
+      "alias": [],
+      "fuentes": [
+        "depuracion/revision20261209/VENTANAS_CARGA.md"
+      ]
+    },
+    {
+      "nombre": "Vicuñas",
+      "pieza": "vicunas",
+      "alias": [],
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md"
+      ]
+    },
+    {
+      "nombre": "Luciérnagas",
+      "pieza": "luciernagas",
+      "alias": [],
+      "fuentes": [
+        "depuracion/revision20261209/MUESTREO_CAPACIDADES.md"
+      ]
     }
   ],
   "recorrido": [
@@ -5113,6 +5811,19 @@
         "perdices_matrices"
       ],
       "fuente": "depuracion/casa20261004/RUTA_20261010.md"
+    },
+    {
+      "titulo": "Cobertura por visitas de menores",
+      "piezas": [
+        "vicunas",
+        "vicunas_cobertura",
+        "vicunas_progresiones",
+        "vicunas_coste",
+        "vicunas_semillas",
+        "vicunas_ventanas",
+        "vicunas_altura"
+      ],
+      "fuente": "depuracion/revision20261210/REVISION_DE_RUTAS.md"
     }
   ],
   "fuentes_inventario": [

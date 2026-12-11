@@ -1,0 +1,38 @@
+python3 -B depuracion/revision20261210/cotejar_cola_cigarras.py --horizonte 14 --nivel 1024
+Identidades de espera exacta: 95232 estados.
+Reflexión comparada con recuento directo del paseo hasta 14 cambios.
+g=0, d=0, h=14: sin fusión 0/16384, E[M_h]=0.
+g=0, d=1, h=14: sin fusión 10254/16384, E[M_h]=13369/8192.
+g=0, d=-3, h=14: sin fusión 14403/16384, E[M_h]=16445/8192.
+g=0, d=4, h=14: sin fusión 13914/16384, E[M_h]=7589/4096.
+g=0, d=17, h=14: sin fusión 15751/16384, E[M_h]=17797/8192.
+g=1, d=0, h=14: sin fusión 12986/16384, E[M_h]=8277/8192.
+g=1, d=-5, h=14: sin fusión 15249/16384, E[M_h]=2753/2048.
+g=3, d=7, h=14: sin fusión 15714/16384, E[M_h]=739/2048.
+g=8, d=2, h=14: sin fusión 16384/16384, E[M_h]=1/512.
+Reloj clásico literal cotejado hasta k=14: 10819 ausentes de 16384.
+
+Lean 4.32.2, linux x86_64, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c
+'CigarrasCola.ecuacion_verde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.bordes_verde' depends on axioms: [propext]
+'CigarrasCola.momento_contrae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.intercepto_cancelado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.coste_en_region_grande' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.coste_en_region_pequena' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.par_adyacente' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.dos_grupos' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.limite_del_aditivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.cota_entropia' depends on axioms: [propext]
+'CigarrasCola.reserva_efectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.conserva_orden' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.cruce_intermedio' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.doble_par' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.triangulos_desde_pares' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.altura_con_cuatro' depends on axioms: [propext]
+'CigarrasCola.prefijo_del_hueco' depends on axioms: [propext]
+'CigarrasCola.altura_del_hueco' depends on axioms: [propext]
+'CigarrasCola.incrementos_de_tres_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.producto_de_desfases' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.paridades_del_hijo' depends on axioms: [propext, Quot.sound]
+'CigarrasCola.fraccion_microscopica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasCola.hijos_desde_impar' depends on axioms: [propext, Quot.sound]

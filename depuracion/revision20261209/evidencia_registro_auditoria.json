@@ -1,0 +1,80 @@
+{
+  "filas_antes": 408,
+  "filas_despues": 409,
+  "ids_conservados": true,
+  "correcciones_nuevas": 2,
+  "cambios": {
+    "vicunas_destinos_despues_de_criba": {
+      "enunciado": {
+        "antes": "Vicuñas. En [Y,cY), c>1 fijo, condicionar a sobrevivir al descenso real, los encuentros libres con (m∓1)/9 y todas las predecesoras menores de pendiente directa >1 con hasta b impares conserva en el límite la ley global del mínimo orbital, en variación total, si t+b=o(log Y).",
+        "despues": "Vicuñas, implicación condicional. Suponiendo el teorema 13.30 de Petojević–Tamura y la existencia y masa uno de la ley del mínimo de Leen, en [Y,cY), c>1 fijo, condicionar a sobrevivir al descenso real, los encuentros libres con (m∓1)/9 y todas las predecesoras menores de pendiente directa >1 con hasta b impares conserva en el límite la ley global del mínimo orbital, en variación total, si t+b=o(log Y)."
+      },
+      "notas": {
+        "antes": "Los encuentros libres aislados satisfacen m≤110·6^t. La unión elegida tiene al menos una clase. Enunciado sobre poblaciones, sin exclusión universal de una excepción.",
+        "despues": "Lean local prueba la agregación de errores por clases. Las hipótesis analíticas externas quedaron sin reproducir en el núcleo local."
+      }
+    },
+    "vicunas_ventanas_a_un_paso_por_bit": {
+      "enunciado": {
+        "antes": "Vicuñas. En [Y,cY), c>1 fijo, para 0≤t≤log₂Y+C y cualquier tope inverso incluso infinito, la cantidad que pasa el descenso real, las dos familias triangulares y las predecesoras expansivas es de orden Y·2^{−(1−H)t}/(1+t)^{3/2}, H=H₂(ln2/ln3). Para t=o(ln Y) la ley global del mínimo se conserva incluso con b=⌊γ log₃Y⌋ impares inversos y γ<1/H.",
+        "despues": "Vicuñas. En [Y,cY), c>1 fijo, para 0≤t≤log₂Y+C y cualquier tope inverso incluso infinito, la cantidad que pasa el descenso real, las dos familias triangulares y las predecesoras expansivas es de orden Y·2^{−(1−H)t}/(1+t)^{3/2}, H=H₂(ln2/ln3). Bajo los preprints de Petojević–Tamura y Leen, para t=o(ln Y) la ley global del mínimo se conserva incluso con b=⌊γ log₃Y⌋ impares inversos y γ<1/H."
+      }
+    },
+    "vicunas_limites_criba_inversa": {
+      "enunciado": {
+        "antes": "Vicuñas. En medida ternaria uniforme, la fracción que sobrevive a todas las palabras de antepasados menores de pendiente directa >1 está entre 52,9651 % y 53,2745 %. Dentro de 1 módulo 9 queda entre 78,3879 % y 80,6256 %. Por tanto en cada plazo fijo t≥122 y para cualquier tope inverso finito, el encuentro triangular añade al menos (0,78/9)·2^(-122) de la densidad de los supervivientes al descenso.",
+        "despues": "Vicuñas. En medida ternaria uniforme, la fracción que sobrevive a todas las palabras de antepasados menores de pendiente directa >1 está entre 52,9829 % y 53,2578 %. Dentro de 1 módulo 9 queda entre 78,5271 % y 80,5115 %. Por tanto en cada plazo fijo t≥122 y para cualquier tope inverso finito, el encuentro triangular añade al menos (0,78/9)·2^(-122) de la densidad de los supervivientes al descenso."
+      },
+      "notas": {
+        "antes": "Los porcentajes son límites de fracciones por clases ternarias. Para enteros en ventanas y profundidad inversa ilimitada no se intercambian los límites.",
+        "despues": "Censo ampliado a 18 impares, mismo numerador a 28 pasos que Weaver 178/v1. La identificación con enteros ordinarios se justifica en la ficha de visitas sin tope."
+      }
+    },
+    "vicunas_visitas_sin_tope": {
+      "enunciado": {
+        "antes": "Vicuñas. En enteros positivos la densidad natural de candidatos sin ningún antepasado positivo estrictamente menor, a cualquier tiempo del atajo, existe y está entre 52,9651 % y 53,2745 %. Las cotas relativas en 1 y 7 módulo 9 se conservan también en enteros.",
+        "despues": "Vicuñas, caso t=0 del teorema 1 de Weaver (178/v1). En enteros positivos la densidad natural de candidatos sin ningún antepasado positivo estrictamente menor, a cualquier tiempo del atajo, existe y está entre 52,9829 % y 53,2578 %. Las cotas relativas en 1 y 7 módulo 9 se conservan también en enteros."
+      },
+      "fuente": {
+        "antes": "Censo versionado de primeros cruces y argumento de imagen pequeña de Lean Assurance Lab, §5, adaptado a cualquier número fijo de sitios y progresión fija.",
+        "despues": "Barina (2025), tabla 1. Weaver 178/v1, teorema 1 y §7. Dos recorridos locales a 18 impares y paso a enteros por imagen pequeña. Auditoría de diciembre."
+      },
+      "notas": {
+        "antes": "Densidad de candidatos; la cota temporal controla el intercambio de límites.",
+        "despues": "La existencia de la densidad y el numerador 206331440/387420489 a reloj 28 son anteriores. Cota inferior local más fina respecto de la publicada en esa versión. Formalización parcial."
+      }
+    },
+    "vicunas_costo_primer_paso": {
+      "notas": {
+        "antes": "Valores exactos hasta v=120. La cota asintótica superior refinada usa el teorema externo sobre la peor raíz y el certificado de Wren.",
+        "despues": "Cálculo exacto de B(v) hasta v=120. Corolario <1,303231 condicional al teorema de peor raíz y a Θ∞≥0,567427 de Wren W=20. Se reprodujo W=4 en el núcleo y W=16 con Lean compilado. W=20 queda externo."
+      }
+    },
+    "vicunas_rampas_sin_tope": {
+      "notas": {
+        "antes": "Para impares múltiplos de tres, 2,1687 % a 2,6530 % admiten un visitante al primer paso. La transferencia de la ley del mínimo del conjunto completo con t=o(log Y) usa Petojević–Tamura y Leen.",
+        "despues": "Para impares múltiplos de tres, 2,1687 % a 2,6530 % admiten visita al primer paso. Weaver 178/v1, teorema 4, trata las rampas sin esa condición ternaria. El corolario de ley del mínimo para t=o(log Y) es condicional a Petojević–Tamura y Leen."
+      }
+    },
+    "vicunas_factor_de_antepasados": {
+      "fuente": {
+        "antes": "Detención en el primer cruce de la pendiente y medida auxiliar de Bernoulli con probabilidades 1/4 y 3/4. Verificación racional por palabras y por congruencias.",
+        "despues": "Detención en el primer cruce de la pendiente y medida auxiliar de Bernoulli con probabilidades 1/4 y 3/4. Verificación racional por palabras y por congruencias. Antecedente del mayorante cuadrático: Weaver 177/v1, §7."
+      }
+    }
+  },
+  "clave_agregada": "perdices_mcd_prefijos_una_orbita",
+  "sha256_antes": {
+    "depuracion/coherencia20260913/registro.json": "72121964347ced2ed8d4f076579f5aec1acc7baaaa38d9c6fc0a7e2f5813f6ce",
+    "depuracion/coherencia20260913/mapa_investigacion.json": "c1a3c668949f19dbf8f2556096b37f379a2fe11a8c0a0d262f3478fdc65f5058",
+    "afirmaciones.db": "bae5e552698716d33e363a3875c5a84e07cc6f5980c4b1751a627938b18566d7",
+    "respuestas.db": "ae783afb7d86dc15773b36c0350c0f1eb880646e3fd0df567e1186946a2f3222"
+  },
+  "sha256_despues": {
+    "depuracion/coherencia20260913/registro.json": "22a239242acf860fc428659c0b9e1eb1d5530ecb6ee4fa962fbc1ef92be16414",
+    "depuracion/coherencia20260913/mapa_investigacion.json": "03326c5aa7cac05da123ae178725461a3afdeb7f071d0a9514852778a33fda88",
+    "afirmaciones.db": "0fe117f7e17769a1c8cae7eadaef3f2fa7b5c9f7165d7b8103e90f89aa73ad4d",
+    "respuestas.db": "ae783afb7d86dc15773b36c0350c0f1eb880646e3fd0df567e1186946a2f3222"
+  },
+  "alcance_alta": "Perdices. En una sola órbita positiva del atajo, escriba 2^k x_k=3^S_k n+B_k. Tras la primera salida impar, para cualesquiera dos valores positivos consecutivos del aditivo al actualizarse en salidas impares, su máximo común divisor es exactamente 2^v₂(n). La familia de aditivos normalizados consecutivos tiene mcd uno. Más generalmente, si un divisor D divide dos aditivos normalizados separados por h pasos con al menos un impar, D<3^h. Si la i-ésima muestra gana p^i, entre m muestras se necesitan más de m(m−1)log(p)/(2log(3)) pasos para m≥2."
+}

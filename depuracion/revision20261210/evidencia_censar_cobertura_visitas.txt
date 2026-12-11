@@ -1,0 +1,90 @@
+python3 -B depuracion/revision20261210/censar_cobertura_visitas.py --plazos 10 15 20 25 30 35 40 60 80 --presupuesto 4 --equilibrio-hasta 20 --bordes --cotejo --rampas-sin-equilibrio 2048 4096 --ejemplos 3 15 39 111 159 447 495 687 1215 1791 3135 22239 28671
+Cotejo literal k=8, presupuesto=3, período=6912: [513, 270, 432, 240, 144].
+Sector 3: x=184 módulo 256, sitio=20, pesos=3,2.
+Sector 7: x=236 módulo 512, sitio=38, pesos=4,3.
+Veinte pasos adicionales: [16490, 13687] clases de 131072 en los sectores 3,7.
+Excepción por traslado: m=81, a=27, j=1, h=55, r=36, blanco=122.
+Excepción por traslado: m=111, a=27, j=1, h=26, r=18, blanco=167.
+Excepción por traslado: m=2247, a=1819, j=1, h=53, r=34, blanco=3371.
+Excepción por traslado: m=205, a=169, j=0, h=14, r=9, blanco=205.
+Excepción por traslado: m=91, a=55, j=0, h=12, r=8, blanco=91.
+Quinta salida, 5 mitades prescritas: tres llegadas tempranas comprobadas.
+Quinta salida, 4 mitades prescritas: tres llegadas tempranas comprobadas.
+Fase 1, m=15: entre doce vecinos llegan [1, 2, 4, 6, 8].
+Fase 5, m=507: entre doce vecinos llegan [].
+Fase 17, m=2031: entre doce vecinos llegan [].
+Fase 5, m=99151249396188839931: entre doce vecinos llegan [4, 5, 8, 9].
+Fase 5, m=192738059388812801571052023740649963515: entre doce vecinos llegan [2, 8, 9].
+Fase 5, m=126276659599567007925861670726632734715: entre doce vecinos llegan [2, 4, 5].
+Fase 5, m=59815259810321214280671317712615505915: entre doce vecinos llegan [8, 9].
+Fase 5, m=20752587082923245563: entre doce vecinos llegan [4, 5].
+Fase 5, m=551096479202072854523: entre doce vecinos llegan [2].
+Fase 5, m=67826123538427: entre doce vecinos llegan [].
+Fase 1, m=4095: entre mil vecinos llegan 6.
+Fase 5, m=4091: entre mil vecinos llegan 0.
+Fase 17, m=2031: entre mil vecinos llegan 0.
+t=512, u=19, sector=3, D=1974: el cuarto nunca visita antes de D.
+t=512, u=7, sector=7, D=1950: el cuarto nunca visita antes de D.
+t=4096, u=19, sector=3, D=15224: el cuarto nunca visita antes de D.
+t=4096, u=7, sector=7, D=15508: el cuarto nunca visita antes de D.
+t=2048, D=3248, peso=2049, única palabra de máximo hasta grado 2049.
+t=2048, descarte independiente del primer cruce: 2251 aditivos, un empate.
+t=2048, ternas por longitud: [(1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (1, 0, 1), (1, 1, 1), (2, 1, 1), (2, 2, 3), (4, 5, 3), (6, 6, 5), (7, 7, 10), (12, 12, 12)].
+Frontera=2493777/10485760, cola≤4196359/20971520, sin visita absoluta antes de D: ≥11787607/20971520, al menos 562076 por millón.
+t=4096, D=6494, peso=4097, única palabra de máximo hasta grado 4097.
+t=4096, descarte independiente del primer cruce: 4622 aditivos, un empate.
+t=4096, ternas por longitud: [(1, 0, 0), (0, 1, 0), (0, 1, 0), (0, 0, 1), (0, 0, 1), (1, 0, 1), (1, 1, 1), (2, 1, 1), (2, 2, 3), (4, 5, 3), (6, 6, 5), (7, 7, 10), (12, 12, 12), (21, 22, 15)].
+Frontera=7980111/33554432, cola≤3356265/16777216, sin visita absoluta antes de D: ≥18861791/33554432, al menos 562125 por millón.
+t 80 b 4 corte 2053 diferencias de descenso 0 diferencias conjuntas 0 en múltiplos de tres 0
+k Terras/2^k con_presupuesto/(3^b·2^k) equilibrada/2^k unión/(3^b·2^k) resto_condicional_3
+10 64 2288 52 2024 1242
+15 1295 43384 1049 37884 23247
+20 27328 881540 22244 770132 472581
+25 573162 18182648 — 15928792 —
+30 12771274 394309476 — 346018068 —
+35 263841377 8786733472 — 7719989904 —
+40 6402835000 207617280156 — 182561437344 —
+60 2216134944775156 67513751904947216 — 59496608029401092 —
+80 803209913882910595105 25012695346539203367372 — 22068804906100161737528 —
+m=3, D=4, H=4, testigo (origen,reloj)=(2, 0).
+m=15, D=7, H=6, testigo (origen,reloj)=(7, 5).
+m=39, D=8, H=8, testigo (origen,reloj)=(38, 0).
+m=111, D=31, H=1, testigo (origen,reloj)=(27, 26).
+m=159, D=21, H=7, testigo (origen,reloj)=(27, 41).
+m=447, D=40, H=39, testigo (origen,reloj)=(307, 2).
+m=495, D=27, H=27, testigo (origen,reloj)=(478, 0).
+m=687, D=8, H=8, testigo (origen,reloj)=(653, 0).
+m=1215, D=13, H=13, testigo (origen,reloj)=(974, 0).
+m=1791, D=18, H=18, testigo (origen,reloj)=(1211, 0).
+m=3135, D=13, H=1, testigo (origen,reloj)=(703, 67).
+m=22239, D=10, H=2, testigo (origen,reloj)=(21351, 59).
+m=28671, D=75, H=75, testigo (origen,reloj)=(20180, 0).
+
+python3 -B depuracion/revision20261210/salidas_del_ciclo.py --hasta 20
+k=1 clases=2 ciclo de cinco=0 sólo raíz uno=0 sin alumno=2
+k=2 clases=4 ciclo de cinco=0 sólo raíz uno=0 sin alumno=4
+k=3 clases=8 ciclo de cinco=0 sólo raíz uno=0 sin alumno=8
+k=4 clases=16 ciclo de cinco=1 sólo raíz uno=0 sin alumno=15
+k=5 clases=32 ciclo de cinco=5 sólo raíz uno=1 sin alumno=26
+k=6 clases=64 ciclo de cinco=14 sólo raíz uno=4 sin alumno=46
+k=7 clases=128 ciclo de cinco=35 sólo raíz uno=11 sin alumno=82
+k=8 clases=256 ciclo de cinco=83 sólo raíz uno=25 sin alumno=148
+k=9 clases=512 ciclo de cinco=189 sólo raíz uno=55 sin alumno=268
+k=10 clases=1024 ciclo de cinco=416 sólo raíz uno=117 sin alumno=491
+k=11 clases=2048 ciclo de cinco=897 sólo raíz uno=244 sin alumno=907
+k=12 clases=4096 ciclo de cinco=1918 sólo raíz uno=499 sin alumno=1679
+k=13 clases=8192 ciclo de cinco=4058 sólo raíz uno=1008 sin alumno=3126
+k=14 clases=16384 ciclo de cinco=8500 sólo raíz uno=2028 sin alumno=5856
+k=15 clases=32768 ciclo de cinco=17718 sólo raíz uno=4070 sin alumno=10980
+k=16 clases=65536 ciclo de cinco=36760 sólo raíz uno=8111 sin alumno=20665
+k=17 clases=131072 ciclo de cinco=75837 sólo raíz uno=16212 sin alumno=39023
+k=18 clases=262144 ciclo de cinco=155953 sólo raíz uno=32334 sin alumno=73857
+k=19 clases=524288 ciclo de cinco=319716 sólo raíz uno=64326 sin alumno=140246
+k=20 clases=1048576 ciclo de cinco=653532 sólo raíz uno=128137 sin alumno=266907
+
+lean --version
+lean depuracion/revision20261210/VicunasCobertura.lean (con VicunasCorte y Mathlib en LEAN_PATH)
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasCobertura.sector_tres' depends on axioms: [propext, Quot.sound]
+'VicunasCobertura.sector_siete' depends on axioms: [propext, Quot.sound]
+'VicunasCobertura.alturas' depends on axioms: [propext]

@@ -1,0 +1,13 @@
+python3 -B depuracion/revision20261210/cotejar_posicion_intervalo.py --horizontes 1 4 8 12 16 --bits 3
+h=1, 2 clases; longitudes=[1]; E[1/S]=1.
+  En cada una de 2 clases iniciales: igualdad exacta de masas a posiciones congruentes módulo 1.
+h=4, 16 clases; longitudes=[1, 2]; E[1/S]=9/16.
+  En cada una de 8 clases iniciales: igualdad exacta de masas a posiciones congruentes módulo 2.
+h=8, 256 clases; longitudes=[1, 2, 4]; E[1/S]=1/2.
+  En cada una de 8 clases iniciales: igualdad exacta de masas a posiciones congruentes módulo 2.
+h=12, 4096 clases; longitudes=[1, 2, 4]; E[1/S]=1939/4096.
+  En cada una de 8 clases iniciales: igualdad exacta de masas a posiciones congruentes módulo 2.
+h=16, 65536 clases; longitudes=[1, 2, 4, 6]; E[1/S]=14967/32768.
+  En cada una de 8 clases iniciales: igualdad exacta de masas a posiciones congruentes módulo 2.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.

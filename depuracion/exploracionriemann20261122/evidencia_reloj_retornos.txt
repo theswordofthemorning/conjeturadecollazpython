@@ -1,0 +1,14 @@
+4096 trayectos, Q=8: 0 fechas con retorno antes de Q (contadas por semilla).
+Separación comprobada para Q=3,8,19,65,84. Fragmentos cotejados en las 256 palabras de ocho bits.
+Excepción real Q=84: 4617 llega a 4616 en 46 pasos, con mínimo impar 103 en la fecha 15.
+Fecha 1: [23717, 35576, 17788, 8894, 4447]
+Fecha 85: [23813, 35720, 17860, 8930, 4465]
+85 valores entre entradas, subsecuencias máximas creciente y decreciente: 17, 11.
+84 pasos entre entradas: 24 fragmentos mínimos en el diccionario 0, 1, 10, 110; k=17.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'RelojRetornosPrecisos.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojRetornosPrecisos.solapamiento' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojRetornosPrecisos.esperas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojRetornosPrecisos.ejemplo' does not depend on any axioms
+'RelojRetornosPrecisos.excepcion_corta' does not depend on any axioms
+'RelojRetornosPrecisos.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]

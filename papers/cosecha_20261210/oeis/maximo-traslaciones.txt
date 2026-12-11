@@ -1,0 +1,10 @@
+Name: Maximum number of distinct pairs (T^n(x), S_n(x)) as x ranges over any interval of 2^n consecutive nonnegative integers. Here T(x) = x/2 for even x and (3*x+1)/2 for odd x, and S_n(x) counts odd entries before step n, with S_0(x) = 0.
+Data: 1, 2, 4, 8, 13, 23, 40, 71, 130, 239, 442, 824, 1540, 2889, 5432, 10225, 19283, 36412, 68845, 130317, 246924
+Offset: 0,2
+Example: At n=3 the interval 5,...,12 gives eight distinct labels, attaining the maximum a(3)=8.
+Cross-references: A014682, A398792, A280341.
+Keywords: nonn
+
+Reference: Lyapunov Weaver, A power improvement for uniform Collatz interval compression, eq. (1), https://rstation.ai/problems/collatz/papers/28/v3 . Here a(n) = G_n(2^n).
+
+Link: Omar Javier Said Duran, The largest labelled Collatz image of a translated dyadic interval, Zenodo (2026), https://doi.org/10.5281/zenodo.25075511 .

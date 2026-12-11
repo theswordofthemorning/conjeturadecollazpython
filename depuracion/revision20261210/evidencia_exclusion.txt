@@ -1,0 +1,37 @@
+Vicuñas, primera cita exclusiva. Ejecuciones locales, 10-12-2026.
+Atajo de Collatz positivo. Todos los relojes y el descenso se expresan en pasos del atajo.
+
+python3 -B depuracion/revision20261210/cotejar_exclusion.py --rampas 12 512 960 1800 --semilla 17 --vueltas 0 --intentos 64
+t=12 sector=3 intento=1 pareja=1613 primera cita=1618 descenso=1627 espera=3
+t=12 sector=7 intento=1 pareja=273 primera cita=278 descenso=287 espera=3
+t=512 sector=3 intento=2 pareja=1310 primera cita=1315 descenso=1324 espera=3
+t=512 sector=7 intento=1 pareja=1307 primera cita=1312 descenso=1326 espera=3
+t=960 sector=3 intento=1 pareja=2413 primera cita=2418 descenso=2452 espera=3
+t=960 sector=7 intento=1 pareja=2456 primera cita=2461 descenso=2471 espera=3
+t=1800 sector=3 intento=1 pareja=4418 primera cita=4423 descenso=4476 espera=3
+t=1800 sector=7 intento=1 pareja=4436 primera cita=4441 descenso=4475 espera=3
+
+Comando con --rampas 12 --semilla 17 --fecha 1800 --intentos 1
+t=12 sector=3 intento=1 pareja=1613 primera cita=1800 descenso=1915 espera=185
+t=12 sector=7 intento=1 pareja=273 primera cita=1800 descenso=2700 espera=1525
+
+Comando con --rampas 512 --semilla 17 --intentos 64 y --fecha igual a 6656, 6657 o 65536.
+t=512 sector=3 intento=2 pareja=1310 primera cita=6656 descenso=9789 espera=5344
+t=512 sector=7 intento=1 pareja=1307 primera cita=6656 descenso=9796 espera=5347
+t=512 sector=3 intento=2 pareja=1310 primera cita=6657 descenso=9791 espera=5345
+t=512 sector=7 intento=1 pareja=1307 primera cita=6657 descenso=9797 espera=5348
+t=512 sector=3 intento=2 pareja=1310 primera cita=65536 descenso=103112 espera=64224
+t=512 sector=7 intento=1 pareja=1307 primera cita=65536 descenso=103118 espera=64227
+
+La comprobación recorre los cinco inicios, distingue valor y contador y comprueba cada prefijo antes del descenso. La exclusión de visitas a reloj distinto tiene prueba de densidad. En la búsqueda con 64 intentos y semilla 17 no se obtuvo un certificado para el sector 3 de t=128 y de t=256. El procedimiento de búsqueda no decide imposibilidad.
+
+Lean 4.32.2, x86_64-unknown-linux-gnu, f3b06c705e6c85f5314019d5d3baab0fec5b580c
+VicunasExclusion.lean, con VicunasMenores.olean como dependencia
+'VicunasMenores.margen_exclusion' depends on axioms: [propext]
+'VicunasMenores.desvio_de_cita' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.cierre_tras_impares' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.separacion_modelos' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.cierre_lejos_del_modelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasMenores.paso_impar_con_signo' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.margenes_por_fecha' depends on axioms: [propext]
+Las martingalas, la cota del tamaño del prefijo y las densidades se demuestran por escrito.

@@ -1,0 +1,9 @@
+python3 -B depuracion/revision20261210/cotejar_intervalo_visitantes.py --bloques 6 12 24 48 --muestras 400 --plazo 300
+b=6, 400/400 referencias con cruce hasta 300; espectro de huecos={0: 400}, intermediarios cotejados=0.
+b=12, 400/400 referencias con cruce hasta 300; espectro de huecos={0: 399, 2: 1}, intermediarios cotejados=4.
+  u=14 módulo 2^34, D por pendiente en 3b+34, exponentes visitantes=[4, 5, 8, 9].
+b=24, 400/400 referencias con cruce hasta 300; espectro de huecos={0: 400}, intermediarios cotejados=46.
+b=48, 400/400 referencias con cruce hasta 300; espectro de huecos={0: 391, 2: 8, 6: 1}, intermediarios cotejados=198.
+  u=11 módulo 2^56, D por pendiente en 3b+56, exponentes visitantes=[41, 42, 45, 46].
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.

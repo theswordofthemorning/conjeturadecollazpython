@@ -1,0 +1,19 @@
+python3 -B depuracion/revision20261210/cotejar_precision_raices.py --horizonte 7 --impares 1 2 4 5 --umbrales 1 2 3
+h=7, r=1, K=1: TV truncada=0.070270, masa alta=999/2187, exceso de prefijos=1/81.
+h=7, r=1, K=2: TV truncada=0.109091, masa alta=297/2187, exceso de prefijos=0.
+h=7, r=1, K=3: TV truncada=0.116667, masa alta=108/2187, exceso de prefijos=0.
+h=7, r=2, K=1: TV truncada=0.380279, masa alta=999/2187, exceso de prefijos=23/243.
+h=7, r=2, K=2: TV truncada=0.217449, masa alta=297/2187, exceso de prefijos=0.
+h=7, r=2, K=3: TV truncada=0.232601, masa alta=108/2187, exceso de prefijos=0.
+h=7, r=4, K=1: TV truncada=0.627564, masa alta=999/2187, exceso de prefijos=23/243.
+h=7, r=4, K=2: TV truncada=0.500330, masa alta=297/2187, exceso de prefijos=2/243.
+h=7, r=4, K=3: TV truncada=0.387360, masa alta=108/2187, exceso de prefijos=0.
+h=7, r=5, K=1: TV truncada=0.712323, masa alta=999/2187, exceso de prefijos=32/729.
+h=7, r=5, K=2: TV truncada=0.661036, masa alta=297/2187, exceso de prefijos=2/729.
+h=7, r=5, K=3: TV truncada=0.497754, masa alta=108/2187, exceso de prefijos=2/729.
+
+Lean 4.32.2, VicunasPrecisionTernaria.lean.
+'VicunasPrecisionTernaria.retirar_digito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasPrecisionTernaria.densidad_observada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasPrecisionTernaria.completar_submedidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasPrecisionTernaria.varianzas_relojes' depends on axioms: [propext, Classical.choice, Quot.sound]

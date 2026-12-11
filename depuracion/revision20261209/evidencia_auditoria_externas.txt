@@ -1,0 +1,29 @@
+Lean del laboratorio, archivo AuditoriaExternas.lean
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'AuditoriaExternas.ventana_cuatro' does not depend on any axioms
+'AuditoriaExternas.redondeo_peor_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditoriaExternas.criba_barina' depends on axioms: [propext]
+'AuditoriaExternas.union_de_clases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditoriaExternas.quitar_plazo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditoriaExternas.intervalo_weaver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditoriaExternas.redondeo_ventana_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Censo por dos direcciones: python3 -B cola_predecesoras.py --impares 18 --corte 128 --fin 512
+profundidad 18 clases cubiertas por resto mod 9 0 8389180 43046721 0 43046721 43046721 0 512985 43046721
+cola global no asignada < 17174 /10^10
+fracción superviviente dentro de 1 mod 9, por millón: 785271 805115
+fracción superviviente dentro de 7 mod 9, por millón: 983178 988084
+fracción superviviente total, por millón: 529829 532578
+
+SHA-256 W=4 V 751fe72f624023684c71f1e8e2bbfa7f7cc7b4f222d9f571eef9cd14d9a06afc
+SHA-256 W=4 policy_packed 66eef4d2e13931176d06cdf33d9df188b7fe0d28b274789011a1c28a672c3c3c
+SHA-256 W=16 V fa0b316cbac9a35589ee2c4833bdfac64ecb8fcb4dbf825ae505ac4e3f6c46a1
+SHA-256 W=16 policy_packed cd86df204f0501e3f9fdf37860760455ef3e40b351a878f48013f1023e9047bf
+Ejecutable local VerificarVentana.lean: W=4 theta=502125/1000000 unidades=54 acciones_impares=15 margen_minimo=60000000 (salida 0)
+Ejecutable local VerificarVentana.lean: W=4 theta=503146/1000000 unidades=54 acciones_impares=15 margen_minimo=-3003000000 (salida 1)
+Ejecutable local VerificarVentana.lean: W=16 theta=561240/1000000 unidades=28697814 acciones_impares=7437542 margen_minimo=59000000 (salida 0)
+Ejecutable local VerificarVentana.lean: W=16 theta=562241/1000000 unidades=28697814 acciones_impares=7437542 margen_minimo=-2944000000 (salida 1)
+Verificador NumPy de Leen, archivo W16 ce5a10134879e4522e019f0b76aca56708e072b555a12f53f9a2e40439fc946b
+W=16 residues=43046721 units=28697814 O-states=7437542 theta=561240/1000000 span=10562155/1000000
+int64 headroom: 3*D*q + 6*q*max|V| = 66372930000000 < 2^63
+min scaled slack over all units = 59000000 certified=True t=3.79s

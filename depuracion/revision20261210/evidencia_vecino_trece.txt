@@ -1,0 +1,17 @@
+Vicuñas. Cotejo del visitante más cercano hasta el descenso.
+python3 -B depuracion/revision20261210/cotejar_vecino_trece.py --bloques 30 153 300 301 645 1200
+b=30 protección=False D=96 impares añadidos en [] citas equilibradas hasta distancia 13={13: 95}
+b=30 protección=True D=96 impares añadidos en [] citas equilibradas hasta distancia 13={13: 95}
+b=153 protección=False D=485 impares añadidos en [] citas equilibradas hasta distancia 13={12: 482, 13: 464}
+b=153 protección=True D=487 impares añadidos en [482] citas equilibradas hasta distancia 13={13: 464}
+b=300 protección=False D=951 impares añadidos en [] citas equilibradas hasta distancia 13={12: 947, 13: 905}
+b=300 protección=True D=953 impares añadidos en [947] citas equilibradas hasta distancia 13={13: 905}
+b=301 protección=False D=955 impares añadidos en [] citas equilibradas hasta distancia 13={13: 908}
+b=301 protección=True D=955 impares añadidos en [] citas equilibradas hasta distancia 13={13: 908}
+b=645 protección=False D=2045 impares añadidos en [] citas equilibradas hasta distancia 13={12: 2030, 13: 1940}
+b=645 protección=True D=2047 impares añadidos en [2030] citas equilibradas hasta distancia 13={13: 1940}
+b=1200 protección=False D=3804 impares añadidos en [] citas equilibradas hasta distancia 13={13: 3605}
+b=1200 protección=True D=3804 impares añadidos en [] citas equilibradas hasta distancia 13={13: 3605}
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasMenores.impar_corrector' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.cuatro_divisiones_tras_corregir' depends on axioms: [propext, Quot.sound]

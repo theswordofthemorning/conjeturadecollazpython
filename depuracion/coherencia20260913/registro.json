@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-16",
+  "version": "2026-12-10",
   "mapa_investigacion": "mapa_investigacion.json",
   "huella_base": "6eccf92ffa65f015e8aaa62edb00851fe3f081e3383d21ef8e4cc0d5671db49c",
   "base_filas": 208,
@@ -2053,6 +2053,1275 @@
       "enunciado": "PERDICES: F INVERTIBLE Y A DISTINTA DE B NO ELIMINAN UNA PRIMERA DINAMICA. En el objetivo 57 conectado (W=A+B+E+F+G con W01,W10>0), ninguna interpretacion afin natural 2x2 z -> M_x z+v_x, con matrices y vectores naturales, F invertible y A distinta de B, orienta debilmente las nueve estaticas y las tres dinamicas con alguna dinamica estricta en la coordenada 0. Se cubren las tres formas de la clasificacion con todos sus parametros y vectores constantes sin cota. Lema 5:4, valido en dimension finita: con las nueve estaticas, u columna y l fila estrictamente positivas, l*u=1, Q=(A+B)/2, l*Q=lambda*l con lambda>=2 y Eu,Fu,Gu<=lambda*u, se tiene v_a=v_b=0, y entonces ninguna dinamica es estricta. Los bordes lambda=1 de las formas de rango uno se cierran por sumas lineales de las constantes.",
       "fuente": "Derivacion local, 26-10-2026: conversion de numerales ternarios a binarios por las nueve estaticas, cota 2^(5k+1)<=3^(4k), promedio exacto sobre las 2^h palabras binarias y aplicacion a las tres formas; bordes de factor uno por combinaciones lineales. Revision e integracion 22-11-2026. Sin reivindicacion de prioridad.",
       "notas": "CONSTANTES_F_INVERTIBLE.md contiene la prueba escrita universal. El promedio es uniforme sobre palabras formales, no una ley orbital. Lean 4.32.2 formaliza ocho nucleos (comparacion 5:4, crecimiento de potencias, anulacion del coeficiente acotado, incompatibilidad 5:4, piso de recursion afin, ambos bordes y ponderacion positiva), con axiomas estandar y sin sorryAx; recompilados en Linux el 22-11 con los mismos objetos de Mathlib. La conversion de palabras, la identidad del promedio y la aplicacion a las tres formas conservan prueba escrita. Cotejo con enteros/Fraction reproducido el 22-11: 255 conversiones, 3313 pasos, 13252 comparaciones en contexto, 36 promedios exactos. Contraste independiente de los bordes lambda=1 por simplex exacto: los tres descensos tienen maximo 0 bajo las estaticas, y 1 sin ellas. En las tres formas lambda es traza de una matriz natural, de modo que lambda=1 o lambda>=2 agotan los casos. No excluye F singular, A=B no escalar ni ausencia de conexion; no prueba terminacion H, reloj A/B, MuroB o Collatz, ni satisface una condicion primordial. Revision humana y prioridad pendientes."
+    },
+    {
+      "clave": "pandas_altura_por_impares_y_filas",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_RESIDUOS.md",
+      "enunciado": "PANDAS, DOS CRITERIOS SUFICIENTES PARA LA PREGUNTA DE ALTURA DE GAO. D=28019077177231758495; primera llegada a 1 en el mapa abreviado. (A) Si todo prefijo anterior a la primera entrada en [1,D] tiene suma de recíprocos impares <9/50 y la cola de cada y<=D que termina tiene <=2824 impares, entonces todos los residuos de primera llegada son <4. (B) La suma alta es <21/10 por el lema combinatorio 2.14 de Nikzad, Frinkle y Bagherzadeh y conteo de filas; si cada y<=D que termina tiene <=1843 impares antes de entrar en [1,2048), todos los residuos de primera llegada son <4. El máximo bajo 2048 se verificó exactamente. En ambos casos dos positivos consecutivos de igual altura clásica finita tienen igual número de divisiones por dos. El registro (34) implica las condiciones de la cola en ambas vías, y el lema 2.20 da la condición alta de A.",
+      "fuente": "Pandas (septiembre de 2026); derivaciones locales del 09-12-2026 a partir del preprint de Nikzad, Frinkle y Bagherzadeh, https://hexagonmath.org/pdf/2611.00033v1, lemas 2.14 y 2.20. Los autores ya obtienen la conclusión de igual altura en su corolario 3.6.",
+      "notas": "A: si la cola contiene m impares distintos mayores que 1, su residuo elevado a 6 es <=m+1. Lean 4.32.2 recompiló el puente Pandas y cinco lemas racionales en PandasImpares.lean, con propext, Classical.choice y Quot.sound. La interpretación orbital tiene prueba escrita. B: cálculo exacto de las filas entre 64 y 512, contraste por sumación parcial, resto geométrico y censo con dos cómputos de cada residuo para 2047 semillas. B tiene prueba escrita y verificación aritmética, sin formalización Lean completa. El registro externo de alturas (34) no fue reproducido; (35) se evita y para B tampoco se usa el lema 2.20. Sin hipótesis de terminación universal, prioridad ni revisión externa."
+    },
+    {
+      "clave": "pandas_balance_sin_records",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_SIN_RECORDS.md",
+      "enunciado": "PANDAS, COTAS DE RESIDUO CON CERTIFICADOS LOCALES. Para un tramo finito del mapa abreviado con entradas positivas distintas y mayores que 1, 1 <= rho = 2^E z/(3^O a) < 2, donde a,z son inicio y extremo, E los pasos abreviados y O las entradas impares. Con entradas >=1536, R impar <149/50 y la base 1..1535 da rho<4. Con entradas >=393216, R<7/5 y la base 1..393215 da rho<2. Quedan determinados E por O,a,z y O por E,a,z. Dos recorridos de igual altura clasica hasta un extremo comun con a<=b<=3a tienen iguales E y O en este dominio.",
+      "fuente": "09-12-2026. Balance telescopico adaptado de Nikzad, Frinkle y Bagherzadeh, apendice 1C, https://hexagonmath.org/pdf/2611.00033v1. Los autores ya obtuvieron rho<4/3 y la conclusion de Gao. Aqui se sustituyen los registros externos (34) y (35) por dos certificados locales; sin reivindicar prioridad.",
+      "notas": "Prueba escrita en PANDAS_SIN_RECORDS.md. Rejilla redondeada superior, coste 32 log2(v/2) hasta el primer desborde o el horizonte, sumas hacia delante y atras con enteros. Fronteras y extremo final cubiertos. Base fuerte cotejada por dos cronologias en verificar_residuo_dos.py. PandasBalance.lean (Lean 4.32.2) verifica nucleos algebraicos, presupuesto de niveles y unicidad de exponente; el encadenamiento orbital, las cuentas enteras y la deriva logaritmica no estan enteramente formalizados. No asegura que toda semilla llegue a 1. Revision humana pendiente."
+    },
+    {
+      "clave": "pandas_minimos_sufijo",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_MINIMOS_SUFIJO.md",
+      "enunciado": "PANDAS POR MINIMOS DE SUFIJO. Para todo tramo abreviado finito de entradas positivas distintas mayores que 1, y para todo tramo ordinario simple positivo, el residuo es <73/40 con un corte en 393216 y <5/3 con un segundo corte en 12582912. Toda orbita positiva que nunca alcance 1 tiene producto sobre sus impares distintos <4/3. Se mantiene abierto si existe tal orbita. Dos tramos abreviados del dominio con igual altura clasica, extremo comun y a<=b<=18a/5 tienen los mismos recuentos.",
+      "fuente": "Minimos completos de sufijo y certificado local 09-12-2026. Antecedentes: Nikzad, Frinkle y Bagherzadeh (https://hexagonmath.org/pdf/2611.00033v1), 4/3 con registros externos; Lyapunov Weaver (https://rstation.ai/problems/collatz/papers/196/v1), traslado logaritmico, minimos y factor local 1.987041505875978 en tramos ordinarios simples positivos.",
+      "notas": "Base 393215 con dos cronologias, maximo en 993*2^i, 0<=i<=8. Suma de 32 capas hasta nivel 384 con cola infinita por deriva H=32 log2(v). Cobertura de cinco mitades: 59726 clases modulo 65536, 1080660 inicios sueltos, maximo 195 impares por bloque. Calculo racional hacia adelante y atras y salto acelerado independiente. Lean 4.32.2 verifica nucleos de minimo, identidad desplazada, margen, clase de mitades y cinco descensos; conexion orbital y certificado completo siguen con prueba escrita y verificadores Python. Sin revision externa ni reivindicacion de primacia."
+    },
+    {
+      "clave": "pandas_entradas_tres_medios",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_ENTRADAS.md",
+      "enunciado": "PANDAS POR ENTRADAS. Todo tramo abreviado finito de entradas distintas >1 tiene residuo <3/2. La misma cota vale para tramos ordinarios simples positivos. Se certifica <4/3 con hasta 2^35 impares en el prefijo alto; para incumplir <4/3 en el dominio abreviado se necesita un sufijo de i>2^35 impares y S_i-2i < -14000000000. En dos tramos abreviados de igual altura clasica y extremo comun, a<=b<=4a implica contadores iguales.",
+      "fuente": "Certificado propio de minimos y descuento por impar, 09-12-2026. Antecedentes: Nikzad-Frinkle-Bagherzadeh, hexagon:2611.00033, y Weaver, rStation Collatz 196 v1.",
+      "notas": "Dos particiones completas de [12582912,6442450944); la mejor da 298 impares por mitad. Exactamente 29644 de 131072 valores de entrada pasan el criterio suficiente. Comparaciones racionales y nucleos Lean. La prueba local uniforme de 4/3 para toda primera llegada queda pendiente."
+    },
+    {
+      "clave": "pandas_frontera_carga_leen",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/FRONTERA_CARGA.md",
+      "enunciado": "IMPLICACION CON INSUMO EXTERNO. Si vale la ley gaussiana 1.1 de Leen, la carga de Frinkle-Nikzad dividida por sqrt(mu log n) tiene ley normal de masa h en la cuenca terminante. Cada entero q ocurre, la frontera tiende a menos infinito y cada meseta termina. Para toda clase fija modulo 2^b 3^a, su conteo A de inicios de carga q es o(Y) y es >=cY exp(-eps sqrt(log Y)) para todo eps>0 y todo Y suficientemente grande. Incluye la clase elegible 5 modulo 6.",
+      "fuente": "Frinkle y Nikzad, hexagon:2612.00891, seccion 6.3; Leen, doi:10.5281/zenodo.23046896, teorema 1.1. Deduccion escrita, congruencia de dos inversas y conteo inyectivo de este laboratorio, 09-12-2026.",
+      "notas": "La afirmacion catalogada es la implicacion. Sin revalidar los insumos analiticos externos. Cotejo entero de 108 primeras llegadas en clases modulo 36 y de cargas -1024 y -1000; Lean verifica primeras llegadas por doblado e identidades, no el teorema limite."
+    },
+    {
+      "clave": "pandas_cierre_residuos_carga",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_CARGA_Y_RESIDUO.md",
+      "enunciado": "IMPLICACION CON INSUMO EXTERNO. Bajo la transferencia entera de Weaver (teoremas 5-6), para cada unidad terminante z y cada carga q existen ancestros de carga q que pasan por z con residuos estrictamente mayores y convergentes a rho(z), incluso fijando los residuos iniciales binario y ternario. Los cierres de residuos sobre unidades terminantes en cada carga coinciden y tienen cardinalidad del continuo. Sin insumos externos, todo tramo con entradas distintas >=3*2^K tiene log residuo <=h(K) tendiendo a cero.",
+      "fuente": "Weaver, rStation Collatz 127 v1, teoremas 5-6 y 196 v1 para el traslado de costes. Certificado independiente 18 celdas modulo 27, cota de quinta potencia y construccion 09-12-2026.",
+      "notas": "El presupuesto medio de etiquetas es <=479603/240000<2. El promedio estacionario se usa solo con el teorema externo para raices dadas. El caso 3|z admite unicamente doblados como ancestros. El cierre se toma en R y no se determina su medida."
+    },
+    {
+      "clave": "pandas_ventanas_de_carga",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/VENTANAS_CARGA.md",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. La ley local de Leen para E y el certificado rho<=C<3/2 dan la ley local de lambda=E-2O en norma l1, con periodo beta=log2(4/3) y varianza mu ln X. Bajo la cota puntual de octava de Leen y la densidad de predecesores de Mazur, en toda progresion fija modulo 2^b 3^a y para |q|<=K sqrt(ln Y), todo [Y,1.065Y) suficientemente alto contiene >=cY/sqrt(ln Y) semillas de carga q. Para q fijo, limsup de cocientes consecutivos es 2^G, con G el mayor hueco del cierre de log residuos unitarios modulo beta.",
+      "fuente": "Frinkle-Nikzad, hexagon:2612.00891; Leen, doi:10.5281/zenodo.23252397, teoremas A-C y apendice B; Mazur, positive-lower-density-collatz-predecessors. Reagrupacion por octavas, control de fase y dos inversas, 09-12-2026.",
+      "notas": "Seis anclas 1,85,5,17,19,250817 dan cota superior 1.064121689. Aun fijando primera entrada 250817 y una banda arbitrariamente estrecha, 4/3 basta y es optimo uniformemente en la tolerancia. No hay umbral efectivo ni equivalente por carga individual. Insumos analiticos citados, prueba escrita y cotejo de 2^20-1 semillas; Lean cubre el algebra. La cota inferior adicional de hueco >1.011 importa un record externo."
+    },
+    {
+      "clave": "pandas_reloj_extremo_cuatro_tercios",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/PANDAS_RELOJ_EXTREMO.md",
+      "enunciado": "PANDAS. Si una primera llegada positiva tuviera residuo >=4/3, contendria un impar x con O(x)>2^35, log2(3)<E(x)/O(x)<log2(3)+41/2^35 y E(x)>1910000000 ln x. Es una obstruccion local de trayectoria, sin insumos de densidad ni record externo.",
+      "fuente": "Certificado local de entradas de Pandas, margen 1/4096 en los ultimos 2^35 impares y suma geometrica del defecto inverso, 09-12-2026.",
+      "notas": "No se afirma que todos los impares tengan un reloj acotado por ese multiplo. Contadores y primer cruce por 250817 comprobados en cuatro ejemplos. Comparaciones exactas de 1/5248 y del coeficiente del reloj, con nucleos Lean 4.32.2."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_rachas_carga_prescrita",
+      "fichero": "depuracion/revision20261209/RACHAS_CARGA.md",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. Coalescencia equilibrada de Said Duran, ley local de Leen y densidad de predecesores de Mazur dan >=cY/sqrt(ln Y) bloques enteros de cualquier longitud fija con identicos E,O y carga central prescrita en cada [Y,1.065Y) grande, aun fijando la clase del primer miembro modulo 2^b 3^a. Para cada q fijo, las razones entre inicios tienen el mismo limsup 2^G. Longitudes o(sqrt(log Y)) conservan en norma l1 el perfil de carga de la cuenca bajo la tasa de sincronizacion de Leen.",
+      "fuente": "Said Duran, doi:10.5281/zenodo.23003524 y 23003526. Leen, doi:10.5281/zenodo.23252397, 23268751 y 23268753. Frinkle-Nikzad, hexagon:2612.00891v1, corolario 8.8 y seccion 9. Derivacion por clase de coalescencia, 09-12-2026.",
+      "notas": "En cada escala O((longitud-1)/epsilon) cargas centrales pueden perder una fraccion epsilon de inicios de corrida. Ventanas sin umbral efectivo, no se supone densidad uno de la cuenca. El bloque 35939..35942 tiene E=120 y O=66; Lean verifica sus cuatro firmas de base."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_piezas_carga_interrupcion",
+      "fichero": "depuracion/revision20261209/PIEZAS_CARGA.md",
+      "enunciado": "ALPACAS. En [Y,2Y), Y>=2^64, toda pieza consecutiva terminante de carga constante o altura constante tiene menos de ceil(24Y/floor(log2 Y)) miembros. Es una cota elemental incondicional. Ademas, suponiendo los insumos de las ventanas de carga, todo [Y,1.065Y) suficientemente alto contiene >=c sqrt(ln Y) piezas separadas de cada carga central, incluso contando solo piezas con una racha fija y una congruencia inicial dadas.",
+      "fuente": "Frinkle-Nikzad, hexagon:2612.00891v1, pregunta final sobre piezas separadas. Aproximacion de Dirichlet de log2(3), palabra de o impares y e-o pares y comparacion con las ventanas. 09-12-2026.",
+      "notas": "La cota maxima tampoco requiere ningun record computacional. El numero de piezas da una cota inferior, no un equivalente. En un ejemplo 593919 llega a 602023 en 19 pasos con 12 impares. Prueba escrita, comprobacion de testigos enteros y componentes Lean 4.32.2."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_piezas_por_doblados",
+      "fichero": "depuracion/revision20261209/PIEZAS_DOBLADOS.md",
+      "enunciado": "ALPACAS. En I_b=[2^b,2^(b+1)), si N_b(q) es la ocupacion y P_b(q) las piezas consecutivas, |N_b(q)-2^j N_(b-j)(q-j)| <= (2^j-1)P_b(q). Con la ley local de carga y h>0, para cada K,eta>0 salvo o(sqrt(b)) cargas de |q|<=K sqrt(b), P_b(q)>=c 2^(b-eta sqrt(b))/sqrt(b). Bajo la ley debil de carga y la tasa de sincronizacion, para las interrupciones B_b, h/sqrt(2 pi v)<=limsup sqrt(b) B_b/2^b <= kappa, v=2/log2(4/3).",
+      "fuente": "Frinkle-Nikzad, hexagon:2612.00891v1, sobre piezas separadas. Leen, doi:10.5281/zenodo.23252397 y 23268751. Fase estable por doblados y dos traslaciones gaussianas, 09-12-2026.",
+      "notas": "La estimacion elemental solo usa intervalos enteros y lambda(2n)=lambda(n)+1. Las excepciones pueden depender de la octava; una carga fija podria ser excepcional infinitas veces. Las fronteras totales incluyen transiciones entre la cuenca y el marcador de no terminacion. Cotejo de todas las cargas y todos los doblados en 16 octavas."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_piezas_por_cada_carga",
+      "fichero": "depuracion/revision20261209/PIEZAS_CADA_CARGA.md",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. Escriba b=log2 Y. Para cada K,eta>0, en cada octava [Y,2Y) suficientemente alta y para CADA |q|<=K sqrt(b) hay >=c Y 2^(-eta sqrt(b))/sqrt(b) piezas separadas de q. Se aplica la ley local del reloj de Leen, h>0 y el certificado local rho<3/2. Con el insumo puntual y la densidad de predecesores, vale en [Y,1.065Y) y para todo ancho fijo w>G. Con Gao-Alpacas se cuentan aun solo las piezas que contienen un bloque fijo con E,O identicos e inicio en una progresion fija modulo 2^u 3^v.",
+      "fuente": "Frinkle-Nikzad, hexagon:2612.00891v1, seccion 9. Leen, doi:10.5281/zenodo.23252397. Said Duran, doi:10.5281/zenodo.23003524 y 23003526 para los bloques. Comparacion impar mediante 4x+1, dos inversas crecientes y seleccion por rotacion irracional, 09-12-2026.",
+      "notas": "La conclusion uniforme sobre piezas no afirma equivalencia del histograma en cada carga. Los umbrales son asintoticos. El transporte finito (+44) lleva 14 piezas impares de carga -12 a puntos de +32 con separadores comprobados. La ley externa y los limites tienen prueba citada o escrita; Lean verifica el orden y la eleccion finita modulo 27."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_piezas_ley_debil",
+      "fichero": "depuracion/revision20261209/PIEZAS_LEY_DEBIL.md",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. La ley gaussiana debil de carga con masa h>0 basta, para toda anchura logaritmica fija w>beta=log2(4/3), para >=cY 2^(-eta sqrt(b))/sqrt(b) piezas separadas de CADA carga central en [Y,2^wY), b=log2 Y y eta>0. La ley debil conjunta de reloj y residuo basta para todo w>G_nu, mayor hueco del soporte terminal proyectado, mediante una funcion periodica de la carga. El soporte de Leen/Mazur y seis anclas dan el factor 1.065. Se pueden prescribir congruencias y, con la coalescencia equilibrada, bloques fijos.",
+      "fuente": "Leen, doi:10.5281/zenodo.23046896, teorema 1.1; doi:10.5281/zenodo.23252397, teoremas A(a,b) y B. Red completa de escalas beta, bandas gaussianas y filtro continuo de fase, 09-12-2026.",
+      "notas": "No se importa la ley local en esta implicacion. No da la cota puntual mas fuerte cY/sqrt(ln Y) de ocupacion. No se asegura que la anchura beta funcione solo con la ley marginal. V64 se verifica por estados ternarios y W conserva la carga. Limites y equidistribucion tienen prueba escrita."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_longitud_media_bandas",
+      "fichero": "depuracion/revision20261209/LONGITUDES_PIEZAS.md",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. En cada [Y,cY) con c>1 fijo y cada intervalo fijo J de interior no vacio de cargas lambda/sqrt(b), b=log2 Y, la longitud media por pieza terminante de carga constante es Theta(sqrt(b)). La ley gaussiana marginal inferioriza el conteo de piezas y la tasa de Leen lo superioriza. En una octava P_(lambda<=q)+1 >= (3/10) por el numero de impares de carga q en [Y,(4Y-1)/3), incondicionalmente. Con el insumo puntual, cada umbral central tiene Theta(Y/sqrt(b)) cruces en toda ventana fija. En octavas la magnitud media de los saltos recortados no nulos es Theta(sqrt(b)).",
+      "fuente": "Frinkle-Nikzad, hexagon:2612.00891v1, sec. 9. Leen, doi:10.5281/zenodo.23046896 (ley debil) y 23268751 (sincronizacion). Dos ramas con peso 1/n, conteo por componentes y suma de cruces, 09-12-2026.",
+      "notas": "Una banda de anchura fija en la variable reescalada contiene muchas cargas. La media por una carga exacta sigue abierta. Para subnivel/supernivel el cociente de medias converge a h Phi/(1-h Phi) ya con la ley debil. Los no terminantes se asocian a la etiqueta estrella en la frontera. Conteos hasta b=21, y para -12 en [262144,279184), 499 piezas, 1035 semillas y medianas 1/3 segun muestreo. Lean cubre aritmetica de las ramas y pesos."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "clave": "alpacas_orientacion_pieza_impar",
+      "fichero": "depuracion/revision20261209/ORIENTACION_PIEZAS.md",
+      "enunciado": "ALPACAS. U_b(q)-V_b(q)=N_b(q)-2N_(b-1)(q-1), donde U,V cuentan piezas impares de carga q con inicio impar o par en la octava b. Con la ley marginal debil de Leen, el promedio en floor(t sqrt(B)) octavas de sqrt(b)/2^b por las diferencias probadas contra f(q/sqrt(b)) converge a h int f phi_v prima. En el promedio normalizado las piezas impares totales tienen limite inferior h sqrt(2/(pi v)).",
+      "fuente": "Paridad de una pieza, identidad de doblados, suma por partes en la variable de octava. Leen, doi:10.5281/zenodo.23046896, ley del reloj. 09-12-2026.",
+      "notas": "La orientacion se afirma para funciones suaves con soporte compacto y promedios de octavas, no para el signo en toda octava individual. Limite de numeros de piezas, no de semillas. La comparacion entera verifica todos los valores de carga en las octavas enumeradas."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+      "clave": "alpacas_fronteras_separadas",
+      "enunciado": "IMPLICACION CON INSUMOS EXTERNOS. Para etiquetas de carga y estrella sin terminacion, d F_d <= D_d exactamente, donde F_d cuenta fronteras con dos piezas de longitud al menos d y D_d pares discordantes distantes d. En cada ventana multiplicativa fija, usando la ley gaussiana y la cota uniforme por desplazamiento, F_d/F <= C sqrt(1+log(2+d))/d. Para todo epsilon>0 existe d fijo con al menos la fraccion 1/2-epsilon de todas las piezas de longitud menor que d en cada ventana grande.",
+      "fuente": "Leen, doi:10.5281/zenodo.23268751, teorema 2.11 y ley marginal en 23046896. Petojevic-Tamura, arXiv:2611.39424, 12.14 y 13.19. Doble conteo local. 09-12-2026.",
+      "notas": "Muestreo por frontera o por pieza, contando estrella como una etiqueta completa. Se verificaron todas las palabras de hasta 8 sitios y tres etiquetas. En [2^18,2^19), F=136628 y F_8=6."
+    },
+    {
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+      "clave": "cigarras_certificados_triangulares",
+      "enunciado": "CERDA Y CIGARRAS. Para la proporcion de certificados vecinos a profundidad N en cada triangulo de Cerda, 1-p_N(a)=P_(2,delta)(A>N-1) exactamente para N>=1, con delta=+1 para a=0,2 mod 8 y -1 para a=4,6 mod 8. El teorema 7.2 de Leen da coeficiente 2 h_cap(2,delta)/sqrt(pi) en la escala inversa de raiz N. En cualquier bloque de R indices de filas positivas la cantidad de filas periodicas es a lo sumo (h_cap(2,delta)/sqrt(pi)+o(1))*R/sqrt(log2 R), uniformemente en el inicio y en a con ese signo.",
+      "fuente": "Cerda Bennassar, doi:10.5281/zenodo.24944215, secciones 6-8. Leen, doi:10.5281/zenodo.23268751, teorema 7.2. Identidad de estados tras condicionar la paridad de H. 09-12-2026.",
+      "notas": "La reduccion a dos curvas es finita e incondicional; el limite de cada curva importa la estimacion de Leen. D_N(a) solo recibe cota superior de defecto. No se identifica ninguno de los dos coeficientes con la estimacion de Ladin para el estado (0,1). Conteo independiente hasta N=16 y seis triangulos."
+    },
+    {
+      "clave": "cigarras_cotas_capacidades",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/COTAS_CAPACIDADES.md",
+      "enunciado": "CIGARRAS. En el nucleo de pareja abreviado y ley de Haar, g(s,D)=E[M] es el numero medio de salidas futuras desde nivel cero impar. Su minimo vivo se alcanza en (1,1) y 4g(1,1)=g(2,1)+g(2,-1). Certificado diadico y deriva exterior dan g(0,1) en [5.383,16.114], g(2,1) en [5.994,21.927] y g(2,-1) en [6.102,22.249]. Para M_t truncado en tiempo, E[M-M_t]=Theta(t^(-1/2)) usando la supervivencia de Leen. Para truncacion del contador, P_(0,1)(M>k)<=4(28/29)^k y el prefactor 6 vale en los dos estados de Cerda.",
+      "fuente": "Leen, 10.5281/zenodo.23268751, nucleo de seis ramas y teorema 7.2. Ladin, 10.5281/zenodo.24901908. Cerda Bennassar, 10.5281/zenodo.24944215. Deriva con raiz suavizada, retorno y verificacion hacia fuera, 09-12-2026.",
+      "notas": "Dos implementaciones producen la misma salida entera en la caja 0<=s<=11, |D|<=131072 y 512 pasos. El minimo se prueba fuera de la caja por retorno a nivel uno. Once lemas escalares en Lean. El siguiente termino del sesgo y su coeficiente principal siguen abiertos. Los coeficientes de supervivencia son 2(s+g)/sqrt(pi)."
+    },
+    {
+      "clave": "cigarras_muestreo_capacidades",
+      "cuantificador": "verificado_hasta",
+      "estado": "medido",
+      "fichero": "depuracion/revision20261209/MUESTREO_CAPACIDADES.md",
+      "enunciado": "CIGARRAS. Suplemento de Ladin, 20 millones de cadenas y piloto de 640000. Con el modelo de bits independientes, intervalos de muestreo conjuntos al 99% sin extrapolacion para E[M]: [9.925,10.053] en (0,1), [12.629,13.139] en (2,1), [12.874,13.235] en (2,-1). Las submuestras condicionadas tienen 141106 y 372803 cadenas; pueden solaparse.",
+      "fuente": "Datos del suplemento de 10.5281/zenodo.24901908, checksum SHA-256 b739bc08924f605fe80fcca39c2cfb1ceba9ba33e06fe06d2b13c0ff09417833. Primeros 32 pasos del piloto y sesgo acotado por el certificado de Cigarras, 09-12-2026.",
+      "notas": "Las semillas 1000+i inferidas reproducen la absorcion/supervivencia corta en todas las filas y los cuatro contadores de las 278583 llegadas cortas. El simulador emplea bits seudoaleatorios. Cobertura estadistica condicional al modelo, no un intervalo determinista. Sin separacion comprobada entre los dos coeficientes triangulares."
+    },
+    {
+      "clave": "cigarras_brecha_triangulos",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/BRECHA_TRIANGULOS.md",
+      "enunciado": "CIGARRAS. Bajo Haar en la pareja abreviada de Cerda, estados (2,-1) impar y (2,1) par, la diferencia impar menos par en salidas esperadas cumple 3/32 < Delta < 1/3. Para todo K entero >=3, la diferencia de probabilidades de que el maximo nivel llegue a K esta entre 1/(32K) y 3/(8K). Con Leen 7.2, la diferencia de fallos de certificado vecino multiplicada por sqrt(N) tiende a 2 Delta/sqrt(pi); a gran profundidad el orden es uniforme incluso en dos bloques de igual longitud >=256 por el periodo.",
+      "fuente": "Certificado de ocupacion con signo y reconstruccion independiente de los hijos por el mapa fisico, 09-12-2026. Cotas de Cigarras; Cerda Bennassar sec. 8, 10.5281/zenodo.24944215; Leen teorema 7.2, 10.5281/zenodo.23268751.",
+      "notas": "Once certificados enteros cubren todas las alturas: uno para K>=13 y diez para K=3,...,12. Cuatro lemas algebraicos en Lean. El orden por tiempo a cada profundidad intermedia y un umbral de profundidad efectivo quedan abiertos. Alcance de la ley de parejas, sin conclusion de convergencia universal."
+    },
+    {
+      "clave": "cigarras_relojes_triangulos",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/RELOJES_TRIANGULOS.md",
+      "enunciado": "CIGARRAS. Para las parejas Haar (2,-1) impar y (2,+1) par, la diferencia de supervivencias p_impar(t)-p_par(t) es cero en t=0,...,4 y mayor que 1/(1000 sqrt(t)) para cada t>=5. Por tanto N=6 es el primer orden estricto y permanente de los fallos de certificados vecinos de Cerda. La diferencia de salidas medias truncadas es cero en t=0,1,2, negativa en 3<=t<=16 y positiva para todo t>=17. En dos bloques de igual longitud >=115000 periodos, para cada N>=6 tambien hay mas fallos en el bloque impar.",
+      "fuente": "Nucleo y esperas de Leen 10.5281/zenodo.23268751, reduccion de Cerda 10.5281/zenodo.24944215, barreras globales de Cigarras. Prueba de transporte firmado por tiempos, caminata por reflexion y Green, 09-12-2026.",
+      "notas": "300 capas con 10779061 estados; comprobacion del grafo por T(X), T(Y), segunda propagacion de los enteros y enumeracion literal modulo 2^17. El empalme analitico cubre todo plazo futuro sin una hipotesis de velocidad de convergencia. Nueve lemas escalares en Lean. El coeficiente del sesgo de salidas truncadas y el siguiente termino temporal quedan abiertos."
+    },
+    {
+      "clave": "vicunas_terna_comun",
+      "fichero": "depuracion/revision20261209/TERNA_COMUN.md",
+      "cuantificador": "promedio",
+      "estado": "demostrado",
+      "enunciado": "Vicuñas. Para (X,9X−1,9X+1) con una raíz Haar y ventajas impares (0,2,2), la probabilidad de tres etiquetas distintas es O(log(2+t)/t). Entre las raíces con algún fallo central, la fracción con dos fallos tiene límite (S−h2)/(S+h2), entre 3/7 y 31/69. Se tiene 19/50<h2/S<2/5. El signo + gana entre discordantes para cada t≥5.",
+      "fuente": "Leen, 10.5281/zenodo.23268753 y 10.5281/zenodo.23268751; cilindro de cuatro pasos y certificado entero de capacidades.",
+      "notas": "Las cotas probabilísticas usan resultados de los preprints. El cilindro, las particiones y los testigos fueron cotejados por prefijos, enteros y núcleos de Lean."
+    },
+    {
+      "clave": "vicunas_tachadores_por_candidato",
+      "fichero": "depuracion/revision20261209/TACHADORES.md",
+      "cuantificador": "verificado_hasta",
+      "estado": "demostrado",
+      "enunciado": "Vicuñas. Para todos los plazos 0≤t≤32, en cada familia m=9X±1, X≥1, el encuentro libre de los dos prefijos hasta t añade cero enteros al descenso real de m. En t=32 sobreviven 41347483 clases por signo. Al añadir todas las predecesoras menores de pendiente directa >1 con hasta nueve impares, sobreviven 435719775854 clases módulo 3^9·2^32 entre todos los m≥2.",
+      "fuente": "Censo exacto de progresiones afines, segunda enumeración de palabras inversas y teorema chino de los restos.",
+      "notas": "La predecesora 64k+7 llega a 81k+10 en seis pasos para todo k≥0. La familia triangular no decide la convergencia ni se afirma el resultado para t>32."
+    },
+    {
+      "clave": "pandas_producto_fuga_colisiones",
+      "fichero": "depuracion/revision20261209/PANDAS_FUGA.md",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "enunciado": "Pandas y Perdices. En toda órbita positiva inyectiva del atajo, R_k/n es el producto de Pandas. Su límite cumple ξ<19n/16, y en cada cola ξP_k−x_k<3x_k/16. La suma de los recíprocos de todos los valores es menor que 103/100. En particular vale para una hipotética fuga pura.",
+      "fuente": "Cobertura local de Pandas hasta 3·2^31 y cota logarítmica C_31, identidad del producto y límite de Colisiones.",
+      "notas": "Se reutiliza el censo de descenso a la mitad ya verificado. Nuevo cotejo del margen racional y de la transferencia al límite. Compatible con una fuga hipotética."
+    },
+    {
+      "clave": "vicunas_destinos_despues_de_criba",
+      "cuantificador": "promedio",
+      "estado": "demostrado",
+      "fichero": "depuracion/revision20261209/DESTINOS_TRAS_LA_CRIBA.md",
+      "enunciado": "Vicuñas, implicación condicional. Suponiendo el teorema 13.30 de Petojević–Tamura y la existencia y masa uno de la ley del mínimo de Leen, en [Y,cY), c>1 fijo, condicionar a sobrevivir al descenso real, los encuentros libres con (m∓1)/9 y todas las predecesoras menores de pendiente directa >1 con hasta b impares conserva en el límite la ley global del mínimo orbital, en variación total, si t+b=o(log Y).",
+      "fuente": "Petojević y Tamura, arXiv:2611.39424, teorema 13.30; Leen, 10.5281/zenodo.23269488, ley del mínimo. Aplicación por clases completas, uniformidad y truncación.",
+      "notas": "Lean local prueba la agregación de errores por clases. Las hipótesis analíticas externas quedaron sin reproducir en el núcleo local."
+    },
+    {
+      "clave": "vicunas_adelanto_antes_descenso",
+      "fichero": "depuracion/revision20261209/ADELANTO_TRIANGULAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En m=9X+1 y m=9X−1 existen sendas clases completas de raíces módulo 2^122 y 2^330 que se reúnen al plazo indicado sin descenso real de m. Hasta t=37 ambos encuentros libres añaden cero enteros al descenso, con 967378591 clases supervivientes por signo en t=37. Para cada t≥L se obtienen al menos D_(t−L) clases adicionales sobre las D_t supervivientes al descenso multiplicativo.",
+      "fuente": "Verificación directa de dos clases afines con Lean 4.32.2, censo de clases y de encuentros libres aislados en C++, conteo de palabras por dos recursiones.",
+      "notas": "En los menores representantes el primer descenso se produce en 167 y 333. La minimalidad de 122 y 330 sólo se verificó dentro de la caja de búsqueda y con barrera multiplicativa."
+    },
+    {
+      "clave": "vicunas_limites_criba_inversa",
+      "fichero": "depuracion/revision20261209/LIMITES_PREDECESORAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En medida ternaria uniforme, la fracción que sobrevive a todas las palabras de antepasados menores de pendiente directa >1 está entre 52,9829 % y 53,2578 %. Dentro de 1 módulo 9 queda entre 78,5271 % y 80,5115 %. Por tanto en cada plazo fijo t≥122 y para cualquier tope inverso finito, el encuentro triangular añade al menos (0,78/9)·2^(-122) de la densidad de los supervivientes al descenso.",
+      "fuente": "Censos de primeras expansiones en sentidos opuestos hasta 16 impares, dos recursiones exactas hasta 128, mayorante por rotaciones y cola geométrica racional.",
+      "notas": "Censo ampliado a 18 impares, mismo numerador a 28 pasos que Weaver 178/v1. La identificación con enteros ordinarios se justifica en la ficha de visitas sin tope."
+    },
+    {
+      "clave": "vicunas_ventanas_a_un_paso_por_bit",
+      "fichero": "depuracion/revision20261209/VENTANAS_TACHADORES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En [Y,cY), c>1 fijo, para 0≤t≤log₂Y+C y cualquier tope inverso incluso infinito, la cantidad que pasa el descenso real, las dos familias triangulares y las predecesoras expansivas es de orden Y·2^{−(1−H)t}/(1+t)^{3/2}, H=H₂(ln2/ln3). Bajo los preprints de Petojević–Tamura y Leen, para t=o(ln Y) la ley global del mínimo se conserva incluso con b=⌊γ log₃Y⌋ impares inversos y γ<1/H.",
+      "fuente": "Factorización de Sparre Andersen, Stirling, producto corrector de Pandas, clases protegidas por tres y truncación de primeras expansiones. Ley del mínimo de Leen y transferencia de Petojević–Tamura.",
+      "notas": "La prueba de cantidad es propia y no requiere una ley del mínimo. Para 0<θ=t/log₂Y<1 fijo la nota acota la variación total con la constante del teorema 2.11 de Leen. La igualdad de leyes a θ fijo queda abierta."
+    },
+    {
+      "clave": "vicunas_encuentros_con_todo_menor",
+      "fichero": "depuracion/revision20261209/ENCUENTROS_CON_MENORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Si m empieza con j pasos impares y a<m alcanza el final de esa subida, a gasta al menos j+v₃(m)+1 impares. Para múltiplos de tres, al admitir cualquier testigo menor con un solo impar, el primer adelanto sobre el descenso es exactamente en t=6, en 15 módulo 192. En t=32 la nueva regla tacha 6834601 de 41347483 clases supervivientes, en densidad. Con b impares fijos, el orden de supervivencia en ventanas hasta un paso por dígito binario se conserva.",
+      "fuente": "Prueba universal de la obstrucción y familia de seis pasos en Lean 4.32.2. Recurrencia por restos e impares, cotejo físico de todos los antepasados a presupuestos pequeños y estimación por palabras sobre la barrera.",
+      "notas": "Se examina cada punto del candidato y se permite cualquier duración desde cualquier semilla menor con el presupuesto indicado. Para b sublogarítmico al paso por dígito queda el exponente H. Las cotas poblacionales tienen prueba escrita."
+    },
+    {
+      "clave": "vicunas_factor_de_antepasados",
+      "fichero": "depuracion/revision20261209/ANTEPASADOS_POR_FACTOR.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para K≥1, en medida ternaria la unión de clases de imágenes que admiten una palabra predecesora de pendiente directa P>K tiene medida a lo sumo 1/K² y al menos (1/3)K^{−ln3/ln(3/2)}. Sumando las clases de los primeros cruces con multiplicidad se obtiene entre 4/(9K²) y 1/K².",
+      "fuente": "Detención en el primer cruce de la pendiente y medida auxiliar de Bernoulli con probabilidades 1/4 y 3/4. Verificación racional por palabras y por congruencias. Antecedente del mayorante cuadrático: Weaver 177/v1, §7.",
+      "notas": "La medida de una unión y la suma con multiplicidad son distintas. Para enteros ordinarios se fijan los presupuestos antes de tomar densidades. La afirmación no presupone independencia entre puntos del mismo candidato."
+    },
+    {
+      "clave": "vicunas_bordes_por_entero",
+      "fichero": "depuracion/revision20261209/BORDES_ENCUENTROS.md",
+      "estado": "demostrado",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Vicuñas. Para todo m≥2, 0≤t≤330 y 1≤b≤7, el conteo por clases del descenso real y de los encuentros de cualquier entero menor con algún punto del camino de m tiene cero bordes individuales. Para b=1 el mismo resultado vale hasta t=1000. La tabla a t=32 cuenta clases completas desde su primer representante.",
+      "fuente": "Cota racional del mayor borde por palabras y por las dos potencias de tres más cercanas a cada umbral. Cotejo directo de todos los enteros restantes y de las órbitas de todos los testigos menores dentro de presupuesto.",
+      "notas": "Se compara el descenso y la regla ampliada de encuentros con b impares. Para múltiplos de tres, se incluyen automáticamente las pruebas triangulares y todas las predecesoras directas. El caso de todos los t,b queda abierto."
+    },
+    {
+      "clave": "vicunas_dos_leyes_primer_cruce",
+      "fichero": "depuracion/revision20261209/DOS_LEYES_PRIMER_CRUCE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Sea U(K) la probabilidad binaria de superar el factor multiplicativo K≥1 y M(K) la suma con multiplicidad de las medidas ternarias inversas de primer cruce. Entonces U(K)²≤M(K)≤(25/24)U(K)². Cuando K→∞, K·U(K) y K²·M(K) convergen a constantes en [0,831837;0,831838] y [0,701401;0,701402], respectivamente.",
+      "fuente": "Cambio de medida a impares con probabilidad 3/4, vida residual no aritmética de las alturas de récord y cálculo racional de su distribución a primer cruce.",
+      "notas": "La segunda constante corresponde a la suma con multiplicidad. Para la unión aporta una cota superior. Los valores de las constantes se encierran usando 320 pasos y una cota de la cola."
+    },
+    {
+      "clave": "vicunas_inventario_por_candidato",
+      "fichero": "depuracion/revision20261209/INVENTARIO_POR_CANDIDATO.md",
+      "estado": "demostrado",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Vicuñas. A t=32 el descenso real, los dos encuentros triangulares libres y las predecesoras expansivas directas de hasta nueve impares dejan 435719775854 clases módulo 3^9·2^32. Al permitir cualquier entero menor que alcance cualquiera de los 33 valores del candidato con hasta b impares, todavía sobreviven exactamente 363696750516 clases para b=1 y 273730833988 para b=7. La ficha da los siete presupuestos y no hay excepciones individuales.",
+      "fuente": "Censo triangular exacto, criba inversa módulo 3^9, recurrencia por el resto y la palabra de paridad, eliminación rigurosa de bordes y cotejo separado del presupuesto uno.",
+      "notas": "Cada porcentaje parte de la misma población inicial, con todos los filtros aplicados a un mismo entero. Para estos valores sobrevivir no decide el destino del candidato."
+    },
+    {
+      "clave": "vicunas_visitas_sin_tope",
+      "fichero": "depuracion/revision20261209/VISITAS_SIN_TOPE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas, caso t=0 del teorema 1 de Weaver (178/v1). En enteros positivos la densidad natural de candidatos sin ningún antepasado positivo estrictamente menor, a cualquier tiempo del atajo, existe y está entre 52,9829 % y 53,2578 %. Las cotas relativas en 1 y 7 módulo 9 se conservan también en enteros.",
+      "fuente": "Barina (2025), tabla 1. Weaver 178/v1, teorema 1 y §7. Dos recorridos locales a 18 impares y paso a enteros por imagen pequeña. Auditoría de diciembre.",
+      "notas": "La existencia de la densidad y el numerador 206331440/387420489 a reloj 28 son anteriores. Cota inferior local más fina respecto de la publicada en esa versión. Formalización parcial."
+    },
+    {
+      "clave": "vicunas_costo_primer_paso",
+      "fichero": "depuracion/revision20261209/COSTO_PRIMER_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para v≥1 el menor número de impares con que algún a<m visita T(m), minimizando sobre los impares m con valoración ternaria v, es v+1+d. Aquí d es el menor h≥1 con 2^(L_v+h)<3^(v+h), y L_v el menor largo desde un Z positivo distinto de 2 módulo 3 a 1 con v+1 impares. B(v)−v tiende a infinito.",
+      "fuente": "Prueba de necesidad y construcción en clases infinitas, cuatro lemas de corte y traslado en Lean, búsqueda física y cotejo por árbol inverso.",
+      "notas": "Cálculo exacto de B(v) hasta v=120. Corolario <1,303231 condicional al teorema de peor raíz y a Θ∞≥0,567427 de Wren W=20. Se reprodujo W=4 en el núcleo y W=16 con Lean compilado. W=20 queda externo."
+    },
+    {
+      "clave": "vicunas_rampas_sin_tope",
+      "fichero": "depuracion/revision20261209/RAMPAS_SIN_TOPE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Entre múltiplos de tres cuyos primeros t≥1 pasos del atajo parten de impares, entre 97,0279 % y 97,8313 % eluden en esos sitios todo visitante menor, a tiempo ilimitado. Los límites exteriores valen también cuando t≤(log₂Y)/200 en ventanas [Y,cY), c>1 fijo.",
+      "fuente": "Primer cruce condicionado en 1 módulo 9, dos recuentos de multiplicidades, órbitas de referencia del mapa 3z−1 y error uniforme de llegadas tardías.",
+      "notas": "Para impares múltiplos de tres, 2,1687 % a 2,6530 % admiten visita al primer paso. Weaver 178/v1, teorema 4, trata las rampas sin esa condición ternaria. El corolario de ley del mínimo para t=o(log Y) es condicional a Petojević–Tamura y Leen."
+    },
+    {
+      "clave": "vicunas_visitas_por_valoracion",
+      "fichero": "depuracion/revision20261209/VISITAS_POR_VALORACION.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Las densidades relativas de visitantes menores al primer atajo de impares con valoración exacta v son sumables en v. Para cada v≥166 la densidad es a lo sumo una millonésima. Condicionando a una rampa inicial de longitud t fija, las densidades de visita en cualquiera de sus t sitios también son sumables en v.",
+      "fuente": "Prefijos inversos en la raíz 1, pesos cuadrados por primera llegada y regreso, censo racional hasta origen 200000. Para sitios posteriores se usa la suma en una raíz fija.",
+      "notas": "La cota explícita de una millonésima se refiere al primer paso. El presupuesto del visitante es ilimitado."
+    },
+    {
+      "clave": "vicunas_primer_encuentro_salida_rampa",
+      "fichero": "depuracion/revision20261209/DESPUES_DE_LA_RAMPA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Si un múltiplo impar de tres empieza con t≥4 impares y dos divisiones, algún menor lo visita antes del descenso. En cada clase de esta forma entre 97,0279 % y 97,8313 % tienen su primer encuentro justo en t+2, con tiempo ilimitado para todos los visitantes. La unión de estas clases comprende 1/16 de los múltiplos impares de tres. Entre impares de valoración exacta v, la densidad de primeros encuentros en t+2 dentro de esas formas, respecto de todos los impares de esa valoración, converge a 1/16 al crecer v.",
+      "fuente": "Identidad de la pareja (m−1)/2 y m, antecedente público de Septembrino, formalización Lean de la identidad y estimaciones de visitas en las rampas y por valoración.",
+      "notas": "El primer sitio de la pareja no presupone que otros visitantes lleguen más tarde. La cota de primera visita cuenta a todos. En otras clases el plazo sigue abierto."
+    },
+    {
+      "clave": "perdices_mcd_prefijos_una_orbita",
+      "fichero": "depuracion/exploracionriemann20261122/MULTIPLICIDAD_EN_UNA_ORBITA.md",
+      "cuantificador": "todo_n",
+      "estado": "demostrado",
+      "enunciado": "Perdices. En una sola órbita positiva del atajo, escriba 2^k x_k=3^S_k n+B_k. Tras la primera salida impar, para cualesquiera dos valores positivos consecutivos del aditivo al actualizarse en salidas impares, su máximo común divisor es exactamente 2^v₂(n). La familia de aditivos normalizados consecutivos tiene mcd uno. Más generalmente, si un divisor D divide dos aditivos normalizados separados por h pasos con al menos un impar, D<3^h. Si la i-ésima muestra gana p^i, entre m muestras se necesitan más de m(m−1)log(p)/(2log(3)) pasos para m≥2.",
+      "fuente": "Recurrencia exacta B′=3B+2^j. Lean verifica la coprimalidad para cualquier lista de posiciones, con cotejo físico independiente.",
+      "notas": "El aditivo normalizado es coprimo con 6. La cota de separación supone un mismo primo y al menos una nueva salida impar entre muestras. Lean prueba el mcd general; la suma de separaciones tiene prueba escrita."
+    },
+    {
+      "clave": "vicunas_visitas_al_volver_a_subir",
+      "fichero": "depuracion/revision20261209/UNA_DIVISION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada t≥2, entre los múltiplos de tres que empiezan con t salidas impares, una par y otra impar, entre 7,7265 % y 9,7697 % admiten su primera visita de algún entero positivo menor justo en el paso t+2. Entre 87,3048 % y 89,3479 % sobreviven a todas las visitas hasta ese paso inclusive.",
+      "fuente": "Identidad de entrada por la cima de 2m+1. Unión y diferencia sobre 129140163 clases ternarias, colas racionales y control de las visitas tardías. Cotejo directo en enteros.",
+      "notas": "Densidades naturales relativas a la clase prescrita. El plazo del alumno es ilimitado. Las dos cuentas usan el mismo candidato."
+    },
+    {
+      "clave": "vicunas_proteccion_segunda_subida",
+      "fichero": "depuracion/revision20261209/SEGUNDA_SUBIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para la palabra inicial de t≥2 salidas impares, una par y H≥1 impares, la densidad de múltiplos de tres con primera visita en los sitios 2 a H de la segunda subida es a lo sumo 7·(4/(3√3))^t. Para cada sitio h, un visitante menor necesita al menos v₃(m)+t+h+1 salidas impares. A t y H fijos, la fracción visitada en todo el tramo bajo valoración ternaria exacta es sumable en v≥1.",
+      "fuente": "Suma por enteros de primera llegada en 3z−1. Dos cotas distintas para los mismos índices, positividad de la raíz tras el corte y prueba escrita. El lema de presupuesto en la raíz positiva pasó el núcleo Lean.",
+      "notas": "La densidad se toma con t y H fijos, y la cota superior es independiente de H. No presupone la ley del mínimo ni la ventana W=20."
+    },
+    {
+      "clave": "perdices_factor_ventana_movil",
+      "fichero": "depuracion/exploracionriemann20261122/VENTANAS_DE_UNA_ORBITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En cualquier órbita positiva del atajo, para una ventana de longitud L≥1 con s impares, el factor d=mcd(|2^L−3^s|,B) de su numerador afín es también el mcd de |2^L−3^s| con la distancia entre sus extremos. Si éstos son distintos y su distancia contiene exactamente K factores de dos, d se conserva los K desplazamientos siguientes y en el siguiente el nuevo factor es coprimo con d.",
+      "fuente": "Fórmula de la palabra de Böhm–Sontacchi y Lagarias, invariancia por rotación en rStation 245, identidad de los pesos contiguos, lemas de duración y ruptura en Lean y cotejo con órbitas ordinarias.",
+      "notas": "Los extremos iguales dan periodicidad. Para d>1, la cola de la duración es 2^(−k) entre las semillas de cualquier palabra fija. La ley temporal en una fuga sigue abierta."
+    },
+    {
+      "clave": "perdices_llegadas_comunes",
+      "fichero": "depuracion/exploracionriemann20261122/LLEGADAS_COMUNES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En cada órbita positiva inyectiva del atajo, para todo M positivo y todo ε>0 hay M impares distintos de esa misma órbita cuyos múltiplos por potencias de dos llegan simultáneamente a un mismo destino y, desde (y/(1+ε),y) y con coeficientes en (1/(1+ε),1). Los orígenes forman dilataciones binarias de una lista fija, a escalas con huecos acotados. Con destino impar, el mcd de los excesos está acotado en esas escalas por la parte impar del mcd de las distancias de la lista normalizada, para M≥2 y escala par.",
+      "fuente": "Elevaciones de Rozier–Terracol, rotación de Weaver 231, corrección de Pandas y selección de intervalos. Lean verifica la selección, las mitades, la escala, la obstrucción del divisor y cuatro llegadas reales a 4616.",
+      "notas": "Los impares están en una órbita común. Sus múltiplos pueden quedar fuera de ella y los relojes de llegada pueden ser distintos. El preprint 265 estudia pares de visitantes por un punto fijo con igual fecha y grado."
+    },
+    {
+      "clave": "perdices_media_llegadas_comunes",
+      "fichero": "depuracion/exploracionriemann20261122/MEDIA_LLEGADAS_COMUNES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En una órbita positiva inyectiva, sean o_i sus impares desde i=0 y M_q los orígenes anteriores que dan una llegada estrictamente creciente al sitio posterior a la salida impar q con el menor largo que hace su coeficiente menor que uno. El límite inferior de la media hasta Q es exactamente la suma de (i+1)·log₂(1+1/(3o_i)). La media diverge si los impares están bajo una envolvente cuadrática.",
+      "fuente": "Frecuencia de cada origen, separación de los convergentes de log₂3, control de la cola y doble conteo. Lean comprueba el peso de las colas finitas. Cotejo aritmético de las cotas de bloques.",
+      "notas": "En caso de suma finita la igualdad de límite está probada en los plazos convergentes. La mejora logarítmica uniforme para el ejemplo cuadrático usa la desigualdad externa de Rhin."
+    },
+    {
+      "clave": "perdices_franja_tres",
+      "fichero": "depuracion/exploracionriemann20261122/FRANJA_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En [X,3X], las semillas que permanecen m pasos del atajo producen a lo sumo m+1 palabras de m paridades. Un tramo de L pasos con valores distintos cumple L≤2k, con k mínimo tal que 2^k>2X. Existen tramos de k pasos en [n,3n) con 2k·2^k≤n<(2k+1)·2^k.",
+      "fuente": "Orden circular de las dos ramas, codificación de Terras y construcción por techos de j·log₃2. Lean comprueba los cortes y el orden de las ramas. Censo y construcción verificados con enteros.",
+      "notas": "Cuenta permanencia consecutiva. Para m≥1 y X entero positivo. El orden logarítmico se alcanza a través de escalas, sin optimizar la constante superior."
+    },
+    {
+      "clave": "perdices_oscilacion_cuadratica",
+      "fichero": "depuracion/exploracionriemann20261122/FRANJAS_CUADRATICAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. Si una órbita positiva inyectiva del atajo satisface x_j≤A(j+1)² eventualmente, en los bloques de N a N+⌊N/ln N⌋ el límite inferior del cociente máximo/mínimo es al menos R*, con 5,7544<R*<5,7545.",
+      "fuente": "Conteo de trayectorias consecutivas en una franja por rotación de log₃2 y codificación módulo 2^k. Las parejas de fechas dobles sólo permiten tres transiciones, incompatibilidad cotejada en Lean. Extremos numéricos encerrados entre racionales.",
+      "notas": "Prueba escrita de la cota asintótica. Permite reentradas y no excluye por sí sola la envolvente cuadrática. No usa un resultado sobre Riemann ni presupone la existencia de una fuga."
+    },
+    {
+      "clave": "perdices_ocupacion_reentradas",
+      "fichero": "depuracion/exploracionriemann20261122/OCUPACION_CON_REENTRADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En tramos inyectivos de M pasos del atajo con máximo U≤M^{2+o(1)}, cualquier franja [X,3X) deja fuera más de 1/8 de los destinos para M suficientemente grande. Si contiene al menos 3/5 de los destinos, registra más de M/70 entradas desde fuera. La franja puede depender del tramo.",
+      "fuente": "Referencia mecánica de coste subexponencial, codificación módulo 2^k y pesos directos e inversos. El núcleo de Lean verifica la recurrencia de 18 pasos y las comparaciones numéricas. Cotejo independiente en Python.",
+      "notas": "Afirmaciones asintóticas con prueba escrita, sin umbral explícito. Aplicable a cada bloque tardío de N/ln N pasos bajo una envolvente cuadrática, permitiendo reentradas."
+    },
+    {
+      "clave": "perdices_cruces_escala",
+      "fichero": "depuracion/exploracionriemann20261122/CRUCES_DE_ESCALA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En tramos positivos inyectivos de M pasos y máximo U≤M^{2+o(1)}, más del 11 % de los pasos cruza entre franjas contiguas de razón tres en cualquier rejilla para M grande. Una de sus s franjas ocupadas recibe al menos (0,11M−s)/s reentradas. Existen tramos de k pasos, k comparable a log n, con k+1−⌈(k+1)log₃2⌉ entradas en [2n,6n); en infinitas escalas el menor hueco entre alturas de entrada es de orden n/k.",
+      "fuente": "La palabra de cruces y la referencia determinan la paridad. Reparto entre franjas, construcción de techos y separación de la rotación en los plazos convergentes. Lean coteja la desigualdad numérica de entropía.",
+      "notas": "La franja con alta recurrencia puede cambiar con el bloque. Sólo la familia construida proporciona el límite de precisión n/k, y no exige una órbita infinita."
+    },
+    {
+      "clave": "perdices_reloj_retornos_precisos",
+      "fichero": "depuracion/exploracionriemann20261122/RELOJ_RETORNOS_PRECISOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. Para Q denominador convergente de log₃2 y M=⌈Q²(ln Q)⁴⌉, en un tramo inyectivo de M pasos y altura máxima U≤M^{2+o(1)}, cualquier franja de razón tres con al menos cM/ln U entradas (c>0 fijo) tiene, para una proporción de entradas que tiende a uno, una vuelta posterior a otra entrada a distancia relativa simétrica ≤1/(4Q) y con el mismo resto módulo 2^⌊log₂ ln Q⌋. Su primera espera está entre Q y ⌈Q(ln Q)⁴⌉. Hay al menos una franja así. En una fuga pura hay o(Q²) orígenes en toda la órbita con una vuelta próxima en menos de Q pasos.",
+      "fuente": "Separación de convergentes y carga logarítmica del +1, solapamiento de ventanas, cuenta de esperas sucesivas por celda y resto, presupuesto para la fuga de Pandas. Lean verifica solapamiento, esperas y propagación de la precisión. Prueba escrita de la selección y el límite.",
+      "notas": "La proporción se toma en las entradas de la misma franja y la misma órbita. Se exige crecimiento polinómico para el reloj típico. Son plazos convergentes y la escala puede cambiar entre bloques."
+    },
+    {
+      "clave": "perdices_fragmentos_retornos_precisos",
+      "fichero": "depuracion/exploracionriemann20261122/FRAGMENTOS_EN_RETORNOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En h pasos inyectivos de altura máxima menor que 2^k, h≥k≥2, si la palabra se concatena con b fragmentos de periodos binarios fijos de longitud total P, entonces h−k+1≤P+(b−1)(k−1). Para los retornos precisos del reloj Q con h≥Q y altura polinómica en Q exige Ω(h/log Q) fragmentos.",
+      "fuente": "Codificación de paridades módulo 2^k, posiciones de fase de cada periodo y ventanas que cruzan una frontera. Comparación con la definición del preprint 147. Comprobación directa y ejemplo con coste mínimo 24.",
+      "notas": "Describe tramos de altura controlada. No precisa el teorema de complejidad del preprint y no lo mejora para alturas arbitrarias."
+    },
+    {
+      "clave": "perdices_cadenas_minimos_futuros",
+      "fichero": "depuracion/exploracionriemann20261122/CADENAS_Y_MINIMOS_FUTUROS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En M pasos inyectivos, una subsecuencia estrictamente monótona de L≥1 alturas con razón máxima/mínima 3^V satisface L≤1+M/Q+2Q(V+C), con Q≥3 denominador convergente de log₃2 y C la corrección total en logaritmo de base tres. En una fuga, una franja de razón tres contiene menos de 1+3,32Q mínimos futuros por cada Q² pasos. En tramos de Q² pasos y máximo polinómico en Q, tanto la mayor longitud creciente como la decreciente son Q^{1+o(1)}.",
+      "fuente": "Separación de la rotación, telescopaje de alturas ordenadas, coste de intervalos disjuntos y producto de los rangos de las dos direcciones. Lean verifica la suma de los presupuestos. Verificación entera de las longitudes en tramos ordinarios.",
+      "notas": "Los pasos entre fechas de la subsecuencia pueden abandonar la franja. El límite inferior de longitud monótona no se traslada a los mínimos futuros."
+    },
+    {
+      "clave": "perdices_alturas_ultima_salida",
+      "fichero": "depuracion/exploracionriemann20261122/UMBRALES_PUROS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. Fijada una órbita positiva inyectiva, para cada umbral entero H mayor que el mínimo orbital se toma la última fecha con x<H. Si E reúne las alturas en que esa fecha falla como mínimo futuro del esqueleto, entonces ∑_{H∈E}1/H≤ln(ξ/x₀)<ln(19/16) y en [X,2X] hay O(X^(99/100)) excepciones.",
+      "fuente": "Grupos disjuntos hasta el siguiente mínimo de esqueleto, identidad logarítmica de Pandas y suma de la cola de Perdices. Lean verifica el presupuesto finito y Python las fronteras y los grupos.",
+      "notas": "Densidad en las alturas enteras de una sola órbita. El enlace al mapa orbital y el límite infinito tienen prueba escrita. Cada excepción implicaría un fallo de la igualdad de Terras."
+    },
+    {
+      "clave": "perdices_divisores_una_diferencia",
+      "fichero": "depuracion/exploracionriemann20261122/DIVISORES_DE_UNA_DIFERENCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. Para dos valores distintos de una órbita del atajo, D=|xⱼ−xᵢ| es divisible por 2^K·3^s·d. K mide el acuerdo futuro, s cuenta los impares de un pasado común de paridades y d es el factor de cancelación de la ventana intermedia con algún impar (d=1 si no lo hay). El producto por parejas divide el entero de Vandermonde de las fechas escogidas.",
+      "fuente": "Identidades afines de la misma trayectoria y coprimalidad. Lean verifica la deducción ternaria y el ensamblaje de divisores. Cotejo exacto sobre pares, con igualdad 53−23=2·3·5.",
+      "notas": "Las palabras y las fechas de cada pareja pueden variar. Queda abierto forzar una ganancia que supere la anchura de los valores. La prueba prescinde de RH."
+    },
+    {
+      "clave": "ocelotas_plazo_uniforme_farey",
+      "fichero": "depuracion/cst20260930/PLAZO_UNIFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Ocelotas. Para cualquier semilla n≥2, si el primer cruce 3^S<2^k ocurre en k≤13 132 pasos del atajo, entonces T^k(n)<n. Con la hipótesis de cobertura del censo propio se obtiene k≤301 993 y con la del corolario 5.4 de Rozier–Terracol, k≤10 439 860 590.",
+      "fuente": "Certificado de semillas hasta 4 912 740 en el núcleo, producto con suelo N, cotas racionales de logaritmos y dos vecinos de Farey. Se verificaron los tres enunciados y sus axiomas en Lean.",
+      "notas": "El primer plazo carece de hipótesis de censo. Los otros dos tienen antecedentes publicados y conservan su premisa explícita en Lean. La existencia universal del primer cruce sigue abierta."
+    },
+    {
+      "clave": "perdices_color_modular_retornos",
+      "fichero": "depuracion/exploracionriemann20261122/RETORNOS_CON_TRES_DIVISORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. En una órbita positiva inyectiva, para a≥1, r≥0 y d≥2 coprimo con 6, al menos 1/32 en densidad temporal inferior de fechas tienen retorno de plazo entre a y 32a·2^(a+r)d², con r paridades futuras comunes, un pasado común con s≥3a/5 impares y factor de cancelación múltiplo de d. La diferencia física es múltiplo de 2^r·3^s·d. En bloques de altura polinómica pueden forzarse los tres factores crecientes en retornos de precisión relativa 1/(4Q).",
+      "fuente": "Color del cociente 2^i/3^S módulo d, promedio temporal de la palabra pasada, conteo de esperas y reloj de retornos. Lean verifica la cancelación y el ejemplo, y se cotejan parejas con aritmética entera.",
+      "notas": "Sin hipótesis de altura el retorno conserva el color y los factores, y puede separar mucho las alturas. La proximidad cuantificada se prueba sólo bajo las condiciones de la nota."
+    },
+    {
+      "clave": "perdices_compresion_etiquetas_plazo_lineal",
+      "fichero": "depuracion/exploracionriemann20261122/COMPRESION_POR_ESCALAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Perdices. Para m enteros consecutivos no negativos y k=⌈log₂m⌉, a tiempo 24k quedan ≤12m^(97/100) etiquetas de destino y peso. A tiempo 40000k quedan ≤12m^(19/20). En cualquier bloque de 65536 fuentes el máximo exacto a tiempo 16 es 19283. En una fuga, las alturas excepcionales de última salida en [X,2X] son menos de 238X^(19/20).",
+      "fuente": "Agrupación por peso e intervalo de imagen, recurrencia con plazo lineal, cotas racionales y extremos de las fibras bajo traslado. Lean verifica bandas, techo por escalas y constantes. Conteo de cortes en Python y prueba escrita del ensamblaje.",
+      "notas": "Antecedentes de García–Tal, Leen y Weaver. La potencia mejor e inefectiva del preprint 28v3 es externa. El conteo exacto a tiempo 16 cubre todas las traslaciones por periodicidad de las fibras."
+    },
+    {
+      "clave": "vicunas_alumnos_sincronos_inventario",
+      "fichero": "depuracion/revision20261209/ALUMNOS_SINCRONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Vicuñas. Entre los 273730833988 supervivientes del inventario a 32 pasos con alumnos de siete impares, un alumno menor con igual valor y peso a tiempo 18 tacha 13367215324 clases adicionales. Hay 42114228 fuera del patrón inicial de al menos cuatro impares y dos divisiones. Son tres restos módulo 262144 con 14038076 supervivientes anteriores cada uno. Quedan 260363618664 clases módulo 84537841287168.",
+      "fuente": "Conteo exacto de los mínimos de cada etiqueta y cruce con la recurrencia de Vicuñas. Segundo conteo físico en tres familias, por restos ternarios y extensiones binarias, con certificado previo de bordes.",
+      "notas": "La ganancia se mide respecto del inventario indicado. A 17 pasos la ganancia fuera de ese patrón aún es cero. Los tres alumnos consecutivos se reúnen en las tres familias."
+    },
+    {
+      "clave": "vicunas_rampa_tres_alumnos_cigarras",
+      "fichero": "depuracion/revision20261209/ALUMNO_MENOS_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas y Cigarras. Para m=2^t u−1, t≥3, u impar positivo, 3^t u≡3 mod 4, m−3, m−2 y m−1 comparten valor y peso a tiempo t+2. En t+3, el alumno común y m quedan en (X,9X±1), con m dos impares por delante. Su fallo conjunto en t+3+h sigue exactamente la mezcla equiponderada de los dos relojes de Cigarras en esta familia.",
+      "fuente": "Reducción de las cuatro rampas y traslado afín a los dos núcleos de Cerdá. Lean verifica las dos mitades, las cimas, la igualación y los signos. Cotejo directo por sectores.",
+      "notas": "La ley cuenta clases binarias para t fijo, dentro de la familia de una división. No requiere las leyes externas de primera llegada ni supone que cada candidato desciende."
+    },
+    {
+      "clave": "vicunas_radio_tres_antes_del_descenso",
+      "fichero": "depuracion/revision20261209/RADIO_ANTES_DEL_DESCENSO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas y Cigarras. Para m=2^t u−1 con t≥3 y 3^t u≡3 mod 4, la densidad relativa en u de que visiten m−1,m−2,m−3 y falle m−4 antes del primer descenso de m tiende a uno al crecer t, en cada uno de los dos sectores. Los relojes de los alumnos carecen de tope. Para t≥100 la densidad de visita del cuarto es ≤3 exp(−9t/800).",
+      "fuente": "Prueba escrita por clases binarias, imagen pequeña, absorción Martas–Tejonas y colas binomiales. Lean verifica los bloques del cuarto, la ventaja y las comparaciones enteras. Cotejo de los dos sectores y de órbitas individuales.",
+      "notas": "Se toma la densidad natural a t fijo y luego t crece. La tasa principal reescalada por √t es una afirmación separada condicionada al teorema 7.2 de Leen."
+    },
+    {
+      "clave": "vicunas_cuarto_inventario_treinta",
+      "fichero": "depuracion/revision20261210/REVISION_DE_RUTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. En m≡534556671 módulo 2³⁰, m−4 alcanza a m en el paso 30 del atajo con 21 impares. No existe un alumno menor de igual valor y peso a tiempo 29. En esta progresión pasan el inventario a 32 exactamente 41936 clases módulo 2³²3⁹.",
+      "fuente": "Igualdad afín de las dos palabras de paridad y árbol inverso a peso fijo. Cruce de 10484 restos ternarios con cuatro extensiones binarias y certificado previo de bordes.",
+      "notas": "El primer representante desciende en el paso 42 y ninguno de sus tres primeros vecinos visita el tramo. La cifra cubre una progresión concreta."
+    },
+    {
+      "clave": "vicunas_visita_construida_cuarto",
+      "fichero": "depuracion/revision20261210/VISITA_CONSTRUIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada rampa m=2ᵗu−1 de longitud prescrita t≥64 con exactamente una división posterior, en cada uno de sus dos sectores existe una clase binaria completa donde m−4 se reúne con m con igual valor y peso antes del descenso. Bastan 21t bits después del sector. Para t≥960 cualquier prescripción de los primeros ⌊t/96⌋ de esos bits admite tal extensión.",
+      "fuente": "Prueba escrita por reducción del peso, contracción de la distancia con peso igual y control de la altura. Lean comprueba maniobras y márgenes aritméticos. Construcción entera y cotejo por el mapa clásico para el tramo 64≤t<420.",
+      "notas": "La condición de supervivencia a los filtros de 32 y 20 pasos es compatible. En t=512 se construyen clases con densidad relativa positiva de visita del cuarto y ausencia de los tres primeros en cada signo. La exclusividad uniforme en t sigue abierta."
+    },
+    {
+      "clave": "vicunas_citas_tardias_cuarto",
+      "fichero": "depuracion/revision20261210/CITAS_TARDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para t=12 y t=512, en cada sector hay conjuntos de densidad positiva que superan el inventario a 32 y la sincronía a 20, reciben la primera visita del cuarto a plazos arbitrariamente tardíos y antes del descenso con adelanto arbitrariamente grande, mientras los tres primeros nunca visitan el tramo. En t=12 las fechas son 26+33k y 30+3k para k≥9. En t=512 son 1753+3k y 1822+3k para k≥24.",
+      "fuente": "Palabras binarias guiadas por ciclos con signo; separación de pesos del trío y cierre equilibrado del cuarto. Lean comprueba la composición, los ciclos, los modelos de t=512 y los numeradores del cierre en t=12. El paso a visitantes tardíos usa el lema de imagen pequeña.",
+      "notas": "A cada repetición se condiciona primero a la progresión fija. Los certificados cortos de VISITA_CONSTRUIDA.md extienden además el presupuesto de 21t bits del cuarto a todas las longitudes t≥3, aunque la exclusividad uniforme para t grande sigue abierta."
+    },
+    {
+      "clave": "vicunas_exclusion_trio_fecha",
+      "fichero": "depuracion/revision20261210/EXCLUSION_DEL_TRIO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para toda longitud t suficientemente grande de rampa con una división, en cada sector la densidad de visita del cuarto antes del descenso, con ausencia de los primeros tres vecinos y adelanto de al menos t/200, es ≥2^(−30t). Toda fecha J≥13t se realiza como primera visita exclusiva del cuarto. Desde J≥128t la densidad con primera fecha J y adelanto ≥J/2 queda entre 2^(−4J) y exp(−J/50).",
+      "fuente": "Prueba escrita por control de pesos, martingalas, separación de dos modelos con signo y descenso evitando al trío. Lean comprueba los márgenes enteros, el desvío, el cierre y la separación. Cotejo independiente de los cinco recorridos y del descenso con aritmética entera.",
+      "notas": "El umbral inferior en t es asintótico. Para imponer además ausencia de cualquier alumno menor hasta t+2, las dos cotas inferiores se multiplican por 0,873048/3. La primera visita de otro alumno entre t+3 y J queda abierta. Se toma la densidad en enteros positivos a t y fecha fijados."
+    },
+    {
+      "clave": "vicunas_primer_visitante_absoluto",
+      "fichero": "depuracion/revision20261210/PRIMER_VISITANTE_ABSOLUTO.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para una referencia positiva n y un sitio fijo j, en m≡n módulo 2ᴷ3ᵛ (K≥j), la densidad de visitas de cualquier a<m es finalmente uno si alguna llegada a Tʲ(n) supera la pendiente del candidato o la iguala desde un origen menor que n. En caso contrario esas densidades son sumables en v. En cinco progresiones explícitas, m−4 alcanza el primer sitio visitado por cualquier menor en J=27,38,31,20,36, respectivamente, y faltan los tres primeros vecinos hasta el descenso.",
+      "fuente": "Transporte afín, cota cuadrática de primer cruce, suma de ganancias en una raíz positiva e imagen pequeña. Censo de todos los posibles orígenes, dos mayorantes racionales coincidentes y cinco citas calculadas en el núcleo de Lean.",
+      "notas": "La comparación se hace a plazos fijos del candidato y reloj ilimitado de los visitantes. Puede haber otros menores en el mismo sitio J. Con un dígito ternario se certifican las fracciones de la tabla en PRIMER_VISITANTE_ABSOLUTO.md. La extensión del primer sitio absoluto a las fechas de la construcción asintótica sigue abierta."
+    },
+    {
+      "clave": "vicunas_fases_radio_sublineal",
+      "fichero": "depuracion/revision20261210/RADIO_SUBLINEAL.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. En m≡−c módulo 2ᵗ, c=5,7,10, todos los sitios hasta t excluyen cualquier alumno inferior de igual reloj y peso. Los únicos orígenes equilibrados son m y, para c=10 desde el quinto paso, también m+1. La densidad de candidatos visitados por algún alumno a distancia sublineal es cero incluso sin límite de reloj. La exclusión en ventanas es uniforme para radio Y/W y t≤log₂(W)/64 cuando W tiende a infinito.",
+      "fuente": "Comparación del producto en el ciclo negativo de 5, traslado de paridades, separación de pendientes e imagen pequeña. Lean verifica la desigualdad para todo origen y tiempo en el modelo y los márgenes enteros. Cotejo por árboles inversos completos.",
+      "notas": "La fase 5 permanece por encima de la semilla durante la rampa. Para cualquier radio proporcional positivo hay una progresión de densidad positiva ya visitada en el sitio inicial."
+    },
+    {
+      "clave": "vicunas_quinta_division_absoluta",
+      "fichero": "depuracion/revision20261210/QUINTA_DIVISION.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para cada b≥300, en m=8ᵇu−5, con 9ᵇu≡5 módulo 32 y 3|m, la densidad de candidatos cuya primera visita de cualquier menor ocurre en J=3b+5 antes del descenso está entre 719889/1000000 y 26/27. Los siete vecinos m−13,m−14,m−15,m−30,m−31,m−33,m−35 se reúnen con el candidato en J. Son exactamente los testigos inferiores de igual reloj y peso, y esa parte vale desde b≥30 sin condición ternaria.",
+      "fuente": "Prueba por modelos enteros con signo, inversión a peso fijo, cruce cuadrático e imagen pequeña. La suma de las raíces hasta 3001 se coteja en ambos sentidos. Lean verifica el núcleo de comparación, la base de las siete distancias, la altura y el testigo del extremo superior.",
+      "notas": "La densidad es natural en la progresión para cada b fijado. Puede haber otros menores en el mismo primer sitio J a reloj distinto. El adelanto al descenso es al menos b log₂(9/8)−5."
+    },
+    {
+      "clave": "vicunas_limite_temporal_quinta",
+      "fichero": "depuracion/revision20261210/LIMITE_QUINTA_DIVISION.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En m=8ᵇu−5 con 9ᵇu≡5 módulo 32, la densidad de primera visita de cualquier menor exactamente en 3b+5 converge a un límite entre 47,2349 % y 48,6058 %. Desde b=300 dista de su límite menos de una parte por millón y al menos el 99,9532 % recibe su primera visita en los pasos 0 a 18 o exactamente en 3b+5. El mismo límite rige en ventanas [Y,CY) con b→∞ y b≤log₂(Y)/200.",
+      "fuente": "Unión de los blancos ternarios que se estabilizan, control de raíces omitidas, censo exacto de 19 impares, doble recorrido de las raíces y comprobación independiente de los solapamientos a nueve impares. En ventanas se usa la imagen pequeña y una comparación afín uniforme.",
+      "notas": "En m≡0 mod 3, el límite queda entre 86,3966 % y 88,4418 %. En m≡1 entre 55,3082 % y 57,3756 %. Para m≡2 la primera visita ya ocurre en el sitio inicial. La parte por millón mide la variación con b, no la incertidumbre del censo del límite."
+    },
+    {
+      "clave": "vicunas_vecino_trece_antes_descenso",
+      "fichero": "depuracion/revision20261210/VECINO_TRECE.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para cada b≥300 en la rampa de la quinta división existen conjuntos de densidad positiva donde la primera visita absoluta ocurre en J=3b+5, el visitante más cercano de todo el tramo anterior al descenso es m−13 y no visitan m−1 a m−12, permitiendo cualquier reloj. En b=300 otra continuación del mismo prefijo da el vecino más cercano m−12 en el paso 947 tras la primera visita absoluta en 905.",
+      "fuente": "La ventaja de peso de los once primeros absorbe un impar corrector. Una corrección seguida de cuatro divisiones basta para evitar al duodécimo hasta el descenso. Lean comprueba ambas ramas y el cotejo entero rehace todos los prefijos.",
+      "notas": "En el par concreto con b=300 los descensos ocurren en 951 y 953. Las demás visitas en el sitio inicial de encuentro y a distancias superiores son compatibles."
+    },
+    {
+      "clave": "vicunas_salidas_ciclo_lejanas",
+      "fichero": "depuracion/revision20261210/SALIDAS_DEL_CICLO.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Tras b≥300 bloques impar–impar–par y cuatro divisiones, la primera cita equilibrada inferior ocurre en 3b+5 en las dos extensiones. Con quinta salida par hay siete vecinos de distancias 13 a 35. Con quinta impar llegan m+5−2ᵇ y m+5−2^(b+1), y en densidad ninguno de los 299996 vecinos más próximos visita ningún sitio hasta esa fecha. En esta última rama la distancia del primer origen equilibrado más próximo crece sin cota con b. La ley de primera visita absoluta es la misma en ambas ramas.",
+      "fuente": "Clasificación de todos los numeradores de los sufijos. Para cualquier palabra de k bits y b≥60k+4 sólo intervienen los modelos 1,5,7,10. Cotejo de las clases y recorridos físicos. Lean comprueba la quinta salida impar y los márgenes del criterio general.",
+      "notas": "El primer instante absoluto puede ser anterior al primer encuentro equilibrado. En ambas extensiones, su frecuencia en 3b+5 es la de LIMITE_QUINTA_DIVISION.md. Los relojes del visitante carecen de tope."
+    },
+    {
+      "clave": "vicunas_cuencas_vecinos_periodicos",
+      "fichero": "depuracion/revision20261210/CUENCAS_Y_VECINOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas y Cigarras. Para una rampa m=2^(bl)u−c inducida por una fase c del ciclo negativo de período l, con pendientes de prefijo ≥1, un vecino inferior fijo m−d visita antes del descenso con densidad que tiende a uno si c+d bajo F=|T(−·)| es eventualmente periódico con la misma frecuencia impar que c. Si la frecuencia existe y difiere, la densidad decae exponencialmente en b. En las fases 1,5 y 17 el vecino más próximo que visita suele estar respectivamente a 1,2 y 4 unidades.",
+      "fuente": "Transporte en las clases de paridades, absorción de pares adyacentes por Martas y Tejonas, persistencia, imagen pequeña y colas binomiales. Doble cotejo de los primeros mil desplazamientos. Lean comprueba ciclos, márgenes de altura y disyunción de cuentas.",
+      "notas": "La ley conjunta se refiere a cada radio fijo. No se supone la periodicidad de todos los caminos bajo 3n−1. En la quinta salida impar de la fase 5, el vecino a distancia dos llega típicamente después del paso 3b+5 y antes del descenso."
+    },
+    {
+      "clave": "cigarras_cola_uniforme_fusion",
+      "fichero": "depuracion/revision20261210/CIGARRAS_ORDEN_DE_LA_COLA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. En la prolongación binaria uniforme de una pareja x,3^g x+d con diferencia inicial de g≥0 impares, la cola del encuentro equilibrado en h pasos del atajo es ≤C(1+g+√ln(2+|d|))/√h. Para distancias fijas no nulas tiene orden Θ(h^(−1/2)). El déficit literal de Gao tiene orden Θ(1/√k) y la fracción de ausentes de Lagarias hasta X tiene orden Θ(1/√log₂ X).",
+      "fuente": "Paseo simple entre cambios de nivel, función de Green, contracción de momentos fraccionarios y retorno con control del tamaño. Transferencia entre el mapa abreviado y el clásico. Conteo por parejas y por estados, y lemas algebraicos certificados en Lean.",
+      "notas": "Con el certificado anterior de capacidades, el error de truncar las salidas medias en cada estado fijo vivo es Θ(1/√h), y se da una cota uniforme efectiva para la probabilidad de supervivencia. Los equivalentes publicados por Leen y las cotas a distancia fija de Petojević–Tamura se documentan en LECTURAS.md. El coeficiente exacto y la demostración probabilística completa carecen de formalización local."
+    },
+    {
+      "clave": "vicunas_ventana_exponentes_visitantes",
+      "fichero": "depuracion/revision20261210/EXPONENTES_VISITANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para m=8^b u−5 y un origen m+5−z cuya magnitud negativa alcanza 1 en ≤3b pasos con e salidas pares, todos los alumnos con |e−b|≤K=o(√b) visitan juntos antes del descenso con densidad que tiende a uno en u. Si |e−b|/√b→∞ la densidad individual tiende a cero. Para ε√b≤|e−b|≤Λ√b con ε>0 y Λ finito permanece uniformemente separada de cero y de uno.",
+      "fuente": "Identidad de los dos grupos contiguos con una pareja adyacente tras un paso. Cota uniforme de Cigarras, paseo por intervalos, reflexión y cota del descenso en la rampa. Cotejo físico de orígenes y residuos, con dos identidades generales en Lean.",
+      "notas": "Se admiten todos los relojes del visitante. En el centro la conclusión es conjunta y en la franja crítica individual. La posible función límite crítica queda abierta."
+    },
+    {
+      "clave": "cigarras_cuantiles_distancia_creciente",
+      "fichero": "depuracion/revision20261210/CIGARRAS_DISTANCIAS_CRECENTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. En la pareja canónica (g,d) sin fusión inicial, cada cuantil fijo del tiempo de fusión equilibrada tiene orden 1+g²+ln(2+|d|). Con δ=ln 2−(ln 3)/2, ln|d|≥(δ+ε)h implica probabilidad exponencialmente pequeña de fusionar en h, y ln(2+|d|)≤(δ−ε)h junto con g≤Λ√h garantiza una probabilidad separada de cero. En nivel cero, la máxima distancia alcanzable por alguna pareja en h≥1 es ⌊2^(h−1)/3⌋.",
+      "fuente": "Cota uniforme de Cigarras, reflexión y cancelación de pendientes; momentos marginales tras un plazo proporcional y llegada por intervalos de niveles. Extremización de los aditivos por posiciones impares, congruencias y cotejo exhaustivo de palabras con órbitas positivas.",
+      "notas": "Para g≥1 y h≥g el máximo absoluto de d es 2^(h−g)(3^g−2^g). A nivel cero el número de distancias positivas alcanzables por alguna semilla crece entre c·2^(2h/3) y 2·2^(29h/32), por concatenación de bloques certificada y conteo por pesos. La frontera probabilística se refiere a probabilidad positiva uniforme, sin equivalente crítico."
+    },
+    {
+      "clave": "vicunas_radio_global_exponentes",
+      "fichero": "depuracion/revision20261210/RADIO_DE_EXPONENTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En m=8^b u−5, para el conjunto de exponentes e de los grupos m+5−2^e que visitan antes del descenso, la probabilidad de que alguno diste de b al menos R√b es ≤C exp(−cR²). A la vez todos los de la franja |e−b|≤r√b visitan con probabilidad ≥1−Cr−O(1/√b). El radio exterior y el número de grupos tienen momentos de orden a comparables a b^(a/2).",
+      "fuente": "Número medio exacto de tramos contiguos a fecha s, selección por prefijos, cota maximal diádica de las cuentas y control binomial del descenso. Verificador de la ley condicional en cada clase.",
+      "notas": "El exterior es simultáneo incluso para R que crece con b. El radio se mide en exponentes. La distancia física del representante es 2^e−5."
+    },
+    {
+      "clave": "vicunas_intervalo_exponentes",
+      "fichero": "depuracion/revision20261210/INTERVALO_DE_VISITANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Entre los extremos de los exponentes visitantes antes del descenso en m=8^b u−5, cualquier hueco queda a distancia o(√b) de al menos un extremo en probabilidad. El número de huecos dividido por √b converge a cero en todas las medias de potencia. A b finito son posibles huecos interiores.",
+      "fuente": "Concentración del descenso, probabilidad de absorción en una ventana temporal estrecha, elección temprana de representantes y cruce de contadores enteros. Cotejo físico de familias y lema general de cruce en Lean.",
+      "notas": "La población es de densidad natural en u para cada b. En b=12, u≡14 módulo 2^34, el conjunto es {4,5,8,9} en densidad uno."
+    },
+    {
+      "clave": "vicunas_posicion_uniforme_intervalo",
+      "fichero": "depuracion/revision20261210/POSICION_EN_EL_INTERVALO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Si L y U son los exponentes visitantes extremos dentro de 3≤e≤3b en m=8^b u−5, (b−L)/(U−L) converge a la uniforme en [0,1] y se desacopla asintóticamente de (U−L)/√b en pruebas acotadas Lipschitz. En particular P(U−b>2(b−L))→1/3. La ley subsiste al fijar bits de u.",
+      "fuente": "Partición estacionaria por tramos contiguos a plazo fijo, posición discreta uniforme condicionada a la longitud y transferencia simultánea al descenso. Cotejo por todos los residuos, incluidos sectores fijos.",
+      "notas": "El perfil de visita a distancia λ√b en ambos signos difiere en o(1) de E[(1−λ/W_b)_+] con W_b=(U−L)/√b. Falta la distribución límite y la unicidad para esa anchura."
+    },
+    {
+      "clave": "vicunas_parejas_de_exponentes",
+      "fichero": "depuracion/revision20261210/PAREJAS_DE_EXPONENTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas y Cigarras. Para m=8^b u−5, u=2^a v con v impar, los exponentes se reúnen en pares consecutivos al paso 3b+a+2. Desde b≥24 sucede antes del descenso para todo u. Un paso después, las fronteras entre pares tienen todas la ley (2,+1) o todas la ley (2,−1), determinada por v módulo ocho y la fase.",
+      "fuente": "Identidades enteras de dos pasos y cota universal de altura; estacionariedad entre pares, identidad del inverso de la longitud y comparación de los dos relojes de Cerdá. Cotejo por clases y lemas Lean.",
+      "notas": "La probabilidad de un número impar de grupos visitantes es exponencialmente pequeña en b. A un plazo determinista h≥a+3 la media de 1/S condicionada a la fase y el signo es la mitad de la supervivencia triangular tras h−a−3 pasos."
+    },
+    {
+      "clave": "vicunas_hueco_dos_momentos",
+      "fichero": "depuracion/revision20261210/HUECO_DE_DOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En m=8^b u−5 la probabilidad de que visiten los grupos b,b+1,b+4,b+5 pero falten b+2,b+3 antes del descenso es Θ(1/√b). Para la longitud S_h del tramo contiguo estacionario a tiempo fijo h, P(S_h=2)=Θ(1/√h) y, para r>0, E[S_h^(−r)] tiene orden h^(−min(r,1)/2).",
+      "fuente": "Prefijo 9^b u≡909 módulo 16384 que deja a los interiores en (1,−1) respecto al candidato, reflexión, descenso tardío y media inversa del tramo. Enteros físicos y certificado Lean de las siete palabras.",
+      "notas": "El orden vale sin un equivalente externo. Las dos conclusiones distinguen el tiempo antes del descenso y el plazo determinista. La sucesión √h/S_h carece de integrabilidad uniforme."
+    },
+    {
+      "clave": "cigarras_tres_trayectorias",
+      "fichero": "depuracion/revision20261210/TRES_TRAYECTORIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. Para una familia finita fija de sitios 3^{a_i}x+d_i, con pesos iniciales a_i y x binariamente uniforme, la probabilidad de al menos tres clases de fusión equilibrada tras h pasos es O((1+ln h)^(3/2)/h). Entre supervivientes de una familia inicialmente no fusionada quedan exactamente dos clases con probabilidad que tiende a uno.",
+      "fuente": "Producto de los dos desfases ordenados antes del empate, cota de salidas futuras de cada pareja, estimación diádica y reducción de probabilidades a h/2. Cotejo físico de particiones y signo de los incrementos en Lean.",
+      "notas": "Bajo el equivalente de Leen para parejas fijas se identifica el coeficiente de cada bipartición y existen los límites de √h E[S_h^(−r)] para r>1. La cota del trío y el predominio de dos clases son incondicionales."
+    },
+    {
+      "clave": "cigarras_reloj_de_discordancias",
+      "fichero": "depuracion/revision20261210/RELOJ_DE_DISCORDANCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras y Vicuñas. Tras partir de un nivel par positivo en una discordancia, la siguiente estancia en nivel impar es geométrica justa. En la escala g≈λ√b de los grupos visitantes, el déficit se encierra asintóticamente entre 2Φ(√(3/2)λ/√α)−1 y 2Φ(√(13/4)λ/√α)−1, con α=ln(9/8)/(ln2−ln3/2). Cualquier ley límite W de la anchura reescalada satisface √(3/(πα))≤E[1/W]≤√(13/(2πα)).",
+      "fuente": "Paridades opuestas al aterrizar desde nivel par, restricción módulo cuatro sobre las dos llegadas a nivel par, ocupación de residuos del paseo simple y concentración del descenso. Lemas de congruencias en Lean y cotejo físico.",
+      "notas": "Para cada η>0 al menos el 63 % de la media inversa del tramo estacionario procede, en límite inferior, de longitudes <η√b. Bajo Leen la fracción es al menos el 75 %. Son fracciones de una media, no de la población."
+    },
+    {
+      "clave": "alpacas_vecindades_de_carga",
+      "fichero": "depuracion/revision20261210/VECINDADES_DE_CARGA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Alpacas y Cigarras. En [Y,cY), b=log₂Y, un cambio entre n y n+1 acompañado de una tercera etiqueta terminal de carga a distancia ≤R tiene fracción O(R(1+ln b)²/b), para R a lo sumo una potencia fija de b. Bajo la ley débil de carga, un cambio uniforme típicamente ve sólo esas dos etiquetas en radio o(√b/(1+ln b)²).",
+      "fuente": "Cota uniforme para tres trayectorias con desplazamientos hasta una potencia del plazo, comparación por cilindros binarios evitando el 1, y elección de un tercer índice. Los denominadores condicionados usan las cotas de ocupación y cambios documentadas.",
+      "notas": "Para una semilla de carga q en la ventana de 6,5 %, la conclusión de a lo sumo dos etiquetas vale en radio o(b^(1/4)/(1+ln b)), bajo el insumo puntual previo. Incluye −12. Sigue abierta la media por pieza a una carga fija."
+    },
+    {
+      "clave": "vicunas_doce_vecinos",
+      "fichero": "depuracion/revision20261210/DOCE_VECINOS_ANTES_DEL_DESCENSO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para m=8^b u−5 y los doce vecinos inmediatamente inferiores, los grupos típicos que visitan antes del descenso son A={2}, B={4,5} y E={8,9}. Cada uno de los siete subconjuntos no vacíos de grupos ausentes, exigiendo todo el resto del patrón, tiene densidad Θ(1/√b).",
+      "fuente": "Siete cilindros explícitos dejan sólo dos clases. Reflexión para el paseo, error del descenso y cotas de desviación para los siete vecinos atípicos. Control directo desde m−d y por dos levantamientos en cada caso.",
+      "notas": "Densidad natural en u a b fijo y cualquier reloj del visitante. Para b=16384, el menor de los siete límites inferiores certificados es ocho por millón. Los coeficientes exactos en tiempo físico usan Leen."
+    },
+    {
+      "clave": "cigarras_capacidades_particiones",
+      "fichero": "depuracion/revision20261210/CAPACIDADES_DE_PARTICIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. Para cada familia finita fija de trayectorias afines, H=g+E[M] de una pareja es la suma de capacidades no negativas de las biparticiones que la separan. Cada capacidad es el límite creciente de la diferencia de pesos media en ese patrón y tiene error O((1+ln t)²/√t).",
+      "fuente": "Armonicidad de H y parada integrable al llegar a dos clases. Cotas en cilindros mediante barreras inferiores y superiores, y conteo físico independiente de la distribución de las familias.",
+      "notas": "Las capacidades son positivas exactamente en los patrones realizables. Para C,A,B,E, seis capacidades de parejas y un escalar determinan las siete masas, con f(0,2)+f(0,3)−f(0,5)≥526/1000 sin un equivalente externo."
+    },
+    {
+      "clave": "vicunas_ventanas_todos_los_vecinos",
+      "fichero": "depuracion/revision20261210/VENTANAS_DE_VECINOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En m=8^b u−5 de [Y,CY), 3≤b≤log₂Y/500, la ley conjunta del descenso y de la primera visita anterior a él de todos los vecinos hasta Y^(1/32) dista O_C(Y^(−1/20000)) en variación total de la ley binaria equilibrada.",
+      "fuente": "Truncación del candidato por su pendiente, comparación uniforme de todos los relojes cortos e imagen pequeña en un solo blanco final para todos los relojes tardíos. Cuatro márgenes certificados en Lean.",
+      "notas": "El visitante puede usar cualquier reloj. Transfiere los siete patrones de doce vecinos y los grupos de exponentes a ventanas con longitud de rampa creciente."
+    },
+    {
+      "clave": "vicunas_fronteras_exponentes",
+      "fichero": "depuracion/revision20261210/FRONTERAS_DE_EXPONENTES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas y Cigarras. En la ley armónica de fronteras de la línea de exponentes, condicionada a una frontera en cero, la probabilidad de que sea la primera de un conjunto finito impar es 1/(1+f(1,1)). La masa anclada de esos patrones es uno y su orientación sigue el incremento de los pesos iniciales.",
+      "fuente": "Capacidades orientadas compatibles, extensión estacionaria a los índices enteros y conteo de los encuentros con un intervalo por traslación de la primera frontera.",
+      "notas": "El intervalo certificado es 8,30 % a 24,86 %. Bajo Leen se obtiene la misma ley local sin orientación condicionando a supervivencia ordinaria. La propiedad de toda la recta se evalúa en la ley límite."
+    },
+    {
+      "clave": "cigarras_capacidad_y_distancia",
+      "fichero": "depuracion/revision20261210/CAPACIDAD_Y_DISTANCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. Para cada g fijo y |d| grande, c√ln ln |d|≤f(g,d)≤C√ln |d|. Para desplazamientos de pesos iguales hasta R, la media es Θ(√ln R) y la fracción con f(0,d)≤s está acotada por C(1+s)/√ln R.",
+      "fuente": "Dos residuos independientes al promediar d, ley binomial exacta, mezcla de potencias de tres sobre la parte impar tras un prefijo común y sucesivas excursiones hasta igualar pesos. Lemas de residuos y frontera entera en Lean.",
+      "notas": "Las cotas se refieren al número esperado de salidas de nivel cero. El orden exacto de los mínimos sigue abierto. Para la ley de fronteras de vecinos ordinarios, los patrones finitos tienen número par de fronteras."
+    },
+    {
+      "clave": "alpacas_mayoria_local_y_piezas",
+      "fichero": "depuracion/revision20261210/MAYORIA_LOCAL_Y_PIEZAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Alpacas y Cigarras. En [Y,CY), h=⌊(log₂Y)/2⌋, la fracción media de vecinos a distancia ≤R que difieren del centro en sitio o peso a h es de orden min(1,√(ln(2+R)/log₂Y)). Para R=Y^o(1) el centro tiene mayoría de proporción 1−o(1) en todos los radios hasta R en probabilidad.",
+      "fuente": "Cota uniforme de pareja, bloques de desplazamientos con cuentas inicialmente independientes, reflexión y desigualdad maximal por selección de intervalos. Cotejo en la ventana de carga.",
+      "notas": "La cota superior se traslada a los contadores de primera llegada y a la carga terminal. Bajo la cota de cambios de carga, el menor de los dos tramos contiguos a un cambio seleccionado es acotado en probabilidad."
+    },
+    {
+      "clave": "cigarras_clase_completa_fusion",
+      "fichero": "depuracion/revision20261210/CLASE_COMPLETA_DE_FUSION.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. La clase de todas las semillas que a plazo h comparten sitio y peso tiene logaritmo h ln 2−S_h ln 3+O(ln h) casi seguramente en bits justos. Lo mismo vale para uno más los conteos de menores o mayores y para uno más el mayor desplazamiento positivo.",
+      "fuente": "Clases por peso y numerador aditivo módulo 3^s, rango uniforme dentro de cada clase, contracción del momento de raíz del aditivo normalizado y Borel–Cantelli. Todas las palabras a 16 pasos; cotejo físico hasta ocho.",
+      "notas": "Los logaritmos tienen el límite normal y la ley del logaritmo iterado de los bits. En ventanas de enteros se transfiere el límite normal para 2^h=o(Y). La media crece exponencialmente más deprisa que el tamaño típico."
+    },
+    {
+      "clave": "cigarras_tasas_de_clases",
+      "fichero": "depuracion/revision20261210/TASAS_DE_LAS_CLASES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. Para la primera sincronización equilibrada con algún menor, θ=lim P(J⁻>h)^(1/h) existe y 0,856<θ≤exp(−1/50). Para el tamaño N_h de toda la clase, existe lim(E N_h^p)^(1/h) para todo p≥−1. La tasa de la media está entre (1+1/√3)²/2 y 1,315, con extremo superior estricto.",
+      "fuente": "Clasificación por peso y residuo de llegada, inyección al concatenar soportes, desigualdad triangular ordinaria o invertida para las multiplicidades por bloque y lema de Fekete. Dos censos independientes y extremos racionales a 18 pasos.",
+      "notas": "A cada plazo, P(J⁻>h)=P(J⁺>h)=E[1/N_h]. Los límites son respecto al plazo en la población diádica. El primer encuentro puede ser posterior al primer descenso."
+    },
+    {
+      "clave": "cigarras_descenso_primer_menor",
+      "fichero": "depuracion/revision20261210/DESCENSO_Y_PRIMER_MENOR.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. Con probabilidad impar 193/250, la probabilidad de no descender en pendiente ni sincronizarse con un menor a igual reloj y peso en ningún plazo supera 135 por millón. En bits justos la supervivencia conjunta tiene orden B(a)^h/(h+1)^(3/2), con a=ln2/ln3 y B(a)=exp(H(a))/2.",
+      "fuente": "Suma sobre pasos pares, censo exacto en 65536 prefijos y control de la cola sesgada. El orden justo se deduce por comparación con las dos estimaciones de Weaver 178.",
+      "notas": "La ley sesgada vive en palabras binarias infinitas. Se permiten todos los desplazamientos negativos. El censo por sí solo cubre el prefijo de 16 pasos."
+    },
+    {
+      "clave": "vicunas_cola_exacta_ganancia",
+      "fichero": "depuracion/revision20261210/COLA_EXACTA_GANANCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En la raíz Haar ternaria, si G es el máximo de 3^s/2^j sobre todas las palabras inversas legales, K² P(G>K) tiende a c, con 0<c<0,690. Condicionada a G>K, la longitud normalizada del máximo converge a una normal estándar independiente del exceso G/K, que converge a Pareto de índice dos.",
+      "fuente": "Recurrencia de los dos máximos dependientes, integrabilidad de la intersección y renovación no aritmética marcada. El extremo positivo utiliza el orden previo de Weaver 207. Censo de 59049 raíces y tres identidades en Lean.",
+      "notas": "La constante es una esperanza de diferencias integrables. Los incrementos del segundo momento truncado decrecen hasta 2μc. La prueba de renovación es escrita."
+    },
+    {
+      "clave": "cigarras_exponente_primer_menor",
+      "fichero": "depuracion/revision20261210/EXPONENTE_DEL_PRIMER_MENOR.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Cigarras. En bits justos, la base exponencial de seguir sin encontrar un menor a peso igual es θ=3^b₀/2=0,9762918832…, donde H(b₀)=b₀ ln3. Se obtiene tanto a igual reloj como con reloj libre del visitante. A igual reloj la proporción de impares del superviviente se concentra en b₀.",
+      "fuente": "Dimensión de entropía de Syracuse de Leen, identidad condicional de la multiplicidad, cambio de medida y recuento de soportes ternarios. Cotejo independiente de los soportes y de los encuentros en enteros positivos.",
+      "notas": "Se identifican todos los exponentes de momento entre menos uno y cero. El prefactor subexponencial queda abierto."
+    },
+    {
+      "clave": "vicunas_raices_ganancia_alta",
+      "fichero": "depuracion/revision20261210/RAICES_DE_GANANCIA_ALTA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Dado G>K, las raíces convergen en ley ternaria a Syracuse de parámetro 3/4, independientemente del exceso y del reloj normalizados. Las palabras con ganancia mayor que K comparten un prefijo del que sólo restan un número de pasos acotado en probabilidad. A sesgo p>ln2/ln3 se obtiene una aproximación casi segura O(ln r) de la información en el cilindro ternario de orden r.",
+      "fuente": "Potencial de la intersección de ramas, cota de todas las continuaciones, estabilización de los prefijos inversos y control de la multiplicidad por un momento fraccionario. Cotejo exacto de las probabilidades por fecha y residuo.",
+      "notas": "La primera sección se refiere a raíces Haar condicionadas. La aproximación de información y sus consecuencias normal e iterada corresponden a la ley ternaria límite."
+    },
+    {
+      "clave": "vicunas_decodificacion_ternaria",
+      "fichero": "depuracion/revision20261210/DECODIFICACION_TERNARIA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En Syracuse ternario con separaciones geométricas de parámetro p, la raíz determina casi seguramente la historia entera para p≥0,6090897679… (la raíz interior de H(p)=p ln3). Por debajo la entropía residual es H(p)/p−ln3 por impar y las leyes condicionales carecen de átomos. Para p>ln2/ln3 la sorpresa residual a r dígitos tiene un momento exponencial uniforme.",
+      "fuente": "Inversión en la raíz, regla de cadena y dimensión de Leen. El control uniforme utiliza espaciado de numeradores y comparación con el reloj mínimo. Dos fórmulas independientes para las masas posteriores.",
+      "notas": "La decodificación se refiere a un conjunto de historias de probabilidad plena. El control a r dígitos permite reconstruir las primeras r−m separaciones con error que tiende a cero uniformemente al crecer m."
+    },
+    {
+      "clave": "vicunas_listas_de_historias",
+      "fichero": "depuracion/revision20261210/LISTAS_DE_HISTORIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Dada la raíz módulo 3^r y una lista de exp(dr+o(r)) historias de r separaciones geométricas de parámetro p, el exponente del acierto óptimo es menos la entropía relativa de Geom(b) respecto de Geom(p) si p<b y cero si p≥b, con H(b)/b=ln3+d. En paridades justas, el tamaño crítico es (4/3)^r con ventana normal en el logaritmo.",
+      "fuente": "Cambio de medida de la historia posterior, conteo por reloj, barrera del paseo centrado para una única elección y densidad de Leen para la ventana normal. Cálculo independiente de listas por reloj y por ramas.",
+      "notas": "En el punto crítico H(p)/p=ln3 el acierto con una sola historia es O(ln(2+r)/√r) y tiene raíz r-ésima uno. La densidad es hipótesis de la ventana normal, no de la tasa exponencial."
+    },
+    {
+      "clave": "vicunas_cuantas_ramas_superan_ganancia",
+      "fichero": "depuracion/revision20261210/CUANTAS_RAMAS_SUPERAN_EL_UMBRAL.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En una raíz Haar sea M_K el número de palabras de ganancia >K. Se cumple K² E M_K→1/(2μ). Condicionado a M_K>0 sus momentos positivos de orden menor que dos son uniformemente acotados para K≥1 y su segundo momento es infinito incluso a K fijo. Su cola en t tiene exponente dos con factores logarítmicos acotados.",
+      "fuente": "Dos medidas inclinadas y renovación para la media. Lemas de cruce e intersección demorada de Weaver 146, espaciado en el árbol con tope y bandas disjuntas del máximo para los momentos. Doble enumeración finita por raíces y palabras.",
+      "notas": "Se cuentan todas las palabras a cualquier profundidad, incluidos varios caminos cuando tienen el mismo origen ternario. El segundo momento finito en un censo truncado no detecta la divergencia del árbol completo."
+    },
+    {
+      "clave": "vicunas_ley_numero_ramas",
+      "fichero": "depuracion/revision20261210/LEY_DEL_NUMERO_DE_RAMAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Dada una raíz de ganancia máxima >K, el número de palabras que superan K tiene ley límite entera, de media 1/(2μc) y segundo momento infinito. El exceso Pareto depende de ese número. El reloj gaussiano resulta independiente de la pareja.",
+      "fuente": "Recurrencia para una marca acotada del conteo y del exceso, integrabilidad del solapamiento y renovación marcada. La cota de tercer momento por banda permite demostrar divergencia del segundo momento también en la ley límite.",
+      "notas": "Los momentos convergen para 0<p<2. Los prefijos fijos inversos tienen en el límite ley Bernoulli de sesgo 3/4 independiente del reloj, el conteo y el exceso."
+    },
+    {
+      "clave": "vicunas_precision_raices_altas",
+      "fichero": "depuracion/revision20261210/PRECISION_DE_LAS_RAICES_ALTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Entre la raíz Haar condicionada a G>K y la ley de Syracuse de parámetro 3/4, la variación total módulo 3^r tiende a Φ(z) si r=floor(x/d+z s√x/d^(3/2)), con x=ln K, d=ln3−(4/3)ln2 y s=(2/3)ln2.",
+      "fuente": "Conteo de prefijos que se extienden al umbral, reloj del número de impares y detector por densidad del cilindro; la sorpresa posterior tiene momento uniforme. Cotejos por prefijo y por raíz y cuatro identidades algebraicas en Lean.",
+      "notas": "También se aproxima en variación total la palabra completa del máximo hasta la primera ganancia >B, si B≥1 y K/B→∞. Las pruebas probabilísticas son escritas."
+    },
+    {
+      "clave": "vicunas_antepasada_minima_octavas",
+      "fichero": "depuracion/revision20261210/ANTEPASADA_MINIMA_EN_OCTAVAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para K→∞, K≤X^(1/250), la cantidad de blancos enteros y en [X,2X) con alguna antepasada positiva u<y/K es equivalente a cX/K², admitiendo relojes ilimitados. Se transfieren el reloj del origen mínimo, el exceso, el número de orígenes y el perfil ternario a precisión creciente.",
+      "fuente": "Imagen pequeña de intervalo, acoplamiento módulo 3^h, separación exacta de ganancias cortas y control por la media de las palabras en una banda estrecha del umbral. Contraste físico hacia delante y hacia atrás.",
+      "notas": "Se cuentan orígenes distintos. La convergencia en ley del número físico no implica convergencia de sus medias sin truncar."
+    },
+    {
+      "clave": "vicunas_cuarto_protegido_hasta_descenso",
+      "fichero": "depuracion/revision20261210/CUARTO_PROTEGIDO_HASTA_EL_DESCENSO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En las dos familias protegidas de Weaver, k≥1 tiene rampa t=8, sector 3; k=0 tiene t=10, sector 7. Después del primer encuentro absoluto con el cuarto en J=34+20k, para cada n≥0 hay densidad positiva con primer descenso de ambas semillas en D=ceil((22+13k+n)log₂3), manteniendo fuera al trío. Para k fijo, la frecuencia de ese descenso protegido a fecha tardía tiene orden ρ^(D−J)/(D−J+1)^(3/2).",
+      "fuente": "Las dos familias, el primer encuentro y la distribución de los bits de salida proceden de Weaver 179. Evaluación firmada de los tres vecinos, puente binomial centrado y cota de ocupación. Certificados aritméticos de signos en Lean.",
+      "notas": "Hasta J el cuarto es el único visitante menor. Entre J y el descenso la exclusión garantizada se refiere a los tres vecinos próximos. La pregunta sobre rampas iniciales t no acotadas sigue abierta."
+    },
+    {
+      "clave": "vicunas_ciclo_trio_protegido",
+      "fichero": "depuracion/revision20261210/CICLO_DEL_TRIO_PROTEGIDO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas y Cigarras. En las familias de Weaver 179, la fracción en densidad relativa que recibe alguna visita de los tres vecinos intermedios antes del descenso es O(η^k), con η=3^(20·89584/179802)/2^20=0,0541737447…. Cada cuantil interior del tiempo adicional de primera visita del trío sin cortar al descenso tiene orden k², mientras el descenso tiene fluctuaciones gaussianas y tiempo adicional típico 2,91305…k.",
+      "fuente": "Ciclo de numeradores de denominador 545747: las anclas están a 68880 y 110922 pasos con pesos 34330 y 55254. Verificación por pasos, por saltos afines y con composición comprobada en el núcleo de Lean. Desigualdad maximal sobre paridades justas y teorema de cuantiles de Cigarras.",
+      "notas": "Se trata de una cota superior para visitas efectivas. El equivalente de cruce de altura se refiere al producto de pendientes del trío. La garantía de primer visitante absoluto hasta J es el resultado externo de Weaver."
+    },
+    {
+      "clave": "vicunas_cuarto_absoluto_rampas_largas",
+      "fichero": "depuracion/revision20261210/RAMPAS_LARGAS_DEL_CUARTO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para rampas iniciales exactas de 18, 19 y 150 impares existen progresiones con densidad relativa positiva donde ningún menor visita antes de J=30, 31 y 230 respectivamente y el cuarto alcanza ese sitio. En la clase t=150, u≡8 módulo 9 y u≡3⁻¹⁵¹ módulo 2⁹⁰, para al menos 110831559/190840832 de los parámetros el cuarto es además el único menor en J=230. El descenso ocurre en 240 y el trío no visita antes del descenso.",
+      "fuente": "Raíz inversa racional diádica. Descarte exacto de palabras por reevaluación del aditivo y por órbita con cola binaria, cota de unión cuadrática con dígitos ternarios fijados y control de relojes ilimitados por imagen de un intervalo. Lean comprueba los prefijos físicos y citas en tres representantes sin axiomas.",
+      "notas": "Densidad relativa dentro de las progresiones binarias y ternarias indicadas. Sitios ordenados por el reloj del candidato. Todos los menores positivos y todos los relojes del visitante. No se demuestra que las longitudes iniciales puedan crecer sin cota."
+    },
+    {
+      "clave": "vicunas_maximo_inverso_por_residuo",
+      "fichero": "depuracion/revision20261210/MAXIMO_INVERSO_POR_RESIDUO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Dado cualquier residuo módulo 3ˢ, el máximo de ganancia inversa sobre las palabras con a lo sumo s impares y todas sus maximizadoras se recuperan mediante O((s+1)³) pruebas de aditivo y tiempo polinómico en s. El mismo orden enumera todas las palabras a una fracción positiva fija del máximo. A peso r hay a lo sumo ⌊r/3⌋+1 palabras maximizadoras.",
+      "fuente": "La identidad 3B/2ʰ=ΣGᵢ, sobre los pasos inversos impares, acota 3αB≤r·3ʳ para una palabra a fracción α del máximo. A igualdad de peso y reloj los aditivos legales difieren en múltiplos de 3ʳ. Lean verifica la identidad y la cota. Árbol entero independiente en los 3280 casos de los grados 0 a 7 con dos umbrales.",
+      "notas": "Complejidad por residuo de s trits y α fija. Para la raíz ternaria uniforme, la probabilidad de omitir alguna maximizadora del árbol completo es como máximo θ^(s+1)/(1−θ), θ=√3/(2^(3/2)−1)."
+    },
+    {
+      "clave": "vicunas_del_unico_a_once",
+      "fichero": "depuracion/revision20261210/SALTO_DE_UNO_A_ONCE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En la progresión de longitud 150 con u≡8 módulo 9 y u≡3⁻¹⁵¹ módulo 2⁹⁰, al menos 714387 parámetros por millón tienen cero menores visitantes antes del paso 230, exactamente uno (m−4) hasta el 239 y exactamente once en el primer descenso 240. El cuarto tampoco recibe visitas de menores que él antes de su propio descenso, que ocurre en el mismo paso.",
+      "fuente": "Clasificación exhaustiva hasta 151 impares por dos árboles para relojes cortos, dos pruebas de aditivo para relojes enteros y el máximo inverso por residuo. Frontera finita por pesos y mayorante cuadrático para todos los relojes. Diez nuevas palabras en el sitio del descenso.",
+      "notas": "Densidad natural relativa a la progresión. Se cuentan orígenes positivos distintos, se admite reloj cero y se incluye el sitio del descenso sólo en el último conteo. La cota de densidad tiene prueba escrita."
+    },
+    {
+      "clave": "vicunas_maximo_por_grados",
+      "fichero": "depuracion/revision20261210/MAXIMO_INVERSO_POR_GRADOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Al revelar el trit r sólo un reloj puede producir un nuevo máximo inverso. Para todo residuo módulo 3ˢ se recuperan el máximo y las palabras a fracción fija α del mismo en Oα((s+1)^(1+δ)/(ln(s+2))^(3/2)) pruebas de aditivo, δ=H₂(log₃2)<1. A peso r la multiplicidad máxima es O((r+1)^δ/(ln(r+2))^(3/2)).",
+      "fuente": "El último tramo impar tiene ganancia ≤3/2, menor que la separación por factor dos entre fechas consecutivas a peso fijo. Todos los prefijos directos de una palabra a fracción α sobreviven a la barrera α. Criba por los residuos binarios supervivientes y conteo de Weaver 178. Lean certifica las desigualdades principales.",
+      "notas": "Complejidad en número de pruebas, por residuo, con α fijo. La prueba de coste general sin la estimación de Weaver da O((s+1)²) pruebas."
+    },
+    {
+      "clave": "vicunas_absolutas_varias_subidas",
+      "fichero": "depuracion/revision20261210/PRIMERAS_VISITAS_CON_VARIAS_SUBIDAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. El cuarto da la primera visita absoluta en rampas de 172, 176, 203, 204, 401, 473 y 540 impares. Es único hasta antes del descenso para t=176 y 401, y en el sitio de cita para t=473. Para t=540 la cita J=858 se comparte con otro menor de reloj 409 y el descenso ocurre en 861. La densidad relativa en su progresión es al menos 834477 por millón.",
+      "fuente": "Identidad de los dos aditivos, cotejo directo de los cinco vecinos, máximo exacto por grados, cota cuadrática en la frontera de dígitos libres e imagen de los relojes largos. Lean verifica los siete recorridos y los cuatro rivales obligatorios sin axiomas.",
+      "notas": "Densidad relativa a una progresión binaria y ternaria propia de cada fila. Las longitudes son concretas. La cuestión t sin cota sigue abierta."
+    },
+    {
+      "clave": "vicunas_cobertura_visitas",
+      "fichero": "depuracion/revision20261210/COBERTURA_DE_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En los múltiplos de tres que sobreviven a t impares, una fracción ≥1−O(t^(−1/2)) recibe visita después de la cima y antes del descenso. En dos progresiones de t=2048 y 4096 ningún candidato admite visita equilibrada antes de D, y al menos 562076 y 562125 por millón, respectivamente, llegan a D sin visita previa de ningún menor a ningún reloj.",
+      "fuente": "Cota de fusión en el estado (1,2), margen de altura y condicionamiento. En el último sitio anterior al descenso se certifica un único máximo hasta grado t+1 y se acota la frontera restante por sus prefijos enteros y la suma de ganancias cuadradas. Censo de clases por Terras, cuatro impares del visitante y equilibrio, con cotejo físico independiente.",
+      "notas": "Densidad natural a t fijo en cada progresión. Las dos obstrucciones alcanzan el descenso físico, con D=3248 y 6494. Queda abierta la existencia de tales rampas de longitud no acotada y la cuestión universal para D infinito."
+    },
+    {
+      "clave": "vicunas_antepasadas_ordenadas",
+      "fichero": "depuracion/revision20261210/ANTEPASADAS_ORDENADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para todo blanco y≥1 y presupuesto s≥0 se devuelven las k primeras antepasadas positivas y sus primeros relojes en tiempo polinómico en s, k y la longitud de y. El mínimo está en [y/Mₛ−s/3,y/Mₛ]. En las progresiones de t=2048 y 4096 todo visitante menor anterior a D tiene más impares que el candidato en la cita, con cualquier reloj.",
+      "fuente": "Identidad del aditivo y máximo por grados. Cola ordenada con cota admisible y exclusión de vueltas al blanco. En las rampas, el mínimo de separación entre ganancias se calcula en d=665. Lean comprueba el intervalo y el descarte por separación; tres métodos enteros cotejan las listas.",
+      "notas": "Para la lista se especifica un presupuesto entero de impares; el reloj está libre. La conclusión universal de coste en las rampas usa además los máximos únicos de la ficha de cobertura."
+    },
+    {
+      "clave": "vicunas_presupuesto_antepasadas",
+      "fichero": "depuracion/revision20261210/PRESUPUESTO_DE_LAS_ANTEPASADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Para cada rango k fijo, la densidad de fallo con s impares tiene orden βˢ/(s+1)^(3/2), β=0,9465045768… Para s(y)=⌊σ log₂ y⌋ y 0<σ<α=log₃2 hay orden X^[1−(1−δ)σ/α]/(log X)^(3/2) fallos hasta X, con δ=H₂(α). Al presupuesto crítico el exponente es δ; para cada σ>α es a lo sumo δ−ε(σ).",
+      "fuente": "El suelo de los k orígenes limita las palabras por ventana. Weaver 178 da la barrera y la muestra con descenso, Weaver 28 da la segunda ventana en cada banda positiva. Rhin permite trasladar suficientes aumentos del máximo al primer representante antes de 3ʳ. Cotejo exacto de marcas, rangos y primeros representantes.",
+      "notas": "Densidad natural sin condicionar a convergencia. En el extremo crítico hay al menos orden X^δ/(log X)^(3/2) y a lo sumo o(X^δ/√log X); el factor exacto queda abierto. Las constantes del ahorro de potencia no son efectivas aquí."
+    },
+    {
+      "clave": "vicunas_minima_fisica_y_ganancia",
+      "fichero": "depuracion/revision20261210/MINIMA_FISICA_Y_GANANCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "casi_todo_n",
+      "enunciado": "Vicuñas. Para cada k fijo, las k primeras antepasadas positivas en orden numérico coinciden, en el mismo orden, con las k de mayor ganancia salvo en Oₖ(X^(δ−ε)) blancos hasta X, con δ=H₂(log₃2) y ε>0 absoluto. El empate se resuelve por menor origen. Si los primeros puestos a y b difieren, 0<b−a≤s/3, donde s es el mayor coste impar de sus primeras llegadas.",
+      "fuente": "Prueba escrita mediante el suelo de ambos órdenes, la separación de Rhin, la cuenta (S37) y la imagen del teorema A de Weaver 28. Se cotejan órbitas completas, corte en el suelo y fracciones exactas. En y=10 ya discrepa el segundo puesto.",
+      "notas": "Todos los relojes, incluido el cero, en el atajo positivo. El primer puesto concuerda en todos los y≤4 000 000. Sigue abierta aquí la existencia de un desacuerdo en el primer puesto. El ahorro externo de potencia tiene umbral inefectivo."
+    },
+    {
+      "clave": "vicunas_ganancia_antes_del_descenso",
+      "fichero": "depuracion/revision20261210/GANANCIA_ANTES_DEL_DESCENSO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para todo blanco positivo y y presupuesto 0≤s≤4097, el menor origen con ≤s impares es el menor entre los de máxima ganancia con ese presupuesto. Más generalmente, dos llegadas antes de sus respectivos descensos se ordenan por ganancia no creciente al aumentar el origen si ambas tienen ≤4097 impares, o si el menor origen es ≤31 284 487 sin límite de peso.",
+      "fuente": "Reducción por separación exacta de potencias y producto físico, seguida de un censo exhaustivo en enteros. Dos implementaciones contrastan respectivamente 3 786 513 parejas candidatas y 32 encuentros con la ventana abierta. Lean verifica la desigualdad de Bernoulli, el corte algebraico y el comparador.",
+      "notas": "Primera llegada en el atajo positivo, incluido el reloj cero. Se admite empate de ganancia, que se resuelve por menor origen. El censo no se formalizó en Lean. Sigue abierto el primer puesto sin presupuesto para orígenes mayores."
+    },
+    {
+      "clave": "vicunas_desfase_primera_fusion",
+      "fichero": "depuracion/revision20261210/DESFASE_EN_LA_FUSION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Sean a<b dos orígenes de un blanco. Si a llega por primera vez sin caer bajo sí mismo y la ganancia desde b es mayor, b−a=O(a^η) y el desfase absoluto de impares es al menos de orden a^((1−η)/13,3) para algún η<H₂(log₃2). En las progresiones de t=2048 y 4096, un menor que llegue antes de su descenso con ganancia por debajo de la del candidato necesitaría desfases >2,52·10⁴⁴ y >2,75·10⁹¹ respectivamente.",
+      "fuente": "Prueba del producto físico y de los tramos altos por desplazamiento 256 y momento de orden 1/2. La cota asintótica usa (P3) de Weaver y Rhin. Los desfases concretos se certifican por intervalos racionales para los logaritmos y dos vecinos de determinante uno. Lean comprueba la base entera y la exclusión por signos.",
+      "notas": "Los costes concretos se refieren a las progresiones con u>2^(j+1−t) y a los sitios previos al primer descenso de la palabra especificada. Una visita de mayor ganancia puede ocurrir con coste inferior."
+    },
+    {
+      "clave": "vicunas_penultimo_y_ganancia",
+      "fichero": "depuracion/revision20261210/PENULTIMO_Y_GANANCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "casi_todo_n",
+      "enunciado": "Vicuñas. Un test por semilla de coste polinómico en log m certifica visita antes del descenso usando el penúltimo sitio. Hasta X, el número total de plazos abiertos y visitas reales omitidas es O(X^(δ−ε)), δ=H₂(log₃2), ε>0. La multiplicidad de un sitio con D−1≤L es O((1+L)²), y sin plazo crece sin cota incluso entre múltiplos de tres con rampas iniciales arbitrariamente largas.",
+      "fuente": "Se transfiere el error disperso de los blancos a los candidatos usando el intervalo a reloj y peso fijos. (P6) de Weaver controla las semillas que exceden el plazo. Se construyen congruencias ternarias anidadas para los sitios compartidos. Cotejo del test en 65 535 candidatos y de tres palabras en un blanco de 7915 bits.",
+      "notas": "Atajo positivo, m≥2 y reloj del visitante libre. El plazo del candidato es B+⌊B/8⌋ con B=⌊log₂m⌋, y el peso inverso es ⌊log₂y⌋. Las respuestas afirmativas dan testigo. Una salida sin visita detectada puede omitir una real."
+    },
+    {
+      "clave": "vicunas_umbral_dos_penultimo",
+      "fichero": "depuracion/revision20261210/UMBRAL_DOS_EN_EL_PENULTIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para todo blanco par y≥2 y todo 0≤s≤⌊log₂y⌋, la máxima ganancia Mₛ<2 equivale a que la menor antepasada admisible supere y/2, salvo (y,s)=(2,1). Si Mₛ<2, la menor maximizadora es la mínima física. La lista de primeros descensos sin visita previa se aproxima por biyección, con como máximo dos cambios por blanco cuyo presupuesto pierde la mínima real.",
+      "fuente": "Separación de potencias e intervalo afín. Cotejo de los 63 blancos pares iniciales con todos sus presupuestos, grados hasta 512 y cola de Rhin. El caso racional del umbral está en Lean. Hasta 65 536 el conjunto real tiene 32 034 elementos y el de presupuesto por bits 32 170.",
+      "notas": "El umbral es exacto con el presupuesto declarado. Para el conjunto ilimitado se da una cota de diferencia simétrica: en el crítico o(X^δ/√log X), para σ>log₃2 hasta un impar por bit O(X^(δ−ε))."
+    },
+    {
+      "clave": "vicunas_ley_rampas_sin_visita",
+      "fichero": "depuracion/revision20261210/LEY_DE_RAMPAS_SIN_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Al contar los m≤X que descienden sin visita anterior, el error respecto de X por la densidad ternaria es o(X^δ/√log X), δ=H₂(log₃2), uniformemente en cualquier conjunto de palabras completas previas al descenso y cualquier clase del origen módulo 3ᴶ, incluso al variar J con X.",
+      "fuente": "Se transfiere el presupuesto crítico por la biyección del penúltimo. La discrepancia de las sumas ternarias se paga sólo en los cambios de máxima ganancia. En cada clase de cambio, una congruencia de origen selecciona a lo sumo una progresión tanto para el ganador antiguo como para el nuevo. Cotejo por enumeración y por clases.",
+      "notas": "Error absoluto para una clase ternaria, sin dividir por su densidad. La medida sin marca y la ley por relojes tienen antecedente en Weaver 177, teorema 5. Sigue abierta la positividad en cada rampa de longitud arbitraria."
+    },
+    {
+      "clave": "vicunas_una_progresion_suficiente",
+      "fichero": "depuracion/revision20261210/UNA_PROGRESION_SUFICIENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para K≥1, J≥0 y v mod 3ᴶ, cada destino positivo coprimo con tres admite un origen con exactamente K impares iniciales y resto v que llega por OᴷEᵉ. El menor e recorre una vez los enteros 1 a P=2·3^(K+J−1) al recorrer las unidades mod 3^(K+J). La fracción relativa de destinos que admiten un origen menor de esta forma es ⌊K log₂(3/2)⌋/P.",
+      "fuente": "Inversión de la palabra y orden exacto de 2 módulo una potencia de tres. Cotejo por recorrido directo y agotamiento modular en cuatro pares K,J. En 3 mod 24, P=18 y la fracción de enlaces desde un menor es 1/18.",
+      "notas": "La suficiencia cualitativa de toda progresión aritmética no constante es de K. G. Monks. El plazo y la densidad aquí se refieren a las palabras prescritas. Queda probar convergencia de todos los miembros."
+    },
+    {
+      "clave": "vicunas_anclas_enteras_de_visita",
+      "fichero": "depuracion/revision20261210/ANCLAS_ENTERAS_DE_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Cada entero y>0 es punto de densidad ternaria del conjunto donde gana su misma palabra inversa, con reloj ilimitado y desempate a favor del menor origen. Para un conjunto de palabras W y una clase de origen módulo 3ᴶ, la densidad de descensos sin visita previa con esa marca es positiva si y sólo si algún penúltimo entero par tiene el ganador requerido con ganancia menor que dos.",
+      "fuente": "Corte tras s pasos impares, desigualdad cuadrática de primer cruce y convergencia dominada sobre los extremos enteros impares. Para la equivalencia se aplica la ley marcada y el coste sublineal de la discrepancia física. Cinco anclas enteras cotejadas. En las clases certificadas de 3 y 495 los fallos tienen fracción a lo sumo 1/324 y menor que 0,236 respectivamente.",
+      "notas": "El límite microscópico se toma tras la densidad a clase fija. El criterio de positividad se aplica a cada elección de marcas. Para todas las longitudes simultáneamente falta construir anclas sin cota. La prueba del límite es escrita."
+    },
+    {
+      "clave": "vicunas_cobertura_dos_restos",
+      "fichero": "depuracion/revision20261210/COBERTURA_DE_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En el atajo positivo, la convergencia de todos los naturales positivos equivale a que cada m de los restos 3 y 7 módulo 12 encuentre la órbita de algún 1≤a<m en relojes finitos. Para cualquier m>1 fuera de esos restos, reglas de uno o dos pasos dan el encuentro.",
+      "fuente": "Partición por paridad y restos, y transmisión de convergencia en un sitio común mediante inducción fuerte. Identidades, transferencia y equivalencia formalizadas en VicunasCoberturaUniversal.lean, Lean 4.32.2, axiomas propext y Quot.sound.",
+      "notas": "Reducción elemental. La hipótesis universal sobre los dos restos sigue abierta. Un descenso ya da la visita, aun cuando sea la primera."
+    },
+    {
+      "clave": "vicunas_enlace_a_cinco_pasos",
+      "fichero": "depuracion/revision20261210/ENLACE_A_CINCO_PASOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para todo x positivo coprimo con tres algún m≡3 mod 24, m≤4096x+2275, llega a uno de los seis sitios x,…,T⁵x por dos salidas impares seguidas de divisiones. La cota afín es óptima para estos enlaces con cualquier horizonte fijo ≥5. Collatz equivale a que cada m≡3 mod 24, m≥8192, alcance algún x≤m/8192.",
+      "fuente": "Prueba afín por las 576 clases de unidades módulo 864, con cotejo independiente de pendientes por recursión en 18 restos. Una progresión con rampa impar a horizonte arbitrario fuerza la pendiente y el aditivo. Por cómputo directo los 342 miembros menores que 8192 llegan a 1.",
+      "notas": "La equivalencia es una reducción universal de la convergencia a una caída relativa dentro de una sola progresión. Falta probarla para cada miembro grande. La optimalidad se refiere a los enlaces de forma O²Eᵉ, no a todas las visitas."
+    },
+    {
+      "clave": "vicunas_visita_desde_una_progresion",
+      "fichero": "depuracion/revision20261210/VISITA_DESDE_UNA_PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Toda unidad positiva x módulo tres se reúne en alguno de sus sitios 0,…,5 con un origen m≡3 mod 24 menor que 90x. Collatz equivale a la caída hasta x≤m/90 para cada m de esa progresión desde 90. Para relojes fijos H≥0, D≥6 y todos los representantes suficientemente grandes con x≡−1 mod 2^(H+3), 2x≡1 mod 3^(D+1), el menor origen de la progresión que llega a esos sitios dentro de D pasos es exactamente (64x−5)/9, aun admitiendo todas las palabras.",
+      "fuente": "Cota superior por dos cuentas sobre 139968 clases y verificación de los bordes pequeños. En la cota inferior, el sitio diádico permite empalmar el tramo real y el de b−3ᵛ hacia −1. Se agotan tres anclas a₀=3,6,9. Cotejo literal independiente de árboles inversos en cinco pares de relojes.",
+      "notas": "La reducción es universal y deja abierta la caída para todos los m indicados. La optimalidad 64/9 es local a la progresión de x declarada y a relojes fijos. La cota global 90 no se afirma óptima."
+    },
+    {
+      "clave": "vicunas_flujo_al_uno",
+      "fichero": "depuracion/revision20261210/FLUJO_AL_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para el atajo con 1 absorbente y masa inicial 1/(2·4ᵏ) en cada entero de la octava k, los límites de las masas que llegan a 1, salen de la caja y se cierran en otro ciclo son las masas de convergencia, fuga y ciclos ajenos. La llegada de toda la masa equivale a Collatz. Un momento coercivo uniformemente acotado a lo largo de una sucesión de tiempos excluye toda fuga. La masa fuera de la cuenca de 1 está acotada por la probabilidad de que dos orígenes independientes de esa ley nunca se encuentren.",
+      "fuente": "Partición por primer destino, monotonía y convergencia de conjuntos con la misma ley inicial. Clasificación exacta hasta B=262143 y control por transporte directo hasta B=255.",
+      "notas": "Criterio elemental por medida atómica de soporte completo. Quedan abiertos el control de la masa de salida al crecer la caja y la exclusión de ciclos ajenos."
+    },
+    {
+      "clave": "vicunas_primeras_intersecciones",
+      "fichero": "depuracion/revision20261210/PRIMERAS_INTERSECCIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Con el atajo positivo toda primera confluencia por dos ramas entra desde 2k+1 y 6k+4 en 3k+2. En una pareja que llega a 1, la primera baldosa abreviada es la primera clásica c o su mitad. El traslado ocurre exactamente cuando el encuentro abreviado se produce por dos ramas. En un conjunto finito de orígenes convergentes, el recuento de primeras intersecciones se deduce de los tamaños de las ramas. Cada paso impar garantiza una confluencia. Para dos rutas convergentes el desfase del primer encuentro es la diferencia de sus tiempos de llegada a 1.",
+      "fuente": "Transitividad y ramas locales en Lean 4.32.2, sin sorryAx. Prueba escrita del traslado entre mapas, histogramas completos independientes en ambos y cotejo literal de las parejas de los 128 primeros orígenes. En 1,…,100000 hay 4999950000 pares y 2195432388 se reúnen por dos ramas en 20. El censo distingue 50129732 parejas síncronas antes de prolongar recorridos en el atajo.",
+      "notas": "Las identidades de paridad y transitividad valen sin presuponer Collatz. La comparación de primeros sitios se formula para rutas detenidas al llegar a 1. Las proporciones indicadas corresponden a ese rango."
+    },
+    {
+      "clave": "vicunas_coste_de_confluencia",
+      "fichero": "depuracion/revision20261210/COSTE_DE_CONFLUENCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para H≥1 y D≥11 fijos, el menor a≡3 mod 24 que llega en h≤D a un sitio j≤H de x vale 92019+(1024/27)(x−2426), para todo x suficientemente grande con x≡−1 mod 2^(H+3) y x≡2426 mod 3^(D+1). En consecuencia, ningún factor menor que 1024/27 sirve en todos los destinos con plazos uniformes.",
+      "fuente": "Al cortar en j se empalma un tramo de una órbita positiva con la trayectoria de b−(z+1)3ᵛ hacia −1. Las posibilidades de coste ≤90 se reducen a orígenes a₀<90(z+1). Cotejo de ocho referencias por agotamiento, incluido el control de repeticiones, y ocho árboles inversos físicos independientes. Lean certifica la identidad afín del corte.",
+      "notas": "El óptimo vale localmente para los relojes y clases indicados. La optimalidad global sigue abierta. El método finito se certificó para las ocho referencias tabuladas."
+    },
+    {
+      "clave": "vicunas_dos_origenes_en_la_rampa",
+      "fichero": "depuracion/revision20261210/DOS_ORIGENES_EN_LA_RAMPA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En x≡−1 mod 2ᴴ, x≡1 mod 3ᴶ, a H fijo, la fracción cuyo par de menores orígenes hasta el sitio H difiere de x,(4x−1)/3 es sumable sobre J≥2. Se permiten todos los relojes. A H=20,J=256 el fallo cuesta a lo sumo 4935 por millón. Cada H,J admite una subprogresión explícita con visita de un menor ya en el sitio cero. Para cada representante x>1 y J≥256, un tercer origen a≤(4x−1)/3 que visita por primera vez en j necesita al menos j+J+32 salidas impares, uniformemente en H.",
+      "fuente": "El sitio cero se corta en 1 y cada nueva confluencia en el entero 2·3ᵛ−d≥4, donde −d llega por primera vez a −1 en j pasos con v divisiones. La suma de ganancias cuadradas en cada corte es sumable en el presupuesto. Transferencia a enteros por imágenes tardías. Dos recuentos de ramas y control de las fuentes hasta 1048576. Lean parcial para el corte y el segundo origen. En los cortes, el mínimo positivo no examinado y las 61 vueltas a 1 fuerzan un factor mayor que 3·1048576/8 en la parte restante.",
+      "notas": "Densidad relativa en cada clase antes de crecer J. La constante del mayorante depende de H. No se afirma concentración uniforme en longitudes arbitrarias."
+    },
+    {
+      "clave": "vicunas_cobertura_ternaria_adaptativa",
+      "fichero": "depuracion/revision20261210/COBERTURA_TERNARIA_ADAPTATIVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada x positivo coprimo con tres hay un a≡3 mod 24 que alcanza en no más de 37 pasos uno de los seis sitios x,…,T⁵(x), con a<65x y a≤64x+35. Collatz equivale a que cada miembro m≥65 de esa progresión alcance algún x≤m/65.",
+      "fuente": "Partición ternaria adaptativa con 262 hojas de masa relativa total uno y 8384 clases conjuntas con los cinco bits. En cada clase se reconstruyeron el origen afín y dos llegadas físicas. Todas las pendientes son ≤64 y el peor exceso de borde es 35. Inducción en la misma progresión.",
+      "notas": "Reducción universal, pendiente de la caída de cada miembro. El techo del repertorio no establece que sea óptimo entre todas las visitas."
+    },
+    {
+      "clave": "vicunas_escalon_sesenta_y_cuatro",
+      "fichero": "depuracion/revision20261210/ESCALON_SESENTA_Y_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Si todo a≡3 mod 24, a≥64, alcanza y≤a/64, toda órbita positiva termina en un ciclo. El menor entero coprimo con tres de cada componente ajena al 1 estaría en ese ciclo y en 236 residuos módulo 26244. Reforzar la caída en una unidad desde su imagen 64E+35 da un criterio equivalente a Collatz.",
+      "fuente": "Argumento escrito por el menor coprimo con tres de la componente y censo afín exacto de 8384 clases. Lean certifica los dos prefijos y el retorno al mínimo bajo el suelo y la caída indicados.",
+      "notas": "Se demuestra la implicación. La caída por 64 sigue abierta. La tabla de borde pertenece a la elección de visitante."
+    },
+    {
+      "clave": "vicunas_semillas_de_interseccion",
+      "fichero": "depuracion/revision20261210/SEMILLAS_DE_INTERSECCION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Una familia decidible S en 3 mod 24 basta para la convergencia de todos los positivos y tiene O(X^δ/(log X)^(3/2)) miembros hasta X, con δ=H₂(log₃2). Basta la caída hasta min(⌊a/64⌋,b−1) desde los visitantes retenidos a≥64.",
+      "fuente": "Argumento por el mínimo de la componente, biyección de palabras de paridad y prueba de tres bloques por cambio de medida. Dos enumeraciones exactas de todas las parejas con origen visitante hasta un millón.",
+      "notas": "La cobertura por S es universal. El descenso dentro de S se verificó sólo en el rango finito."
+    },
+    {
+      "clave": "vicunas_optimo_de_la_progresion",
+      "fichero": "depuracion/revision20261210/OPTIMO_DE_LA_PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada H≥2 y D≥8 fijos hay infinitos destinos positivos coprimos con tres cuyo menor visitante de 3 mod 24 en estos relojes es exactamente 64x+35. La cota uniforme superior con relojes 5 y 37 es óptima tanto en pendiente como en término aditivo.",
+      "fuente": "Reducción escrita a dos referencias racionales, rechazo exacto de entradas desde negativos y enumeración finita de todos los costes que puedan competir. Árboles físicos independientes. Lean certifica el corte escalado y el techo de los numeradores.",
+      "notas": "La progresión de destinos depende de los relojes. Queda libre la posibilidad de mejorar el coste con relojes dependientes del destino."
+    },
+    {
+      "clave": "vicunas_ventanas_sin_menores",
+      "fichero": "depuracion/revision20261210/VENTANAS_SIN_MENORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada H≥2 y D≥8 hay infinitos x convergentes tales que los únicos orígenes a≤2x que alcanzan la trayectoria de x en los relojes j≤H y h≤D son x, (4x−1)/3, (3x+1)/2 y 2x. Simultáneamente el menor visitante de 3 mod 24 es 64x+35.",
+      "fuente": "Cotejo exhaustivo de los orígenes en dos referencias escaladas. Elección explícita de la rampa que sale a una potencia de dos y comprobación de árboles físicos. Lean certifica la llegada al 1 para cada solución de la ecuación de la rampa.",
+      "notas": "Los dos topes pueden elegirse arbitrariamente antes de construir x. Un representante de 10594 bits llega en 65736 pasos y carece de menor en la ventana de 4096 por ambos lados."
+    },
+    {
+      "clave": "vicunas_abundancia_del_escalon",
+      "fichero": "depuracion/revision20261210/ABUNDANCIA_DEL_ESCALON.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Con 0<λ≤1 pasos por bit, el número de semillas y de semillas críticas en 3 mod 24 es Θ(X^(1−λ(1−δ))/(log X)^(3/2)), δ=H₂(log₃2). Con 9/8 pasos por bit el exponente inferior para las críticas es H₂((9/8)log₃2); sigue habiendo una potencia positiva aun excluyendo visitas de menores en ventanas logarítmicas.",
+      "fuente": "Cotejo escrito de cotas superior e inferior mediante palabras sobre una barrera, rotaciones y resto chino en la octava. Contraste por recurrencia y por trayectoria de las parejas construidas.",
+      "notas": "El orden exacto cubre todo factor fijo positivo de hasta un paso por bit. Con 9/8 el resultado da una cota inferior. No presupone convergencia de las semillas seleccionadas."
+    },
+    {
+      "clave": "vicunas_precision_del_coste_optimo",
+      "fichero": "depuracion/revision20261210/PRECISION_DEL_COSTE_OPTIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. El coste óptimo 64x+35 y los cuatro orígenes hasta 2x subsisten con sólo M=max(2,⌈(D−1)log₃2⌉) trits fijados. Para H=D=L hay ejemplos de tamaño menor que 36·4^L, y el exponente inferior de las semillas críticas sin menores hasta L/16 sube a 0,7237107774….",
+      "fuente": "El primer numerador parcial que gastara M trits tendría una pendiente ≤2 con denominador ≥9, ausente del inventario libre exacto de ambas referencias. Lean certifica las incompatibilidades y los árboles físicos contrastan restos que discrepan ya en el trit siguiente.",
+      "notas": "El módulo es suficiente. Sigue abierta la precisión mínima. La exclusión de menores usa un reloj en cada trayectoria."
+    },
+    {
+      "clave": "vicunas_primera_union_con_menores",
+      "fichero": "depuracion/revision20261210/PRIMERA_UNION_CON_MENORES.md",
+      "estado": "medido",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. Entre los orígenes 2 a 100000, 46858 reciben la primera visita de un menor en el propio origen, 4262 después de salir y antes de descender, y 48879 en el primer descenso. La mayor espera es 135 pasos desde 35655.",
+      "fuente": "Censo exacto sin truncar el reloj del visitante. Se contrasta la primera cita por inserción ordenada de trayectorias y por propagación del menor origen en el árbol de los 159036 sitios.",
+      "notas": "Cada semilla cuenta una vez; los totales corresponden exclusivamente al rango indicado."
+    },
+    {
+      "clave": "vicunas_reloj_primer_trit_libre",
+      "fichero": "depuracion/revision20261210/RELOJ_DEL_PRIMER_TRIT_LIBRE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En las dos progresiones de referencia un camino mínimo fecha el primer reloj del visitante que permite una mejora arbitrariamente lejos. Con H=3, D=18 y referencia 737902/6385, ocho cifras conservan el cuarteto y nueve conservan además 64x+35 en 3 mod 24.",
+      "fuente": "Prueba por primer gasto de las M+j cifras, distancias exactas por resto y levantamiento a trayectorias enteras.",
+      "notas": "M≥2, H≥2 y x suficientemente grande. El representante que recibe visita puede cambiar con el objetivo."
+    },
+    {
+      "clave": "vicunas_densidad_primer_fallo",
+      "fichero": "depuracion/revision20261210/DENSIDAD_DEL_PRIMER_FALLO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Vicuñas. En la primera referencia y H=3 las densidades condicionales de encuentro con un menor en su primera fecha posible son 1/81 en h=18 para M=7, 1/729 en h=23 para M=8 y 1/2187 en h=25 para M=9.",
+      "fuente": "Congruencias afines sobre todas las palabras y suma exacta de clases disjuntas, con cotejo independiente de fechas.",
+      "notas": "Cada x cuenta una vez, con j entre cero y H. La densidad es relativa a cada progresión mixta."
+    },
+    {
+      "clave": "vicunas_presupuesto_inverso_uniforme",
+      "fichero": "depuracion/revision20261210/PRESUPUESTO_INVERSO_UNIFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Cada progresión x≡r mod d contiene una subprogresión cuyos miembros reciben todos una visita de un menor de 3 mod 24 con j≤v₂(d)+1. Para toda clase unidad módulo 3ᴹ se puede tomar j=0 y h≤⌊19M/6⌋+14.",
+      "fuente": "Prueba modular constructiva, certificado finito en 118098 unidades, argumento elemental independiente para la existencia y Lean parcial.",
+      "notas": "La subprogresión, la palabra y sus relojes pueden depender de la clase inicial. No se concluye cobertura de cada miembro inicial."
+    },
+    {
+      "clave": "vicunas_holgura_reloj",
+      "fichero": "depuracion/revision20261210/HOLGURA_DEL_RELOJ.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En ambas referencias el primer fallo conjunto al fijar M cifras ternarias tiene reloj τ(M,H) con inf sobre H≥2 de τ(M,H)−M log₂3 tendiendo a infinito. A cualquier holgura fija sólo pueden fallar finitos M.",
+      "fuente": "Prueba de la caja de fuentes enteras y recuento uniforme de vueltas de ciclos positivos. Cotejo exhaustivo a holguras 4 y 5 y Lean parcial.",
+      "notas": "Las garantías se refieren a x suficientemente grande en la progresión mixta fijada. Se mantiene abierta la tasa lineal óptima."
+    },
+    {
+      "clave": "vicunas_cruces_entre_progresiones",
+      "fichero": "depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En cada progresión de destinos existe una subprogresión con visitas simultáneas en un solo sitio desde cualquier lista finita de progresiones prescritas, con todos los visitantes menores que x/K para cualquier K≥1 fijo. En los dos restos críticos la reunión se produce antes del primer descenso.",
+      "fuente": "Construcción por cifras libres, traslación en el factor coprimo con seis y refinamiento finito. Contraste directo de rectas y paridades, Lean parcial.",
+      "notas": "Se eligen la lista y K antes de construir la subprogresión. El teorema no impone un visitante a cada destino de la progresión original."
+    },
+    {
+      "clave": "vicunas_citas_en_potencias_de_dos",
+      "fichero": "depuracion/revision20261210/CITAS_EN_POTENCIAS_DE_DOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para toda lista finita de progresiones positivas y todo K≥1 una progresión infinita de exponentes k da en cada familia aᵢ<2ᵏ/K con T^hᵢ(aᵢ)=2ᵏ, a relojes hᵢ fijos. Todos los visitantes construidos llegan al 1.",
+      "fuente": "Construcción modular, orden de dos y teorema chino en el exponente. Cotejo de períodos y familia explícita k=51 mod 162.",
+      "notas": "La construcción permite ejemplos certificados en cada familia; la cobertura individual sigue abierta."
+    },
+    {
+      "clave": "vicunas_umbral_rampa",
+      "fichero": "depuracion/revision20261210/UMBRAL_DE_LA_RAMPA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para H≥2, D≥8 y H≥D−1 en las dos referencias, la ausencia asintótica de menores o la garantía conjunta de cuarteto y mínimo 64x+35 valen desde el primer representante positivo de la clase.",
+      "fuente": "Cota del término afín, separación de potencias de Rhin, cálculo exacto de los bordes y cotejo por árboles físicos. Lean parcial.",
+      "notas": "El primer reloj que permite fallar en una subclase no implica que falle cada representante."
+    },
+    {
+      "clave": "vicunas_altura_clases",
+      "fichero": "depuracion/revision20261210/ALTURA_DE_LAS_CLASES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para las dos referencias fijas y B,M crecientes, el menor positivo x de la clase mixta cumple log x∼log(2ᴮ3ᴹ). A la precisión suficiente de relojes iguales L tiene 2L+o(L) bits. A la precisión mínima conjunta se obtienen primeros ejemplos de tamaño o(4ᴸ).",
+      "fuente": "Aplicación escrita del teorema p-ádico de los subespacios y del reloj ya certificado. Dos reconstrucciones enteras de los mínimos.",
+      "notas": "El umbral asintótico es inefectivo. Las mesetas calculadas hasta 4096 pertenecen a la precisión suficiente."
+    },
+    {
+      "clave": "cigarras_tasa_de_los_bloques",
+      "fichero": "depuracion/revision20261210/EXPONENTE_DEL_PRIMER_MENOR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cigarras. Para h≥0, Fₕ(a) cuenta pares distintos (Tʰ(x),Sₕ(x)) en 2ʰ enteros consecutivos desde a≥0. A(h)=Fₕ(0)=2ʰ P(J⁻>h) y A(h)≤Fₕ(a)≤2A(h). Por tanto Fₕ(a)^(1/h) tiende uniformemente en a a 3^b₀=1,9525837664…, también para el máximo M(h), donde H(b₀)=b₀ ln 3 y b₀∈(1/2,1).",
+      "fuente": "Corolario escrito de la tasa de Cigarras (dimensión de entropía de Leen, teorema C) y las identidades de los bloques publicados en Zenodo 25075500 y 25075511.",
+      "notas": "J⁻ usa desplazamiento negativo a igual reloj y peso en la ley diádica. Cotejo por residuos afines en los 21 índices 0–20 y todos los desplazamientos módulo 2ʰ hasta h=8. Lean verifica identidades afines auxiliares. El límite tiene prueba escrita. Prioridad externa del corolario pendiente."
     }
   ],
   "nodos": [
@@ -2448,6 +3717,16 @@
       "A398793 identifica el encuentro de (2^j-2,2^j-1) con el repunit (3^(j-1)-1)/2.",
       "El repunit es el menor valor en j+1; el encuentro en j+2 es (3^j-1)/4. En j=2 se encuentran en 2, no en 1.",
       "Distinguir coordenada previa y valor terminal. Cotejo entero y Lean 4.32.2 el 17-09-2026; correccion OEIS preparada, pendiente por limite de ediciones."
+    ],
+    [
+      "La ficha de visitas sin tope presentaba la existencia de la densidad sin identificar el antecedente directo.",
+      "El caso t=0 del teorema 1 de Weaver 178/v1 ya daba la misma densidad. Su numerador a 28 pasos coincide con el censo local.",
+      "Citar a Weaver y el censo finito de Barina; identificar por separado la mejora del mayorante de la cola."
+    ],
+    [
+      "La ley del mínimo tras la criba aparecía sin sus hipótesis en el enunciado del catálogo; la cifra W=20 podía confundirse con una verificación local.",
+      "Equidistribución y ley global proceden de dos preprints; W=20 proviene de Fourier Wren y no fue regenerada.",
+      "Rotular los corolarios condicionales en el propio mapa y diferenciar núcleo Lean, ejecutable y teorema analítico."
     ]
   ]
 }

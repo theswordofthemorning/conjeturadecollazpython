@@ -1,0 +1,31 @@
+0 0 0 0 0 1
+1 0 0 0 0 2
+2 0 0 0 0 4
+3 0 0 0 0 8
+4 0 0 0 1 15
+5 0 1 0 3 28
+6 0 3 1 8 52
+7 0 8 3 19 98
+8 1 18 8 42 187
+9 4 38 20 90 360
+10 13 78 45 188 700
+11 36 159 98 391 1364
+12 89 325 211 811 2660
+13 210 664 449 1673 5196
+14 473 1361 953 3445 10152
+15 1046 2783 2007 7065 19867
+16 2276 5682 4211 14444 38923
+t 5 solo_mas residuos [23]
+t 5 solo_menos residuos []
+t 6 solo_mas residuos [15, 23, 55]
+t 6 solo_menos residuos [25]
+cociente probado frente a 19/50 repartos 4351225 intervalo de la diferencia 340000949/1677721600 1189075813/1677721600
+cociente probado frente a 2/5 repartos 1482862 intervalo de la diferencia -106067937/335544320 -40864987/671088640
+'TernaVicunas.paso_par' depends on axioms: [propext]
+'TernaVicunas.paso_impar' depends on axioms: [propext, Quot.sound]
+'TernaVicunas.centro' depends on axioms: [propext]
+'TernaVicunas.menos' depends on axioms: [propext, Quot.sound]
+'TernaVicunas.mas' depends on axioms: [propext, Quot.sound]
+'TernaVicunas.particiones' depends on axioms: [propext]
+'TernaVicunas.predecesora' depends on axioms: [propext, Quot.sound]
+'TernaVicunas.borde_aislado' depends on axioms: [propext, Quot.sound]

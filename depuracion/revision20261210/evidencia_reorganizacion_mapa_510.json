@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-10",
+  "afirmaciones": 510,
+  "correcciones": 87,
+  "nombres": 74,
+  "animales": 72,
+  "piezas": 135,
+  "conectadas_a_la_raiz": 135,
+  "ramas": 9,
+  "nombres_tabla_historica": 51,
+  "revisiones_git": 68,
+  "relaciones": {
+    "registrada": 95,
+    "interna": 1,
+    "usa": 49,
+    "antecedente": 33,
+    "contrasta": 7,
+    "condicional": 3
+  },
+  "enlaces_locales": 391,
+  "paginas": [
+    "MapaDependenciasBasic.html",
+    "MapaDependenciasComplex.html"
+  ],
+  "conservacion": {
+    "afirmaciones": {
+      "filas": 510,
+      "sha256_filas": "1798a5adc8923f41f06b5820a7015f23dd4e2d3a3ad51f2aae756336445e5215"
+    },
+    "correcciones": {
+      "filas": 87,
+      "sha256_filas": "59e4deab6256da0c2e70d1a52ad5bb344772e9cdbdb7b44691aac502800ab81f"
+    },
+    "constantes": {
+      "filas": 20,
+      "sha256_filas": "eb8a07643b8f41c9c40573a2ca5c27c0101214436ffba1466a6dfc7d9af07941"
+    },
+    "claves_actuales": {
+      "filas": 302,
+      "sha256_filas": "243dd08c66e36f7c1b82e1ad2d6665d2b19e94d7822a97eb507baf20beffec89"
+    },
+    "dependencias": {
+      "filas": 96,
+      "sha256_filas": "6919918f0c24fcb202aee741cc36cd3d3794bd296ffcaef7869dd54cd1ead207"
+    },
+    "nodos_corregidos": [],
+    "asignaciones_reubicadas": [
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_altura",
+        "afirmaciones": 2
+      },
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_cobertura",
+        "afirmaciones": 5
+      },
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_coste",
+        "afirmaciones": 6
+      },
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_progresiones",
+        "afirmaciones": 4
+      },
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_semillas",
+        "afirmaciones": 3
+      },
+      {
+        "desde": "vicunas",
+        "hasta": "vicunas_ventanas",
+        "afirmaciones": 6
+      }
+    ]
+  },
+  "fuentes": {
+    "depuracion/coherencia20260913/mapa_investigacion.json": "5c1782e528ad97f167fe17543301e28b234fdc516b38ce48c3fd7e3e686bdc68",
+    "depuracion/coherencia20260913/registro.json": "1789137855e7d730054cb999982edda0087e3ecbf0c9543740ae88e03527c57b",
+    "depuracion/mapa20261011/verificar_mapa.py": "84b7df7436939d12ad15c3f6e211e28a2bff55990efda75d61771edc5079c21c",
+    "depuracion/mapa20261011/generar_mapa.py": "8fdf7dba6a5b62627456188674223386f2eae0d62d3ea9a44f38aedfa62e938b",
+    "depuracion/mapa20261011/catalogo.py": "b5645b2b62ee489ef60933a95a900b4941e2eb2e7cc05e0c96a66e42e88941a0",
+    "depuracion/mapa20261011/plantilla_flujo.html": "06ec4ff7b0e28120fcb5c2c75659a1d8e070324b4b717de9d381453cdf7dccbc"
+  },
+  "alcance": "Auditoría de documentación, cobertura y persistencia. No recompila ni vuelve a certificar teoremas; no ejecuta censos históricos."
+}

@@ -173,7 +173,11 @@ for (const p of piezas.values()) {
 }
 function cierre(id, mapa, campo) {
   const vistos = new Set(), pila = [id];
-  while (pila.length) for (const f of mapa.get(pila.pop())) { const x = f[campo]; if (!vistos.has(x)) { vistos.add(x); pila.push(x); } }
+  while (pila.length) for (const f of mapa.get(pila.pop())) {
+    if (!DEPENDE.has(f.tipo)) continue;
+    const x = f[campo];
+    if (!vistos.has(x)) { vistos.add(x); pila.push(x); }
+  }
   vistos.delete(id);
   return vistos;
 }
@@ -326,7 +330,7 @@ function encender(id) {
     abajo.forEach(x => cy.getElementById(x).removeClass('tenue'));
     flechas.forEach(f => {
       const e = cy.getElementById(f.id);
-      if (f.tipo === 'contrasta') {
+      if (!DEPENDE.has(f.tipo)) {
         if (f.desde === id || f.hasta === id) { e.removeClass('tenue'); cy.getElementById(f.desde === id ? f.hasta : f.desde).removeClass('tenue'); }
       } else if ((arriba.has(f.desde) || f.desde === id) && (arriba.has(f.hasta) || f.hasta === id)) e.removeClass('tenue').addClass('apoyo');
       else if ((abajo.has(f.desde) || f.desde === id) && (abajo.has(f.hasta) || f.hasta === id)) e.removeClass('tenue').addClass('sostiene');
@@ -380,7 +384,7 @@ function htmlAfirmacion(a, conPieza) {
 function panelInicio() {
   const act = piezas.get(D.actual);
   panel.innerHTML = `<h2>Cómo leer el árbol</h2>
-    <p>Cada caja es una pieza del trabajo. Una flecha de A hacia B quiere decir que <b>B se apoya en A</b>. Lo básico queda abajo y lo más desarrollado arriba.</p>
+    <p>Cada caja es una pieza del trabajo. Las flechas de dependencia van del resultado utilizado al que lo aplica. La leyenda distingue también las hipótesis, los antecedentes y las comparaciones.</p>
     <p>Pasa el ratón sobre un animal, o pínchalo para dejarlo fijo. En <b style="color:var(--apoyo)">azul</b> se encienden las piezas en que se apoya, hasta el suelo, y en <b style="color:var(--sostiene)">verde</b> lo que se construyó encima.</p>
     <h3>Frutos</h3>${Object.keys(FRUTOS).filter(k => piezas.has(k)).map(k => link(k) + ' — ' + esc(FRUTOS[k])).join('<br>')}
     <h3>Dónde estamos</h3>${act ? '📍 ' + link(act.id) : '—'}
@@ -410,14 +414,20 @@ function panelPieza(id, arriba, abajo) {
   if (p.hipotesis) h += `<div class="aviso">⚠ Usa una hipótesis que viene de fuera o es condicional.</div>`;
   if (sueltaSet.has(id)) h += `<div class="aviso">No tiene flechas anotadas: es un grupo de afirmaciones sueltas.</div>`;
   const pa = padres.get(id), hi = hijos.get(id), co = vecinosContraste.get(id);
-  h += `<h3>Debajo: en qué se apoya</h3>${listaRel(pa, 'desde') || '<span class="vacio">nada anotado</span>'}`;
-  h += `<h3>Encima: qué la usa</h3>${listaRel(hi, 'hasta') || '<span class="vacio">nadie todavía</span>'}`;
+  if (p.padre) h += `<h3>Pieza principal</h3>${link(p.padre)}`;
+  const subpiezas = pa.filter(f => f.tipo === 'parte');
+  if (subpiezas.length) h += `<h3>Piezas de esta familia</h3>${subpiezas.map(f => link(f.desde)).join('<br>')}`;
+  h += `<h3>En qué se apoya</h3>${listaRel(pa.filter(f => DEPENDE.has(f.tipo)), 'desde') || '<span class="vacio">nada anotado</span>'}`;
+  h += `<h3>Qué la usa</h3>${listaRel(hi.filter(f => DEPENDE.has(f.tipo)), 'hasta') || '<span class="vacio">nadie todavía</span>'}`;
+  const historia = listaRel(pa.filter(f => f.tipo === 'antecedente'), 'desde') +
+    listaRel(hi.filter(f => f.tipo === 'antecedente'), 'hasta');
+  if (historia) h += `<h3>Recorrido histórico</h3>${historia}`;
   if (co.length) h += `<h3>Se compara con</h3>${co.map(f => `<div class="rel">${link(f.desde === id ? f.hasta : f.desde)}</div>`).join('')}`;
   if (p.fuentes.length) h += `<h3>Dónde está escrito</h3>${p.fuentes.map(fuente).join('<br>')}`;
   if (COMPLEJO) {
     h += `<h3>Sus afirmaciones (${p.afirmaciones.length})</h3>` + (p.afirmaciones.length ? p.afirmaciones.map(i => htmlAfirmacion(afid.get(i))).join('') : '<span class="vacio">ninguna propia</span>');
-    const det = [...pa, ...hi].filter(f => f.detalle);
-    if (det.length) h += `<h3>Detalle de las flechas</h3>` + det.map(f => `<details class="af"><summary>${esc(piezas.get(f.desde).titulo)} → ${esc(piezas.get(f.hasta).titulo)} <small>(${esc(TIPOS[f.tipo][0])})</small></summary><div class="meta">${esc(f.detalle)}</div></details>`).join('');
+    const det = [...pa, ...hi, ...co].filter(f => f.detalle);
+    if (det.length) h += `<h3>Detalle de las flechas</h3>` + det.map(f => `<details class="af"><summary>${esc(piezas.get(f.desde).titulo)} → ${esc(piezas.get(f.hasta).titulo)} <small>(${esc(TIPOS[f.tipo][0])})</small></summary><div class="meta">${esc(f.detalle)}</div>${f.fuentes.map(fuente).join('<br>')}</details>`).join('');
   } else if (p.total) h += `<p class="sub">El mapa completo muestra sus ${p.total} afirmaciones.</p>`;
   panel.innerHTML = h;
   panel.scrollTop = 0;

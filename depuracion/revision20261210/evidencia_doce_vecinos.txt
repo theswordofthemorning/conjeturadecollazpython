@@ -1,0 +1,15 @@
+python3 -B depuracion/revision20261210/cotejar_doce_vecinos.py --bloques 3 6 30 100 --cota 16384
+b=3: siete prefijos, doce cotejos de semillas por fila.
+b=6: siete prefijos, doce cotejos de semillas por fila.
+b=30: siete prefijos, doce cotejos de semillas por fila.
+b=100: siete prefijos, doce cotejos de semillas por fila.
+b=16384; cota de errores de descenso y siete vecinos < 3 / 10^10.
+  A: al menos 17 por millón.
+  B: al menos 17 por millón.
+  E: al menos 34 por millón.
+  AB: al menos 17 por millón.
+  AE: al menos 17 por millón.
+  BE: al menos 8 por millón.
+  ABE: al menos 17 por millón.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.

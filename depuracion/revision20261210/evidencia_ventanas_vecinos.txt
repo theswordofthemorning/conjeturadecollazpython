@@ -1,0 +1,16 @@
+python3 -B depuracion/revision20261210/cotejar_ventanas_vecinos.py --bloques 3 8 --horizontes 0 3 7 --radio 16
+Cuatro márgenes racionales verificados.
+b=3, H=0, 8 semillas, 16 vecinos, 1 registros; distancia=0.
+b=3, H=3, 29 semillas, 16 vecinos, 3 registros; distancia=1/58.
+b=3, H=7, 389 semillas, 16 vecinos, 6 registros; distancia=129/49792.
+b=8, H=0, 8 semillas, 16 vecinos, 1 registros; distancia=0.
+b=8, H=3, 29 semillas, 16 vecinos, 3 registros; distancia=1/58.
+b=8, H=7, 389 semillas, 16 vecinos, 8 registros; distancia=191/49792.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasDistancias.lean, Lean 4.32.2.
+'CigarrasDistancias.suma_de_parejas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasDistancias.distancia_en_una_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasDistancias.prefijo_compartido' depends on axioms: [propext, Quot.sound]
+'CigarrasDistancias.margenes_ventana' depends on axioms: [propext]

@@ -1,0 +1,47 @@
+python3 -B depuracion/revision20261210/cotejar_coste_racional.py --fracciones 1/1 112/5 137/7 40/11 2426/1 19528/73 737902/6385 784445/11513 --libres 737902/6385 784445/11513 --contrastar 1/1 112/5 137/7 40/11 2426/1 --pasos 3000 --memoria 32000000 --margen 2 --arbol-hasta 36
+Referencia 1/1: 0 posibles entradas desde negativos, 6 fuentes con prefijo OOE, 6 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('8/3', '3', '4', '1', '4', '-2', '1')
+Óptimo íntegro cotejado por fuente y división directa en 1/1.
+Árbol físico completo en H=4, D=10, x=27280639. Menor origen=72748371.
+Referencia 112/5: 1 posibles entradas desde negativos, 312 fuentes con prefijo OOE, 65 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('32/81', '39', '5', '0', '112', '-1', '0')
+Óptimo íntegro cotejado por fuente y división directa en 112/5.
+Árbol físico completo en H=4, D=10, x=24410879. Menor origen=9643803.
+Referencia 137/7: 1 posibles entradas desde negativos, 384 fuentes con prefijo OOE, 29 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('4096/2187', '237', '12', '0', '137', '-1', '0')
+Óptimo íntegro cotejado por fuente y división directa en 137/7.
+Árbol físico completo en H=4, D=14, x=3050167679. Menor origen=5712613995.
+Referencia 40/11: 2 posibles entradas desde negativos, 136 fuentes con prefijo OOE, 33 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('128/27', '177', '7', '0', '40', '-1', '0')
+Óptimo íntegro cotejado por fuente y división directa en 40/11.
+Árbol físico completo en H=4, D=10, x=32321279. Menor origen=153226803.
+Referencia 2426/1: 0 posibles entradas desde negativos, 6472 fuentes con prefijo OOE, 3 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('1024/27', '92019', '11', '1', '7279', '-2', '1')
+Óptimo íntegro cotejado por fuente y división directa en 2426/1.
+Árbol físico completo en H=4, D=13, x=1133566079. Menor origen=42991543155.
+Referencia 19528/73: 12 posibles entradas desde negativos, 52270 fuentes con prefijo OOE, 5 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('2147483648/43046721', '974259', '32', '1', '58657', '-2', '1')
+Árbol físico completo en H=4, D=34, x=10130359837100201215. Menor origen=505376056367420548635.
+Referencia 737902/6385: 1064 posibles entradas desde negativos, 1984766 fuentes con prefijo OOE, 1 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('64', '47449203', '8', '2', '6673043', '-4', '2')
+Referencia 737902/6385: 1064 posibles entradas desde negativos, 1488573 fuentes sin restricción, 3 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('1', '737902', '0', '0', '737902', '-1', '0')
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('4/3', '981741', '2', '0', '737902', '-1', '0')
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('2', '1475804', '1', '0', '737902', '-1', '0')
+Cortes en ciclos de los caminos examinados: 0.
+Árbol físico completo en H=4, D=10, x=25161343. Menor origen=1610325987.
+Orígenes físicos hasta 2x: [25161343, 33548457, 37742015, 50322686].
+Referencia 784445/11513: 1919 posibles entradas desde negativos, 2122555 fuentes con prefijo OOE, 1 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('64', '50607435', '8', '2', '7117570', '-4', '2')
+Referencia 784445/11513: 1919 posibles entradas desde negativos, 1591915 fuentes sin restricción, 3 llegan a un corte desde el prefijo.
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('1', '784445', '0', '0', '784445', '-1', '0')
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('4/3', '1042089', '2', '0', '784445', '-1', '0')
+Visita (pendiente, numerador de origen, h, j, corte, firmado, pares): ('2', '1568890', '1', '0', '784445', '-1', '0')
+Cortes en ciclos de los caminos examinados: 0.
+Árbol físico completo en H=4, D=10, x=25161343. Menor origen=1610325987.
+Orígenes físicos hasta 2x: [25161343, 33548457, 37742015, 50322686].
+
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasCosteRacional.corte_escalado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCosteRacional.caja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasCosteRacional.familia_convergente' depends on axioms: [propext, Classical.choice, Quot.sound]

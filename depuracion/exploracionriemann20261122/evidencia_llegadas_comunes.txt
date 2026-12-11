@@ -1,0 +1,25 @@
+python3 -B cotejar_llegadas_comunes.py --maximo 4614 --reloj 92 --bloques 2 8 16 32 64 100 256 1000 --medias 27 159 4513 6171 871 703
+Pares de impares con escala relativa única 8754 comprobaciones del divisor en extremo impar 759
+Todas las subidas estrictas con coeficiente menor que uno: [(8, 5), (27, 50), (46, 231), (54, 2), (65, 244), (73, 56), (92, 5)]
+Total 593 llegadas elegidas 455 extremos 30
+Mayor grupo entre todas las ramas (cantidad, extremo): (79, 4616)
+Sobre una sola órbita: 4 en 4616 (impar de la órbita, semilla, reloj) [(4513, 4513, 92), (1145, 4580, 73), (2177, 4354, 65), (71, 4544, 46)]
+Bloque de 2 impares: a lo sumo 1 orígenes simultáneos
+Bloque de 8 impares: a lo sumo 4 orígenes simultáneos
+Bloque de 16 impares: a lo sumo 5 orígenes simultáneos
+Bloque de 32 impares: a lo sumo 10 orígenes simultáneos
+Bloque de 64 impares: a lo sumo 17 orígenes simultáneos
+Bloque de 100 impares: a lo sumo 26 orígenes simultáneos
+Bloque de 256 impares: a lo sumo 65 orígenes simultáneos
+Bloque de 1000 impares: a lo sumo 249 orígenes simultáneos
+Cotas finitas de la media 390 arcos individuales 1974 plazos fuera de los convergentes 198 separación exacta en cinco denominadores
+
+lean --version y lean LlegadasComunes.lean, con Mathlib y VicunasMenores en LEAN_PATH
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'LlegadasComunes.elevar' depends on axioms: [propext]
+'LlegadasComunes.intervalos_anidados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LlegadasComunes.escalas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LlegadasComunes.peso_de_las_colas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LlegadasComunes.unicidad_de_escala' depends on axioms: [propext, Quot.sound]
+'LlegadasComunes.divisor_del_exceso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LlegadasComunes.cuatro_hacia_4616' depends on axioms: [propext]

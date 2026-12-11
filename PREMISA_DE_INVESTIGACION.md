@@ -8,6 +8,23 @@ El usuario precisó el fundamento de esa postura en el mismo intercambio:
 
 > esto no es una "corazonada" es lo que el repositorio esta mostrando en cada resultado sin terminar de cerrar.
 
+## El cuarto camino, propuesto por Omar el 30 de julio de 2026
+
+La captura local en `respuestas.db` conserva el mensaje 450 de
+`respuestasclaude`, con rol `usuario` y fecha `2026-07-30T23:12:32.090Z`.
+Omar llamó «el cuarto camino» a la estrategia que eligió para este laboratorio.
+Este es un fragmento continuo de su mensaje, con la ortografía original.
+
+> lo que si podemos encontrar es el cuarto camino , podemos encontar todas las reglas que hacen y generan todos los numeros dentro de la secuencia de collaz , sin generar completamente la secuencia de collaz
+
+La [bitácora de julio](archivo/contexto_20260913/bitacora.md.txt)
+recogió después el propósito en «El objetivo, reformulado». El [balance histórico](archivo/contexto_20260913/derivados.md.txt)
+da como ejemplo una regla finita que decide la fusión de dos órbitas para todos
+los miembros de una clase infinita. En el mensaje 31 de la misma base, fechado
+el 31 de julio UTC, Omar volvió a usar el nombre y mencionó la búsqueda de un
+invariante. En diciembre recordó esa elección al preguntar cuántas familias
+habría que cubrir. La [partición por visitas de menores](depuracion/revision20261210/COBERTURA_DE_VISITAS.md#una-partición-que-cubre-todos-los-positivos) deja pendientes dos restos. Los [cruces entre progresiones](depuracion/revision20261210/CRUCES_ENTRE_PROGRESIONES.md) certifican subfamilias infinitas dentro de ellos. La meta universal requiere cubrir cada miembro.
+
 ## Conclusión de trabajo apoyada en el repositorio
 
 El usuario parte de la convicción de que la conjetura de Collatz es

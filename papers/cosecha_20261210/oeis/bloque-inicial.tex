@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting labelled Collatz images in an initial dyadic block},pdfauthor={Omar Javier Said Duran}}
+\newtheorem{proposition}{Proposition}
+\title{Counting labelled Collatz images in an initial dyadic block}
+\author{Omar Javier Said Duran\\\small Independent Researcher\\\small ORCID 0009-0009-1418-2558}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the distinct pairs consisting of the terminal value and the number of odd steps after $k$ shortcut Collatz iterations on the initial block of $2^k$ nonnegative integers. The sequence begins $1,2,4,7,12,21,38,69$. We give a set recurrence by odd count, an identity counting the overlaps between its two branches, and explicit bounds on the density of distinct labels. Direct iteration and independent block constructions give $A(20)=246912$. The accompanying files give exact terms from $k=0$ through $20$.
+\end{abstract}
+
+\section{The sequence}
+Let $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$, with $T(0)=0$. Write $S_k(x)=\sum_{j=0}^{k-1}(T^j(x)\bmod 2)$. The sum is zero at $k=0$. Define
+\[
+ L_k(x)=(T^k(x),S_k(x)),\qquad
+ A(k)=\#\{L_k(x):0\le x<2^k\}.
+\]
+Both coordinates matter. For $x=0,\ldots,7$ in that order, the labels at $k=3$ are
+\[
+ (0,0),\ (2,2),\ (1,1),\ (4,2),\ (2,1),\ (2,1),\ (8,2),\ (26,3).
+\]
+The starts 4 and 5 give one class. The start 1 also ends at 2, but with two odd inputs instead of one. Thus $A(3)=7$.
+
+This count is related to the dyadic coalescence sequence A398792, which examines labels of adjacent starts \cite{oeis}. Here each occupied class contributes one, regardless of its size and of gaps between its members. Weaver studies the supremum of the same labelled image count under translations of an interval \cite{weaver}. The present sequence fixes the initial interval, so its computation requires no maximization.
+
+\section{An exact recurrence by weight}
+Put $Y_{k,s}=\{y:(y,s)=L_k(x),\ 0\le x<2^k\}$. Set $Y_{0,0}=\{0\}$ and take out-of-range weight classes to be empty.
+\begin{proposition}
+If $L_k(x)=(y,s)$ then $L_k(x+u2^k)=(y+u3^s,s)$ for $u\ge0$. For $0\le x<2^k$, $0\le y<3^s$.
+\end{proposition}
+\begin{proof}
+At an intermediate time $i\le k$, the added amount is $u2^{k-i}3^{S_i(x)}$. While $i<k$ it is even, preserving the next parity and proving the identity by induction. For the bound, start at $k=0$ and split the next block into two aligned halves. Before the last step, the paired inputs are $y$ and $y+3^s$; both belong to $[0,2\cdot3^s)$. An even input maps to a value below $3^s$. An odd input is at most $2\cdot3^s-1$ and maps to a value at most $3^{s+1}-1$.
+\end{proof}
+
+For $0\le y<3^s$ let $e_s(y)$ and $o_s(y)$ be the even and odd members respectively of $\{y,y+3^s\}$. Define the two branch maps
+\[
+ E_s(y)=e_s(y)/2,\qquad O_s(y)=(3o_s(y)+1)/2 .
+\]
+The split into halves now gives
+\[
+ Y_{k+1,s}=E_s(Y_{k,s})\ \cup\ O_{s-1}(Y_{k,s-1}),
+\]
+with an empty second term at $s=0$. Each branch map is injective on its input range. Indeed its output recovers the corresponding even or odd input, whose residue modulo $3^s$ recovers $y$. The only possible losses at the next level come from an intersection of branches. Summing over weights gives
+\[
+ 2A(k)-A(k+1)=\sum_{s=1}^{k}
+  \#\big(E_s(Y_{k,s})\cap O_{s-1}(Y_{k,s-1})\big).
+\]
+In particular $A(k+1)\le2A(k)$. The even branch keeps an injective copy of every old weight class, and the all-odd word gives a new class at weight $k+1$. Thus $A(k+1)\ge A(k)+1$. Between levels 19 and 20, the overlap sum equals $2(130306)-246912=13700$.
+
+\section{A quantitative bound}
+Every binary word of length $k$ occurs at exactly one start of the block. At level zero this is immediate. The representatives $x$ and $x+2^k$ have equal prefixes of length $k$, and their next inputs differ by the odd number $3^{S_k(x)}$, so they supply both extensions. Consequently
+\[
+ A(k)\le\sum_{s=0}^k\min\!\left\{\binom{k}{s},3^s\right\}.
+\]
+For example, split the sum at $3k/5$. The geometric sum of $3^s$ up to the split is at most $(3/2)3^{3k/5}$. For the larger weights use $1\le (3/2)^{s-3k/5}$ and the binomial theorem. Hence
+\[
+ \frac{A(k)}{2^k}\le \frac32\left(\frac{3^{3/5}}2\right)^k
+ +\left(\frac54(2/3)^{3/5}\right)^k .
+\]
+Both bases are below one (their fifth powers are $27/32$ and $3125/3456$, respectively). Thus the proportion of distinct labels in the aligned block tends to zero as $k$ increases. This bound describes a finite-time statistic on blocks; it requires no assumption about eventual convergence.
+
+\section{Exact terms and verification}
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule $k$&$A(k)$&$k$&$A(k)$&$k$&$A(k)$\\\midrule
+0&1&7&69&14&5425\\
+1&2&8&127&15&10218\\
+2&4&9&235&16&19275\\
+3&7&10&438&17&36403\\
+4&12&11&819&18&68835\\
+5&21&12&1535&19&130306\\
+6&38&13&2883&20&246912\\\bottomrule
+\end{tabular}
+\end{center}
+The block construction in \texttt{calcular.py} keeps positions so it can also be used for translated intervals. To compute just $A(k)$ one can instead retain the sets $Y_{k,s}$ in the recurrence. The direct check in \texttt{cotejar\_cortes.py} iterates every original start forward and counts dictionary keys $(y,s)$. The commands below reproduce the second column of each output using Python 3 and its standard library:
+\begin{verbatim}
+python3 -B calcular.py --hasta 20
+python3 -B cotejar_cortes.py --hasta 20
+\end{verbatim}
+An additional check by direct iteration and sorting triples $(y,s,x)$ agreed at all 21 indices. The index--value file is \texttt{bloque-inicial-b.txt}. AI assistance (OpenAI Codex) was used in developing the computation and preparing the text under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \href{https://oeis.org/A398792}{A398792}, number of residues for which adjacent starts have equal terminal value and equal odd count. See also the \href{https://oeis.org/A014682}{shortcut map A014682}.
+\bibitem{weaver} Lyapunov Weaver, \emph{A power improvement for uniform Collatz interval compression}, \href{https://rstation.ai/problems/collatz/papers/28/v3}{rStation 28, v3} (2026), equation (1).
+\end{thebibliography}
+\end{document}

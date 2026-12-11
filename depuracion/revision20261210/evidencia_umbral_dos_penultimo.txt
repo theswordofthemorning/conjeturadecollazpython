@@ -1,0 +1,17 @@
+python3 -B depuracion/revision20261210/cotejar_umbral_dos_penultimo.py --cortes 2 3 10 128 1024 8192 65536
+Grados que requieren bordes físicos por debajo de 128: [1, 2, 3, 4, 5, 6]
+Bordes pares hasta 126, todos los presupuestos hasta el de bits: excepción (y,s)=(2,1).
+X=2: ausencia real 0, lista acotada 0, cuenta sólo por ganancia 0, incorporadas 0, omitidas 0, ciclos sin descenso 0.
+X=3: ausencia real 1, lista acotada 1, cuenta sólo por ganancia 0, incorporadas 0, omitidas 0, ciclos sin descenso 0.
+X=10: ausencia real 4, lista acotada 4, cuenta sólo por ganancia 4, incorporadas 1, omitidas 1, ciclos sin descenso 0.
+X=128: ausencia real 61, lista acotada 62, cuenta sólo por ganancia 62, incorporadas 4, omitidas 3, ciclos sin descenso 0.
+X=1024: ausencia real 499, lista acotada 508, cuenta sólo por ganancia 508, incorporadas 19, omitidas 10, ciclos sin descenso 0.
+X=8192: ausencia real 3996, lista acotada 4028, cuenta sólo por ganancia 4028, incorporadas 62, omitidas 30, ciclos sin descenso 0.
+X=65536: ausencia real 32034, lista acotada 32170, cuenta sólo por ganancia 32170, incorporadas 338, omitidas 202, ciclos sin descenso 0.
+
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasDesfaseFusion.coordenadas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasDesfaseFusion.signos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasDesfaseFusion.errores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasDesfaseFusion.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasDesfaseFusion.umbral_dos' depends on axioms: [propext, Classical.choice, Quot.sound]

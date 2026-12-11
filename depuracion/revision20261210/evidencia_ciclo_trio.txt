@@ -1,0 +1,19 @@
+python3 -B depuracion/revision20261210/cotejar_ciclo_trio.py --vueltas 1 2 20 100 1000 1000000000000 --bits 9
+Ciclo de 179802 sitios distintos, peso 89584, mínimo 7, máximo 87379895452. Enlace de anclas en 68880 pasos. Segundo cálculo por bloques de 9 bits.
+B=3967519, k=1: peso trío=30, ventaja del candidato=5, peso en la cola de 34=20.
+B=3967519, k=2: peso trío=41, ventaja del candidato=7, peso en la cola de 34=19.
+B=3967519, k=20: peso trío=223, ventaja del candidato=59, peso en la cola de 34=20.
+B=3967519, k=100: peso trío=1011, ventaja del candidato=311, peso en la cola de 34=15.
+B=3967519, k=1000: peso trío=9964, ventaja del candidato=3058, peso en la cola de 34=15.
+B=3967519, k=1000000000000: peso trío=9964738990661, ventaja del candidato=3035261009361, peso en la cola de 34=20.
+B=4114975, k=1: peso trío=19, ventaja del candidato=16, peso en la cola de 34=11.
+B=4114975, k=2: peso trío=30, ventaja del candidato=18, peso en la cola de 34=16.
+B=4114975, k=20: peso trío=213, ventaja del candidato=69, peso en la cola de 34=19.
+B=4114975, k=100: peso trío=1028, ventaja del candidato=294, peso en la cola de 34=17.
+B=4114975, k=1000: peso trío=9918, ventaja del candidato=3104, peso en la cola de 34=15.
+B=4114975, k=1000000000000: peso trío=9964738990598, ventaja del candidato=3035261009424, peso en la cola de 34=16.
+
+Lean 4.32.2, VicunasCicloDelTrio.lean.
+'VicunasCicloDelTrio.sumar' depends on axioms: [propext]
+'VicunasCicloDelTrio.hasta_segunda' depends on axioms: [propext]
+'VicunasCicloDelTrio.regreso_primera' depends on axioms: [propext]

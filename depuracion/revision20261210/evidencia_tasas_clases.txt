@@ -1,0 +1,20 @@
+python3 -B depuracion/revision20261210/cotejar_tasas_clases.py --bloques 0 3 5 --horizonte 18
+Bloques 0+0: 1 fibras; todos los repartos y q=2,3,4.
+Bloques 0+3: 7 fibras; todos los repartos y q=2,3,4.
+Bloques 0+5: 21 fibras; todos los repartos y q=2,3,4.
+Bloques 3+0: 7 fibras; todos los repartos y q=2,3,4.
+Bloques 3+3: 38 fibras; todos los repartos y q=2,3,4.
+Bloques 3+5: 127 fibras; todos los repartos y q=2,3,4.
+Bloques 5+0: 21 fibras; todos los repartos y q=2,3,4.
+Bloques 5+3: 127 fibras; todos los repartos y q=2,3,4.
+Bloques 5+5: 438 fibras; todos los repartos y q=2,3,4.
+h=18, mejor soporte=16132 en s=11, V(2)≤6290451888/1048576.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasClaseCompleta.lean, Lean 4.32.2.
+'CigarrasClaseCompleta.telescopio_par' depends on axioms: [propext]
+'CigarrasClaseCompleta.telescopio_impar' depends on axioms: [propext, Quot.sound]
+'CigarrasClaseCompleta.fusion_aditivos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.fusion_y_suma_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.diferencia_concatenada' depends on axioms: [propext, Quot.sound]

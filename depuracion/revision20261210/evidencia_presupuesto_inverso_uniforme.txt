@@ -1,0 +1,19 @@
+python3 -B depuracion/revision20261210/cotejar_presupuesto_inverso_uniforme.py --miradas 1 5 8 11 --plazo 90 --parejas 1,1 7,7 37,18 2426,64 1,128 737902,256 --modulos-hasta 128
+p=1, unidades=2, inicio=1, período=1, aumento=3, exceso sobre la recta=0/1.
+p=5, unidades=162, inicio=8, período=2, aumento=3, exceso sobre la recta=5/2.
+p=8, unidades=4374, inicio=22, período=4, aumento=5, exceso sobre la recta=14/4.
+p=11, unidades=118098, inicio=71, período=12, aumento=14, exceso sobre la recta=48/12.
+Resto 1 a M=1: 1 pares hasta el trit libre, 13 pasos del visitante, clase confirmada módulo 3^12.
+Resto 7 a M=7: 9 pares hasta el trit libre, 33 pasos del visitante, clase confirmada módulo 3^24.
+Resto 37 a M=18: 15 pares hasta el trit libre, 61 pasos del visitante, clase confirmada módulo 3^46.
+Resto 2426 a M=64: 52 pares hasta el trit libre, 190 pasos del visitante, clase confirmada módulo 3^138.
+Resto 1 a M=128: 128 pares hasta el trit libre, 394 pasos del visitante, clase confirmada módulo 3^266.
+Resto 737902 a M=256: 206 pares hasta el trit libre, 728 pasos del visitante, clase confirmada módulo 3^522.
+8256 progresiones, módulos 1 a 128. Máximos observados j=6, h=30.
+
+lean depuracion/revision20261210/VicunasTritLibre.lean
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasTritLibre.traslacion' depends on axioms: [propext, Quot.sound]
+'VicunasTritLibre.encuentro_en_31' depends on axioms: [propext, Quot.sound]
+'VicunasTritLibre.pendiente_menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasTritLibre.correccion_en_una_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]

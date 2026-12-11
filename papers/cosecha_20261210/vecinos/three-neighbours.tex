@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Omar Javier Said Duran},pdftitle={Three lower neighbours before the first descent of a Collatz trajectory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\title{Three lower neighbours before the first descent of a Collatz trajectory}
+\author{Omar Javier Said Duran\\\small Independent Researcher\\
+\small ORCID 0009-0009-1418-2558}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lower neighbour visits a seed if its trajectory reaches a point on the seed's trajectory before the latter first drops below its initial value. We leave the neighbour's clock unrestricted. For the shortcut Collatz map, condition on an initial run of $t$ odd steps followed by exactly one even step before the next odd step. In each of the two possible sectors, the conditional natural density for which the first three lower neighbours visit and the fourth fails tends to one as $t$ grows. The density of visits from the fourth is at most $3\exp(-9t/800)$ for $t\ge100$. We give exact finite counts for both sectors. The proof uses density-one balanced coalescence for adjacent seeds and an image estimate to remove the visitor's time cutoff.
+\end{abstract}
+
+\section{The two clocks}
+On positive integers let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. Write $S_j(n)$ for the number of odd inputs among the first $j$ steps. Put $D(m)=\inf\{j\ge1:T^j(m)<m\}$, allowing infinity. A distance $d$, $1\le d<m$, visits if $T^i(m-d)=T^j(m)$ for some $i\ge0$ and $0\le j<D(m)$. Let $R(m)$ be the largest $r$ such that all distances from $1$ to $r$ visit, with $R=0$ if distance one fails.
+
+Write $m=2^tu-1$, $t\ge3$, $u$ positive odd, and impose $3^tu\equiv3\pmod4$. These conditions specify the run in the abstract. The two sectors $+$ and $-$ mean $z=3^{t-2}u\equiv3,7\pmod8$, respectively. For fixed $t$ and sector $\delta$, $\Prob_{t,\delta}$ denotes relative natural density as $u$ increases along that residue class.
+\begin{theorem}
+In each sector $\Prob_{t,\delta}(R=3)\to1$ as $t\to\infty$. For $t\ge100$, the relative density of a visit from $m-4$ is at most $3\exp(-9t/800)$.
+\end{theorem}
+A distance greater than four may visit even when $R=3$. The quantified statement concerns this specific conditional population. For example, from $104191$ the first descent occurs at step 59, and all three neighbours visit $676694$ at step 29. From $14381055$ the first descent occurs at 29 and the fourth neighbour visits at 28.
+
+\section{Removing both time cutoffs}
+Call a meeting balanced when $i=j$ and $S_i(m-d)=S_j(m)$. Fix $d\in\{1,2,3,4\}$. For bounded $i,j$, each pair of parity words gives affine expressions in $m$ with slopes $3^{S_i}/2^i$ and $3^{S_j}/2^j$. Distinct slopes agree for at most one $m$ per pair. Equality of slopes forces both clocks and both counts to agree. Each bounded event, including whether there has been a descent, is eventually constant on each of finitely many binary residue classes.
+
+For completeness we give the image argument used for the unrestricted visitor clock, following \cite{late,weaver}. If $I=[1,U]\cap\mathbb Z$ and $B=T^L(I)$, at most $(L+1)|B|$ sites of $I$ are visited from $I$ at a time $i\ge L$. Indeed, at time $L$ the orbit belongs to $B$. At an observed site outside $B$, record the last preceding $b\in B$. Its next positive return to $B$ along that orbit is fixed. The observed site is between these two visits and its remaining time to the next return is at most $L$, since its $L$th iterate belongs to $B$. The last $b$ and this remaining time determine the site.
+
+There is an absolute $C$ such that for $2^L\le U$,
+\[
+ |B|\le C U(0.981)^L+(3/2)^L+1 .
+\]
+The first $L$ parities give a bijection on residues modulo $2^L$ (lifting either representative by $2^L$ reverses the next parity). With at most $3L/5$ odd steps the image is at most $U(3^{3/5}/2)^L+(3/2)^L$, by the affine iteration formula. For the other words the entropy bound gives at most $2^{L H_2(3/5)}(U/2^L+1)$ starts, where $H_2$ is binary entropy in bits. Both $3^{3/5}/2$ and $2^{H_2(3/5)-1}$ are below $0.981$.
+
+Fix $j\le J$ and bound $m\le Y$. All candidate sites and neighbour seeds lie in $I$ for $U=\lceil(3/2)^J(Y+1)\rceil$. Each site has at most $2^j$ preimages at time $j$. After division by the population of our fixed progression and passage to $Y\to\infty$, all meetings with $i\ge L$ contribute at most $O_{J,t}((L+1)0.981^L)$. Next let $L\to\infty$. Finally $\Prob(D>J)$ tends to zero as $J\to\infty$ at fixed $t$. Indeed, after the fixed prefix of length $t+3$, the marginal future parities of each seed are fair independent bits in the residue-class model. Raising $u$ by eight changes the site after the prefix by an odd integer, and all binary words of a fixed length occur equally often. For fixed $J$, the sign of $T^J(m)-m$ agrees in density with that of $3^{S_J}/2^J-1$. The law of large numbers and $(\log 3)/2<\log 2$ give the claim. Thus unbalanced visits before $D$ have density zero, and the full events and their finite intersections have relative densities. This order of limits imposes no independence between seeds.
+
+\section{The three neighbours}
+At time $t$ the candidate and neighbours $m-1,m-3$ are at $9z-1,3z-1,z-1$, with odd counts $t,t-1,t-2$. This follows by iteration of $T^j(2^jv-1)=3^jv-1$ and the initial divisions. The seeds $m-3=8v+4$ and $m-2=8v+5$ already agree in value and count after three steps. At time $t+2$ all three neighbours agree at $(3z-1)/4$ with equal counts; the candidate is at $(27z-1)/4$. One step later we obtain the following pair, with the candidate ahead by two odd steps.
+\[
+\begin{array}{c|cc}
+ &\text{neighbours }X & \text{candidate}\\ \hline
+z=8v+3 &3v+1&9X+1\\
+z=8v+7 &9v+8&9X-1
+\end{array}
+\]
+The affine pair is related to the triangular families in \cite{cerda}; quantitative synchronization laws are studied in \cite{leenrate}. For each sector $X$ is uniform modulo $2^h$ for every fixed $h$, as $u$ ranges along its progression. Write $p_\delta(h)$ for the fraction of these pairs still unbalanced after $h$ more steps. It depends only on $h$ and the sign.
+
+To see $p_\delta(h)\to0$, take the representative family $t=3$. Each sector is one progression modulo 64 for $m$. At time $6+h$ the balanced failure for $(m-1,m)$ in that progression is bounded by 64 times its unrestricted density. The latter tends to zero by the dyadic balanced coalescence result for adjacent integers, Corollary C of \cite{gao}; see also \cite{leen}. After $t+3$ the two-start calculation is the same for every $t$. Finally $T^t(m)=3^tu-1\ge(3/2)^t m$ and each subsequent step keeps at least half the current value. Through $t+3+h_0$, where $h_0=\lfloor t\log_2(3/2)\rfloor-3\ge0$, there has been no descent. The density of failure by the first three is at most $p_\delta(h_0)\to0$.
+
+\section{The fourth neighbour}
+Write $t=3b+r$, $0\le r\le2$. The fourth neighbour starts at $2^tu-5$. Each use of $T^3(8v-5)=9v-5$ consumes two odd steps, so the first $3b$ consume $2b$. At time $t+3$ the candidate has taken $t+w_\delta$ odd steps, where $w_+=1$, $w_-=2$. Thus its lead $g$ over the fourth neighbour is at least $b-2\ge3t/10$ for $t\ge100$.
+
+Take $H=4t$ further steps. An earlier balanced meeting persists through this horizon. Its occurrence implies $B_4-B_0=g$ for the additional odd counts of the neighbour and candidate. Each marginal is binomial $(4t,1/2)$. Hence either $B_4-2t\ge3t/20$ or $2t-B_0\ge3t/20$. For a later meeting before the descent, the candidate itself must survive to this horizon. Its log slope there is
+\[
+ t\log(3/2)+w_\delta\log3-3\log2
+ -4t\big(\log2-\tfrac12\log3\big)+(B_0-2t)\log3.
+\]
+In density, survival requires this quantity to be positive. Since $w_\delta\log3-3\log2\le\log(9/8)$ and $4(\log2-\tfrac12\log3)-\log(3/2)=\log(32/27)$, survival requires $B_0-2t\ge3t/20$. The integer checks $32^{20}>27^{20}3^3$ and $8\cdot32^{100}>9\cdot27^{100}3^{15}$ suffice for all $t\ge100$. Hoeffding's one-sided bound for each of the three tails gives the asserted $3\exp(-9t/800)$. Together with the preceding sections this proves the theorem.
+
+\section{Exact finite bounds}
+At $t=512$ the guaranteed additional horizon $h_0$ is 296. Enumerating $X$ modulo $2^h$ yields the following numerators for balanced agreement of the first three with the candidate by time $t+3+h$. For each sector subtract the upper bound $Q=3\cdot2^{-2048}\sum_{j=1101}^{2048}\binom{2048}{j}$ on fourth-neighbour visits; this uses the same three marginal tails and gives $Q<0.001079$.
+\[
+\begin{array}{c|c|rr|rr}
+ h &\text{denominator}&+&-&\multicolumn{2}{c}{\text{lower bounds on }\Prob(R=3)}\\\hline
+ 8&256&19&9&7.314\%&3.407\%\\
+ 15&32768&3829&3053&11.577\%&9.209\%
+\end{array}
+\]
+The supplement includes an integer enumeration of these residues and direct trajectory checks for the two examples. The main density and limiting arguments are analytical. Selected identities for the three-neighbour reduction and fourth-neighbour count are also checked in Lean; the declarations and their audit are included. AI assistance (OpenAI Codex) was used in the computations, proof development and preparation of the manuscript under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{gao} O. J. Said Duran, \emph{Consecutive integers coalesce with density one under the Collatz map}, 2026, \href{https://doi.org/10.5281/zenodo.23003524}{Zenodo 23003524}, Corollary C.
+\bibitem{leen} D. Leen, \emph{Gao's dyadic density-one coalescence conjecture}, 2026, \href{https://doi.org/10.5281/zenodo.23268762}{Zenodo 23268762}.
+\bibitem{cerda} M. Cerd\'a Bennassar, \emph{Conexi\'on entre los tri\'angulos T(a) y los segmentos de Collatz II}, 2026, \href{https://doi.org/10.5281/zenodo.24944215}{Zenodo 24944215}.
+\bibitem{leenrate} D. Leen, \emph{Exact rates in Collatz synchronization}, 2026, \href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751}.
+\bibitem{weaver} L. Weaver, \emph{The first meeting with a smaller Collatz orbit}, 2026, \href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation 178, v1}.
+\bibitem{late} Lean Assurance Lab, 2026, \href{https://rstation.ai/problems/collatz/papers/229/v1}{rStation 229, v1}, Sec. 5 (late arrivals).
+\end{thebibliography}
+\end{document}

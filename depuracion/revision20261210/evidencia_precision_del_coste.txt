@@ -1,0 +1,26 @@
+python3 -B depuracion/revision20261210/cotejar_precision_del_coste.py --relojes 8 12 20 32 100 512 1000 4096 --arbol-hasta 32 --pasos 100000 --octavas 512 1024 4096 8192
+Árbol literal de la ventana: 238 sitios distintos, cuatro hasta 2x.
+L=8, trits=5 en vez de 9, x de 21 bits, valoración exacta=5, primera llegada al 1=160.
+Árbol literal de la ventana: 1067 sitios distintos, cuatro hasta 2x.
+L=12, trits=7 en vez de 13, x de 28 bits, valoración exacta=7, primera llegada al 1=154.
+Árbol literal de la ventana: 16612 sitios distintos, cuatro hasta 2x.
+L=20, trits=12 en vez de 21, x de 43 bits, valoración exacta=12, primera llegada al 1=238.
+Árbol literal de la ventana: 802301 sitios distintos, cuatro hasta 2x.
+L=32, trits=20 en vez de 33, x de 69 bits, valoración exacta=20, primera llegada al 1=520.
+L=100, trits=63 en vez de 101, x de 204 bits, valoración exacta=63, primera llegada al 1=1217.
+L=512, trits=323 en vez de 513, x de 1028 bits, valoración exacta=323, primera llegada al 1=6683.
+L=1000, trits=631 en vez de 1001, x de 2005 bits, valoración exacta=631, primera llegada al 1=13833.
+L=4096, trits=2584 en vez de 4097, x de 8196 bits, valoración exacta=2584, primera llegada al 1=54649.
+Restos aún abiertos al terminar cada grado: [11, 15, 19, 14, 13, 8, 6, 6, 6, 6, 5, 2, 2, 2, 2, 2, 2, 1, 0].
+Hojas ternarias=262, clases binarias y ternarias=8384, masa relativa=1.
+Pendiente máxima=64, mayor n−64x en primeros representantes=35.
+Reloj máximo de x=5, del visitante=37, cada origen elegido es <65x.
+L=512, G=37, bits libres=435, impares libres=324, h=576. Al menos 2^349 parejas distintas. Pareja física comprobada.
+L=1024, G=64, bits libres=893, impares libres=660, h=1152. Al menos 2^732 parejas distintas. Pareja física comprobada.
+L=4096, G=256, bits libres=3581, impares libres=2649, h=4608. Al menos 2^2953 parejas distintas. Pareja física comprobada.
+L=8192, G=512, bits libres=7165, impares libres=5300, h=9216. Al menos 2^5918 parejas distintas. Pareja física comprobada.
+Con sólo siete trits, 27730559 alcanza el primer sitio de 37478527 en 18 pasos: 56217791.
+
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasPrecisionDelCoste.resto' depends on axioms: [propext, Quot.sound]
+'VicunasPrecisionDelCoste.sin_visita_corta' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+python3 -B depuracion/revision20261210/limite_quinta_division.py --tope 300001 --plazo 1000 --impares 19 --potencia 8 --reloj 320 --resto-candidato 0
+Clases visitadas 44779147/387420489; raíces incluidas 49.
+Colas por millón, raíces ≤530, cruces ≤19921.
+Primera visita en la quinta división, límite por millón: 863966 a 884418.
+python3 -B depuracion/revision20261210/limite_quinta_division.py --tope 300001 --plazo 1000 --impares 19 --potencia 8 --reloj 320 --resto-candidato 1
+Clases visitadas 165135852/387420489; raíces incluidas 54.
+Colas por millón, raíces ≤561, cruces ≤20113.
+Primera visita en la quinta división, límite por millón: 553082 a 573756.
+python3 -B depuracion/revision20261210/cotejar_limite_quinta.py --tope 501 --impares 9 --potencia 5 --plazo 1000 --resto-candidato 0
+Clases visitadas 582/6561; raíces incluidas 8.
+Colas por millón, raíces ≤63946, cruces ≤63056.
+Primera visita en la quinta división, límite por millón: 784293 a 911295.
+Palabras físicas y métodos inversos: 582/6561 en la unión.
+Ambos errores de aproximación por el límite son <1 por millón desde b=300.
+python3 -B depuracion/revision20261210/cotejar_limite_quinta.py --tope 501 --impares 9 --potencia 5 --plazo 1000 --resto-candidato 1
+Clases visitadas 2677/6561; raíces incluidas 8.
+Colas por millón, raíces ≤63625, cruces ≤66263.
+Primera visita en la quinta división, límite por millón: 462095 a 591983.
+Palabras físicas y métodos inversos: 2677/6561 en la unión.
+Ambos errores de aproximación por el límite son <1 por millón desde b=300.
+python3 -B depuracion/revision20261210/cotejar_limite_quinta.py --tope 501 --impares 9 --potencia 5 --plazo 1000 --resto-candidato 2
+Clases visitadas 6561/6561; raíces incluidas 6.
+Colas por millón, raíces ≤63470, cruces ≤61180.
+Primera visita en la quinta división, límite por millón: 0 a 0.
+Palabras físicas y métodos inversos: 6561/6561 en la unión.
+Ambos errores de aproximación por el límite son <1 por millón desde b=300.
+python3 -B depuracion/revision20261210/reloj_quinta_division.py --tope 300001 --plazo 1000 --bloques 6 12 115
+Raíces hasta 300001, mayor reloj=239, mayor cuenta impar=141.
+Tras 18 pasos y antes de 3b+5: ≤999, 405, 468 por millón en los restos 0, 1 y la progresión completa.
+Tras 36 pasos y antes de 3b+5: ≤72, 71, 48 por millón en los restos 0, 1 y la progresión completa.
+Tras 345 pasos y antes de 3b+5: ≤1, 1, 1 por millón en los restos 0, 1 y la progresión completa.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasFases.paso_inferior' depends on axioms: [propext, Quot.sound]
+'VicunasFases.paso_superior' depends on axioms: [propext, Quot.sound]
+'VicunasFases.origen_en_el_primer_contacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.ningun_origen_mayor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.fases_cortas' does not depend on any axioms
+'VicunasFases.margenes_ventana' depends on axioms: [propext]
+'VicunasFases.siete_vecinos_en_la_base' depends on axioms: [propext, Quot.sound]
+'VicunasFases.testigo_al_doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VicunasFases.altura_en_quinta' depends on axioms: [propext]
+'VicunasFases.millonesima_a_trescientos' depends on axioms: [propext]

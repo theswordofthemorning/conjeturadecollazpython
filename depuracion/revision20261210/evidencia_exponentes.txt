@@ -1,0 +1,8 @@
+python3 -B depuracion/revision20261210/cotejar_exponentes.py --bloques 3 4 5 12 30 --horizonte 8 --magnitud 2048
+b=3, h=8: 28 magnitudes, 6 pares de grupos. Para K=0, fallan 236 de 256 clases al final del horizonte.
+b=4, h=8: 70 magnitudes, 9 pares de grupos. Para K=1, fallan 255 de 256 clases al final del horizonte.
+b=5, h=8: 143 magnitudes, 12 pares de grupos. Para K=2, fallan 256 de 256 clases al final del horizonte.
+b=12, h=8: 631 magnitudes, 33 pares de grupos. Para K=2, fallan 256 de 256 clases al final del horizonte.
+b=30, h=8: 762 magnitudes, 87 pares de grupos. Para K=2, fallan 256 de 256 clases al final del horizonte.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.

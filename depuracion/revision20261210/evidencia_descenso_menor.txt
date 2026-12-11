@@ -1,0 +1,15 @@
+python3 -B depuracion/revision20261210/cotejar_descenso_menor.py --horizonte 16 --radio 12 --sesgo 193/250
+p=193/250, h=16, 65536 residuos, radio=12, escala=1048576.
+  sin descenso: al menos 426888 por millón.
+  sin menor: al menos 573246 por millón.
+  intersección: al menos 135 por millón.
+Ambos extremos del corte 609/1000 son menores que 977/1000.
+
+Lean 4.32.2. Las 23 consultas de axiomas del núcleo común constan en evidencia_cola_cigarras.txt.
+
+CigarrasClaseCompleta.lean, Lean 4.32.2.
+'CigarrasClaseCompleta.telescopio_par' depends on axioms: [propext]
+'CigarrasClaseCompleta.telescopio_impar' depends on axioms: [propext, Quot.sound]
+'CigarrasClaseCompleta.fusion_aditivos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.fusion_y_suma_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CigarrasClaseCompleta.diferencia_concatenada' depends on axioms: [propext, Quot.sound]

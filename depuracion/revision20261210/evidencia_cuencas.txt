@@ -1,0 +1,12 @@
+python3 -B depuracion/revision20261210/cotejar_cuencas.py --radio 1000 --plazo 1000 --horizonte 7 --bloques 30
+c=1 primeros doce=[1, 2, 3, 5, 7, 10, 11] hasta 1000: 349 predichos; cuencas {1: 349, 5: 306, 17: 345}
+c=1: igualdad por cada resto de X a 7 bits en 7 parejas.
+c=5 primeros doce=[2, 4, 5, 8, 9] hasta 1000: 308 predichos; cuencas {1: 347, 5: 308, 17: 345}
+c=5: igualdad por cada resto de X a 7 bits en 5 parejas.
+c=17 primeros doce=[4, 6, 8] hasta 1000: 347 predichos; cuencas {1: 346, 5: 307, 17: 347}
+c=17: igualdad por cada resto de X a 7 bits en 3 parejas.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasFases.tres_ciclos' does not depend on any axioms
+'VicunasFases.prefijos_de_altura' depends on axioms: [propext]
+'VicunasFases.uno_de_dos_desvios' depends on axioms: [propext, Quot.sound]
+'VicunasFases.comparacion_de_la_cola' depends on axioms: [propext]

@@ -1,0 +1,66 @@
+Atajo T. Cotejo físico de 1 a 64000, presupuestos b=1,…,8 y t=37.
+Conteos por clases con cotejo físico hasta t=12,9,9,7,7 para b=1,2,3,4,5 respectivamente.
+Lean 4.32.2 con mathlib.
+
+múltiplos de tres sin descenso al paso seis, módulo 192: 15 27 39 63 111 123 135 159
+descartados por el encuentro adicional: 15
+impares 1 prefijos iniciales de impares comprobados 85327 puntos sobre el piso comprobados 219280
+impares 2 prefijos iniciales de impares comprobados 49772 puntos sobre el piso comprobados 108602
+impares 3 prefijos iniciales de impares comprobados 27254 puntos sobre el piso comprobados 54120
+impares 4 prefijos iniciales de impares comprobados 14414 puntos sobre el piso comprobados 27010
+impares 5 prefijos iniciales de impares comprobados 7468 puntos sobre el piso comprobados 13348
+impares 6 prefijos iniciales de impares comprobados 3818 puntos sobre el piso comprobados 6593
+impares 7 prefijos iniciales de impares comprobados 1936 puntos sobre el piso comprobados 3169
+impares 8 prefijos iniciales de impares comprobados 975 puntos sobre el piso comprobados 1562
+
+b 1 t 0 extra 0 sobreviven 1
+b 1 t 6 extra 1 sobreviven 7
+b 1 t 12 extra 34 sobreviven 192
+b 1 t 24 extra 42189 sobreviven 244392
+b 1 t 32 extra 6834601 sobreviven 34512882
+b 1 t 37 extra 175854460 sobreviven 791524131
+b 1 t 64 extra 5363453639396661 sobreviven 22178741374475007
+b 1 t 122 extra 115783570141618002594664826097071 sobreviven 378425430222494554255181136902991
+b 1 t 330 extra 7533590302914878749469983407333106486806915376961390147458669225271876011540165978049738970 sobreviven 29517324177149541762167528653325344109979893282910895377269794941630759382575544485146874990
+prefijo con mejor cota uniforme entre los estudiados 6 1/64
+
+b 2 t 0 extra 0 sobreviven 3
+b 2 t 6 extra 3 sobreviven 21
+b 2 t 12 extra 102 sobreviven 576
+b 2 t 24 extra 129252 sobreviven 730491
+b 2 t 32 extra 21213609 sobreviven 102828840
+b 2 t 37 extra 550454277 sobreviven 2351681496
+b 2 t 64 extra 17081331362753445 sobreviven 65545253678861559
+b 2 t 122 extra 368161336134404737609561401308178 sobreviven 1114465664957932932939976487692008
+b 2 t 330 extra 24463797817679346889410261320286170741537472795499589152633374707170617628432809054628134540 sobreviven 86688945622513914645502274861689181048822953184117267421552017793537288553914322334961707340
+
+b 3 t 0 extra 0 sobreviven 9
+b 3 t 6 extra 9 sobreviven 63
+b 3 t 12 extra 369 sobreviven 1665
+b 3 t 24 extra 426726 sobreviven 2152503
+b 3 t 32 extra 70484139 sobreviven 301643208
+b 3 t 37 extra 1770037731 sobreviven 6936369588
+b 3 t 64 extra 55017947417343417 sobreviven 192861807707501595
+b 3 t 122 extra 1173162973269467131536410083949985 sobreviven 3274718030007545880112203583050573
+b 3 t 330 extra 80124923919488926727017131920214933020347742889206611794093500951277037768446382409654422134 sobreviven 253333306401090857877720476625711122350733535049643957928462676550846680778595011759115103506
+
+b 4 t 0 extra 0 sobreviven 27
+b 4 t 6 extra 27 sobreviven 189
+b 4 t 12 extra 1485 sobreviven 4617
+b 4 t 24 extra 1761102 sobreviven 5976585
+b 4 t 32 extra 282523356 sobreviven 833858685
+b 4 t 37 extra 6917384718 sobreviven 19201837239
+b 4 t 64 extra 209189516774321043 sobreviven 534449748600213993
+b 4 t 122 extra 4257440374821648307148176542774450 sobreviven 9086202635009390727797664458227224
+
+b 5 t 0 extra 0 sobreviven 81
+b 5 t 6 extra 81 sobreviven 567
+b 5 t 12 extra 5427 sobreviven 12879
+b 5 t 24 extra 6481134 sobreviven 16731927
+b 5 t 32 extra 1004847444 sobreviven 2344298679
+b 5 t 37 extra 24434870589 sobreviven 53922795282
+b 5 t 64 extra 730864204720105968 sobreviven 1500053591403499140
+b 5 t 122 extra 14573994440248923484193521609052970 sobreviven 25456934589244193620644001393952052
+
+'VicunasMenores.encuentro' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.presupuesto_necesario' depends on axioms: [propext, Classical.choice, Quot.sound]

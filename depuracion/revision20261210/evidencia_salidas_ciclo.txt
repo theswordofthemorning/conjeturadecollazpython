@@ -1,0 +1,34 @@
+python3 -B depuracion/revision20261210/salidas_del_ciclo.py --hasta 18
+k=1 clases=2 ciclo de cinco=0 sólo raíz uno=0 sin alumno=2
+k=2 clases=4 ciclo de cinco=0 sólo raíz uno=0 sin alumno=4
+k=3 clases=8 ciclo de cinco=0 sólo raíz uno=0 sin alumno=8
+k=4 clases=16 ciclo de cinco=1 sólo raíz uno=0 sin alumno=15
+k=5 clases=32 ciclo de cinco=5 sólo raíz uno=1 sin alumno=26
+k=6 clases=64 ciclo de cinco=14 sólo raíz uno=4 sin alumno=46
+k=7 clases=128 ciclo de cinco=35 sólo raíz uno=11 sin alumno=82
+k=8 clases=256 ciclo de cinco=83 sólo raíz uno=25 sin alumno=148
+k=9 clases=512 ciclo de cinco=189 sólo raíz uno=55 sin alumno=268
+k=10 clases=1024 ciclo de cinco=416 sólo raíz uno=117 sin alumno=491
+k=11 clases=2048 ciclo de cinco=897 sólo raíz uno=244 sin alumno=907
+k=12 clases=4096 ciclo de cinco=1918 sólo raíz uno=499 sin alumno=1679
+k=13 clases=8192 ciclo de cinco=4058 sólo raíz uno=1008 sin alumno=3126
+k=14 clases=16384 ciclo de cinco=8500 sólo raíz uno=2028 sin alumno=5856
+k=15 clases=32768 ciclo de cinco=17718 sólo raíz uno=4070 sin alumno=10980
+k=16 clases=65536 ciclo de cinco=36760 sólo raíz uno=8111 sin alumno=20665
+k=17 clases=131072 ciclo de cinco=75837 sólo raíz uno=16212 sin alumno=39023
+k=18 clases=262144 ciclo de cinco=155953 sólo raíz uno=32334 sin alumno=73857
+python3 -B depuracion/revision20261210/cotejar_salidas_del_ciclo.py --hasta 7 --bloques 30 300 301 1200
+k=1 b=64 órbitas y numeradores: [0, 0, 2].
+k=2 b=124 órbitas y numeradores: [0, 0, 4].
+k=3 b=184 órbitas y numeradores: [0, 0, 8].
+k=4 b=244 órbitas y numeradores: [1, 0, 15].
+k=5 b=304 órbitas y numeradores: [5, 1, 26].
+k=6 b=364 órbitas y numeradores: [14, 4, 46].
+k=7 b=424 órbitas y numeradores: [35, 11, 82].
+b=30 quinta impar y dos alumnos de distancias 2^b−5, 2^(b+1)−5.
+b=300 quinta impar y dos alumnos de distancias 2^b−5, 2^(b+1)−5.
+b=301 quinta impar y dos alumnos de distancias 2^b−5, 2^(b+1)−5.
+b=1200 quinta impar y dos alumnos de distancias 2^b−5, 2^(b+1)−5.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VicunasMenores.quinta_impar' depends on axioms: [propext, Quot.sound]
+'VicunasMenores.margen_sufijo' depends on axioms: [propext]
