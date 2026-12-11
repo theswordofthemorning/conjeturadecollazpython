@@ -1,7 +1,7 @@
-# El arca del laboratorio — actualización del 10-12-2026
+# El arca del laboratorio — actualización del 11-12-2026
 
 - [Mapa básico](MapaDependenciasBasic.html): el recorrido histórico, nueve ramas y todos los animales.
-- El [mapa completo](MapaDependenciasComplex.html) añade la red navegable, las 511 afirmaciones y las 87 correcciones.
+- El [mapa completo](MapaDependenciasComplex.html) añade la red navegable, las 516 afirmaciones y las 87 correcciones.
 - [Reconstrucción y decisiones](RECONSTRUCCION.md): fuentes cotejadas, vínculos y límites.
 - [Auditoría de datos](auditoria_mapa.json) y [prueba de navegación](navegacion.json).
 
@@ -12,11 +12,11 @@ hasta dónde llega, de dónde viene y qué resultados la utilizan.
 ## Cobertura
 
 **74 entradas:** 72 nombres de animales, el alias Focas → Queltehues y la
-subteoría Lurrus. Hay 135 piezas en nueve ramas y 188 relaciones documentadas. Las 511
+subteoría Lurrus. Hay 135 piezas en nueve ramas y 188 relaciones documentadas. Las 516
 afirmaciones tienen una asignación explícita; las piezas documentales sin
 afirmación propia también están presentes, con sus fuentes.
 
-**Rama actual.** El botón abre *Vicuñas · Cobertura por visitas de menores*. En Vicuñas se pueden consultar seis fichas temáticas. Cubren el [criterio de los dos restos](../revision20261210/COBERTURA_DE_VISITAS.md#una-partición-que-cubre-todos-los-positivos), los [cruces](../revision20261210/CRUCES_ENTRE_PROGRESIONES.md), el [coste del visitante](../revision20261210/OPTIMO_DE_LA_PROGRESION.md), las [semillas](../revision20261210/SEMILLAS_DE_INTERSECCION.md), las [ventanas](../revision20261210/VENTANAS_SIN_MENORES.md) y el [primer representante](../revision20261210/UMBRAL_DE_LA_RAMPA.md). La ficha de altura distingue los usos de Rhin y Schlickewei. Las seis fichas reúnen 26 afirmaciones que ya estaban registradas bajo Vicuñas.
+**Rama actual.** El botón abre *Vicuñas · Cobertura por visitas de menores*. En Vicuñas se pueden consultar seis fichas temáticas. Cubren el [criterio de los dos restos](../revision20261210/COBERTURA_DE_VISITAS.md#una-partición-que-cubre-todos-los-positivos), los [cruces](../revision20261210/CRUCES_ENTRE_PROGRESIONES.md), el [coste del visitante](../revision20261210/OPTIMO_DE_LA_PROGRESION.md), las [semillas](../revision20261210/SEMILLAS_DE_INTERSECCION.md), las [ventanas](../revision20261210/VENTANAS_SIN_MENORES.md) y el [primer representante](../revision20261210/UMBRAL_DE_LA_RAMPA.md). La ficha de altura distingue los usos de Rhin y Schlickewei. Las seis fichas reúnen las 26 afirmaciones previas y cinco altas del 11-12 sobre el mínimo crítico, las parejas de cimas y los [sitios de unión](../revision20261210/SITIOS_DE_UNION.md).
 
 El 09-12 se incorporaron Pingüinas, Flamencas, Vicuñas y Luciérnagas. Las cuatro fichas conservan sus altas del 09-12. La [auditoría de Vicuñas](../revision20261209/AUDITORIA_EXTERNAS.md) identifica el antecedente de Weaver y los corolarios condicionales. Vicuñas distingue [una división](../revision20261209/UNA_DIVISION.md) de dos al final de una rampa. En Perdices, el [mcd de prefijos](../exploracionriemann20261122/MULTIPLICIDAD_EN_UNA_ORBITA.md) y la [duración del divisor en ventanas móviles](../exploracionriemann20261122/VENTANAS_DE_UNA_ORBITA.md) delimitan la analogía con la multiplicidad de Alpöge. Las [llegadas simultáneas a un entero](../exploracionriemann20261122/LLEGADAS_COMUNES.md) relacionan esa pregunta con el crecimiento de una fuga.
 

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-10",
+  "version": "2026-12-11",
   "mapa_investigacion": "mapa_investigacion.json",
   "huella_base": "6eccf92ffa65f015e8aaa62edb00851fe3f081e3383d21ef8e4cc0d5671db49c",
   "base_filas": 208,
@@ -3322,6 +3322,51 @@
       "enunciado": "Cigarras. Para h≥0, Fₕ(a) cuenta pares distintos (Tʰ(x),Sₕ(x)) en 2ʰ enteros consecutivos desde a≥0. A(h)=Fₕ(0)=2ʰ P(J⁻>h) y A(h)≤Fₕ(a)≤2A(h). Por tanto Fₕ(a)^(1/h) tiende uniformemente en a a 3^b₀=1,9525837664…, también para el máximo M(h), donde H(b₀)=b₀ ln 3 y b₀∈(1/2,1).",
       "fuente": "Corolario escrito de la tasa de Cigarras (dimensión de entropía de Leen, teorema C) y las identidades de los bloques publicados en Zenodo 25075500 y 25075511.",
       "notas": "J⁻ usa desplazamiento negativo a igual reloj y peso en la ley diádica. Cotejo por residuos afines en los 21 índices 0–20 y todos los desplazamientos módulo 2ʰ hasta h=8. Lean verifica identidades afines auxiliares. El límite tiene prueba escrita. Prioridad externa del corolario pendiente."
+    },
+    {
+      "clave": "vicunas_entrada_lateral_critica",
+      "fichero": "depuracion/revision20261210/MINIMO_UNIDAD_EN_EL_ESCALON.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para todo k≥0, el origen 3072k+2975 es menor que p=4374k+4237, es coprimo con tres y llega en diez pasos de T a T(p).",
+      "fuente": "Identidad universal comprobada en VicunasUnidadMenor.lean.",
+      "notas": "Excluye como mínimo coprimo con tres cada destino de los dos cilindros críticos 2050 y 6424 módulo 6561 bajo p≡7 mod 12."
+    },
+    {
+      "clave": "vicunas_intercambio_de_cimas",
+      "fichero": "depuracion/revision20261210/PAREJAS_DE_CIMAS.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Vicuñas. Para x+2=2^(L+1)u, u impar positivo, L≥3, la pareja (x,9x+2) en L+3 pasos se reúne si 3ᴸu≡1 mod 4; en el otro caso llega a (9P+2,P), con P=(3^(L−1)u−1)/4.",
+      "fuente": "Prueba escrita por las dos palabras de paridad y cotejo de las trayectorias.",
+      "notas": "Un intercambio aperiódico infinito exigiría dos componentes divergentes distintas. Lean certifica la cota de desfase usada en esa implicación."
+    },
+    {
+      "clave": "vicunas_sitios_de_union",
+      "fichero": "depuracion/revision20261210/SITIOS_DE_UNION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. En los positivos coprimos con tres, los sitios con dos entradas unitarias de T son exactamente B={2,8 mod 9}. Toda unidad entra en B en ≤3 pasos. El primer retorno U en B tarda ≤4 pasos y cada destino tiene exactamente dos previos por U.",
+      "fuente": "VicunasSitiosDeUnion.lean verifica las dos entradas físicas y el acceso en tres pasos. Prueba escrita de la tabla de previos de U.",
+      "notas": "T(n)=n/2 en pares y (3n+1)/2 en impares. Se admite el reloj cero sólo para el acceso inicial."
+    },
+    {
+      "clave": "vicunas_reparto_ternario_de_uniones",
+      "fichero": "depuracion/revision20261210/SITIOS_DE_UNION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Vicuñas. Para cada sitio de B y m≥2, las 2·3^(m−1) palabras inversas de esa longitud en U con exactamente una entrada que usa un paso impar dan tres orígenes en cada resto admisible módulo 3ᵐ.",
+      "fuente": "Prueba escrita por el orden de 64 y conteo independiente en cotejar_mezcla_de_sitios.py.",
+      "notas": "La profundidad cuenta transiciones de U. La uniformidad modular no controla la altura del menor representante."
+    },
+    {
+      "clave": "vicunas_union_local_dos_relojes",
+      "fichero": "depuracion/revision20261210/SITIOS_DE_UNION.md",
+      "estado": "demostrado",
+      "cuantificador": "casi_todo_n",
+      "enunciado": "Vicuñas. En cualquier intervalo positivo de anchura X≥2, salvo O(X^0,973) sitios p de B, existe a<p del mismo intervalo que se reúne con p con igual reloj de U, igual reloj físico e igual cuenta de impares. Bastan O(log X) transiciones de U.",
+      "fuente": "Prueba escrita por imágenes afines y momento fraccionario; cotejo por clases ternarias y por iterados directos en ventanas trasladadas.",
+      "notas": "Constantes uniformes en la posición del intervalo. La cobertura individual sigue abierta."
     }
   ],
   "nodos": [
