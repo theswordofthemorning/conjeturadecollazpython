@@ -1,4 +1,4 @@
-# Estado para continuar — 11-12-2026
+# Estado para continuar — 12-12-2026
 
 [Premisa](PREMISA_DE_INVESTIGACION.md): buscar la prueba universal de Collatz sin asumirla.
 
@@ -34,7 +34,7 @@ En [antepasadas ordenadas](depuracion/revision20261210/ANTEPASADAS_ORDENADAS.md)
 
 ## Frentes abiertos
 
-Para la fase 2, Omar dejó [Ratón con Collatz](FASE_2_RATON_CON_COLLATZ.md) como idea pendiente de precisar.
+**Ratón con Collatz** ([fase 2](FASE_2_RATON_CON_COLLATZ.md)): la ley «todo N≥2 tiene un gemelo menor» equivale a Collatz, y [Lean la certifica](depuracion/raton20261212/Contraofensiva.lean) salvo 6815 restos módulo 589 824 (1,16 % de los enteros). Límite: las reglas de la campaña nunca conquistan a los imitadores de los fantasmas −1, −5 y −17 con resto 0, 1, 3, 6 o 7 módulo 9 (prueba escrita para el −1, medición para los otros dos). Siguiente, con Astra: usar que toda imitación de un fantasma termina. Aún sin alta en el registro.
 
 En Perdices quedan [mezcla excepcional](depuracion/perdices20261025/FRECUENCIAS_TEMPORALES.md), el [reloj P](depuracion/perdices20261007/congruencias_codex20261016/RUTA_CODEX.md), las [concatenaciones](depuracion/perdices20261007/COMPLEJIDAD.md) y las [matrices](depuracion/perdices20261026/CONSTANTES_F_INVERTIBLE.md). El [balance ternario](depuracion/perdices20261025/OBSERVABILIDAD_TERNARIA.md) y 1391 [ventanas](depuracion/perdices20261007/congruencias_codex20261016/VENTANAS_SIMULTANEAS.md) admiten 23.
 
