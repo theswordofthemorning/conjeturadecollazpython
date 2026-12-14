@@ -1,27 +1,22 @@
-# El arca del laboratorio — actualización del 11-12-2026
+# El arca del laboratorio — actualización del 14-12-2026
 
-- [Mapa básico](MapaDependenciasBasic.html): el recorrido histórico, nueve ramas y todos los animales.
-- El [mapa completo](MapaDependenciasComplex.html) añade la red navegable, las 516 afirmaciones y las 87 correcciones.
-- [Reconstrucción y decisiones](RECONSTRUCCION.md): fuentes cotejadas, vínculos y límites.
-- [Auditoría de datos](auditoria_mapa.json) y [prueba de navegación](navegacion.json).
+[Abrir el mapa completo](MapaDependenciasComplex.html) · [Ver las tablas](MapaDependenciasComplex.html#base) · [Reconstrucción histórica](RECONSTRUCCION.md) · [Auditoría](auditoria_mapa.json) · [Navegación](navegacion.json)
 
-Ambas páginas se abren con doble clic y funcionan **sin conexión**. Buscar
-también encuentra alias como Focas. Seleccionar una pieza muestra qué aporta,
-hasta dónde llega, de dónde viene y qué resultados la utilizan.
+Con doble clic se abre **sin conexión**. La búsqueda reconoce los alias. Cada pieza muestra su resultado, sus límites, las fuentes y las relaciones con otras piezas.
+
+## Base de datos
+
+La pestaña **Base de datos** contiene una copia de lectura de las 19 tablas de [afirmaciones.db](../../afirmaciones.db) y de la vista `fase3tablero`. Se abre en [fase3variaciones](../zorro20261213/VARIACIONES.md). Elige una serie para ver sus reglas, busca por columna o pulsa el encabezado para ordenar. «F + C > 1» y «Con huecos» se pueden combinar. En móvil desliza las pestañas y la tabla horizontalmente.
+
+Los datos se descomprimen por pestaña en el navegador con `DecompressionStream`. Los enteros grandes se conservan en decimal. Cada regeneración del HTML actualiza la copia y su huella. Los cambios posteriores en SQLite se verán al regenerar el mapa.
 
 ## Cobertura
 
-**74 entradas:** 72 nombres de animales, el alias Focas → Queltehues y la
-subteoría Lurrus. Hay 135 piezas en nueve ramas y 188 relaciones documentadas. Las 516
-afirmaciones tienen una asignación explícita; las piezas documentales sin
-afirmación propia también están presentes, con sus fuentes.
+79 entradas, 161 piezas en nueve ramas, 266 relaciones, 1040 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
 
-**Rama actual.** El botón abre *Vicuñas · Cobertura por visitas de menores*. En Vicuñas se pueden consultar seis fichas temáticas. Cubren el [criterio de los dos restos](../revision20261210/COBERTURA_DE_VISITAS.md#una-partición-que-cubre-todos-los-positivos), los [cruces](../revision20261210/CRUCES_ENTRE_PROGRESIONES.md), el [coste del visitante](../revision20261210/OPTIMO_DE_LA_PROGRESION.md), las [semillas](../revision20261210/SEMILLAS_DE_INTERSECCION.md), las [ventanas](../revision20261210/VENTANAS_SIN_MENORES.md) y el [primer representante](../revision20261210/UMBRAL_DE_LA_RAMPA.md). La ficha de altura distingue los usos de Rhin y Schlickewei. Las seis fichas reúnen las 26 afirmaciones previas y cinco altas del 11-12 sobre el mínimo crítico, las parejas de cimas y los [sitios de unión](../revision20261210/SITIOS_DE_UNION.md).
-
-El 09-12 se incorporaron Pingüinas, Flamencas, Vicuñas y Luciérnagas. Las cuatro fichas conservan sus altas del 09-12. La [auditoría de Vicuñas](../revision20261209/AUDITORIA_EXTERNAS.md) identifica el antecedente de Weaver y los corolarios condicionales. Vicuñas distingue [una división](../revision20261209/UNA_DIVISION.md) de dos al final de una rampa. En Perdices, el [mcd de prefijos](../exploracionriemann20261122/MULTIPLICIDAD_EN_UNA_ORBITA.md) y la [duración del divisor en ventanas móviles](../exploracionriemann20261122/VENTANAS_DE_UNA_ORBITA.md) delimitan la analogía con la multiplicidad de Alpöge. Las [llegadas simultáneas a un entero](../exploracionriemann20261122/LLEGADAS_COMUNES.md) relacionan esa pregunta con el crecimiento de una fuga.
-
-La tanda del 12-10 añade dos afirmaciones de Perdices sobre soportes y
-rectas invariantes de matrices. Las 331 afirmaciones anteriores se conservan.
+- **Rama actual** abre [El Zorro de 3 Collatz](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md). El [recorrido](../zorro20261213/RECORRIDO.md) ordena las fichas hasta [la altura óptima](../zorro20261213/FRANJAS.md) y [las visitas antes del retorno](../zorro20261213/FINAL_VECINAS.md). Zorras conserva su ficha histórica.
+- [Ratón](../raton20261212/RATON.md) reúne 131 afirmaciones, [Camaleonas](../raton20261212/CAMALEONAS.md) 220, [Tritonas](../raton20261212/TRITONAS.md) 48 y [Murciélagas](../raton20261212/MURCIELAGAS.md) 55. Las 234 trasladadas desde Vicuñas conservan identificadores y claves. La ficha de cobertura de Vicuñas mantiene las diez propias.
+- [Vicuñas](../revision20261210/CONTINUIDAD_DE_VICUNAS.md) enlaza seis fichas temáticas. La [auditoría externa](../revision20261209/AUDITORIA_EXTERNAS.md) distingue antecedentes y corolarios condicionales.
 
 El árbol indica pertenencia a la investigación. Las otras conexiones distinguen
 uso de un resultado, antecedente histórico, hipótesis o puente pendiente y
@@ -37,20 +32,20 @@ Perdices se entrelazan y tienen antecedentes propios.
 
 La fuente editorial es
 [mapa_investigacion.json](../coherencia20260913/mapa_investigacion.json),
-enlazada por el registro vigente. No se deducen conexiones a partir de
-nombres de archivos. Desde la raíz del repositorio:
+enlazada por el registro vigente. Al reconstruir, una afirmación histórica requiere que exista
+`../zootheorem/verify/verify_strata.py` en el repositorio compañero. Para abrir
+el HTML basta el propio archivo. Desde la raíz del laboratorio se ejecuta lo siguiente.
 
 ```text
-python -B -X utf8 guardarafirmaciones.py
-python -B -X utf8 depuracion/mapa20261011/generar_mapa.py
-python -B -X utf8 depuracion/mapa20261011/verificar_mapa.py --salida depuracion/mapa20261011/auditoria_mapa.json
-python -B -X utf8 depuracion/mapa20261011/verificar_navegacion.py --salida depuracion/mapa20261011/navegacion.json
+python3 -B guardarafirmaciones.py
+python3 -B depuracion/mapa20261011/generar_mapa.py
+python3 -B depuracion/mapa20261011/verificar_mapa.py --salida depuracion/mapa20261011/auditoria_mapa.json
+python3 -B depuracion/mapa20261011/verificar_navegacion.py --salida depuracion/mapa20261011/navegacion.json
 ```
 
-La última comprobación requiere Playwright y Chromium instalados; visualizar
-los mapas no requiere instalar nada. No ejecuta experimentos matemáticos.
+La última comprobación requiere Playwright y Chromium instalados. Para visualizar el mapa basta un navegador moderno.
 
-SQLite incluye tablas `mapa_*`: piezas, ramas, inventario, afirmaciones
+Las tablas `mapa_*` de SQLite incluyen piezas, ramas, inventario, afirmaciones
 asignadas, correspondencia con nodos anteriores y relaciones documentadas.
 `nodos` y `dependencias` conservan el catálogo anterior como subconjunto.
 **Para consultar el arca completa, usar `mapa_piezas` y `mapa_inventario`.**
@@ -60,14 +55,4 @@ Las claves nuevas se enlazan por nombre estable. Los ID históricos 1–208
 quedan anclados a la fuente congelada que verifica el generador. Si se añade
 una afirmación sin ubicación, la regeneración falla antes de reemplazar SQLite.
 
-## Conservación
-
-La plantilla vigente es [plantilla_flujo.html](plantilla_flujo.html) (12-10):
-vuelve al diagrama de flujo de la primera versión, con flechas que se encienden
-al pasar el ratón, sobre los datos del arca. Las librerías de dibujo están en
-`vendor/` y el generador las incrusta en cada HTML. Las plantillas anteriores, la primera
-(`plantilla.html`) y la de bloques de texto
-(`plantilla_arca.html`), quedan en el historial de Git. No se editaron notas históricas,
-implementaciones Lean, conversaciones ni fichas OEIS. Los HTML, el generador
-y la base anteriores se respaldaron antes de sustituirlos; la auditoría
-registra las huellas de las tablas comparadas cuando se le proporciona un respaldo.
+La [plantilla](plantilla_flujo.html) y las bibliotecas de `vendor/` se integran en el HTML. La auditoría compara las columnas y todas las filas de cada pestaña con SQLite, incluidas las repeticiones. Las versiones anteriores del mapa quedan en Git.

@@ -1,0 +1,89 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Huecos.afin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.coste_acotado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.coste_corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.factor_impar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.factor_corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.igual_peso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.transportar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.precio_hueco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.identificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.fusion' depends on axioms: [propext, Quot.sound]
+def Camaleonas.Huecos.PrecioFijo : Prop :=
+∀ (r : ℕ) (ε : ℝ), 0 < ε → ∃ C, PorBloque r C ε
+'Camaleonas.Huecos.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.beta_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.adelantar' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Huecos.partir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.parcial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.unidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.mover' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.Huecos.PorBloque : ℕ → ℕ → ℝ → Prop :=
+fun r C ε =>
+  ∀ {n x b h : ℕ} {c : ℕ → ℕ},
+    0 < x → x < 2 ^ b → 0 < h → Admisible x n h c → cortes n c ≤ r → ∑ i ∈ range n, pago x c i ≤ ↑b + ε * ↑n + ↑C * ↑h
+'Camaleonas.Huecos.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.agrupar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.cobro' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Huecos.armonico {δ : ℝ} (hs : PrecioFijo) (hδ : 0 < δ) (M : ℝ) :
+  ∃ C,
+    ∀ {n x b h : ℕ} {c : ℕ → ℕ},
+      0 < x →
+        x < 2 ^ b →
+          0 < h →
+            Admisible x n h c →
+              ↑(cortes n c) ≤ M * masa (b + h) n → (1 - δ) * masa (b + h) n ≤ suma (b + h) n (carga x c) + ↑C
+'Camaleonas.Huecos.armonico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.lineal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.carga_tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.reciproco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.fronteras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.admisible33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.pocos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.ensanchar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.longitud_carga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.masa_carga' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Huecos.ordinaria {δ : ℝ} (hs : PrecioFijo) (r : ℕ) (hd : 0 < δ) :
+  ∃ K,
+    ∀ {x b n : ℕ} {J : Cubierta},
+      0 < x → x < 2 ^ b → #J ≤ r → Marcas x n J → (1 - δ) * ↑n ≤ (1 + beta) * ↑(#(sitios J n 0)) + ↑b + ↑K
+Camaleonas.Huecos.ponderada {δ : ℝ} (hs : PrecioFijo) (M : ℝ) (hM : 0 ≤ M) (hd : 0 < δ) :
+  ∃ K,
+    ∀ {x b n : ℕ} {J : Cubierta},
+      0 < x →
+        x < 2 ^ b →
+          Marcas x n J →
+            ↑(#J) ≤ M * masa (b + 33) n → (1 - δ) * masa (b + 33) n ≤ (1 + beta) * valor (b + 33) (sitios J n 0) + ↑K
+'Camaleonas.Huecos.ordinaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.ponderada' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Huecos.fraccion {η : ℝ} (hs : PrecioFijo) (r : ℕ) (he : 0 < η) :
+  ∃ A,
+    ∀ {x b n : ℕ} {J : Cubierta},
+      0 < x →
+        x < 2 ^ b → Finset.card J ≤ r → Marcas x n J → A * (b + 1) ≤ n → (log 2 / log 3 - η) * ↑n ≤ ↑(sitios J n 0).card
+Camaleonas.Huecos.fraccion_armonica {η : ℝ} (hs : PrecioFijo) (M : ℝ) (hM : 0 ≤ M) (he : 0 < η) :
+  ∃ A,
+    ∀ {x b n : ℕ} {J : Cubierta},
+      0 < x →
+        x < 2 ^ b →
+          Marcas x n J →
+            ↑(Finset.card J) ≤ M * masa (b + 33) n →
+              ↑A ≤ masa (b + 33) n → (log 2 / log 3 - η) * masa (b + 33) n ≤ valor (b + 33) (sitios J n 0)
+'Camaleonas.Huecos.fraccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.fraccion_armonica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.entre_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Huecos.crecimiento (hs : PrecioFijo) {M η : ℝ} (hM : 0 ≤ M) (he : 0 < η) (ht : η ≤ log 2 / log 3) :
+  ∃ A,
+    ∀ {x b n : ℕ} {J : Cubierta},
+      0 < x →
+        x < 2 ^ b →
+          Marcas x n J →
+            ↑(#J) ≤ M * masa (b + 33) n →
+              ↑A ≤ masa (b + 33) n →
+                (log 2 / log 3 - η) * (log (↑(b + 33) + ↑n) - log ↑(b + 33)) ≤ ∑ u ∈ J, tramo (b + 32) u
+'Camaleonas.Huecos.union_cubierta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Huecos.crecimiento' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -78,6 +78,40 @@ a { color: var(--actual); }
   #lienzo { min-height: 60vh; }
   aside { width: auto; max-width: none; border-left: none; border-top: 1px solid var(--borde); max-height: 45vh; }
 }
+#vista-base { min-width:0; font-size:14px; }
+.db-titulo { display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px; margin-bottom:8px; }
+#db-pestanas { display:flex; flex-wrap:wrap; gap:4px; padding:3px 0 9px; border-bottom:1px solid var(--borde); }
+#db-pestanas button { font:13px ui-monospace,monospace; background:var(--panel); padding:5px 8px; }
+#db-pestanas [aria-selected="true"] { background:var(--actual); border-color:var(--actual); color:var(--fondo); }
+#db-reglas { margin:10px 0; max-width:1100px; }
+#db-paginas { margin-left:auto; }
+#db-pagina { width:6em; text-align:center; }
+#db-panel button:disabled { opacity:.45; cursor:default; }
+#db-datos { overflow:auto; max-height:62vh; border:1px solid var(--borde); border-radius:8px; background:var(--panel); }
+#db-datos table { border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
+#db-datos th { position:sticky; top:0; z-index:1; background:var(--texto); color:var(--fondo); }
+#db-datos th button { background:none; border:0; color:inherit; padding:3px; white-space:nowrap; font-weight:600; }
+#db-datos th button:hover { text-decoration:underline; }
+#db-datos td { padding:7px 9px; white-space:pre-wrap; }
+#db-datos td.largo { min-width:min(310px,72vw); max-width:44ch; overflow-wrap:anywhere; }
+#db-datos td.numero { text-align:right; }
+#db-datos tr:nth-child(even) { background:var(--fondo); }
+#db-datos .formula { background:color-mix(in srgb,var(--actual) 11%,transparent); }
+#db-datos .copa { background:color-mix(in srgb,var(--demostrado) 15%,transparent); }
+#db-datos .hueco { background:color-mix(in srgb,var(--externo) 19%,transparent); font-weight:600; }
+#db-datos tbody tr:hover { background:color-mix(in srgb,var(--actual) 16%,var(--panel)); }
+@media (max-width:760px) {
+  body:has(#vista-base.visible) header { padding:6px 10px; }
+  body:has(#vista-base.visible) .pestanas { font-size:13px; }
+  body:has(#vista-base.visible) #tema { position:absolute; top:4px; right:10px; }
+  #db-datos td:not(.largo) { white-space:nowrap; }
+  #db-datos th button, #db-datos td { font-size:12px; padding:4px; }
+  #db-pestanas { flex-wrap:nowrap; overflow-x:auto; }
+  #db-pestanas button { flex:none; }
+  #db-paginas { margin-left:0; }
+  #db-campo, #db-buscar { width:calc(50% - 4px); }
+  #vista-base { padding:10px; }
+}
 </style>
 </head>
 <body>
@@ -104,12 +138,43 @@ a { color: var(--actual); }
 <div class="vista" id="vista-afirmaciones"></div>
 <div class="vista" id="vista-correcciones"></div>
 
+<section class="vista" id="vista-base" aria-label="Base de datos">
+  <div class="db-titulo">
+    <strong>afirmaciones.db</strong>
+    <span class="sub" id="db-resumen"></span>
+    <span class="sub">Solo lectura · Pulsa un encabezado para ordenar</span>
+  </div>
+  <div id="db-pestanas" role="tablist" aria-label="Tablas y vistas"></div>
+  <div id="db-panel" role="tabpanel">
+    <div class="barra">
+      <select id="db-serie" aria-label="Serie"></select>
+      <select id="db-campo" aria-label="Campo de búsqueda"></select>
+      <input type="search" id="db-buscar" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla">
+      <label id="db-suma"><input type="checkbox"> F + C &gt; 1</label>
+      <label id="db-huecos"><input type="checkbox"> Con huecos</label>
+      <button id="db-limpiar">Quitar filtros</button>
+    </div>
+    <div id="db-reglas" class="sub"></div>
+    <div class="db-titulo">
+      <strong id="db-nombre"></strong>
+      <span id="db-cuenta" role="status"></span>
+      <div id="db-paginas">
+        <button id="db-antes" aria-label="Página anterior">←</button>
+        <label>Página <input type="number" min="1" id="db-pagina"></label>
+        <span id="db-fin"></span>
+        <button id="db-despues" aria-label="Página siguiente">→</button>
+      </div>
+    </div>
+    <div id="db-datos" tabindex="0" aria-label="Resultados de la tabla">
+      <table><thead></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
 <script id="datos-mapa" type="application/json">__DATOS__</script>
 <script>__LIBRERIAS__</script>
 <script>
-const MODO = '__MODO__';
 const D = JSON.parse(document.getElementById('datos-mapa').textContent);
-const COMPLEJO = MODO === 'complex';
 
 // Los cuatro resultados que resuelven una conjetura publicada por otro autor.
 const FRUTOS = { gao_densidad: 'Gao (1993)', hienas: 'Gao (1993), forma literal', alpacas: 'Garner (1985)', condoras: 'Wu (1992), conjetura 2' };
@@ -193,11 +258,10 @@ const sueltas = D.piezas.filter(p => !padres.get(p.id).length && !hijos.get(p.id
 const sueltaSet = new Set(sueltas.map(p => p.id));
 
 // ---------- cabecera ----------
-document.title = COMPLEJO ? 'Arca: mapa completo' : 'Arca: mapa básico';
-document.getElementById('titulo').textContent = COMPLEJO ? 'El arca del laboratorio: mapa completo' : 'El arca del laboratorio: mapa básico';
+document.title = 'El arca del laboratorio · Mapa completo';
 document.getElementById('subtitulo').textContent =
   `Registro del ${D.version} · ${D.piezas.length} piezas, ${flechas.length} flechas, ${D.ramas.length} ramas · ` +
-  (COMPLEJO ? `${D.afirmaciones.length} afirmaciones, ${D.correcciones.length} correcciones · ` : '') +
+  `${D.afirmaciones.length} afirmaciones, ${D.correcciones.length} correcciones · ` +
   'Abajo lo básico, arriba lo más desarrollado. Pasa el ratón o pincha un animal.';
 const leyenda = document.getElementById('leyenda');
 if (matchMedia('(max-width: 760px)').matches) document.getElementById('caja-leyenda').open = false;
@@ -211,20 +275,22 @@ leyenda.insertAdjacentHTML('beforeend',
   `<span><i class="linea" style="border-top-color:var(--externo);border-top-style:dashed"></i>hipótesis</span>`);
 
 // ---------- pestañas ----------
-const VISTAS = COMPLEJO
-  ? [['arbol', 'Árbol'], ['alarmas', 'Alarmas'], ['nombres', 'Los ' + D.inventario.length + ' nombres'], ['afirmaciones', 'Las ' + D.afirmaciones.length + ' afirmaciones'], ['correcciones', 'Lo que se cayó']]
-  : [['arbol', 'Árbol'], ['alarmas', 'Alarmas'], ['nombres', 'Los ' + D.inventario.length + ' nombres']];
+const VISTAS = [['arbol', 'Árbol'], ['alarmas', 'Alarmas'], ['nombres', 'Los ' + D.inventario.length + ' nombres'],
+  ['afirmaciones', 'Las ' + D.afirmaciones.length + ' afirmaciones'], ['correcciones', 'Lo que se cayó'],
+  ['base', 'Base de datos']];
 const pest = document.getElementById('pestanas');
 VISTAS.forEach(([id, txt]) => pest.insertAdjacentHTML('beforeend', `<button data-vista="${id}">${txt}</button>`));
 let vistaActual = 'arbol';
 function mostrar(v) {
   vistaActual = v;
+  for (const id of ['buscar','caja-leyenda','subtitulo']) document.getElementById(id).hidden = v === 'base';
   pest.querySelectorAll('button').forEach(b => b.classList.toggle('activo', b.dataset.vista === v));
   document.getElementById('principal').style.display = v === 'arbol' ? 'flex' : 'none';
   document.querySelectorAll('.vista').forEach(x => x.classList.toggle('visible', x.id === 'vista-' + v));
   ['ver-todo', 'ir-actual', 'rama'].forEach(id => document.getElementById(id).style.display = v === 'arbol' ? '' : 'none');
   if (v === 'arbol' && cy) cy.resize();
-  try { localStorage.setItem('arca-vista-' + MODO, v); } catch (e) {}
+  if (v === 'base' && !document.getElementById('db-pestanas').childElementCount) lectorBase();
+  try { localStorage.setItem('arca-vista-complex', v); } catch (e) {}
 }
 pest.addEventListener('click', e => { if (e.target.dataset.vista) mostrar(e.target.dataset.vista); });
 
@@ -424,11 +490,9 @@ function panelPieza(id, arriba, abajo) {
   if (historia) h += `<h3>Recorrido histórico</h3>${historia}`;
   if (co.length) h += `<h3>Se compara con</h3>${co.map(f => `<div class="rel">${link(f.desde === id ? f.hasta : f.desde)}</div>`).join('')}`;
   if (p.fuentes.length) h += `<h3>Dónde está escrito</h3>${p.fuentes.map(fuente).join('<br>')}`;
-  if (COMPLEJO) {
-    h += `<h3>Sus afirmaciones (${p.afirmaciones.length})</h3>` + (p.afirmaciones.length ? p.afirmaciones.map(i => htmlAfirmacion(afid.get(i))).join('') : '<span class="vacio">ninguna propia</span>');
-    const det = [...pa, ...hi, ...co].filter(f => f.detalle);
-    if (det.length) h += `<h3>Detalle de las flechas</h3>` + det.map(f => `<details class="af"><summary>${esc(piezas.get(f.desde).titulo)} → ${esc(piezas.get(f.hasta).titulo)} <small>(${esc(TIPOS[f.tipo][0])})</small></summary><div class="meta">${esc(f.detalle)}</div>${f.fuentes.map(fuente).join('<br>')}</details>`).join('');
-  } else if (p.total) h += `<p class="sub">El mapa completo muestra sus ${p.total} afirmaciones.</p>`;
+  h += `<h3>Sus afirmaciones (${p.afirmaciones.length})</h3>` + (p.afirmaciones.length ? p.afirmaciones.map(i => htmlAfirmacion(afid.get(i))).join('') : '<span class="vacio">ninguna propia</span>');
+  const det = [...pa, ...hi, ...co].filter(f => f.detalle);
+  if (det.length) h += `<h3>Detalle de las flechas</h3>` + det.map(f => `<details class="af"><summary>${esc(piezas.get(f.desde).titulo)} → ${esc(piezas.get(f.hasta).titulo)} <small>(${esc(TIPOS[f.tipo][0])})</small></summary><div class="meta">${esc(f.detalle)}</div>${f.fuentes.map(fuente).join('<br>')}</details>`).join('');
   panel.innerHTML = h;
   panel.scrollTop = 0;
 }
@@ -464,7 +528,7 @@ function vistaAlarmas() {
   <div class="tarjeta"><h3>3. Preguntas abiertas</h3><p>Lo que falta para cerrar la ruta actual.</p>${lista(A.abiertas)}</div>
   <div class="tarjeta"><h3>4. 👁 Falta revisión humana</h3><p>Lean las da por buenas, pero ningún matemático las ha revisado todavía.</p>${lista(A.revision)}</div>
   <div class="tarjeta"><h3>5. ⚠ Usan una hipótesis de fuera</h3><p>Son ciertas <i>si</i> se cumple algo que no probamos nosotros.</p>${lista(A.hipotesis)}</div>`;
-  if (COMPLEJO) h += `<div class="tarjeta"><h3>6. Refutadas (${A.refutadas.length})</h3><p>Afirmaciones que resultaron falsas. Se guardan para no repetirlas.</p>${A.refutadas.map(a => htmlAfirmacion(a, true)).join('')}</div>`;
+  h += `<div class="tarjeta"><h3>6. Refutadas (${A.refutadas.length})</h3><p>Afirmaciones que resultaron falsas. Se guardan para no repetirlas.</p>${A.refutadas.map(a => htmlAfirmacion(a, true)).join('')}</div>`;
   h += '</div>';
   const v = document.getElementById('vista-alarmas');
   v.innerHTML = h;
@@ -516,6 +580,162 @@ function vistaCorrecciones() {
       <div class="meta"><b>Se creía:</b> ${esc(c.que_se_creia)}\n<b>Por qué era falso:</b> ${esc(c.por_que_era_falsa)}\n<b>Lección:</b> ${esc(c.leccion)}</div></details>`).join('') + '</div>';
 }
 
+// La base vive en el HTML. Sólo se materializan las filas de la pestaña elegida.
+function lectorBase() {
+  const elemento = id => document.getElementById('db-' + id);
+  const nombres = Object.keys(D.tablas), limite = 40;
+  const buscar = elemento('buscar'), campo = elemento('campo'), serie = elemento('serie');
+  const suma = elemento('suma').querySelector('input'), huecos = elemento('huecos').querySelector('input');
+  const tabla = elemento('datos').querySelector('table'), pagina = elemento('pagina');
+  const pestanas = elemento('pestanas');
+  const vistas = nombres.filter(n => D.tablas[n].tipo === 'view').length;
+  elemento('resumen').textContent = (nombres.length-vistas) + ' tablas · ' + vistas + ' vista · ' + D.version;
+  let nombre, columnas, tipos, filas, resultado, orden, sentido, posicion, peticion = 0;
+  let definiciones;
+  async function leer(n) {
+    const bytes = Uint8Array.from(atob(D.tablas[n].datos), c => c.charCodeAt(0));
+    const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(flujo).json();
+  }
+  const opciones = (primera, lista) => '<option value="">' + primera + '</option>' +
+    lista.map(x => '<option>' + esc(x) + '</option>').join('');
+  const esEntero = i => tipos[i] === 'INTEGER' || columnas[i] === 'resto';
+  const texto = v => v === null ? '<i class="sub">NULL</i>' : esc(v);
+  function comparar(a, b) {
+    if (a === b) return 0;
+    if (a === null || b === null) return a === null ? -1 : 1;
+    if (esEntero(orden)) {
+      a = BigInt(a);
+      b = BigInt(b);
+    }
+    if (typeof a === 'string') return a.localeCompare(b, 'es');
+    return a === b ? 0 : a < b ? -1 : 1;
+  }
+  function pintar(p) {
+    const total = resultado.length, paginas = Math.max(1, Math.ceil(total/limite));
+    posicion = Math.min(paginas, Math.max(1, Math.trunc(p) || 1));
+    pagina.value = posicion;
+    pagina.max = paginas;
+    elemento('fin').textContent = 'de ' + paginas;
+    elemento('antes').disabled = posicion === 1;
+    elemento('despues').disabled = posicion === paginas;
+    elemento('cuenta').textContent = total + ' de ' + filas.length + ' filas';
+    tabla.tHead.innerHTML = '<tr>' + columnas.map((c,i) => {
+      const direccion = i !== orden ? 'none' : sentido === 1 ? 'ascending' : 'descending';
+      const tipo = tipos[i] || 'REAL';
+      return '<th scope="col" aria-sort="' + direccion + '"><button data-col="' + i + '" title="' +
+        esc(tipo) + ' · Ordenar">' + esc(c) + (i !== orden ? ' ↕' : sentido === 1 ? ' ↑' : ' ↓') + '</button></th>';
+    }).join('') + '</tr>';
+    const inicio = (posicion-1)*limite;
+    tabla.tBodies[0].innerHTML = resultado.slice(inicio,inicio+limite).map(fila =>
+      '<tr>' + fila.map((v,i) => {
+        const c = columnas[i], marca = c === 'formula' || c === 'copa' ? c : c === 'huecos' && v > 0 ? 'hueco' : '';
+        const ancho = String(v).length > 30 ? 'largo' : esEntero(i) || typeof v === 'number' ? 'numero' : '';
+        return '<td class="' + marca + ' ' + ancho + '">' + texto(v) + '</td>';
+      }).join('') + '</tr>').join('') || '<tr><td colspan="' + columnas.length + '">Sin coincidencias</td></tr>';
+    elemento('datos').scrollTop = 0;
+  }
+  function filtrar() {
+    if (!filas) return;
+    const q = norm(buscar.value.trim()), k = columnas.indexOf(campo.value);
+    const exacta = k >= 0 && esEntero(k);
+    buscar.placeholder = exacta ? 'Número exacto…' : 'Buscar en la tabla…';
+    const s = columnas.indexOf('serie'), f = columnas.indexOf('formula'), c = columnas.indexOf('copa');
+    const h = columnas.indexOf('huecos'), t = columnas.indexOf('total');
+    resultado = filas.filter(r => (!serie.value || r[s] === serie.value) &&
+      (!huecos.checked || r[h] > 0) &&
+      (!suma.checked || BigInt(r[f])+BigInt(r[c]) > BigInt(r[t])) &&
+      (!q || (k === -1 ? r.some(v => norm(String(v)).includes(q)) : exacta ? String(r[k]) === q : norm(String(r[k])).includes(q))));
+    if (orden !== null) resultado.sort((a,b) => sentido*comparar(a[orden],b[orden]));
+    const def = definiciones.get(serie.value);
+    const aviso = nombre === 'fase3precision' ? 'Aquí «ambas» indica que faltan cifras de las dos bases.' :
+      h !== -1 ? 'F y C son las fracciones de fórmula y copa. Ganancia cuenta los casos exclusivos de copa. Huecos cuenta los que quedan fuera de ambas.' : '';
+    elemento('reglas').textContent = (def ? def.familia + ' · ' + def.dominio + ' · ' + def.reloj +
+      ' · Fórmula — ' + def.formula + ' · Copa — ' + def.copa + '. ' :
+      s !== -1 ? 'Elige una serie para ver su población y sus reglas. ' : '') + aviso;
+    pintar(1);
+  }
+  function limpiar() {
+    buscar.value = campo.value = serie.value = '';
+    suma.checked = huecos.checked = false;
+    orden = null;
+    filtrar();
+  }
+  async function abrir(n) {
+    const actual = ++peticion;
+    const boton = document.getElementById('tab-' + n);
+    for (const b of pestanas.children) {
+      b.setAttribute('aria-selected', b === boton);
+      b.tabIndex = b === boton ? 0 : -1;
+    }
+    boton.scrollIntoView({block:'nearest',inline:'nearest'});
+    elemento('panel').setAttribute('aria-labelledby', boton.id);
+    elemento('nombre').textContent = n;
+    elemento('cuenta').textContent = 'Leyendo…';
+    filas = null;
+    tabla.tHead.innerHTML = tabla.tBodies[0].innerHTML = '';
+    elemento('panel').inert = true;
+    try {
+      if (!definiciones) {
+        const claves = D.tablas.fase3series.columnas;
+        definiciones = new Map((await leer('fase3series')).map(r =>
+          [r[0], Object.fromEntries(claves.map((c,i) => [c,r[i]]))]));
+      }
+      const datos = await leer(n);
+      if (actual !== peticion) return;
+      nombre = n;
+      columnas = D.tablas[n].columnas;
+      tipos = D.tablas[n].tipos;
+      filas = datos;
+      const s = columnas.indexOf('serie');
+      serie.hidden = s === -1;
+      serie.innerHTML = opciones('Todas las series', s === -1 ? [] : [...new Set(filas.map(r => r[s]))].sort());
+      campo.innerHTML = opciones('Todos los campos', columnas);
+      elemento('suma').hidden = elemento('huecos').hidden = !columnas.includes('huecos');
+      elemento('datos').scrollLeft = 0;
+      limpiar();
+      elemento('panel').inert = false;
+    } catch (error) {
+      if (actual === peticion) elemento('cuenta').textContent = 'Error de lectura. ' + error.message;
+    }
+  }
+  for (const n of nombres) {
+    const b = document.createElement('button');
+    b.id = 'tab-' + n;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'db-panel');
+    b.textContent = n;
+    b.title = D.tablas[n].total + ' filas' + (D.tablas[n].tipo === 'view' ? ' · Vista' : '');
+    b.onclick = () => abrir(n);
+    b.onkeydown = e => {
+      const i = nombres.indexOf(n);
+      const destino = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:nombres.length-1}[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      const siguiente = pestanas.children[(destino+nombres.length)%nombres.length];
+      siguiente.focus();
+      siguiente.click();
+    };
+    pestanas.append(b);
+  }
+  tabla.tHead.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const i = Number(b.dataset.col);
+    sentido = i === orden ? -sentido : 1;
+    orden = i;
+    filtrar();
+    tabla.tHead.querySelectorAll('button')[i].focus({preventScroll:true});
+  };
+  elemento('antes').onclick = () => pintar(posicion-1);
+  elemento('despues').onclick = () => pintar(posicion+1);
+  pagina.onchange = () => pintar(pagina.valueAsNumber);
+  elemento('limpiar').onclick = limpiar;
+  for (const el of [campo, serie, suma, huecos]) el.onchange = filtrar;
+  buscar.oninput = filtrar;
+  abrir('fase3variaciones');
+}
+
 // ---------- búsqueda, ramas y botones ----------
 const indice = [];
 D.piezas.forEach(p => indice.push([p.titulo, p.id], ...(p.animal ? [[p.animal, p.id]] : []), ...p.alias.map(a => [a, p.id])));
@@ -553,10 +773,12 @@ panelInicio();
 vistaAlarmas();
 vistaNombres();
 pintarNombres('');
-if (COMPLEJO) { vistaAfirmaciones(); vistaCorrecciones(); }
+vistaAfirmaciones();
+vistaCorrecciones();
 let inicial = 'arbol';
-try { const g = localStorage.getItem('arca-vista-' + MODO); if (g && VISTAS.some(v => v[0] === g)) inicial = g; } catch (e) {}
-mostrar(inicial);
+try { const g = localStorage.getItem('arca-vista-complex'); if (g && VISTAS.some(v => v[0] === g)) inicial = g; } catch (e) {}
+mostrar(location.hash === '#base' ? 'base' : inicial);
+window.addEventListener('hashchange', () => { if (location.hash === '#base') mostrar('base'); });
 </script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+def Camaleonas.Intervalos.Concentracion : Prop :=
+∀ (r : ℕ),
+  ∃ K,
+    ∀ {n b x y : ℕ} {J : Finset (ℕ × ℕ)},
+      0 < x →
+        0 < y →
+          x < 2 ^ b →
+            y < 2 ^ b →
+              iterar n x ≠ iterar n y →
+                16 * b ≤ n →
+                  #J ≤ r → 32 * ∑ u ∈ J, u.2 ≤ n → Variables (Distinta x y) n J → n < K * (desacuerdos n x y + 1)
+'Camaleonas.Intervalos.cuenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.dividir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.grupos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Intervalos.escalas (hs : Concentracion) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {n b x y L : ℕ} {I : Finset ℕ},
+      0 < x →
+        0 < y →
+          x < 2 ^ b →
+            y < 2 ^ b → iterar n x ≠ iterar n y → 0 < L → Cubre (Distinta x y) n L I → a * (n / (b + L)).log2 ≤ #I + E
+'Camaleonas.Intervalos.escalas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.girar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.altura_giro' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Intervalos.ciclos (hs : Concentracion) (hR : CotaRhin) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {n x h L : ℕ} {I : Finset ℕ},
+      CicloPropio n x → 0 < h → h < n → 0 < L → Cubre (Distinta x (iterar h x)) n L I → a * (n / L).log2 ≤ #I + E
+'Camaleonas.Intervalos.ciclos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.trasladar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.separados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.vueltas_con_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Intervalos.plantillas (hs : Concentracion) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {n k h b x L : ℕ} {w : ℕ → ℕ} {I : Finset ℕ},
+      0 < x →
+        x < 2 ^ b →
+          0 < h →
+            (∀ (t : ℕ), w (t + h) = w t) →
+              2 * k ≤ n →
+                0 < L →
+                  Cubre (Error x w) n L I →
+                    (iterar h (iterar k x) = iterar k x ∧ ∀ (i : ℕ), iterar (k + i) x % 2 = w (k + i)) ∨
+                      a * (k / (b + h + L)).log2 ≤ #I + E
+'Camaleonas.Intervalos.plantillas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.sin_cola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.ahorro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.ampliar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.dos_cajas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.suma_separada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.fila' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.dos_valoraciones' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.Intervalos.ConcentracionPesos : Prop :=
+∀ (r : ℕ),
+  ∃ K,
+    ∀ {n b x y H : ℕ} {J : Finset (ℕ × ℕ)},
+      0 < x →
+        0 < y →
+          x < 2 ^ b →
+            y < 2 ^ b →
+              iterar n x ≠ iterar n y →
+                16 * b ≤ n →
+                  #J ≤ r → 32 * ∑ u ∈ J, u.2 ≤ n → Variables (Distinta x y) n J → Balance x y n H → n < K * (H + 1)
+'Camaleonas.Intervalos.reducir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.desfase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.precio_ensanche' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.ensanche' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.sin_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Intervalos.fantasmas (hs : ConcentracionPesos) (r : ℕ) :
+  ∃ A,
+    ∀ {n x h b : ℕ} {w : ℕ → ℕ} {J : Finset (ℕ × ℕ)},
+      0 < x →
+        x < 2 ^ b →
+          0 < h →
+            (∀ (t : ℕ), w (t + h) = w t) →
+              2 ^ h ≤ 3 ^ ∑ i ∈ range h, w i → #J ≤ r → Variables (Error x w) n J → n ≤ 33 * coste J + A * (b + h)
+'Camaleonas.Intervalos.tras_retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.fantasmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.area_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.escalas_locales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.tabla33' does not depend on any axioms
+'Camaleonas.Intervalos.obstaculo34' depends on axioms: [propext, Quot.sound]
+Camaleonas.Intervalos.locales (hs : ConcentracionPesos) (r : ℕ) :
+  ∃ A,
+    ∀ {n x b : ℕ} {J : Finset (ℕ × ℕ)},
+      0 < x → x < 2 ^ b → #J ≤ r → Marcas x n J → n ≤ 33 * (coste J + 33 * r) + A * (b + 33)
+Camaleonas.Intervalos.marcas_separadas (hs : ConcentracionPesos) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {n k x b L : ℕ} {I : Finset ℕ},
+      0 < x →
+        x < 2 ^ b →
+          2 * k ≤ n →
+            (∀ t < n, ¬Copia34 x t → ∃ i ≤ 33, ∃ u ∈ I, u ≤ t + i ∧ t + i < u + L) →
+              a * (k / (b + L + 66)).log2 ≤ #I + E
+'Camaleonas.Intervalos.locales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Intervalos.marcas_separadas' depends on axioms: [propext, Classical.choice, Quot.sound]

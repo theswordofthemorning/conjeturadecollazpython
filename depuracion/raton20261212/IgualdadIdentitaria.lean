@@ -248,3 +248,79 @@ end IgualdadIdentitaria
 #print axioms IgualdadIdentitaria.ley_iff_collatz
 #print axioms IgualdadIdentitaria.ley_fuera_de_3_y_7
 #print axioms IgualdadIdentitaria.collatz_iff_ley_en_3_y_7
+
+/-! ## La pregunta de Omar sobre la base X
+
+La campaña de clases residuales copia sólo el bloque anterior.
+Aquí B puede ser un intervalo inicial o la unión de familias de referencia.
+-/
+
+namespace BaseX
+open IgualdadIdentitaria
+
+def ReduccionFuera (B : Nat → Prop) : Prop :=
+  ∀ n, 1 ≤ n → ¬ B n → ∃ m, 1 ≤ m ∧ m < n ∧ Identicos n m
+
+def RepresentadaEn (B : Nat → Prop) : Prop :=
+  ∀ n, 1 ≤ n → ∃ r, 1 ≤ r ∧ r ≤ n ∧ B r ∧ Identicos n r
+
+def BaseVerificada (B : Nat → Prop) : Prop :=
+  ∀ r, 1 ≤ r → B r → LlegaA1 r
+
+/-- Al encadenar gemelos menores se alcanza un representante de la base. -/
+theorem reduccion_iff_representada (B : Nat → Prop) :
+    ReduccionFuera B ↔ RepresentadaEn B := by
+  constructor
+  · intro h n
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro hn
+      by_cases hb : B n
+      · exact ⟨n, hn, Nat.le_refl _, hb, identicos_refl n⟩
+      obtain ⟨m, hm, hmn, hnm⟩ := h n hn hb
+      obtain ⟨r, hr, hrm, hbr, hmr⟩ := ih m hmn hm
+      exact ⟨r, hr, by omega, hbr, identicos_trans hnm hmr⟩
+  · intro h n hn hb
+    obtain ⟨r, hr, hrn, hbr, hnr⟩ := h n hn
+    have hne : r ≠ n := by
+      intro heq
+      exact hb (heq ▸ hbr)
+    exact ⟨r, hr, by omega, hnr⟩
+
+/-- Basta verificar los miembros positivos de una base que contiene al 1,
+siempre que se haya probado la reducción fuera de ella. -/
+theorem collatz_iff_base {B : Nat → Prop} (h1 : B 1) :
+    Collatz ↔ ReduccionFuera B ∧ BaseVerificada B := by
+  constructor
+  · intro h
+    refine ⟨?_, fun r hr _ => h r hr⟩
+    intro n hn hb
+    have hne : n ≠ 1 := by
+      intro heq
+      exact hb (heq.symm ▸ h1)
+    exact ⟨1, by decide, by omega, (llega_a_1_iff n).mp (h n hn)⟩
+  · rintro ⟨hred, hver⟩ n hn
+    obtain ⟨r, hr, _, hbr, hnr⟩ := (reduccion_iff_representada B).mp hred n hn
+    exact (mismo_destino hnr).mpr (hver r hr hbr)
+
+theorem collatz_iff_umbral (X : Nat) (hX : 1 ≤ X) :
+    Collatz ↔ (∀ n, X < n → ∃ m, 1 ≤ m ∧ m < n ∧ Identicos n m) ∧
+      (∀ r, 1 ≤ r → r ≤ X → LlegaA1 r) := by
+  rw [collatz_iff_base (B := fun n => n ≤ X) hX]
+  refine and_congr ?_ Iff.rfl
+  exact ⟨fun h n hn => h n (by omega) (by omega), fun h n _ hn => h n (by omega)⟩
+
+theorem encuentro_siete_tres :
+    camino 10 7 = 10 ∧ camino 1 3 = 10 ∧ camino 11 7 = 5 ∧
+    (List.range 11).map (fun i => camino i 7) = [7,22,11,34,17,52,26,13,40,20,10] ∧
+    (List.range 9).map (fun j => camino j 3) = [3,10,5,16,8,4,2,1,4] ∧
+    ((List.range 17).map (fun i => camino i 7)).filter (fun x => x % 6 == 4) =
+      [22,34,52,40,10,16,4] := by
+  decide +kernel
+
+end BaseX
+
+#print axioms BaseX.reduccion_iff_representada
+#print axioms BaseX.collatz_iff_base
+#print axioms BaseX.collatz_iff_umbral
+#print axioms BaseX.encuentro_siete_tres

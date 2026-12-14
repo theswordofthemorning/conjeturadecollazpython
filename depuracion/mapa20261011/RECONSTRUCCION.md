@@ -132,9 +132,7 @@ siendo regenerable con el convenio anterior.
 
 La [auditoría](auditoria_mapa.json) comprueba cobertura, correspondencia
 literal JSON/SQLite, conservación de tablas, integridad, referencias y enlaces.
-La [prueba de navegador](navegacion.json) abre ambos HTML desde archivo local,
-sin red, a 1440 y 390 píxeles: búsqueda de once nombres, alias Focas, inventario,
-frontera actual, red, filtros de estados, afirmaciones y correcciones.
+El 11 de octubre se probaron ambas versiones desde archivo local, sin red, a 1440 y 390 píxeles. Se comprobaron once nombres, el alias Focas, el inventario, la frontera, la red, los filtros de estados, las afirmaciones y las correcciones. La [prueba vigente](navegacion.json) cubre el mapa completo y las tablas.
 
 No se recompiló Lean ni se relanzaron censos: se reconstruyó documentación
 con evidencia existente, sin atribuir una nueva certificación matemática.

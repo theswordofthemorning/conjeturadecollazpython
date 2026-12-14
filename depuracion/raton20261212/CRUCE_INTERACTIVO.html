@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los siete encuentros · Ratón con Collatz</title>
+<style>
+:root{--tinta:#132f36;--verde:#006b59;--rojo:#aa4023;--linea:#d3dcd2;--papel:#faf9f3;--suave:#4e6465}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:27px 4vw 44px}
+header,section,.flex{display:flex;justify-content:space-between;align-items:center;gap:18px}
+header,.meta,dt{font:700 12px/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+header{color:var(--verde);border-bottom:1px solid var(--linea);padding-bottom:15px}
+a{color:var(--verde);text-underline-offset:4px}
+h1,h2,output{font:normal clamp(34px,5.1vw,60px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:24px 0 12px}
+h2{font-size:28px;letter-spacing:-.02em}
+p{margin:4px 0 14px}
+.intro{max-width:800px;font-size:clamp(16px,1.85vw,19px);color:var(--suave)}
+section{margin:24px 0 16px;align-items:stretch;gap:0;border:1px solid var(--linea);border-radius:15px;overflow:hidden;background:#fff}
+aside,figure{min-width:0;margin:0;padding:clamp(17px,2.6vw,30px)}
+aside{flex:4;background:#f0f3eb;border-right:1px solid var(--linea)}
+figure{flex:6;align-self:center;padding:12px}
+output{font-size:48px;margin:0;color:var(--verde);font-variant-numeric:tabular-nums}
+input{width:100%;margin:15px 0 2px;accent-color:var(--verde);cursor:pointer}
+.sub,figcaption,small{color:var(--suave);font-size:14px}
+.buttons{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 18px}
+button{background:transparent;color:var(--tinta);font:600 15px/1 system-ui,sans-serif;border:1px solid #abbdb7;cursor:pointer;min-width:0;padding:12px 0;border-radius:8px}
+button[aria-pressed=true]{background:var(--tinta);color:white}
+button:hover{border-color:var(--verde)}
+hr{margin:21px 0;border:0;border-bottom:1px solid #c8d4cd}
+.meta{color:var(--suave)}
+.ficha{font-size:15px}
+.verde{color:var(--verde)}
+.rojo{color:var(--rojo)}
+svg{width:100%;display:block}
+svg text{text-anchor:middle;font:600 16px system-ui,sans-serif;fill:var(--tinta)}
+svg .nodo{fill:white;stroke-width:2.4}
+svg .ruta{fill:none;stroke-width:3}
+svg .valor{font:italic bold 23px Georgia,serif}
+svg .flecha{stroke:none}
+svg .rotulo{font:600 15px ui-monospace,monospace}
+figcaption{text-align:center;padding:0 12px 8px}
+details{border-bottom:1px solid var(--linea);padding:12px 0 17px;margin-bottom:18px}
+summary{font-weight:650;cursor:pointer}
+dl{display:grid;grid-template-columns:minmax(45px,auto) minmax(0,1fr);gap:12px 14px;margin:18px 0 0}
+dt{letter-spacing:0;font-size:15px;text-transform:none}
+dd{margin:0;font:15px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:770px){section{flex-direction:column}aside{border:0;border-bottom:1px solid var(--linea)}main{padding:20px 4vw}figure{width:100%;padding:6px 0}h2{margin-top:15px}header{font-size:10px;letter-spacing:.04em;gap:6px}header a{white-space:nowrap}svg .rotulo{font-size:18px}svg .valor{font-size:25px}}
+
+.controles{flex-wrap:wrap;gap:6px}
+.muestras button{padding:9px 13px;font-size:14px}
+.muestras button+button{margin-left:7px}
+textarea{box-sizing:border-box;margin:10px 0;width:100%;resize:vertical;border:1px solid var(--linea);border-radius:6px;padding:12px;font:15px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--tinta)}
+.linea{height:5px;margin:12px 0 20px;background:linear-gradient(to right,var(--verde) var(--ancho),#d6e2da var(--ancho));border-radius:4px}
+#navegacion{padding:4px 0 20px}
+</style>
+<main>
+<header><span>Ratón con Collatz &nbsp; / &nbsp; Fase 2</span><a href="OCHO_RELOJES.md">Prueba escrita</a></header>
+<h1>La V de los siete candidatos</h1>
+<p class="intro">Elige cuánto tardará el primer encuentro. Cada valor de H construye un nuevo ejemplo de la familia 15k + 11. Los siete candidatos pasan por el mismo compañero menor, w.</p>
+<section>
+<aside>
+<div class="flex"><label class="meta" for="tiempo">Primer encuentro H</label><output id="h" for="tiempo">150</output></div>
+<input type="range" id="tiempo" min="150" max="1024" value="150" step="1">
+<div class="flex sub"><span>150 pasos</span><span>1024 pasos</span></div>
+<hr>
+<div id="elegir" class="meta">Candidato j</div>
+<div class="buttons" role="group" aria-labelledby="elegir" id="botones"></div>
+<p class="sub">Cada salto aplica R(n) = 9n + 2. Al cambiar j, cambian los dos candidatos Xⱼ y Wⱼ.</p>
+<hr>
+<h2>Dos enlaces bastan</h2>
+<div class="ficha" aria-live="polite">
+<p><b class="rojo">Xⱼ llega a w</b> en 88 pasos. El cociente x/w está entre 34 919 y 34 920.</p>
+<p><b class="verde">x y Wⱼ llegan a Z + 1</b> en 147 y 59 pasos. Ya podemos trasladar la pregunta de x a w.</p>
+<p>Desde w y Wⱼ la primera reunión tarda <b id="corto"></b> pasos. Desde x y Xⱼ tarda <b id="largo"></b>.</p>
+</div>
+</aside>
+<figure>
+<svg viewBox="0 0 540 445" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Los dos enlaces y el primer encuentro en M</title>
+<desc id="descripcion">En la izquierda x y W llegan a Z más uno. En la derecha X pasa por w y llega a Z. Los dos vecinos se reúnen en M.</desc>
+<g stroke="#aa4023" class="ruta">
+<path d="M440 52V119 M440 162V230 Q440 282 394 308 L283 373"/>
+<path class="flecha" fill="#aa4023" d="M433 105h14l-7 14z M433 218h14l-7 14z M299 355l7 12-24 6z"/>
+</g>
+<g stroke="#006b59" class="ruta">
+<path d="M100 52V230 Q100 282 146 308 L257 373 M252 160L124 238"/>
+<path class="flecha" fill="#006b59" d="M93 218h14l-7 14z M141 219l7 12-24 7z M241 355l-7 12 24 6z"/>
+</g>
+<g class="nodo" stroke="#006b59">
+<rect x="60" y="13" width="80" height="42" rx="21"/><rect x="230" y="119" width="80" height="42" rx="21"/>
+<rect x="50" y="232" width="100" height="42" rx="21"/>
+</g>
+<g class="nodo" stroke="#aa4023">
+<rect x="400" y="13" width="80" height="42" rx="21"/><rect x="400" y="119" width="80" height="42" rx="21"/>
+<rect x="400" y="232" width="80" height="42" rx="21"/>
+</g>
+<text x="100" y="41" class="valor">x</text><text x="440" y="41" class="valor" id="xj"></text>
+<text x="270" y="147" class="valor" id="wj"></text><text x="440" y="147" class="valor">w</text>
+<text x="100" y="260" class="valor">Z + 1</text><text x="440" y="260" class="valor">Z</text>
+<text x="67" y="146" class="rotulo">147</text><text x="470" y="96" class="rotulo">88</text>
+<text x="215" y="216" class="rotulo">59</text><text x="470" y="202" class="rotulo">59</text>
+<text x="270" y="273" class="rotulo">H − 147</text><text x="270" y="299" id="restan"></text>
+<rect x="220" y="367" width="100" height="44" rx="22" fill="#132f36"/>
+<text x="270" y="397" class="valor" style="fill:white">M</text>
+<text x="270" y="437" id="final"></text>
+</svg>
+<figcaption>Las cifras de cada flecha cuentan pasos de T. Las longitudes son esquemáticas.</figcaption>
+</figure>
+</section>
+<details>
+<summary>Ver los enteros completos y comprobar las ramas</summary>
+<p id="revision" class="verde"></p>
+<dl id="valores"></dl>
+</details>
+<p class="sub">T divide entre dos si n es par y toma (3n + 1)/2 si es impar. Cada ejemplo usa la progresión C. Se comprueban los caminos con enteros exactos en tu navegador. Este mapa sólo muestra casos construidos. La existencia de un compañero para cada k sigue abierta.</p>
+<hr>
+<h2>El contador de tramos de 65 pasos</h2>
+<p>En otra progresión, cada tramo deja dos vecinos y permite volver a aplicar la misma regla si el nuevo índice cumple la condición. Prueba un índice propio o genera una cadena. Este cálculo es independiente del ejemplo de arriba.</p>
+<div class="flex controles">
+<label class="meta" for="indice">Índice k de la familia 15k + 11</label>
+<div class="muestras"><button id="dos">2 tramos</button><button id="sesenta">64 tramos</button></div>
+</div>
+<textarea id="indice" rows="2" inputmode="numeric" spellcheck="false">519338092907445564696142607928592370649</textarea>
+<p id="resultado" class="verde" aria-live="polite"></p>
+<div class="linea" id="barra" aria-hidden="true"></div>
+<div id="navegacion">
+<label for="nivel" id="rotulo" class="meta"></label>
+<input type="range" min="0" max="2" value="0" id="nivel">
+<dl><dt>k actual</dt><dd id="actual"></dd><dt>x − 1</dt><dd id="bajo"></dd><dt>x</dt><dd id="alto"></dd></dl>
+</div>
+<p class="sub">Para contar los tramos se toman los factores dos de 36843456602320103525 k + 23116748361171020643 y se agrupan de 65 en 65. Cada tramo intercambia las ramas. Queda por determinar si los vecinos finales se reúnen. <a href="CADENA_ONCE.md">Ver la demostración</a>.</p>
+</main>
+<script>
+"use strict";
+const ver = id => document.getElementById(id);
+const paso = n => n%2n ? (3n*n+1n)/2n : n/2n;
+const iterar = (n, r) => {
+    for (let i=0;i<r;i++) n=paso(n);
+    return n;
+};
+function saltar(n,j) {
+    for (let i=0;i<j;i++) n=9n*n+2n;
+    return n;
+}
+function inversa(a,m) {
+    let u=1n, v=0n, b=m;
+    while (b) {
+        const q=a/b;
+        [a,b]=[b,a-q*b];
+        [u,v]=[v,u-q*v];
+    }
+    if (a!==1n) throw Error("Falta una inversa");
+    return (u%m+m)%m;
+}
+function construir(H) {
+    const q=BigInt(H-147), l=(q-3n)/2n, impar=q%2n;
+    const modulo=2n**q, z0=85199933977212943282759039677263863279n;
+    const unidad=(impar?3n:1n)*inversa(3n**l,impar?8n:16n);
+    const t=(((1n+4n**l*unidad-z0)*inversa(15n*3n**78n,modulo))%modulo+modulo)%modulo;
+    const k=61702035833798599934653109772957082872568481n + 2n**147n*t;
+    return {t,k,x:15n*k+11n};
+}
+function comprobar(ok) {
+    if (!ok) throw Error("No se verificó el encuentro");
+}
+function calcular(H,j) {
+    const {t,k,x}=construir(H);
+    const X=saltar(x,j), w=iterar(X,88), W=saltar(w,j);
+    const z=iterar(w,59), M=iterar(z,H-147);
+    comprobar(w%15n===11n && 34919n*w<x && x<34920n*w);
+    comprobar(iterar(x,147)===z+1n && M>2n);
+    for (let d=1; d<=7; d++) {
+        comprobar(iterar(saltar(x,d),88)===w && iterar(saltar(w,d),59)===z+1n);
+    }
+    for (let d=0; d<=7; d++) comprobar(iterar(saltar(15n*(k/2n)+11n,d),146)===z);
+    const a=iterar(z,H-148), b=iterar(z+1n,H-148);
+    comprobar(a!==b && paso(a)===M && paso(b)===M);
+    let n=M, pasos=0;
+    while (n!==1n && pasos<20000) {
+        n=paso(n);
+        pasos++;
+    }
+    comprobar(n===1n);
+    return {t,k,x,X,w,W,z,M,pasos};
+}
+let elegido=1;
+function actualizar() {
+    const H=Number(ver("tiempo").value), j=elegido, sufijo="₀₁₂₃₄₅₆₇"[j];
+    const {t,k,x,X,w,W,z,M,pasos}=calcular(H,j);
+    for (const boton of ver("botones").children) {
+        boton.setAttribute("aria-pressed", String(Number(boton.textContent)===j));
+    }
+    const etiquetas={h:H, corto:H-88, largo:H, xj:"X"+sufijo, wj:"W"+sufijo,
+        restan:(H-147)+" pasos más", final:"Desde M hasta 1 en "+pasos+" pasos"};
+    for (const [id,dato] of Object.entries(etiquetas)) ver(id).textContent=dato;
+    ver("valores").replaceChildren();
+    for (const [nombre,n] of [["t",t],["k",k],["x",x],["X"+sufijo,X],["w",w],["W"+sufijo,W],
+                                ["Z",z],["Z + 1",z+1n],["M",M]]) {
+        const dt=document.createElement("dt"), dd=document.createElement("dd");
+        dt.textContent=nombre;
+        dd.textContent=n;
+        ver("valores").append(dt,dd);
+    }
+    ver("revision").textContent="Se verificaron los siete cruces, la columna de la mitad, los dos predecesores distintos de M y la llegada a 1.";
+}
+for (let j=1;j<=7;j++) {
+    const boton=document.createElement("button");
+    boton.textContent=j;
+    boton.addEventListener("click",()=>{elegido=j;actualizar()});
+    ver("botones").append(boton);
+}
+ver("tiempo").addEventListener("input",actualizar);
+actualizar();
+const P=2n**65n, Q=3n**35n, A=28466676220907949017n, B=38603880161019993n;
+const D=P-Q, C=Q*A-P*B;
+function mostrarNivel() {
+    const i=Number(ver("nivel").value), k=BigInt(ver("indice").value.trim());
+    const u=((D*k+C)*Q**BigInt(i)/P**BigInt(i)-C)/D;
+    ver("actual").textContent=u;
+    ver("bajo").textContent=15n*u+10n;
+    ver("alto").textContent=15n*u+11n;
+    ver("rotulo").textContent="Tramo "+i+" de "+ver("nivel").max+" · "+(i*65)+" pasos";
+    ver("barra").style.setProperty("--ancho",(100*i/Math.max(1,Number(ver("nivel").max)))+"%");
+}
+function contarTramos() {
+    const texto=ver("indice").value.trim();
+    const valido=/^[0-9]+$/.test(texto);
+    ver("navegacion").hidden=!valido;
+    ver("barra").hidden=!valido;
+    if (!valido) {
+        ver("resultado").textContent="Escribe un entero desde 0, sin separadores.";
+        return;
+    }
+    const e=D*BigInt(texto)+C;
+    const ceros=(e & -e).toString(2).length-1;
+    const profundidad=Math.floor(ceros/65);
+    ver("resultado").textContent=ceros+" factores dos. "+(profundidad===0
+        ? "Aquí no se aplica la regla de 65 pasos."
+        : "Puedes recorrer "+profundidad+(profundidad===1?" tramo.":" tramos."));
+    ver("nivel").disabled=profundidad===0;
+    ver("nivel").max=profundidad;
+    ver("nivel").value=0;
+    mostrarNivel();
+}
+function muestra(d) {
+    const modulo=P**d;
+    ver("indice").value=(modulo-C*inversa(D,modulo)%modulo)%modulo;
+    contarTramos();
+}
+ver("indice").addEventListener("input", contarTramos);
+ver("nivel").addEventListener("input", mostrarNivel);
+ver("dos").addEventListener("click",()=>muestra(2n));
+ver("sesenta").addEventListener("click",()=>muestra(64n));
+contarTramos();
+</script>
+</html>

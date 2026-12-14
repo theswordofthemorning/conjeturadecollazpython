@@ -2,6 +2,8 @@
 
 import argparse
 import ast
+import base64
+import gzip
 from collections import Counter
 import hashlib
 import json
@@ -78,7 +80,8 @@ def auditar(respaldo=None):
     nombres = {plano(e['nombre']) for e in datos['inventario']}
     for esperado in nombres_historicos + list(historia_git['nombres']):
         assert plano(esperado) in nombres, 'Animal histórico fuera del arca: ' + esperado
-    for esperado in ('Ocelotas', 'Perdices', 'Corzas', 'Chinchillas', 'Jinetas', 'Focas', 'Lurrus', 'Libélulas'):
+    for esperado in ('Ocelotas', 'Perdices', 'Corzas', 'Chinchillas', 'Jinetas', 'Focas', 'Lurrus', 'Libélulas',
+                     'Ratón', 'Camaleonas', 'Tritonas', 'Murciélagas', 'El Zorro de 3 Collatz'):
         assert plano(esperado) in nombres, esperado
     assert len(nombres) == len(datos['inventario'])
     # Toda pieza tiene un camino único de pertenencia hasta una rama y la raíz.
@@ -102,27 +105,44 @@ def auditar(respaldo=None):
         libres = {p for p in pendientes if not padres[p] & pendientes}
         assert libres, 'Ciclo entre usos: ' + str(sorted(pendientes))
         pendientes -= libres
-    paginas = []
     enlaces = set()
-    for modo in ('Basic', 'Complex'):
-        pagina = Path(__file__).with_name('MapaDependencias' + modo + '.html')
-        contenido = pagina.read_text(encoding='utf-8')
-        incrustado = re.search(r'<script id="datos-mapa" type="application/json">(.*?)</script>', contenido, re.S)
-        assert incrustado
-        d = json.loads(incrustado.group(1))
-        assert {p['id'] for p in d['piezas']} == set(piezas)
-        assert d['actual'] == datos['actual'] and d['recorrido'] == datos['recorrido']
-        assert len(d['relaciones']) == len(datos['relaciones'])
-        assert len(d['afirmaciones']) == len(filas)
-        assert len(d['inventario']) == len(datos['inventario'])
-        assert len(d['correcciones']) == len(correcciones)
-        assert d['huella_base'] == hashlib.sha256((RAIZ / 'afirmaciones.db').read_bytes()).hexdigest()
-        assert not re.search(r'<script[^>]+src=', contenido), 'Dependencia de red'
-        assert '__DATOS__' not in contenido and '__MODO__' not in contenido
-        for origen, enlace in d['enlaces'].items():
-            assert (pagina.parent / unquote(enlace.split('#')[0])).is_file(), origen
-            enlaces.add(origen)
-        paginas.append(pagina.name)
+    pagina = Path(__file__).with_name('MapaDependenciasComplex.html')
+    contenido = pagina.read_text(encoding='utf-8')
+    incrustado = re.search(r'<script id="datos-mapa" type="application/json">(.*?)</script>', contenido, re.S)
+    assert incrustado
+    d = json.loads(incrustado.group(1))
+    assert {p['id'] for p in d['piezas']} == set(piezas)
+    assert d['actual'] == datos['actual'] and d['recorrido'] == datos['recorrido']
+    assert len(d['relaciones']) == len(datos['relaciones'])
+    assert len(d['afirmaciones']) == len(filas)
+    assert len(d['inventario']) == len(datos['inventario'])
+    assert len(d['correcciones']) == len(correcciones)
+    assert d['huella_base'] == hashlib.sha256((RAIZ / 'afirmaciones.db').read_bytes()).hexdigest()
+    assert not re.search(r'<script[^>]+src=', contenido), 'Dependencia de red'
+    assert '__DATOS__' not in contenido and '__MODO__' not in contenido
+    for origen, enlace in d['enlaces'].items():
+        assert (pagina.parent / unquote(enlace.split('#')[0])).is_file(), origen
+        enlaces.add(origen)
+    with sqlite3.connect((RAIZ / 'afirmaciones.db').as_uri() + '?mode=ro', uri=True) as db:
+        objetos = dict(db.execute("""SELECT name,type FROM sqlite_schema
+             WHERE type IN ('view','table') AND name NOT GLOB 'sqlite_*'"""))
+        assert objetos == {n: t['tipo'] for n, t in d['tablas'].items()}
+        for nombre, bloque in d['tablas'].items():
+            campos = db.execute('SELECT name,type FROM pragma_table_xinfo(?)', (nombre,)).fetchall()
+            assert list(zip(bloque['columnas'], bloque['tipos'])) == campos, nombre
+            registros = json.loads(gzip.decompress(base64.b64decode(bloque['datos'], validate=True)))
+            assert len(registros) == bloque['total'], nombre
+            # Comparar como multiconjunto para detectar también filas repetidas.
+            enteros = [i for i, (_, tipo) in enumerate(campos) if tipo == 'INTEGER']
+            for fila in registros:
+                for i in enteros:
+                    if isinstance(fila[i], str):
+                        assert str(int(fila[i])) == fila[i]
+                        fila[i] = int(fila[i])
+                    elif fila[i] is not None:
+                        assert abs(fila[i]) < 2**53
+            identificador = '"' + nombre.replace('"', '""') + '"'
+            assert Counter(map(tuple, registros)) == Counter(db.execute('SELECT * FROM ' + identificador)), nombre
     for programa in ('catalogo.py', 'generar_mapa.py', 'verificar_mapa.py', 'verificar_navegacion.py'):
         ast.parse(Path(__file__).with_name(programa).read_text(encoding='utf-8'))
     return {
@@ -132,7 +152,8 @@ def auditar(respaldo=None):
         'ramas': len(datos['ramas']), 'nombres_tabla_historica': len(nombres_historicos),
         'revisiones_git': len(historia_git['revisiones_consultadas']),
         'relaciones': dict(Counter(r['tipo'] for r in datos['relaciones'])),
-        'enlaces_locales': len(enlaces), 'paginas': paginas, 'conservacion': conservacion,
+        'enlaces_locales': len(enlaces), 'paginas': [pagina.name], 'conservacion': conservacion,
+        'filas_por_pestaña': {n: t['total'] for n, t in d['tablas'].items()},
         'fuentes': {str(p.relative_to(RAIZ)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in (archivo, registro, Path(__file__), Path(__file__).with_name('generar_mapa.py'),
                               Path(__file__).with_name('catalogo.py'), Path(__file__).with_name('plantilla_flujo.html'))},

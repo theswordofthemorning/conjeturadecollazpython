@@ -1,7 +1,9 @@
-"""Genera los dos mapas sin red ni inferencias por nombre de fichero."""
+"""Genera el mapa completo y su lector local de afirmaciones.db."""
 
 import argparse
+import base64
 from collections import Counter
+import gzip
 import hashlib
 import json
 import os
@@ -12,6 +14,28 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parents[2]
 # cytoscape 3.30.2, dagre 0.8.5 y cytoscape-dagre 2.5.0, copiados de jsdelivr.
 LIBRERIAS = ('cytoscape.min.js', 'dagre.min.js', 'cytoscape-dagre.js')
+
+
+def pestañas(conexion):
+    # Cada pestaña se descomprime al abrirla. Conservar en decimal los enteros
+    # que el navegador redondearía al leer un número JSON.
+    objetos = conexion.execute("""SELECT name, type FROM sqlite_schema
+        WHERE type IN ('table','view') AND name NOT GLOB 'sqlite_*'
+        ORDER BY name != 'fase3variaciones', name NOT LIKE 'fase3%', name""")
+    resultado = {}
+    for nombre, tipo in objetos:
+        campos = conexion.execute('SELECT name,type FROM pragma_table_xinfo(?)', (nombre,)).fetchall()
+        orden = 'rowid' if tipo == 'table' else ','.join(str(i+1) for i in range(len(campos)))
+        identificador = '"' + nombre.replace('"', '""') + '"'
+        consulta = conexion.execute(f'SELECT * FROM {identificador} ORDER BY {orden}')
+        filas = [[str(v) if isinstance(v, int) and abs(v) >= 2**53 else v for v in fila]
+                 for fila in consulta]
+        contenido = json.dumps(filas, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+        bloque = gzip.compress(contenido.encode('utf-8'), compresslevel=6, mtime=0)
+        resultado[nombre] = dict(tipo=tipo, columnas=[c[0] for c in campos],
+                                tipos=[c[1] for c in campos], total=len(filas),
+                                datos=base64.b64encode(bloque).decode('ascii'))
+    return resultado
 
 
 def leer(base, salida):
@@ -30,6 +54,7 @@ def leer(base, salida):
         datos['nodos_previos'] = tabla('nodos')
         asignaciones = tabla('mapa_afirmaciones')
         nodos = tabla('mapa_nodos')
+        datos['tablas'] = pestañas(conexion)
     except sqlite3.OperationalError as error:
         raise ValueError('Regenerar primero afirmaciones.db con guardarafirmaciones.py') from error
     finally:
@@ -80,10 +105,9 @@ def generar(base, salida):
     contenido = json.dumps(datos, ensure_ascii=False, separators=(',', ':'))
     contenido = contenido.replace('&', '\\u0026').replace('<', '\\u003c')
     contenido = contenido.replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
-    for modo, nombre in (('basic', 'MapaDependenciasBasic.html'), ('complex', 'MapaDependenciasComplex.html')):
-        html = plantilla.replace('__MODO__', modo).replace('__DATOS__', contenido)
-        (salida / nombre).write_text(html, encoding='utf-8', newline='\n')
-    print(f"Mapas: {len(datos['inventario'])} nombres, {len(datos['piezas'])} piezas, "
+    html = plantilla.replace('__DATOS__', contenido)
+    (salida / 'MapaDependenciasComplex.html').write_text(html, encoding='utf-8', newline='\n')
+    print(f"Mapa completo con {len(datos['inventario'])} nombres, {len(datos['piezas'])} piezas, "
           f"{len(datos['afirmaciones'])} afirmaciones y {len(datos['relaciones'])} relaciones documentadas.")
     print('Todas las piezas pertenecen a una rama. Uso local sin conexión.')
     return datos

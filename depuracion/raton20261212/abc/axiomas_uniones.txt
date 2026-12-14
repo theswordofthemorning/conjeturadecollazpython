@@ -1,0 +1,118 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Camaleonas.Uniones.signos' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.dividir' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.radical_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.orientar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.empuje' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.resonancia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.error_afin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.pendiente_corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.pendiente_no_nula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.restar' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.cociente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.extremos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.tamano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.misma_palabra' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.caracterizacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.progresion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.pasado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.igualdad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.enlace_corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.escala_tres' depends on axioms: [propext]
+'Camaleonas.Uniones.mayorante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.perdida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.elevar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.potencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.descontar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.cancelar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.testigo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.trasladar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.negativas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.sin_hueco' depends on axioms: [propext]
+'Camaleonas.Uniones.crecer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.precio_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.dos_copias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.agrupar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.fases_cerradas' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.convertir' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Uniones.quince' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Camaleonas.Uniones.Tramo (x h r : ℕ) : Prop
+number of parameters: 3
+fields:
+  Camaleonas.Uniones.Tramo.positivo : 0 < h
+  Camaleonas.Uniones.Tramo.periodo : Mismas r x (iterar h x)
+  Camaleonas.Uniones.Tramo.distintas : iterar h x ≠ x
+constructor:
+  Camaleonas.Uniones.Tramo.mk {x h r : ℕ} (positivo : 0 < h) (periodo : Mismas r x (iterar h x))
+    (distintas : iterar h x ≠ x) : Tramo x h r
+def Camaleonas.Uniones.Mismas : ℕ → ℕ → ℕ → Prop :=
+fun r x y => ∀ t < r, iterar t x % 2 = iterar t y % 2
+def Camaleonas.Uniones.total : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun h r g j s => h + r + g + (j + s)
+def Camaleonas.Uniones.enlace : ℕ → ℕ → ℕ → ℕ → ℕ → ℤ :=
+fun h r g j x =>
+  have y := iterar (h + r) x;
+  have z := iterar g y;
+  pendiente h x * pendiente j z * aditivo g y + 2 ^ g * pendiente h x * aditivo j z -
+    3 ^ peso g y * pendiente j z * aditivo h (iterar r x)
+Camaleonas.Uniones.dos_periodos (δ : ℝ) (he : 0 < δ) :
+  ∃ K,
+    0 < K ∧
+      ∀ (x h r g j s : ℕ),
+        Tramo x h r →
+          Tramo (iterar g (iterar (h + r) x)) j s →
+            2 ^ (↑(h + r + (j + s)) - δ * ↑(total h r g j s)) ≤
+              K * 3 ^ (2 * (h + j)) * (↑x + 1) * (3 / 2) ^ peso g (iterar (h + r) x)
+Camaleonas.Uniones.dos_con_enlace (δ : ℝ) (he : 0 < δ) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (x h r g j s : ℕ),
+        Palabras x h r g j s →
+          2 ^ ((1 - δ) * ↑(total h r g j s)) ≤ K * 3 ^ (h + j) * (↑x + 1) * ↑(max 1 (enlace h r g j x).natAbs)
+def CambiosFantasma.Sigue : ℕ → ℕ → ℕ → Prop :=
+fun x x_1 x_2 => Nat.brecOn (motive := fun x => ℕ → ℕ → Prop) x Sigue._f x_1 x_2
+def PuenteFases.F : ℕ → ℕ :=
+fun g => if g % 2 = 0 then g / 2 else (3 * g - 1) / 2
+def CambiosFantasma.Imitacion : ℕ → List CambiosFantasma.Tramo → Prop :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → Prop) x_1 Imitacion._f x
+def Camaleonas.Valida : List CambiosFantasma.Tramo → Prop :=
+fun cs => ∀ c ∈ cs, 0 < c.l ∧ c.g ∈ fases
+def Camaleonas.fases : List ℕ :=
+[1, 5, 7, 10, 17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
+def Camaleonas.Uniones.velocidad : ℝ :=
+Real.log 3 - Real.log 2
+def Camaleonas.Uniones.tarifa : ℝ → ℝ :=
+fun δ => (1 - δ) * Real.log 2
+def Camaleonas.Uniones.razon : ℝ → ℝ :=
+fun δ => 1 + velocidad / tarifa δ
+Camaleonas.Uniones.dos_referencias (δ : ℝ) (he : 0 < δ) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (x n a g m b : ℕ),
+        0 < x →
+          Sigue n x a →
+            Sigue m (iterar g (iterar n x)) b →
+              2 ^ ((1 - δ) * ↑(n + (g + m))) ≤ K * ↑(x + a) * ↑(max 1 (salto x n a g b).natAbs)
+Camaleonas.Uniones.dos_fantasmas (δ : ℝ) (he : 0 < δ) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (x n a m b : ℕ),
+        0 < x →
+          Sigue n x a →
+            Sigue m (iterar n x) b → 2 ^ ((1 - δ) * ↑(n + m)) ≤ K * ↑(x + a) * ↑(max 1 (↑b - ↑(referencia n a)).natAbs)
+Camaleonas.Uniones.quince_fases (δ : ℝ) (he : 0 < δ) (hu : δ < 1) :
+  ∃ A,
+    0 ≤ A ∧
+      ∀ (x : ℕ) (cs : List CambiosFantasma.Tramo),
+        0 < x →
+          Valida cs →
+            Imitacion x cs → velocidad * ↑(pasos cs) ≤ (razon δ ^ ((cs.length + 1) / 2) - 1) * (A + Real.log (↑x + 1))
+'Camaleonas.Uniones.dos_referencias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.dos_fantasmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.quince_fases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.dos_periodos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Uniones.dos_con_enlace' depends on axioms: [propext, Classical.choice, Quot.sound]

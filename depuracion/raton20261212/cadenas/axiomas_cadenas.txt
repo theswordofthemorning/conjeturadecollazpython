@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.bandas_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_copia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tabla_no_uno' does not depend on any axioms
+'Camaleonas.peso_no_uno' depends on axioms: [propext, Quot.sound]
+'Camaleonas.crece_copia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.avance_no_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.razon_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.juntar_uno' depends on axioms: [propext]
+'Camaleonas.pareja_copia' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.longitud_cadenas {x j m : ℕ} {cs : List Tramo} (hx : 0 < x) (hv : Valida cs) (hi : Imitacion x cs)
+  (hj : pasos cs = j) (hm : cs.length ≤ m) : ↑j ≤ (7 * razonCopia ^ (m / 2) - 6) * (log (↑x + 136) / log 2 + 14)
+'Camaleonas.duracion_copia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.longitud_cadenas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.peso_once' depends on axioms: [propext, Quot.sound]
+'Camaleonas.tasa_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.altura_tasa' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.duracion_por_familia {x : ℕ} {cs : List Tramo} (hx : 0 < x) (hv : Valida cs) (hi : Imitacion x cs) :
+  ↑(pasos cs) ≤ 120 * (productoCopia cs - 1) * (bitsCopia x + 600)
+'Camaleonas.producto_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_por_familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.millon_copia {x : ℕ} {cs : List Tramo} (hx : 0 < x) (ht : x < 2 ^ 1000) (hv : Valida cs)
+  (hi : Imitacion x cs) (hl : 1000000 ≤ pasos cs) :
+  20 ≤ cs.length ∧ ((∀ c ∈ cs, c.g ≠ 1) → 34 ≤ cs.length) ∧ ((∀ c ∈ cs, 10 < c.g) → 213 ≤ cs.length)
+'Camaleonas.umbral_producto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.millon_copia' depends on axioms: [propext, Classical.choice, Quot.sound]

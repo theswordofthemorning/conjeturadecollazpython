@@ -5119,6 +5119,12 @@ if configuracion.get('mapa_investigacion'):
         archivo_mapa, AFIRMACIONES, CLAVES_ACTUALES, NODOS, DEPENDENCIAS, CARPETA)
     esquema += esquema_mapa
     tablas.update(tablas_mapa)
+if configuracion.get('fase3_variaciones'):
+    from depuracion.zorro20261213.variaciones import preparar_variaciones
+    archivo_series = Path(argumentos.registro).resolve().parent / configuracion['fase3_variaciones']
+    esquema_fase3, tablas_fase3 = preparar_variaciones(archivo_series, CARPETA)
+    esquema += esquema_fase3
+    tablas.update(tablas_fase3)
 guardar_base(ruta, esquema, tablas)
 print("BASE ESCRITA ATOMICAMENTE: %s; registro %s" % (ARCHIVO, VERSION_REGISTRO))
 print("COMPROBACION 3 OK: todas las tablas, integridad y referencias verificadas.")

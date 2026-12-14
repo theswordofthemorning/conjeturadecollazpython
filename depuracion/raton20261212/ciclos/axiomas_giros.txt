@@ -1,0 +1,325 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Salidas.reunion1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Salidas.reunion5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Salidas.reunion17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuenteFases.traslado' depends on axioms: [propext, Quot.sound]
+'PuenteFases.libre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuenteFases.interna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuenteFases.interna_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuenteFases.empalme' depends on axioms: [propext]
+'Copa.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copa.fase1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copa.fase5' depends on axioms: [propext, Quot.sound]
+'Copa.fase17' depends on axioms: [propext, Quot.sound]
+'TresUnos.correcto' depends on axioms: [propext, Quot.sound]
+'TresUnos.once' depends on axioms: [propext, Quot.sound]
+'TresUnos.ejemploP' depends on axioms: [propext, Quot.sound]
+'Camaleonas.sin_discrepar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.igualdad_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.igualdad_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.paridad_rotacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cociente_rotacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.girar_par' depends on axioms: [propext, Quot.sound]
+'Camaleonas.plazo_desacuerdos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_mono' depends on axioms: [propext, Quot.sound]
+'Camaleonas.plazo_doble' depends on axioms: [propext, Quot.sound]
+'Camaleonas.plazo_ciclo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.numeros_plazo' does not depend on any axioms
+'Camaleonas.ciclo_menor_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ciclo_menor_tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.una_etiqueta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.extremos_bajos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.separar_extremos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.etiqueta_menor' depends on axioms: [propext, Quot.sound]
+'Camaleonas.misma_etiqueta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.paga' depends on axioms: [propext, Quot.sound]
+'Camaleonas.tres_cargos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.bandas_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.vecino_inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.bandas_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_de_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_clase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_cargos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.vuelta_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cota_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cota_ponderada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_ponderada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.dos_rangos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ochenta_dos_finito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ochenta_dos_polinomio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.minimo_por_rhin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ochenta_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cantidad_desacuerdos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.indice_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cualquier_fase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.giros_propios' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.Verificacion71 : Prop :=
+∀ (z : ℕ), 0 < z → z < 2 ^ 71 → Llega z
+def Camaleonas.CotaRhin : Prop :=
+∀ (u v : ℤ), 2 ≤ max |u| |v| → ↑(max |u| |v|) ^ (-(133 / 10)) ≤ |↑u * Real.log 2 + ↑v * Real.log 3|
+Camaleonas.giros_propios (hV : Verificacion71) {n x : ℕ} (hp : 0 < x) (hn : 0 < n) (hv : iterar n x = x) (hm : ¬Llega x)
+  (hmin : ∀ (j : ℕ), 0 < j → j < n → iterar j x ≠ x) (hc : n < 2 ^ 65 ∨ CotaRhin) (h : ℕ) (hh : 0 < h) (ht : h < n) :
+  82 ≤ ∑ i ∈ range n, if iterar i x % 2 = iterar (h + i) x % 2 then 0 else 1
+'Camaleonas.supera_plazo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ciento_treinta_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_media_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Opuestas.doble' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Opuestas.paridad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.mitad_acotada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.mitad_extensa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.razones_opuestas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.vecino_mitad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.bandas_mitad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazos_pliegue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.etiqueta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.igual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.cargos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.ponderar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.MediaCorta.excepcion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cuatro_rangos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.media_vuelta {l x : ℕ} (hV : Verificacion71) (hp : 0 < x) (hl : 0 < l) (hv : iterar (2 * l) x = x)
+  (hd : iterar l x ≠ x) (hm : ¬Llega x) (hc : l < 2 ^ 66 ∨ CotaRhin) :
+  (82 ≤ ∑ i ∈ range l, if iterar i x % 2 = iterar (l + i) x % 2 then 0 else 1) ∧
+    164 ≤ desacuerdos (2 * l) x (iterar l x)
+'Camaleonas.mitad_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.mitad_opuesta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.media_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Tercios.total' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Tercios.elegir' depends on axioms: [propext, Quot.sound]
+'Camaleonas.largo_tercios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.razon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.caben' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.vecino_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.bandas_tercios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Pliegue.igual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.agrupar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.cargos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.TresCorta.ponderar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.rangos_tercios' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.giro_tercio {l x : ℕ} (hV : Verificacion71) (hp : 0 < x) (hl : 0 < l) (hv : iterar (3 * l) x = x)
+  (hd : iterar l x ≠ x) (hm : ¬Llega x) (hc : l < 2 ^ 64 ∨ CotaRhin) :
+  (238 ≤ ∑ i ∈ range (3 * l), if iterar i x % 2 = iterar (l + i) x % 2 then 0 else 1) ∧
+    238 ≤ ∑ i ∈ range (3 * l), if iterar i x % 2 = iterar (2 * l + i) x % 2 then 0 else 1
+'Camaleonas.tercio_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tercio_fase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.giro_tercio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Separados.inyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_ventanas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Separados.por_orden' depends on axioms: [propext, Quot.sound]
+'Camaleonas.cadena_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cuenta_separada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_separado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.suma_todas_fases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cantidad_bajas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cuenta_cercanos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.mismos_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cercanos_rhin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.brecha_por_giro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.certificar_escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.EscalaGiro.desde_fase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.escala_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.proporcion_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.distribucion_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.DistribucionGiros : ℕ → ℕ → Prop :=
+fun n x =>
+  1000000000000 * #(propiosCercanos n x 100) < n - 1 ∧
+    3700000000 * #(propiosCercanos n x 1000) < n - 1 ∧
+      420000 * #(propiosCercanos n x 10000) < n - 1 ∧
+        640 * #(propiosCercanos n x 65536) < n - 1 ∧ 2 * #(propiosCercanos n x 200000) < n - 1
+'Camaleonas.separar_por_rhin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.radio_escalado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.aproximar_giro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.retorno_corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.determinante_nulo' depends on axioms: [propext, Quot.sound]
+'Camaleonas.reducir_error' depends on axioms: [propext, Quot.sound]
+'Camaleonas.localizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.por_orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.Localizaciones : ℕ → ℕ → ℕ → Prop :=
+fun n x h =>
+  (desacuerdos n x (iterar h x) ≤ 82 → Retorno n h 82 2) ∧
+    (desacuerdos n x (iterar h x) ≤ 100 → Retorno n h 100 2) ∧
+      (desacuerdos n x (iterar h x) ≤ 160 → Retorno n h 160 3) ∧
+        (desacuerdos n x (iterar h x) ≤ 200 → Retorno n h 200 4) ∧
+          (desacuerdos n x (iterar h x) ≤ 236 → Retorno n h 236 5) ∧
+            (desacuerdos n x (iterar h x) ≤ 262 → Retorno n h 262 5) ∧
+              (desacuerdos n x (iterar h x) ≤ 500 → Retorno n h 500 10) ∧
+                (desacuerdos n x (iterar h x) ≤ 1000 → Retorno n h 1000 24) ∧
+                  (desacuerdos n x (iterar h x) ≤ 5000 → Retorno n h 5000 209) ∧
+                    (desacuerdos n x (iterar h x) ≤ 10000 → Retorno n h 10000 715)
+def Camaleonas.TablaOrden : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun g r u x =>
+  (r ≤ 4 → CotaOrden g r u x 66) ∧
+    (r ≤ 5 → CotaOrden g r u x 65) ∧
+      (r ≤ 6 → CotaOrden g r u x 64) ∧
+        (r ≤ 8 → CotaOrden g r u x 62) ∧
+          (r ≤ 10 → CotaOrden g r u x 60) ∧
+            (r ≤ 12 → CotaOrden g r u x 59) ∧
+              (r ≤ 16 → CotaOrden g r u x 53) ∧
+                (r ≤ 20 → CotaOrden g r u x 52) ∧
+                  (r ≤ 24 → CotaOrden g r u x 51) ∧
+                    (r ≤ 32 → CotaOrden g r u x 43) ∧
+                      (r ≤ 64 → CotaOrden g r u x 39) ∧
+                        (r ≤ 128 → CotaOrden g r u x 35) ∧
+                          (r ≤ 160 → CotaOrden g r u x 33) ∧
+                            (r ≤ 256 → CotaOrden g r u x 26) ∧
+                              (r ≤ 512 → CotaOrden g r u x 20) ∧
+                                (r ≤ 1024 → CotaOrden g r u x 15) ∧
+                                  (r ≤ 2048 → CotaOrden g r u x 11) ∧
+                                    (r ≤ 4096 → CotaOrden g r u x 6) ∧
+                                      (r ≤ 8192 → CotaOrden g r u x 3) ∧ (r ≤ 16384 → CotaOrden g r u x 1)
+Camaleonas.extremos_cien {n x h : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 100) : min h (n - h) < 15 * (n.log2 + 1) + 4080
+'Camaleonas.localizar_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.extremos_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tabla_orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.periodo_distancia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.intervalo_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cuenta_uniforme' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.intervalo_cien {n x h : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 100) : 2 ^ 57 ≤ n ∧ n < 2 ^ 79 ∧ min h (n - h) < 5265
+Camaleonas.cuenta_uniforme {n x : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (S : ℕ) :
+  #(propiosCercanos n x S) ≤ 17 * S ^ 2
+'Camaleonas.si_descarta' depends on axioms: [propext, Quot.sound]
+'Camaleonas.bits_en_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.altura_desde_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_movil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cambio_altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.peso_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cambio_por_peso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cierra_tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.factor_tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.factor_pareja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.redondear_precio' depends on axioms: [propext, Quot.sound]
+'Camaleonas.precio_cubre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.precio_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_parejas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.techo_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.marcas_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.minimo_periodo_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.tabla_parejas :
+  candidatosPeso 43 = [] ∧
+    candidatosPeso 44 = List.range' 13 17 ++ [32] ∧
+      candidatosPeso 45 = List.range' 10 28 ++ [39, 40] ∧
+        candidatosPeso 46 = List.range' 8 41 ∧
+          candidatosPeso 47 = List.range' 7 48 ++ [56] ∧
+            candidatosPeso 48 = List.range' 7 56 ++ [65] ∧
+              candidatosPeso 49 = List.range' 6 62 ++ [69, 70] ∧ candidatosPeso 50 = List.range' 6 70 ++ [78]
+'Camaleonas.tabla_parejas' depends on axioms: [propext]
+Camaleonas.ochenta_ocho {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) : 88 ≤ desacuerdos n x (iterar h x)
+Camaleonas.lista_ochenta_ocho {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 88) : 13 ≤ min h (n - h) ∧ min h (n - h) ≤ 29 ∨ min h (n - h) = 32
+Camaleonas.lista_cien {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h) (ht : h < n)
+  (hs : desacuerdos n x (iterar h x) ≤ 100) : 6 ≤ min h (n - h) ∧ min h (n - h) ≤ 75 ∨ min h (n - h) = 78
+'Camaleonas.inverso_corto' depends on axioms: [propext, Quot.sound]
+'Camaleonas.orientar_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.GiroAlMinimo.indice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_peso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_ochenta_ocho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ochenta_ocho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.descenso_tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cota_retroceso' depends on axioms: [propext, Quot.sound]
+'Camaleonas.cola_sin_cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.positiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.coste_retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.neto_parejas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_con_retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.tabla_retorno :
+  candidatosRetorno 46 = [] ∧
+    candidatosRetorno 47 = List.range' 8 9 ∧
+      candidatosRetorno 48 = List.range' 8 12 ∧
+        candidatosRetorno 49 = List.range' 7 17 ∧ candidatosRetorno 50 = List.range' 6 21
+'Camaleonas.tabla_retorno' depends on axioms: [propext]
+Camaleonas.noventa_cuatro {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) : 94 ≤ desacuerdos n x (iterar h x)
+Camaleonas.lista_noventa_cuatro {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 94) : 8 ≤ min h (n - h) ∧ min h (n - h) ≤ 16
+Camaleonas.lista_retorno_cien {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 100) : 6 ≤ min h (n - h) ∧ min h (n - h) ≤ 26
+'Camaleonas.GiroAlMinimo.indice_retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.noventa_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_noventa_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_retorno_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tramo_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cierre_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cola_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.final_positivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.precio_cierre_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.paso_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.presupuesto_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.cien_giro {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) : 100 ≤ desacuerdos n x (iterar h x)
+Camaleonas.seis_distancias {h x n : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) (hs : desacuerdos n x (iterar h x) ≤ 100) : 7 ≤ min h (n - h) ∧ min h (n - h) ≤ 12
+'Camaleonas.tabla_cierre' depends on axioms: [propext]
+'Camaleonas.GiroAlMinimo.indice_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.lista_cierre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cien_giro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.seis_distancias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tramo_ajustado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.techo_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.altura_ajustada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ajuste_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.sumar_ajuste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ColaPeso.final_ajustado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.presupuesto_ajustado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.duracion_ajustada' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.ciento_dos {h n x : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (ht : h < n) : 102 ≤ desacuerdos n x (iterar h x)
+'Camaleonas.tabla_ajustada' depends on axioms: [propext, Quot.sound]
+'Camaleonas.GiroAlMinimo.excluir_cien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ciento_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.banda_alfa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.bandas_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.paso_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.cambio_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.tramo_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.LecturaUno.cortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ahorro_ancho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ahorro_pareja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.peso_desde_minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.unir_ahorro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.LecturaUno.ancha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.LecturaUno.parejas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.ahorro_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.LecturaUno.ambos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.sin_vuelta {h n x s : ℕ} (hh : 0 < h) (hx : 0 < x) (hd : iterar n x ≠ iterar (h + n) x)
+  (hs : desacuerdos n x (iterar h x) = s) : ↑n * (1 + 1 / (2 * ↑h)) ^ (s / 2) ≤ 7 * alturaUno h x * alfaGiro ^ s
+'Camaleonas.LecturaUno.cualquier_saldo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.sin_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.reducir_desplazamiento' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.distancias_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.plazo_geometrico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.periodo_lejano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.altura_desde_fase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.periodo_cercano' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.plazo_raiz {h n x t S : ℕ} (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h) (hu : h < n)
+  (hs : desacuerdos n x (iterar h x) ≤ S) (hp : 82 ≤ S) (ht : 2 * t ^ 2 ≤ S) :
+  ↑n * (13 / 12) ^ t ≤ 49 * ↑S ^ 2 * alfaGiro ^ S
+Camaleonas.giros_raiz {h n x s : ℕ} (hV : Verificacion71) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (hu : h < n) (hs : desacuerdos n x (iterar h x) = s) : ↑n * (13 / 12) ^ (s / 2).sqrt ≤ 49 * ↑s ^ 2 * alfaGiro ^ s
+'Camaleonas.plazo_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.giros_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.absorber_cuarta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.intervalo_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.absorber_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.exceso_raiz {n x h : ℕ} (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h) (hu : h < n)
+  (hl : 33554432 ≤ escalaPeriodo n) : escalaPeriodo n + √(escalaPeriodo n) / 10 ≤ ↑(desacuerdos n x (iterar h x))
+'Camaleonas.comparar_escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.raiz_presupuesto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.exceso_raiz' depends on axioms: [propext, Classical.choice, Quot.sound]

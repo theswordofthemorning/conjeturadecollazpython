@@ -1,0 +1,311 @@
+{
+  "lotes": [
+    "observaciones_20261213.jsonl",
+    "cortes_20261213.jsonl",
+    "intercambios_20261213.jsonl",
+    "orden_20261213.jsonl",
+    "vigentes_20261213.jsonl",
+    "ruptura_20261213.jsonl",
+    "cajas_20261213.jsonl",
+    "empalmes_20261213.jsonl",
+    "coste_20261213.jsonl"
+  ],
+  "series": [
+    {
+      "serie": "quinta_impar",
+      "familia": "Camaleonas −5",
+      "clave": "zorro_quinta",
+      "parametro": "vueltas",
+      "dominio": "n=8^k u−5, k≥1, u positivo impar. Restos pares de y=9^k u−5.",
+      "reloj": "Pasos de T después de 3k",
+      "formula": "Descenso estricto de n hasta el plazo incluido",
+      "copa": "Visita I, certificada en la rama 16 módulo 32",
+      "evidencia": "depuracion/zorro20261213/evidencia_salidas.txt"
+    },
+    {
+      "serie": "quinta_completa",
+      "familia": "Camaleonas −5",
+      "clave": "zorro_reduccion_cinco",
+      "parametro": "vueltas",
+      "dominio": "n=8^k u−5, k≥1, u positivo impar. Restos pares de y=9^k u−5.",
+      "reloj": "Pasos de T después de 3k",
+      "formula": "Descenso estricto de n hasta el plazo incluido",
+      "copa": "Visitas I y P, certificadas en el padre 0 módulo 16",
+      "evidencia": "depuracion/zorro20261213/evidencia_salidas.txt"
+    },
+    {
+      "serie": "tres_cimas",
+      "familia": "Camaleonas y Conejas",
+      "clave": "zorro_tablero",
+      "parametro": "vueltas",
+      "dominio": "n=8^k u−5, k≥4, u positivo. Restos de y=9^k u−5 congruentes con 4 módulo 64.",
+      "reloj": "Pasos de T después de 3k",
+      "formula": "Descenso estricto de n hasta el plazo incluido",
+      "copa": "Ambos hijos del padre reciben visita por las tres reglas antes de vencer el plazo, incluido",
+      "evidencia": "depuracion/zorro20261213/evidencia_tablero.txt"
+    },
+    {
+      "serie": "reinicios",
+      "familia": "Gatas y Leonas",
+      "clave": "zorro_composicion",
+      "parametro": "bloques de 102",
+      "dominio": "Restos de r en los cuatro pares (r,r+1) de dos bloques y fusión final",
+      "reloj": "Pasos de T desde el par inicial",
+      "formula": "Pendiente menor que uno al fusionar",
+      "copa": "Retorno equilibrado a consecutivos al segundo paso",
+      "evidencia": "depuracion/zorro20261213/evidencia_reinicios.txt"
+    },
+    {
+      "serie": "raton_dos",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cortes",
+      "parametro": "profundidad binaria de partida",
+      "dominio": "Descendientes binarios de los 1363 restos abiertos a 16. Igual peso por resto de n módulo 2^h.",
+      "reloj": "h pasos de T desde n. Cada visitante usa entre 0 y h pasos propios.",
+      "formula": "Un menor afín alcanza el centro en el corte h",
+      "copa": "Dos menores afines certifican C₂ en el corte h, sin fijar la fecha de fusión",
+      "evidencia": "depuracion/zorro20261213/evidencia_cortes.txt"
+    },
+    {
+      "serie": "raton_dos_uno",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cortes",
+      "parametro": "profundidad binaria de partida",
+      "dominio": "Descendientes binarios de los 1363 restos abiertos a 16. Igual peso por resto de n módulo 2^h.",
+      "reloj": "h pasos de T desde n. Cada visitante usa entre 0 y h pasos propios.",
+      "formula": "Un menor afín alcanza el centro en el corte h",
+      "copa": "Dos menores afines certifican C₂ o C₁ en el corte h, sin fijar la fecha de fusión",
+      "evidencia": "depuracion/zorro20261213/evidencia_cortes.txt"
+    },
+    {
+      "serie": "intercambio_6",
+      "familia": "Tritonas y Leonas",
+      "clave": "zorro_tablero_intercambios",
+      "parametro": "pasos hasta el intercambio",
+      "dominio": "x positivo congruente con 56 módulo 64. Igual peso por resto de x módulo 2^h.",
+      "reloj": "h cifras de x. Se controla T desde (x,3x+2) hasta el paso h.",
+      "formula": "El siguiente argumento par v es menor que x y su paridad se ve con h cifras",
+      "copa": "La regla de dos pasos desde v certifica la fusión del par a más tardar en h",
+      "evidencia": "depuracion/zorro20261213/evidencia_intercambios.txt"
+    },
+    {
+      "serie": "intercambio_7",
+      "familia": "Tritonas y Leonas",
+      "clave": "zorro_tablero_intercambios",
+      "parametro": "pasos hasta el intercambio",
+      "dominio": "x positivo congruente con 108 módulo 128. Igual peso por resto de x módulo 2^h.",
+      "reloj": "h cifras de x. Se controla T desde (x,3x+2) hasta el paso h.",
+      "formula": "El siguiente argumento par v es menor que x y su paridad se ve con h cifras",
+      "copa": "La regla de dos pasos desde v certifica la fusión del par a más tardar en h",
+      "evidencia": "depuracion/zorro20261213/evidencia_intercambios.txt"
+    },
+    {
+      "serie": "orden_6",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_orden",
+      "parametro": "mínimo de v₃(x+1) y 9",
+      "dominio": "x positivo congruente con 56 módulo 64 y con 2 módulo 3. Igual peso binario por resto a índice fijo.",
+      "reloj": "h cifras binarias de x, h≥10. La precisión ternaria se registra por separado.",
+      "formula": "Disminuye el representante que conserva hasta cuatro factores de tres",
+      "copa": "La fusión desde el siguiente par se certifica en h pasos de T o menos",
+      "evidencia": "depuracion/zorro20261213/evidencia_orden.txt"
+    },
+    {
+      "serie": "orden_7",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_orden",
+      "parametro": "mínimo de v₃(x+1) y 9",
+      "dominio": "x positivo congruente con 108 módulo 128 y con 2 módulo 3. Igual peso binario por resto a índice fijo.",
+      "reloj": "h cifras binarias de x, h≥10. La precisión ternaria se registra por separado.",
+      "formula": "Disminuye el representante que conserva hasta cuatro factores de tres",
+      "copa": "La fusión desde el siguiente par se certifica en h pasos de T o menos",
+      "evidencia": "depuracion/zorro20261213/evidencia_orden.txt"
+    },
+    {
+      "serie": "gatas_agrupadas",
+      "familia": "Gatas, Leonas y Perdices",
+      "clave": "zorro_colocaciones",
+      "parametro": "número K de letras A o B",
+      "dominio": "Pares (n,n+1) con n impar. Palabras con ⌊K/2⌋ letras A. G en dos grupos antes y después de la palabra. Igual peso por palabra y posición del corte.",
+      "reloj": "T desde los dos sitios durante H pasos hasta la primera fusión común.",
+      "formula": "Pendiente del lado inicialmente impar al menos uno en cada prefijo",
+      "copa": "Pendientes de ambos lados como máximo 2^17 en cada prefijo",
+      "evidencia": "depuracion/zorro20261213/evidencia_vigentes.txt"
+    },
+    {
+      "serie": "gatas_repartidas",
+      "familia": "Gatas, Leonas y Perdices",
+      "clave": "zorro_colocaciones",
+      "parametro": "número K de letras A o B",
+      "dominio": "Pares (n,n+1) con n impar. Palabras con ⌊K/2⌋ letras A. G tras E y cada letra hasta bajar de 16. Igual peso por palabra.",
+      "reloj": "T desde los dos sitios durante H pasos hasta la primera fusión común.",
+      "formula": "Pendiente del lado inicialmente impar al menos uno en cada prefijo",
+      "copa": "Pendientes de ambos lados como máximo 2^17 en cada prefijo",
+      "evidencia": "depuracion/zorro20261213/evidencia_vigentes.txt"
+    },
+    {
+      "serie": "doble_6",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_doble",
+      "parametro": "mínimo de v₃(x+1) y 10",
+      "dominio": "x positivo congruente con 56 módulo 64 y con 2 módulo 3. En variaciones se fija la capa y se admiten M o N, con igual peso por resto binario. En precisión entran todas las unidades.",
+      "reloj": "h cifras binarias de x, h≥14. En precisión se leen además J cifras ternarias.",
+      "formula": "Disminuye H₄ al pasar de x al siguiente argumento par",
+      "copa": "La regla de fusión desde el siguiente par cabe en h pasos de T",
+      "evidencia": "depuracion/zorro20261213/evidencia_ruptura.txt"
+    },
+    {
+      "serie": "doble_7",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_doble",
+      "parametro": "mínimo de v₃(x+1) y 10",
+      "dominio": "x positivo congruente con 108 módulo 128 y con 2 módulo 3. En variaciones se fija la capa y se admiten M o N, con igual peso por resto binario. En precisión entran todas las unidades.",
+      "reloj": "h cifras binarias de x, h≥14. En precisión se leen además J cifras ternarias.",
+      "formula": "Disminuye H₄ al pasar de x al siguiente argumento par",
+      "copa": "La regla de fusión desde el siguiente par cabe en h pasos de T",
+      "evidencia": "depuracion/zorro20261213/evidencia_ruptura.txt"
+    },
+    {
+      "serie": "doble_11",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_doble",
+      "parametro": "mínimo de v₃(x+1) y 10",
+      "dominio": "x positivo congruente con 1052 módulo 2048 y con 2 módulo 3. En variaciones se fija la capa y se admiten M o N, con igual peso por resto binario. En precisión entran todas las unidades.",
+      "reloj": "h cifras binarias de x, h≥14. En precisión se leen además J cifras ternarias.",
+      "formula": "Disminuye H₄ al pasar de x al siguiente argumento par",
+      "copa": "La regla de fusión desde el siguiente par cabe en h pasos de T",
+      "evidencia": "depuracion/zorro20261213/evidencia_ruptura.txt"
+    },
+    {
+      "serie": "hojas_todas",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_hojas",
+      "parametro": "profundidades h y J, sólo en fase3precision",
+      "dominio": "Unión disjunta de las filas 6, 7 y 11 en S. Igual peso por resto de x módulo 2^h·3^J.",
+      "reloj": "T hasta el intercambio, la salida par y dos pasos de fusión.",
+      "formula": "Pedir P si falla el descenso y la fusión y la unidad satisface cualquier unidad",
+      "copa": "Decisión de pertenencia con h cifras binarias y J ternarias",
+      "evidencia": "depuracion/zorro20261213/evidencia_hojas.txt"
+    },
+    {
+      "serie": "hojas_extra",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_hojas",
+      "parametro": "profundidades h y J, sólo en fase3precision",
+      "dominio": "Unión disjunta de las filas 6, 7 y 11 en S. Igual peso por resto de x módulo 2^h·3^J.",
+      "reloj": "T hasta el intercambio, la salida par y dos pasos de fusión.",
+      "formula": "Pedir P si falla el descenso y la fusión y la unidad satisface 1 mod 3 o 2,5 mod 9",
+      "copa": "Decisión de pertenencia con h cifras binarias y J ternarias",
+      "evidencia": "depuracion/zorro20261213/evidencia_hojas.txt"
+    },
+    {
+      "serie": "hojas_corta",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_hojas",
+      "parametro": "profundidades h y J, sólo en fase3precision",
+      "dominio": "Unión disjunta de las filas 6, 7 y 11 en S. Igual peso por resto de x módulo 2^h·3^J.",
+      "reloj": "T hasta el intercambio, la salida par y dos pasos de fusión.",
+      "formula": "Pedir P si falla el descenso y la fusión y la unidad satisface 1 mod 3 o 2 mod 9",
+      "copa": "Decisión de pertenencia con h cifras binarias y J ternarias",
+      "evidencia": "depuracion/zorro20261213/evidencia_hojas.txt"
+    },
+    {
+      "serie": "hojas_media",
+      "familia": "Tritonas y Vicuñas",
+      "clave": "zorro_hojas",
+      "parametro": "profundidades h y J, sólo en fase3precision",
+      "dominio": "Unión disjunta de las filas 6, 7 y 11 en S. Igual peso por resto de x módulo 2^h·3^J.",
+      "reloj": "T hasta el intercambio, la salida par y dos pasos de fusión.",
+      "formula": "Pedir P si falla el descenso y la fusión y la unidad satisface 1 mod 3 o 2 mod 27",
+      "copa": "Decisión de pertenencia con h cifras binarias y J ternarias",
+      "evidencia": "depuracion/zorro20261213/evidencia_hojas.txt"
+    },
+    {
+      "serie": "cajas",
+      "familia": "Ratas, Zorras, Pumas y Leonas",
+      "clave": "zorro_escalones",
+      "parametro": "escalón j con K=max(2,2j−1) y C=3·4^j",
+      "dominio": "Quince recetas fijas desde vecinos positivos con n impar. Igual peso por receta. Etiquetas de 90 bits.",
+      "reloj": "T en ambos lados hasta el mínimo del plazo y la primera llegada de cada receta.",
+      "formula": "Pendiente del lado inicialmente impar al menos uno en cada prefijo",
+      "copa": "k y |c| permanecen en la caja del escalón j",
+      "evidencia": "depuracion/zorro20261213/evidencia_cajas.txt"
+    },
+    {
+      "serie": "empalmes",
+      "familia": "Gatas, Leonas y Perdices",
+      "clave": "zorro_clases_empalmes",
+      "parametro": "número b de letras U en la parte variable",
+      "dominio": "Vecinos con n impar. Tras E,E,D todas las posiciones de b letras U entre 8b letras D, con igual peso por palabra. Para cada salida G, Z₇, Z₈ o Z₉ se guardan los restos de todas las palabras.",
+      "reloj": "T a reloj común hasta el primer retorno o la primera fusión equilibrada.",
+      "formula": "Pendiente del lado inicialmente impar al menos uno en cada prefijo",
+      "copa": "Pendientes de los dos lados como máximo 2^20 en cada prefijo",
+      "evidencia": "depuracion/zorro20261213/evidencia_empalmes.txt"
+    },
+    {
+      "serie": "permutaciones",
+      "familia": "Gatas, Leonas y Perdices",
+      "clave": "zorro_permutaciones",
+      "parametro": "número b de letras U en la parte variable",
+      "dominio": "Vecinos con n impar. Tras E,E,D todas las posiciones de b letras U entre 8b letras D, con igual peso por palabra. Salida Z₇. Conteos por programación dinámica, sin lista de restos.",
+      "reloj": "T a reloj común hasta el primer retorno o la primera fusión equilibrada.",
+      "formula": "Pendiente del lado inicialmente impar al menos uno en cada prefijo",
+      "copa": "Pendientes de los dos lados como máximo 2^20 en cada prefijo",
+      "evidencia": "depuracion/zorro20261213/evidencia_permutaciones.txt"
+    },
+    {
+      "serie": "coste",
+      "familia": "Gatas, Leonas y Cabras",
+      "clave": "zorro_coste",
+      "parametro": "cota entera C para |c|",
+      "dominio": "Ocho recetas de fusión de vecinos con n impar y un máximo de seis pasos 00. Igual peso por receta. Representantes de 61 bits.",
+      "reloj": "T en ambos lados hasta el mínimo del plazo y la primera llegada de cada receta.",
+      "formula": "Pendiente izquierda al menos uno en cada prefijo",
+      "copa": "La coordenada aditiva satisface |c|≤C en cada prefijo",
+      "evidencia": "depuracion/zorro20261213/evidencia_coste.txt"
+    },
+    {
+      "serie": "siete_16",
+      "familia": "Palomas, Lobas, Gatas y Leonas",
+      "clave": "zorro_tablero_siete",
+      "parametro": "cota sobre |c|, 20 con seis divisiones o 29 con cuatro",
+      "dominio": "Vecinos de origen menor impar. Se fija la entrada de SIETE.md de 27 o 16 pasos respectivamente. Todas las continuaciones de primera fusión equilibrada sin retorno previo en el grafo común pesan igual.",
+      "reloj": "El plazo h se mide en pasos de T desde la distancia siete. Las condiciones se comprueban desde el origen hasta H=j+h.",
+      "formula": "Pendiente izquierda al menos uno en todos los prefijos",
+      "copa": "Pendientes de los dos lados como máximo 16 en todos los prefijos",
+      "evidencia": "depuracion/zorro20261213/evidencia_umbral.txt"
+    },
+    {
+      "serie": "siete_18",
+      "familia": "Palomas, Lobas, Gatas y Leonas",
+      "clave": "zorro_tablero_siete",
+      "parametro": "cota sobre |c|, 20 con seis divisiones o 29 con cuatro",
+      "dominio": "Vecinos de origen menor impar. Se fija la entrada de SIETE.md de 27 o 16 pasos respectivamente. Todas las continuaciones de primera fusión equilibrada sin retorno previo en el grafo común pesan igual.",
+      "reloj": "El plazo h se mide en pasos de T desde la distancia siete. Las condiciones se comprueban desde el origen hasta H=j+h.",
+      "formula": "Pendiente izquierda al menos uno en todos los prefijos",
+      "copa": "Pendientes de los dos lados como máximo 18 en todos los prefijos",
+      "evidencia": "depuracion/zorro20261213/evidencia_umbral.txt"
+    },
+    {
+      "serie": "picos_vecinas",
+      "familia": "Gatas, Camaleonas y Ratón",
+      "clave": "zorro_picos_vecinas",
+      "parametro": "H, paso de la primera fusión a reloj común",
+      "dominio": "Clases de n≥1 módulo 2^H con fusión equilibrada de n y n+1, sin descenso del izquierdo y sin superar 17n/2 hasta H≤107. Mismo peso dentro de cada H.",
+      "reloj": "Pasos i de T desde el origen, de 0 a H",
+      "formula": "Visita afín a un menor certificada en algún prefijo de longitud k≤i con hasta min(k,12) pasos del visitante",
+      "copa": "Primer máximo físico de los dos recorridos hasta H alcanzado a más tardar en i, medido retrospectivamente",
+      "evidencia": "depuracion/zorro20261213/evidencia_picos.txt"
+    }
+  ],
+  "precision": [
+    "precision_20261213.jsonl",
+    "doble_20261213.jsonl",
+    "hojas_20261213.jsonl"
+  ],
+  "conteos": [
+    "permutaciones_20261213.jsonl",
+    "siete_20261214.jsonl",
+    "picos_20261214.jsonl"
+  ]
+}

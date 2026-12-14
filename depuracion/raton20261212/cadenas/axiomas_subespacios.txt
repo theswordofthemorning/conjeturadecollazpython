@@ -1,0 +1,64 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Subespacios.peso_positivo' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.salida_bits' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.cota_grupos' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.construir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.posiciones' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.separacion' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Subespacios.SubespaciosFijos : Prop
+'Camaleonas.Subespacios.coprimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.sin_relacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.prefijos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.tres_comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.tres_fila' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.altura' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.coste_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.contraccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Subespacios.dos_origenes {a : ℕ} (hf : CotasFijas) (ha : 0 < a) :
+  ∃ E,
+    ∀ {x y b n : ℕ},
+      0 < x → 0 < y → x < 2 ^ b → y < 2 ^ b → iterar n x ≠ iterar n y → a * (n / b).log2 ≤ desacuerdos n x y + E
+'Camaleonas.Subespacios.absorber' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.dos_origenes' depends on axioms: [propext, Quot.sound]
+Camaleonas.Subespacios.todos_los_giros {a : ℕ} (hf : CotasFijas) (hR : CotaRhin) (ha : 0 < a) :
+  ∃ E, ∀ {n x h : ℕ}, CicloPropio n x → 0 < h → h < n → a * n.log2 ≤ desacuerdos n x (iterar h x) + E
+'Camaleonas.Subespacios.grupo_giro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.todos_los_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Camaleonas.Subespacios.SubespaciosFijos : Prop :=
+∀ (R : ℕ),
+  ∃ H,
+    ∀ (d : ℕ),
+      0 < d →
+        ∃ N,
+          ∀ {n b x y : ℕ} {s : Finset ℕ},
+            N ≤ n →
+              16 * b ≤ n →
+                0 < x →
+                  0 < y →
+                    x < 2 ^ b →
+                      y < 2 ^ b →
+                        iterar n x ≠ iterar n y → desacuerdos n x y ≤ R → Muestra x y n d 0 s → Relacion H n x y s
+Camaleonas.Subespacios.separacion_orbitas (hS : SubespaciosFijos) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {x y b n : ℕ},
+      0 < x → 0 < y → x < 2 ^ b → y < 2 ^ b → iterar n x ≠ iterar n y → a * (n / b).log2 ≤ desacuerdos n x y + E
+Camaleonas.Subespacios.separacion_giros (hS : SubespaciosFijos) (hR : CotaRhin) (a : ℕ) (ha : 0 < a) :
+  ∃ E, ∀ {n x h : ℕ}, CicloPropio n x → 0 < h → h < n → a * n.log2 ≤ desacuerdos n x (iterar h x) + E
+'Camaleonas.Subespacios.separacion_orbitas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.separacion_giros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.ambos_extremos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.error_por_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Subespacios.cola_exacta' depends on axioms: [propext, Quot.sound]
+Camaleonas.Subespacios.plantillas (hS : SubespaciosFijos) (a : ℕ) (ha : 0 < a) :
+  ∃ E,
+    ∀ {n k h b x : ℕ} {w : ℕ → ℕ},
+      0 < x →
+        x < 2 ^ b →
+          0 < h →
+            (∀ (t : ℕ), w (t + h) = w t) →
+              2 * k ≤ n →
+                (iterar h (iterar k x) = iterar k x ∧ ∀ (i : ℕ), iterar (k + i) x % 2 = w (k + i)) ∨
+                  a * (k / (b + h)).log2 ≤ errores n x w + E
+'Camaleonas.Subespacios.log_entero' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Subespacios.plantillas' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,58 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Entradas.z_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.z_paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.z_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.aporte_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.coste_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.acumulado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.cuadrado_intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.por_pieza' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Entradas.balance {x n : ℕ} {w : ℕ → ℝ} {S : Finset Parte} (ha : Antitone w) (hn : ∀ (i : ℕ), 0 ≤ w i)
+  (hl : Lectura x n S) (hc : Abierta x S) :
+  (2 + beta) * (∑ p ∈ S, usado w p) ^ 2 + ↑(#S) * (extremo x w n + caida x w n) ≤
+    ↑(#S) * ((1 + beta) * (2 * area x w n + beta * ∑ t ∈ range n, w t ^ 2) + extremo x w 0)
+'Camaleonas.Entradas.telescopio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.partida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.plano' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Entradas.coste_final {x n : ℕ} {S : Finset Parte} (hl : Lectura x n S) (hc : Abierta x S) :
+  (2 + beta) * cuadrados S + 2 * (1 + beta) ^ 2 * reloj x n + z x n ^ 2 ≤
+    (1 + beta) * ↑n * (2 * z x n + ↑n + (1 + beta)) + z x 0 ^ 2
+'Camaleonas.Entradas.hora' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.desde_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.coste_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.w_diferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.w_cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.w_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.frontera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.z_arriba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.valores_distintos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.errores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.anteriores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.media' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.variacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Entradas.solo_pesos {b n x : ℕ} {S : Finset Parte} {c : ℝ} (hb : 0 < b) (hx : 0 < x) (hx' : x < 2 ^ b)
+  (hd : Distintos x n) (hl : Lectura x n S) (ha : Abierta x S) (hc : c ≤ 1 + beta) :
+  (2 + beta) * (∑ p ∈ S, solape b p) ^ 2 ≤
+    ↑(#S) *
+      (2 * (1 + beta - c) * ((1 + beta) * impares x b n - masa b n + 5) + c ^ 2 * masa b n + 2 * (1 + beta) * beta + 2)
+'Camaleonas.Entradas.pesos_usados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.cuenta_media' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.frecuencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.solo_pesos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Entradas.mitad {b n x : ℕ} {S : Finset Parte} (hb : 0 < b) (hx : 0 < x) (hx' : x < 2 ^ b)
+  (hd : Distintos x n) (hl : Lectura x n S) (ha : Abierta x S) (hm : ↑(#S) ≤ 2 * masa b n)
+  (hr : masa b n ≤ 2 * ∑ p ∈ S, solape b p) : 697 / 1000 * masa b n - 4 ≤ impares x b n
+'Camaleonas.Entradas.log_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.log_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.aritmetica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.mitad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Entradas.posicion_vuelta {n x : ℕ} {S : Finset Parte} (hc : CicloPropio n x) (hl : Lectura x n S) :
+  (2 + beta) * cuadrados S + 2 * (1 + beta) ^ 2 * reloj x n ≤ (1 + beta) * ↑n * (2 * z x 0 + ↑n + (1 + beta))
+'Camaleonas.Entradas.anterior_distinto' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Entradas.distintos_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.abierta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.mitad_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Entradas.posicion_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]

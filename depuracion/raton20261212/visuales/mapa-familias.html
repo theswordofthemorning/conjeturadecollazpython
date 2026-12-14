@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>96 familias de Collatz · Ratón</title>
+<style>
+  :root{--font-size-base:1rem;--viz-series-1:#00816a;--viz-series-2:#da7313}
+  body{max-width:960px;margin:2rem auto;padding:0 14px;color:#132f36;background:#faf9f3;font:16px/1.45 system-ui,sans-serif}
+  h2{font:2rem Georgia,serif;margin:0}
+  .viz-controls,.viz-row{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+  .viz-row{margin-bottom:.5rem}
+  input,select,button{max-width:100%;box-sizing:border-box;display:block;font:inherit;border:1px solid #c8d6cf;padding:.35rem;border-radius:.35rem}
+  button{cursor:pointer;color:inherit}
+  button[aria-pressed=true]{outline:2px solid #132f36;font-weight:700}
+  .text-muted{color:#435d5c}
+  .text-small{font-size:.9rem}
+  .text-destructive{color:#9c3017}
+  .encuentro{background:white;padding:1rem;border:1px solid #d3dcd2;border-radius:12px}
+</style>
+<body>
+<div id="raton96" class="tabular-nums">
+  <style>
+    #raton96{container-type:inline-size;display:grid;gap:var(--font-size-base);overflow-wrap:anywhere}
+    #raton96 .familias{display:grid;gap:4px;grid-template-columns:repeat(12,minmax(0,1fr))}
+    #raton96 .encuentro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;align-items:end;gap:calc(var(--font-size-base)*.25)}
+    #raton96 .centro{grid-column:1/-1}
+    #raton96 .clave{width:.85em;height:.85em;display:inline-block;margin-right:.35em;border-radius:3px}
+    #raton96 .flechas{display:block;width:100%;height:32px;pointer-events:none}
+    #raton96 .nombre{font-weight:500}
+    @container(max-width:630px){#raton96 .familias{grid-template-columns:repeat(8,minmax(0,1fr))}}
+    @container(max-width:430px){#raton96 .familias{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @container(max-width:294px){#raton96 .familias{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+  <h2>96 familias de Collatz</h2>
+  <div class="viz-controls">
+    <label class="form-label">Número de partida
+      <input class="form-control" inputmode="numeric" type="text" value="27" autocomplete="off" data-n>
+    </label>
+    <label class="form-label">Encuentro
+      <select class="form-select" data-modo>
+        <option value="llegada">Con la familia elegida</option>
+        <option value="vecinos">Entre vecinos de esa familia</option>
+      </select>
+    </label>
+  </div>
+  <div role="alert" class="text-destructive" data-error hidden></div>
+  <div class="encuentro" aria-live="polite" data-v>
+    <div><div class="text-muted text-small" data-etiqueta1></div><div class="nombre" data-izq></div></div>
+    <div><div class="text-muted text-small" data-etiqueta2></div><div class="nombre" data-der></div></div>
+    <div class="text-small" data-i></div><div class="text-small" data-j></div>
+    <svg aria-hidden="true" class="centro flechas">
+      <line x1="25%" y1="2" x2="50%" y2="28" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="75%" y1="2" x2="50%" y2="28" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="50%" cy="28" r="3.5" fill="currentColor"/>
+    </svg>
+    <div class="centro nombre" data-y></div>
+  </div>
+  <div>
+    <div class="viz-row" aria-live="polite"><span class="nombre" data-seleccion></span><span class="text-small text-muted" data-grupo></span></div>
+    <div class="familias" role="group" aria-label="Familias según su primer miembro"></div>
+  </div>
+  <div class="viz-row text-small">
+    <span><span class="clave" style="background:var(--viz-series-1)"></span>86 con reducción directa</span>
+    <span><span class="clave" style="background:var(--viz-series-2)"></span>10 de la base X</span>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById("raton96");
+    const el=a=>root.querySelector("[data-"+a+"]");
+    const input=el("n"), modo=el("modo"), grid=root.querySelector(".familias");
+    const X=new Set([7,15,27,31,39,43,63,75,79,91]);
+    const T=x=>x%2n?(3n*x+1n)/2n:x/2n;
+    const familia=x=>Number((x-1n)%96n)+1;
+    const pasos=n=>n===1?"1 paso de T":n+" pasos de T";
+    const escribir=(a,x)=>el(a).textContent=String(x);
+    let r=7,cache=null;
+    function puentes(n){
+      if(cache?.n===n)return cache;
+      let y=n,i=0;
+      while(y%3n===0n){y=T(y);i++}
+      let nivel=[y];
+      const entradas=new Map();
+      for(let j=0;j<=35 && entradas.size<96;j++){
+        const siguiente=[];
+        for(const w of nivel){
+          const f=familia(w), a=entradas.get(f);
+          if(!a||(a.j===j&&w<a.w))entradas.set(f,{j,w});
+          siguiente.push(2n*w);
+          if(w%3n===2n)siguiente.push((2n*w-1n)/3n);
+        }
+        nivel=siguiente;
+      }
+      if(entradas.size!==96)throw Error("Faltan familias");
+      return cache={n,y,i,entradas};
+    }
+    function pareja(r,t){
+      let p=BigInt(r),s=0;
+      for(let i=0;i<5;i++){s+=Number(p%2n);p=T(p)}
+      const h=[6,7,9,12,13,15][s],w=[10n,104n,426n,1232n,2384n,17066n][s];
+      const q=3n**BigInt(s+1),m=2n**BigInt(h);
+      let k=0n;
+      for(let b=1n;b<m;b*=2n)if((p+q*k-w)%(2n*b)!==0n)k+=b;
+      const a=BigInt(r)+96n*(k+m*t),j=5+h;
+      let y=a,z=a+96n;
+      for(let i=0;i<j;i++){y=T(y);z=T(z)}
+      if(y!==z)throw Error("Comprobación fallida");
+      return {a,j,y};
+    }
+    function dibujar(){
+      const dentro=modo.value==="vecinos";
+      input.parentNode.firstChild.textContent=dentro?"Índice de la subfamilia ":"Número de partida ";
+      for(const b of grid.children)b.setAttribute("aria-pressed",Number(b.value)===r?"true":"false");
+      escribir("seleccion","Familia "+r);
+      escribir("grupo",X.has(r)?"Base X · reducción general pendiente":r===1?"El 1 es la raíz · reducción del resto":"Reducción directa");
+      const texto=input.value.trim();
+      const error=!/^[0-9]+$/.test(texto)?"Usa cifras del 0 al 9.":(!dentro&&BigInt(texto)===0n?"El cero es fijo y está separado de los positivos.":"");
+      el("error").hidden=!error;
+      el("v").style.display=error?"none":"grid";
+      escribir("error",error);
+      if(error)return;
+      const n=BigInt(texto);
+      if(dentro){
+        const {a,j,y}=pareja(r,n);
+        escribir("etiqueta1","Familia "+r+" · menor");escribir("etiqueta2","Familia "+r+" · siguiente");
+        escribir("izq",a);escribir("der",a+96n);escribir("i",pasos(j));escribir("j",pasos(j));escribir("y",y);
+      }else{
+        const {y,i,entradas}=puentes(n),{j,w}=entradas.get(r);
+        escribir("etiqueta1","Origen · familia "+familia(n));escribir("etiqueta2","Visitante · familia "+r);
+        escribir("izq",n);escribir("der",w);escribir("i",pasos(i));escribir("j",pasos(j));escribir("y",y);
+      }
+    }
+    let origen="27",indice="0";
+    function guardar(){
+      if(input.value.length>2000)return;
+      if(modo.value==="vecinos")indice=input.value;else origen=input.value;
+      window.openai?.setWidgetState?.({modelContent:{familia:r,modo:modo.value,origen,indice},privateContent:null}).catch(()=>{});
+    }
+    function restaurar(estado){
+      const s=estado?.modelContent||{};
+      r=Number.isInteger(s.familia)&&s.familia>=1&&s.familia<=96?s.familia:7;
+      modo.value=s.modo==="vecinos"?"vecinos":"llegada";
+      origen=typeof s.origen==="string"?s.origen:"27";
+      indice=typeof s.indice==="string"?s.indice:"0";
+      input.value=modo.value==="vecinos"?indice:origen;
+      dibujar();
+    }
+    for(let f=1;f<=96;f++){
+      const b=document.createElement("button");
+      b.type="button";b.className="btn viz-tile";b.value=f;b.textContent=f;
+      b.style.backgroundColor="color-mix(in srgb,var(--viz-series-"+(X.has(f)?2:1)+") "+(X.has(f)?36:11)+"%, transparent)";
+      b.setAttribute("aria-label","Familia "+f+(X.has(f)?", base X":", reducción directa"));
+      b.addEventListener("click",()=>{r=f;dibujar();guardar()});grid.append(b);
+    }
+    input.addEventListener("input",()=>{dibujar();guardar()});
+    modo.addEventListener("change",()=>{input.value=modo.value==="vecinos"?indice:origen;dibujar();guardar()});
+    window.addEventListener("openai:set_globals",e=>{const g=e.detail?.globals;if(g&&"widgetState" in g)restaurar(g.widgetState)});
+    restaurar(window.openai?.widgetState);
+  })();
+  </script>
+</div>
+</body>
+</html>

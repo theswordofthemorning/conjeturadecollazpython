@@ -1,0 +1,20 @@
+1-2 OK: U en 1..4 pasos, raices inversas coherentes hasta 20000
+mu2=0.9538787866 theta=0.9690111933 gamma=0.9721446286
+h=1: d_h=0.854167 coincide <= theta^h=0.969011: True; e_h=1.000000 <= K^(1/3)theta^h=2.0877: True; prom sum lambda=1; E[sqrt lam]=0.950996 <= mu2^h=0.953879
+h=2: d_h=0.744792 coincide <= theta^h=0.938983: True; e_h=1.000000 <= K^(1/3)theta^h=2.8169: True; prom sum lambda=1; E[sqrt lam]=0.905449 <= mu2^h=0.909885
+h=3: d_h=0.659288 coincide <= theta^h=0.909885: True; e_h=0.981445 <= K^(1/3)theta^h=3.3962: True; prom sum lambda=1; E[sqrt lam]=0.861981 <= mu2^h=0.867920
+h=4: d_h=0.588976 coincide <= theta^h=0.881688: True; e_h=0.958496 <= K^(1/3)theta^h=3.8766: True; prom sum lambda=1; E[sqrt lam]=0.820610 <= mu2^h=0.827890
+h=5: d_h=0.530735 coincide <= theta^h=0.854366: True; e_h=0.928635 <= K^(1/3)theta^h=4.2832: True; prom sum lambda=1; E[sqrt lam]=0.781224 <= mu2^h=0.789707
+   e_5 = 60859/65536 (Codex: 60859/65536) True
+h=6: d_h=0.481170 <= theta^h=0.827890: True; e_h=0.894688 <= K^(1/3)theta^h=4.6308: True; prom sum lambda=1; E[sqrt lam]=0.743728 <= mu2^h=0.753285
+h=7: d_h=0.438448 <= theta^h=0.802235: True; e_h=0.856777 <= K^(1/3)theta^h=4.9294: True; prom sum lambda=1; E[sqrt lam]=0.708031 <= mu2^h=0.718542
+intervalo X=50000, h=5: prediccion (2/9)X e_h=10318.2; conteos por altura [10321, 10322, 10320, 10314, 10321, 10320]
+intervalo X=50000, h=6: prediccion (2/9)X e_h=9941.0; conteos por altura [9936, 9951, 9940, 9949, 9958, 9963]
+tipo Cigarras, reloj fisico k=15: sitios de B sin menor de igual (T^k,S_k): [7395, 7416, 7404, 7408, 7398, 7416] de ~11111
+altura 0: etiquetas triples 9308; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1461
+altura 1000000: etiquetas triples 9316; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1446
+altura 1000000000000: etiquetas triples 9309; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1452
+altura 1000000000000000000: etiquetas triples 9312; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1457
+altura 1267650600228229401496703217721: etiquetas triples 9323; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1449
+altura 147808829414345923316083210206383297608: etiquetas triples 9339; grupos con distinta etiqueta de U a profundidad 15: 0; etiquetas fisicas partidas por el contador de visitas: 1461
+cota elemental: 3(k+1)A(k) = 943872 con A(15) <= 19664; exponente 0,96538 frente a 0,97214

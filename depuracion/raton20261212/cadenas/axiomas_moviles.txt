@@ -1,0 +1,38 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Movil.comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.sin_error' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Movil.cota_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.discrepancia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.avanzar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.recorrer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.por_grupo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.grupo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Movil.longitud {x s n d b R K : ℕ} (he : Estimacion R (8 * R) K) (hr : 0 < R) (hd : 0 < d) (hb : x < 2 ^ b)
+  (hn : iterar n x ≠ iterar n (iterar d x)) (hs : distancia d n x ≤ s) :
+  n + (b + margen d R K) ≤ 3 ^ (s / R + 1) * (b + margen d R K)
+'Camaleonas.Movil.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Movil.copias {x b R K k : ℕ} {cs : List Tramo} (he : Estimacion R (8 * R) K) (hr : 0 < R) (hx : 0 < x)
+  (hb : x < 2 ^ b) (hv : Valida cs) (hi : Imitacion x cs) (hl : cs.length ≤ R * k) :
+  pasos cs + (b + margenCopia R K) ≤ 3 ^ k * (b + margenCopia R K)
+'Camaleonas.Movil.precio_fases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.copias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.plazo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.aproximacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.acortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.vecino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.disyuncion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.escala_radio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.escala_grupos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Movil.orden {n x h s a K : ℕ} (he : Estimacion (3 * a ^ 2) (8 * (3 * a ^ 2)) K) (hR : CotaRhin)
+  (hc : CicloPropio n x) (hh : 0 < h) (hu : h < n) (hs : desacuerdos n x (iterar h x) ≤ s) (hp : 82 ≤ s) (ha : 2 ≤ a)
+  (ho : ∀ (t : ℕ), 0 < t → t < a → ¬n ∣ t * h) : ↑n ≤ ↑(constante a K) * ↑s ^ 2 * alfaGiro ^ (s / a)
+Camaleonas.Movil.doble {n x h s K : ℕ} (he : Estimacion 12 96 K) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (hu : h < n) (hs : desacuerdos n x (iterar h x) ≤ s) (hp : 82 ≤ s) :
+  ↑n ≤ ↑(constante 2 K) * ↑s ^ 2 * alfaGiro ^ (s / 2)
+Camaleonas.Movil.triple {n x h s K : ℕ} (he : Estimacion 27 216 K) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (hu : h < n) (hs : desacuerdos n x (iterar h x) ≤ s) (hp : 82 ≤ s) (hn : 2 * h ≠ n) :
+  ↑n ≤ ↑(constante 3 K) * ↑s ^ 2 * alfaGiro ^ (s / 3)
+'Camaleonas.Movil.orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Movil.triple' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,99 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Repeticiones.cola' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.coste_prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.escala {ε : ℝ} (hf : PrecioFijo) (M : ℝ) (he : 0 < ε) (he' : ε ≤ 1) :
+  ∃ K,
+    0 < K ∧
+      M ≤ ε * ↑K ∧
+        ∀ {n b x : ℕ} {c : ℕ → ℕ},
+          0 < x →
+            x < 2 ^ b →
+              Local x n b K c → ↑(cortes n c) ≤ 2 * M * masa b n → (1 - 4 * ε) * masa b n ≤ suma b n (carga x c) + 2
+'Camaleonas.Repeticiones.grupos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.cuenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.paridades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.limpia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.unica_parte' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.propio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.valido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.bordes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.descomponer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.masa_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.resto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.cargo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.extremos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.proporcion {η : ℝ} (hf : PrecioFijo) (M : ℝ) (hη : 0 < η) (hu : η ≤ 1) :
+  ∃ K A,
+    0 < K ∧
+      ∀ {x n b : ℕ} {S : Finset Parte},
+        0 < x →
+          x < 2 ^ b →
+            Lectura x n S →
+              Abierta x S →
+                ↑(#S) ≤ M * masa b n →
+                  ↑A ≤ masa b n → (log 2 / log 3 - η) * masa b n ≤ ∑ p ∈ grandes S b K, masa (b + p.a) p.l
+'Camaleonas.Repeticiones.precio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.proporcion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.tope {M : ℝ} (hf : PrecioFijo) (hm : 0 ≤ M) :
+  ∃ D,
+    0 ≤ D ∧
+      ∀ {x n b H : ℕ} {S : Finset Parte},
+        0 < x → x < 2 ^ b → Lectura x n S → Abierta x S → (∀ p ∈ S, p.h ≤ H) → M * masa (b + H) n ≤ ↑(#S) + D
+'Camaleonas.Repeticiones.sin_grandes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.exponente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.potencia_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.altura_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.altura_inversa' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.altura_tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.hasta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.precio_altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.dilema {d e : ℕ} {η : ℝ} (hf : PrecioFijo) (M : ℝ) (hη : 0 < η) (hu : η ≤ 1) (hd : 0 < d)
+  (he : 2 * 3 ^ d ≤ 2 ^ e) :
+  ∃ K A,
+    0 < K ∧
+      ∀ {x n b : ℕ} {S : Finset Parte},
+        0 < x →
+          x < 2 ^ b →
+            Lectura x n S →
+              Abierta x S →
+                ↑(#S) ≤ M * masa b n →
+                  ↑A ≤ masa b n →
+                    (log 2 / log 3 - η) * masa b n ≤
+                      ∑ p ∈ cortas S d e, masa (b + p.a) p.l +
+                        ↑((K + 2) * (2 * d)) * suma b n (alta x b (2 * d * (K + 1)))
+'Camaleonas.Repeticiones.dilema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.pertenece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.recortada' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.restriccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.recorte_tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.coste_vuelta {M : ℝ} (hf : PrecioFijo) (hR : CotaRhin) (hm : 0 ≤ M) :
+  ∃ D,
+    0 ≤ D ∧
+      ∀ {x n H : ℕ} {S : Finset Parte},
+        CicloPropio n x → Lectura x n S → (∀ p ∈ S, p.h ≤ H) → M * masa (bitsVuelta n + H) n ≤ ↑(#S) + D
+'Camaleonas.Repeticiones.abierta_vuelta' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.coste_vuelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.inicio_grande' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.altura_solape' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Repeticiones.desplazar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.ultimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.ahorro {x n b d K : ℕ} {S : Finset Parte} (hl : Lectura x n S) (ha : Abierta x S) (hb : 0 < b)
+  (hd : 0 < d) (hk : 0 < K) : (1 - 1 / ↑d) * ∑ p ∈ S, solape b p ≤ ↑(#S) / ↑K + suma b n (alta x b (d * (K + 1)))
+'Camaleonas.Repeticiones.descontar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.solape_largo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.local_solape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.ahorro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.triangulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.bits_solape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.pago_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Repeticiones.cuadrado {x n b : ℕ} {S : Finset Parte} (hl : Lectura x n S) (ha : Abierta x S) (hb : 0 < b) :
+  (∑ p ∈ S, solape b p) ^ 2 ≤ 2 * ↑(#S) * ∑ t ∈ range n, carga x b t
+'Camaleonas.Repeticiones.cuadrado_pieza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.cuadrado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Repeticiones.guardar' depends on axioms: [propext, Classical.choice, Quot.sound]

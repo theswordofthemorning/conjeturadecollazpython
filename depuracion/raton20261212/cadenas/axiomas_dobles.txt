@@ -1,0 +1,37 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'Camaleonas.Doble.Corte.cociente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.resto_comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.eliminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.sin_cancelacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.Lectura.datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.redondeo' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Doble.estimar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Doble.Lectura.limite {x y a b c B K : ℕ} (h : Lectura a b c x y) (he : Estimacion 3 60000 K) (hx : x < 2 ^ B)
+  (hy : y < 2 ^ B) : 500 * (a + b + c) ≤ 1001 * B + 293 * (a + b) + 500 * (K.log2 + 10)
+'Camaleonas.Doble.Lectura.limite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.Lectura.tiempos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.ultimos' depends on axioms: [propext, Quot.sound]
+Camaleonas.Doble.plazo {x y n B K s : ℕ} (he : Estimacion 3 60000 K) (hx : x < 2 ^ B) (hy : y < 2 ^ B)
+  (hs : desacuerdos n x y = s) (hn : iterar n x ≠ iterar n y) : ↑n + ↑(margen B K) ≤ 2 * ↑(margen B K) * (7 / 5) ^ s
+'Camaleonas.Doble.escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.plazo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.duracion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Doble.media {x h s K : ℕ} (he : Estimacion 3 60000 K) (hR : CotaRhin) (hc : CicloPropio (2 * h) x)
+  (hh : 0 < h) (hs : desacuerdos (2 * h) x (iterar h x) ≤ s) (hp : 82 ≤ s) :
+  ↑h ≤ 2 * ↑(margen (17 * s) K) * (7 / 5) ^ (s / 2)
+'Camaleonas.Doble.ventanas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.media' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.separacion' depends on axioms: [propext, Quot.sound]
+'Camaleonas.Doble.corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.cambiar_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.largo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Camaleonas.Doble.orden {n h a x s K J : ℕ} (he : Estimacion 3 60000 K)
+  (hf : Estimacion (3 * (2 * a) ^ 2) (8 * (3 * (2 * a) ^ 2)) J) (hR : CotaRhin) (hc : CicloPropio n x) (hh : 0 < h)
+  (hu : h < n) (hs : desacuerdos n x (iterar h x) ≤ s) (hp : 82 ≤ s) (ha : 2 ≤ a)
+  (ho : ∀ (u : ℕ), 0 < u → u < a → ¬n ∣ u * h) : ↑n ≤ ↑(constante a K J) * ↑s * (7 / 5) ^ (s / a)
+Camaleonas.Doble.todos {n h x s K J : ℕ} (he : Estimacion 3 60000 K) (hf : Estimacion 48 384 J) (hR : CotaRhin)
+  (hc : CicloPropio n x) (hh : 0 < h) (hu : h < n) (hs : desacuerdos n x (iterar h x) ≤ s) (hp : 82 ≤ s) :
+  ↑n ≤ ↑(constante 2 K J) * ↑s * (7 / 5) ^ (s / 2)
+'Camaleonas.Doble.orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Camaleonas.Doble.todos' depends on axioms: [propext, Classical.choice, Quot.sound]
