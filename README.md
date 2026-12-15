@@ -6,6 +6,12 @@ Este repositorio reúne pruebas escritas, formalizaciones parciales en Lean 4 y 
 - [Método de Fase 3](FASE_3_EL_ZORRO_DE_3_COLLATZ.md) y [tablas A/B/C/D](depuracion/zorro20261213/TABLA_FASE3.md).
 - [Mapa de afirmaciones](depuracion/mapa20261011/LEEME.md). Después de descargar el repositorio, abre [el archivo HTML](depuracion/mapa20261011/MapaDependenciasComplex.html) en un navegador. Incluye una copia de consulta que funciona sin conexión.
 
+## Publicación y sucesiones del 15 de diciembre de 2026
+
+El [preprint de Gatas y Ratón](https://doi.org/10.5281/zenodo.25220569) reúne el teorema de altura, los [plazos óptimos](depuracion/zorro20261213/PLAZOS_FUSION.md) y el [tamaño de la primera visitante](depuracion/zorro20261213/ROTACION_VISITA.md). El [suplemento](https://zenodo.org/records/25220569/files/said-duran-2026-four-steps-supplement.zip?download=1) contiene las fuentes, 49 archivos Lean 4.32.2 y los controles en Python. La aproximación a los supremos por rotación es una prueba escrita con verificaciones finitas.
+
+Las [dos candidatas a la OEIS](depuracion/oeis20261215/README.md) registran la primera visita de un menor con j≤i y los orígenes con visita anterior al descenso. Se cotejaron hasta n=100000, sin exigir fusión con el vecino ni tope fijo para j. Pendientes de revisión y sin envío a la OEIS.
+
 ## Resultados del 14 de diciembre de 2026
 
 En la [selección de Tritonas](depuracion/zorro20261213/TABLA_FASE3.md#selección-de-tritonas), el censo de H=26 sigue a los mismos 5592405 orígenes al ampliar el plazo. La cobertura conjunta pasa de 79,19 % a 80,54 % al añadir un paso y a 84,04 % al añadir cuatro. Quedan 1163993, 1088280 y 892779 preguntas respectivamente. Son recuentos finitos.
