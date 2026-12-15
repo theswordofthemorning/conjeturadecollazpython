@@ -6,15 +6,17 @@ Con doble clic se abre **sin conexión**. La búsqueda reconoce los alias. Cada 
 
 ## Base de datos
 
-La pestaña **Base de datos** contiene una copia de lectura de las 19 tablas de [afirmaciones.db](../../afirmaciones.db) y de la vista `fase3tablero`. Se abre en [fase3variaciones](../zorro20261213/VARIACIONES.md). Elige una serie para ver sus reglas, busca por columna o pulsa el encabezado para ordenar. «F + C > 1» y «Con huecos» se pueden combinar. En móvil desliza las pestañas y la tabla horizontalmente.
+El HTML incluye los datos de consulta. Para trabajar directamente con SQLite, [descarga la base con Git LFS o regenérala desde los lotes](../../README.md#consultar-la-base).
 
-Los datos se descomprimen por pestaña en el navegador con `DecompressionStream`. Los enteros grandes se conservan en decimal. Cada regeneración del HTML actualiza la copia y su huella. Los cambios posteriores en SQLite se verán al regenerar el mapa.
+La pestaña **Base de datos** contiene una copia de lectura de las 27 tablas de [afirmaciones.db](../../afirmaciones.db) y de las vistas `fase3tablero` y [`fase3abcd`](../zorro20261213/TABLA_FASE3.md). Se abre en [fase3variaciones](../zorro20261213/VARIACIONES.md). Elige una serie para ver sus reglas, busca por columna o pulsa el encabezado para ordenar. «F + C > 1» y «Con huecos» se pueden combinar. En móvil desliza las pestañas y la tabla horizontalmente.
+
+Los datos se descomprimen por pestaña en el navegador con `DecompressionStream`. Los enteros grandes se conservan en decimal. Por ejemplo, en [la escala de prefijos](../zorro20261213/ESCALA_PREFIJO.md), al elegir `abc_escala_cinco` y buscar 195 en plazo, la fila de índice 256 tiene 7841782021137826515 clases y 2369920 huecos. Cada regeneración del HTML actualiza la copia y su huella. Los cambios posteriores en SQLite se verán al regenerar el mapa.
 
 ## Cobertura
 
-79 entradas, 161 piezas en nueve ramas, 266 relaciones, 1040 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
+79 entradas, 198 piezas en nueve ramas, 364 relaciones, 1306 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
 
-- **Rama actual** abre [El Zorro de 3 Collatz](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md). El [recorrido](../zorro20261213/RECORRIDO.md) ordena las fichas hasta [la altura óptima](../zorro20261213/FRANJAS.md) y [las visitas antes del retorno](../zorro20261213/FINAL_VECINAS.md). Zorras conserva su ficha histórica.
+- **Rama actual** abre [El Zorro de 3 Collatz](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md). El [recorrido](../zorro20261213/RECORRIDO.md) ordena las fichas hasta [la altura óptima](../zorro20261213/FRANJAS.md), [la visita en cuatro pasos](../zorro20261213/VISITA_CUATRO.md), [el techo exacto de esa visita](../zorro20261213/MARGEN_VISITA.md), [las visitas de un paso](../zorro20261213/UN_PASO.md), [los plazos óptimos](../zorro20261213/PLAZOS_FUSION.md), [las primeras visitas físicas](../zorro20261213/PRIMERAS_VISITAS.md), [el umbral de la visitante](../zorro20261213/LEVANTAMIENTOS.md) y [las dos firmas del quinto paso](../zorro20261213/ADELANTO_QUINTO.md). En [Tritonas](../zorro20261213/TRES_MARCAS.md) se comparan los pesos de tres marcas, el [descenso directo](../zorro20261213/DESCENSO_MARCAS.md) y la [inducción simultánea](../zorro20261213/DOS_DESCENSOS.md). Los [empates](../zorro20261213/EMPATES.md) dan una selección decidible de densidad cero. Se conocen [tres progresiones de potencias de dos](../zorro20261213/PROGRESION.md) con mejora. El [cruce inverso](../zorro20261213/CRUCE_INVERSO.md) limita su cobertura al crecer el plazo. Zorras conserva su ficha histórica.
 - [Ratón](../raton20261212/RATON.md) reúne 131 afirmaciones, [Camaleonas](../raton20261212/CAMALEONAS.md) 220, [Tritonas](../raton20261212/TRITONAS.md) 48 y [Murciélagas](../raton20261212/MURCIELAGAS.md) 55. Las 234 trasladadas desde Vicuñas conservan identificadores y claves. La ficha de cobertura de Vicuñas mantiene las diez propias.
 - [Vicuñas](../revision20261210/CONTINUIDAD_DE_VICUNAS.md) enlaza seis fichas temáticas. La [auditoría externa](../revision20261209/AUDITORIA_EXTERNAS.md) distingue antecedentes y corolarios condicionales.
 

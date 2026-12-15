@@ -133,16 +133,13 @@ def auditar(respaldo=None):
             registros = json.loads(gzip.decompress(base64.b64decode(bloque['datos'], validate=True)))
             assert len(registros) == bloque['total'], nombre
             # Comparar como multiconjunto para detectar también filas repetidas.
-            enteros = [i for i, (_, tipo) in enumerate(campos) if tipo == 'INTEGER']
-            for fila in registros:
-                for i in enteros:
-                    if isinstance(fila[i], str):
-                        assert str(int(fila[i])) == fila[i]
-                        fila[i] = int(fila[i])
-                    elif fila[i] is not None:
-                        assert abs(fila[i]) < 2**53
+            # SQLite no declara el tipo de las diferencias de la vista fase3abcd.
+            # Verificar también allí la representación exacta que recibe el navegador.
             identificador = '"' + nombre.replace('"', '""') + '"'
-            assert Counter(map(tuple, registros)) == Counter(db.execute('SELECT * FROM ' + identificador)), nombre
+            originales = db.execute('SELECT * FROM ' + identificador)
+            esperadas = Counter(tuple(str(v) if type(v) is int and abs(v) >= 2**53 else v
+                                       for v in fila) for fila in originales)
+            assert Counter(map(tuple, registros)) == esperadas, nombre
     for programa in ('catalogo.py', 'generar_mapa.py', 'verificar_mapa.py', 'verificar_navegacion.py'):
         ast.parse(Path(__file__).with_name(programa).read_text(encoding='utf-8'))
     return {

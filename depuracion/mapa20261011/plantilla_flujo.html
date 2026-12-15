@@ -685,7 +685,9 @@ function lectorBase() {
       if (actual !== peticion) return;
       nombre = n;
       columnas = D.tablas[n].columnas;
-      tipos = D.tablas[n].tipos;
+      // SQLite deja sin tipo declarado las diferencias enteras de la vista.
+      tipos = D.tablas[n].tipos.map((tipo, i) =>
+        n === 'fase3abcd' && ['C', 'D', 'cambio'].includes(columnas[i]) ? 'INTEGER' : tipo);
       filas = datos;
       const s = columnas.indexOf('serie');
       serie.hidden = s === -1;

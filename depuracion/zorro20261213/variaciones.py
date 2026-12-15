@@ -3,6 +3,11 @@ from datetime import date
 import json
 from pathlib import Path
 
+if __package__:
+    from . import abcd, arbol_fase3
+else:
+    import abcd, arbol_fase3
+
 
 ESQUEMA = """
 CREATE TABLE fase3series (
@@ -191,13 +196,24 @@ def preparar_variaciones(archivo, raiz):
                 conteos.append(leer_conteo(json.loads(linea)))
             except (ValueError, TypeError, KeyError) as exc:
                 raise ValueError(f'{ruta}, línea {numero}: {exc}') from exc
+    extras = abcd.preparar(archivo, config, resumenes, detalles)
+    extras['fase3prefijos'] = abcd.proyectados(
+        archivo, config, resumenes, extras['fase3movimientos'][1], precision)
+    extras['fase3ramas'] = abcd.ramas(archivo,config,resumenes,extras['fase3movimientos'][1])
+    extras['fase3elevaciones'] = abcd.elevaciones(
+        archivo,config,resumenes,extras['fase3movimientos'][1],extras['fase3ramas'][1])
+    extras['fase3arbol'] = arbol_fase3.preparar(
+        archivo,config,resumenes,extras['fase3movimientos'][1])
+    extras['fase3firmas'] = arbol_fase3.preparar(
+        archivo,config,resumenes,extras['fase3movimientos'][1],firmas=True)
     observadas = {v[0] for datos in (resumenes, precisiones, conteos) for v in datos}
     if {s[0] for s in series} != observadas:
         raise ValueError('Alguna serie carece de definición o de datos')
-    return ESQUEMA, {
+    return ESQUEMA+abcd.ESQUEMA+arbol_fase3.ESQUEMA, {
         'fase3series': (SERIE, series),
         'fase3variaciones': (CAMPOS+MEDIDAS, resumenes),
         'fase3clases': (PUNTO+('resto', 'formula', 'copa'), detalles),
         'fase3precision': (PRECISION, precisiones),
         'fase3conteos': (CONTEO, conteos),
+        **extras,
     }

@@ -12,7 +12,7 @@ Para n≥1 se itera T(x)=x/2 en los pares y T(x)=(3x+1)/2 en los impares, aun de
 - [dieciseis](AlturaVecinas.lean) da y≥16n+10 en algún instante hasta H bajo una condición más débil que prohibir retornos. Basta que en cada i<H donde p=q e y=x+1 se cumpla x<2n. Es la condición `Relevo`. El caso i=0 la cumple.
 - [separacion](AlturaVecinas.lean) conserva x<y a pesos iguales mientras se respeten las condiciones y los techos estrictos correspondientes.
 
-Importan el reloj común y el balance. Una visita a un menor o una reunión a relojes distintos puede darse sin esa subida. Los umbrales se aplican a enteros concretos. La [primera observación](SIETE.md) se hizo con pendientes sobre clases completas.
+Importan el reloj común y el balance. Una visita a un menor o una reunión a relojes distintos puede darse sin esa subida. Los umbrales se aplican a enteros concretos. La [primera observación](SIETE.md) se hizo con pendientes sobre clases completas. El mismo orden permite forzar una [visita de un paso antes de la fusión](UN_PASO.md#antes-de-la-fusión) bajo M<12n+8.
 
 ## Por qué aparece 16
 

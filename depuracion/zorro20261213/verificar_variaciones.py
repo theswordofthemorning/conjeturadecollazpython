@@ -7,6 +7,11 @@ from tempfile import TemporaryDirectory
 import subprocess
 import sys
 
+from arbol_fase3 import ARBOLES, MARGENES
+from abcd import LONGITUDES
+from control_abcd import (BANDAS, PONDERADAS, verificar_banda, verificar_cruces,
+                          verificar_elevaciones,
+                          verificar_prefijo, verificar_transferencia, verificar_arbol)
 from variaciones import preparar_variaciones, desglosar, leer_precision, leer_conteo, PUNTO
 
 CARPETA = Path(__file__).resolve().parent
@@ -21,6 +26,29 @@ def precision_independiente(datos, bits, reglas):
     return max(((d & -d).bit_length()
                 for (_, x, a), (_, y, b) in zip(orden, orden[1:])
                 if a != b for d in [x ^ y]), default=0)
+
+
+def verificar_intervalo(db, v):
+    a = 276214
+    votos = []
+    for origen, n, texto in db.execute("""SELECT primero,total,codigos FROM fase3longitudes
+            WHERE serie=? AND fecha=? AND indice=? AND plazo=? ORDER BY primero""",
+            tuple(v[c] for c in PUNTO)):
+        assert origen == a and len(texto) == n
+        a += n
+        votos.append(texto)
+    datos = ''.join(votos)
+    assert a == 752345 and len(datos) == v['total'] and set(datos) <= set('0123')
+    assert datos.count('0') == v['huecos'] and datos.count('2') == v['ganancia']
+    assert datos.count('3') == v['ambas'] and datos.count('1')+datos.count('3') == v['formula']
+    assert datos.count('2')+datos.count('3') == v['copa']
+    for campo, positivos in [('bits_formula', '13'), ('bits_copa', '23'), ('bits_union', '123')]:
+        z = datos.translate(str.maketrans({c: str(int(c in positivos)) for c in '0123'}))
+        d = v[campo]
+        assert 0 <= d <= v['bits'] and z == (z[:1 << d]*((len(z) >> d)+1))[:len(z)]
+        if d:
+            m = 1 << (d-1)
+            assert z != (z[:m]*(len(z)//m+1))[:len(z)]
 
 
 def verificar_cortes(db):
@@ -205,6 +233,17 @@ def verificar(ruta):
         db.row_factory = sqlite3.Row
         puntos = db.execute('SELECT * FROM fase3tablero').fetchall()
         for v in puntos:
+            if v['serie'] in LONGITUDES:
+                verificar_intervalo(db, v)
+                continue
+            if v["serie"] in ARBOLES:
+                continue
+            if v['serie'] in PONDERADAS:
+                verificar_prefijo(db, v, precision_independiente)
+                continue
+            if v['serie'] in BANDAS:
+                verificar_banda(db, v)
+                continue
             datos = db.execute("""SELECT resto,formula,copa FROM fase3clases
                 WHERE serie=? AND fecha=? AND indice=? AND plazo=?""",
                 tuple(v[c] for c in PUNTO)).fetchall()
@@ -217,6 +256,13 @@ def verificar(ruta):
             for campo, reglas in (('bits_formula', (1,)), ('bits_copa', (2,)),
                                    ('bits_union', (1, 2))):
                 assert v[campo] == precision_independiente(datos, v['bits'], reglas)
+        verificar_cruces(db)
+        verificar_arbol(db,puntos)
+        verificar_arbol(db,puntos,firmas=True)
+        for serie in MARGENES:
+            verificar_arbol(db,puntos,margen=serie)
+        verificar_elevaciones(db)
+        verificar_transferencia(db)
         verificar_cortes(db)
         verificar_precision(db)
         verificar_doble(db)
@@ -279,10 +325,44 @@ def bordes():
         franjas = Path(carpeta)/'Franjas.lean'
         final = Path(carpeta)/'FinalDatos.lean'
         picos = Path(carpeta)/'picos_20261214.jsonl'
+        visita = Path(carpeta)/'VisitaDatos.lean'
+        margen = Path(carpeta)/'MargenDatos.lean'
+        directas = Path(carpeta)/'DirectasDatos.lean'
+        intermedio = Path(carpeta)/'IntermedioDatos.lean'
         for programa, nombre, opciones in [
                 ('control_franjas.py', 'franjas', ['--salida', str(franjas)]),
                 ('control_final.py', 'final', ['--salida', str(final)]),
                 ('control_picos.py', 'picos', ['--hasta', '107', '--salida', str(picos)]),
+                ('control_visita.py', 'visita', ['--salida', str(visita)]),
+                ('control_cuatro.py', 'cuatro', ['--hasta', '145']),
+                ('control_margen.py', 'margen', ['--salida', str(margen)]),
+                ('control_aproximacion.py', 'aproximacion', ['--vueltas', '11']),
+                ('control_presupuesto.py', 'presupuesto', ['--pasos', '64']),
+                ('control_fusion.py', 'fusion', ['--pasos', '64']),
+                ('control_uno.py', 'uno', ['--vueltas', '22']),
+                ('control_marcas.py', 'marcas', ['--valoracion', '13']),
+                ('control_treinta.py', 'treinta', ['--hasta', '12']),
+                ('control_fuera.py', 'fuera', ['--hasta', '64']),
+                ('control_descenso_marcas.py', 'descenso_marcas', ['--hasta', '256']),
+                ('control_dos_descensos.py', 'dos_descensos', ['--hasta', '256']),
+                ('control_empates.py', 'empates', ['--hasta', '17', '--contraste', '10']),
+                ('control_logaritmo.py', 'logaritmo',
+                 ['--hasta', '17', '--extra', '4', '--contraste', '9']),
+                ('control_potencias.py', 'potencias',
+                 ['--k', '60', '--contraste', '37', '--bits', '12']),
+                ('control_defecto.py', 'defecto', ['--hasta', '10']),
+                ('control_progresion.py', 'progresion', ['--hasta', '33']),
+                ('control_margen_peso.py', 'margen_peso', ['--peso', '36', '--bits', '24']),
+                ('control_margen_peso.py', 'margen_38', ['--peso', '38', '--bits', '24']),
+                ('control_peso_potencias.py', 'peso_breve',
+                 ['--peso', '30', '--salida', str(Path(carpeta)/'PesosDatos.lean')]),
+                ('control_directas_peso.py', 'directas_peso',
+                 ['--peso', '36', '--salida', str(directas)]),
+                ('control_intermedio_peso.py', 'intermedio_peso',
+                 ['--salida', str(intermedio)]),
+                ('control_cruce.py', 'cruce', ['--pasos', '12', '--contraste', '7']),
+                ('control_reserva.py', 'reserva_breve',
+                 ['--hasta', '300000', '--contraste', '8192']),
                 ('certificar_cajas.py', 'limites_cajas', ['--salida', str(lean)]),
                 ('control_bordes.py', 'bordes', []),
                 ('control_colas.py', 'colas', ['--hasta', '24']),
@@ -292,7 +372,7 @@ def bordes():
             resultado = subprocess.run([sys.executable, '-B', str(CARPETA/programa), *opciones],
                                        check=True, stdout=subprocess.PIPE, encoding='utf-8')
             assert resultado.stdout == (CARPETA/f'evidencia_{nombre}.txt').read_text(encoding='utf-8')
-        for producto in (lean, tasa, siete, franjas, final, picos):
+        for producto in (lean, tasa, siete, franjas, final, picos, visita, margen, directas, intermedio):
             assert producto.read_bytes() == (CARPETA/producto.name).read_bytes()
         doble = Path(carpeta)/'doble_20261213.jsonl'
         for nombre, programa, opciones in [
@@ -323,5 +403,8 @@ def bordes():
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--base', type=Path, default=RAIZ/'afirmaciones.db')
-    verificar(parser.parse_args().base)
-    bordes()
+    parser.add_argument('--solo-base', action='store_true', help='cotejar lotes y SQL sin repetir experimentos')
+    args = parser.parse_args()
+    verificar(args.base)
+    if not args.solo_base:
+        bordes()

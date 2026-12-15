@@ -1,6 +1,6 @@
 # Gatas y Leonas · Altura óptima con retornos
 
-14 de diciembre de 2026 · [Altura inicial](ALTURA_VECINAS.md) · [Últimas 22 entradas y visitas](FINAL_VECINAS.md)
+14 de diciembre de 2026 · [Altura inicial](ALTURA_VECINAS.md) · [Últimas 22 entradas y visitas](FINAL_VECINAS.md) · [La misma altura hasta el retorno](VISITA_CUATRO.md#el-retorno-por-sí-solo-fuerza-la-altura-óptima)
 
 En los positivos, T divide por dos al par y lleva al impar a (3x+1)/2. Se continúa tras 1. Para n≥1 usamos xᵢ=Tⁱ(n), yᵢ=Tⁱ(n+1) y contamos pᵢ,qᵢ entradas impares respectivas en 0,…,i−1. Hay fusión equilibrada en H si x_H=y_H y p_H=q_H. Pedimos xᵢ≥n para 0≤i≤H. Sea M el máximo de ambos recorridos en ese intervalo.
 

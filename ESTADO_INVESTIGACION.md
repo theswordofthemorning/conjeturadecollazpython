@@ -6,11 +6,13 @@
 
 **[Fase 3 · El Zorro de 3 Collatz](FASE_3_EL_ZORRO_DE_3_COLLATZ.md)** · [Recorrido](depuracion/zorro20261213/RECORRIDO.md) · [Tablas del mapa](depuracion/mapa20261011/MapaDependenciasComplex.html#base).
 
-[Altura óptima en Lean](depuracion/zorro20261213/FRANJAS.md). Si n y n+1 se fusionan a igual tiempo y peso sin descenso del izquierdo, su máximo M cumple 65536 M ≥ 531441 n + 2748341. Hay igualdad en una progresión infinita. [Sin retorno previo](depuracion/zorro20261213/TERNAS.md) el ínfimo relativo es 16.
+[Altura óptima en Lean](depuracion/zorro20261213/FRANJAS.md). Para n>1 hasta retorno o fusión equilibrados de n y n+1 sin descenso izquierdo, 65536M≥531441n+2748341. [Sin retorno previo](depuracion/zorro20261213/TERNAS.md) el ínfimo relativo es 16.
 
-[Visitas y picos](depuracion/zorro20261213/FINAL_VECINAS.md). Bajo 2M≤17n el primer encuentro equilibrado fuerza 21 entradas iniciales izquierdas y 22 finales de ambos lados. Hasta H=107 las 6129 clases admiten visita a un menor antes del primer retorno. Falta probarlo para H arbitrario. En Tritonas queda la [segunda marca](depuracion/zorro20261213/RUPTURA.md).
+[Visitas](depuracion/zorro20261213/UN_PASO.md). Sin visitantes de hasta J pasos el ínfimo de M/n es 12 hasta la fusión para 1≤J≤64. Antes del retorno es 2048/243 para 1≤J≤3 y [256/27](depuracion/zorro20261213/MARGEN_VISITA.md) para 4≤J≤64. Cotas en Lean, aproximaciones por rotación. Bajo 17n/2 sirve [todo el prefijo](depuracion/zorro20261213/VISITA_CUATRO.md).
 
-[Ratón en Zenodo](https://doi.org/10.5281/zenodo.25173189) conserva los 6815 restos de fase 2. [La extensión](depuracion/zorro20261213/QUINCE_MENOS.md) deja 6800 módulo 589824. [Tritonas](depuracion/raton20261212/COPA_TRITONAS.md) mantiene cinco filas. [Camaleonas con abc](depuracion/raton20261212/abc/UNIONES_CAMALEONAS.md) une dos tramos sin calcular la constante. Siguen abiertos ciclos y divergencia.
+[A/B/C/D](depuracion/zorro20261213/TABLA_FASE3.md). Tritonas H=26, pendientes 1163993/1088280/892779 con +0/1/4. Gatas y Ratón, suelo n, techo 17n/2 y fusión equilibrada. [Transferencia](depuracion/zorro20261213/RETORNO_ESTRECHO.md) para J≤15 hasta K=2^65536. [Continuaciones](depuracion/zorro20261213/CONTINUACIONES.md). En g=2372 quedan cero longitudes. Un fallo en uno exige L≥276307 y una aproximación de exponente 1907/593. Falta excluirla. Lean parcial. Medir g=2371. [Peso 38](depuracion/zorro20261213/ORDEN_DIRECTO.md) en pausa.
+
+[Ratón en Zenodo](https://doi.org/10.5281/zenodo.25173189) conserva los 6815 restos de fase 2. [La extensión](depuracion/zorro20261213/QUINCE_MENOS.md) deja 6800 módulo 589824. [Cinco filas de Tritonas](depuracion/raton20261212/COPA_TRITONAS.md). [Camaleonas con abc](depuracion/raton20261212/abc/UNIONES_CAMALEONAS.md) une dos tramos sin calcular la constante. Siguen abiertos ciclos y divergencia.
 
 ## Decisión estratégica
 
@@ -46,7 +48,7 @@ Perdices. [Mezcla excepcional](depuracion/perdices20261025/FRECUENCIAS_TEMPORALE
 
 ## Evidencia y conservación
 
-[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) con 79 entradas, 161 piezas y 266 relaciones. [Registro](depuracion/coherencia20260913/registro.json) con 1040 afirmaciones (867 demostradas, 150 medidas, 13 conjeturadas, diez refutadas). De la fila histórica 71 se excluye la supresión retirada. [SQLite](depuracion/zorro20261213/VARIACIONES.md) reúne 26 series, 1622 variaciones, 55967 observaciones, 437 cortes mixtos y 952 conteos.
+[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) con 79 entradas, 198 piezas y 364 relaciones. [Registro](depuracion/coherencia20260913/registro.json) con 1306 afirmaciones (1040 demostradas, 243 medidas, 13 conjeturadas, diez refutadas). Fila 71 sin la supresión retirada. [SQLite](depuracion/zorro20261213/VARIACIONES.md) reúne 145 series, 9139 variaciones y 6901 cruces A/B/C/D.
 
 [Controles del balance](depuracion/balance20261025/evidencia.json), [Ocelotas](depuracion/cst20260930/evidencia_rozier.json), [Perdices](depuracion/perdices20261007/congruencias_codex20261016/evidencia_sesion.json) y [altas previas a la reorganización](depuracion/revision20261210/evidencia_registro_cigarras.json). [Casa](depuracion/casa20261005_recuperada/RECUPERACION.md) y [conciliación](depuracion/jinetas20261010/CONCILIACION.md) conservan dos huellas pendientes.
 

@@ -41,4 +41,4 @@ Para H≤107 el suelo físico obliga a 3^p≥2ⁱ. En efecto n≥1989627 por el 
 
 Un conteo extiende las dos cifras posibles de un representante por (p,q,c). A iguales pesos y distancia, las dos extensiones dan las mismas opciones de paridad, quizá en orden inverso. El otro recorre las palabras por la fórmula de transición y recupera los orígenes. Se verifica cada representante mínimo y cada pendiente. Por [levantamiento afín](Reinicios.lean), suelo y techo valen en toda la clase. La comparación de los máximos físicos y de pendientes fija la misma primera fecha del pico en todos los levantamientos.
 
-Reproducir con `python3 -B control_picos.py --hasta 107 --salida /tmp/picos_20261214.jsonl` y los [controles de Lean](FRANJAS.md#reproducción). Queda abierta la existencia de una visita anterior al retorno para H arbitrario.
+Reproducir con `python3 -B control_picos.py --hasta 107 --salida /tmp/picos_20261214.jsonl` y los [controles de Lean](FRANJAS.md#reproducción). [Cuatro pasos antes del retorno](VISITA_CUATRO.md) certifica ahora la visita para H arbitrario. El orden respecto al pico sigue siendo una medición finita.

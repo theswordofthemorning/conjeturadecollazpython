@@ -82,6 +82,6 @@ Antes daba cero. Ahora da **2/D(h,J)** exactamente, porque sólo contribuye el t
 
     python3 -B control_ruptura.py --hasta 15 --bits 20 --ternarias 17
 
-El siguiente ensayo debe separar el coste de admitir una marca nueva en **todas** las filas del beneficio de descartar la fila adicional. Queda abierta la suficiencia de una colección acotada de marcas para otros intercambios.
+En [Tres marcas y treinta intercambios](TRES_MARCAS.md) se separa el coste de admitir una marca nueva en todas las filas del beneficio de descartar la fila adicional. Queda abierta la suficiencia de una colección acotada de marcas para otros intercambios.
 
 [La prueba con cinco marcas](HOJAS.md) mantiene las tres filas y aísla el coste de cambiar la admisión. El balance de hojas explica el signo de la diferencia mixta.

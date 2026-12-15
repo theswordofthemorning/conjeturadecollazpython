@@ -8084,6 +8084,2400 @@
       "enunciado": "Gatas y Ratón. Bajo las condiciones de las últimas 22 entradas, hasta H=107 hay 6, 46 y 6077 clases módulo 2^H con primer encuentro en H=80, 88 y 107 respectivamente. La visita afín a un menor precede al primer retorno positivo a vecinos con pesos iguales en todas. Precede al pico en 6011 y lo sigue en 118.",
       "fuente": "control_picos.py --hasta 107 y evidencia_picos.txt.",
       "notas": "Conteo exacto con dos recorridos. El visitante dispone de hasta min(i,12) pasos. Cada H tiene su propio módulo. El pico se reconoce retrospectivamente."
+    },
+    {
+      "clave": "zorro_altura_retorno",
+      "fichero": "depuracion/zorro20261213/VISITA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas. Para n>1, si en R>0 los recorridos de T desde n y n+1 vuelven a ser vecinos en ese orden y con pesos iguales, sin que el izquierdo haya bajado de n, su máximo M hasta R cumple 65536 M≥531441 n+2748341. Hay igualdad en una progresión infinita.",
+      "fuente": "Franjas.alturaVuelta en RetornoBajo.lean, Franjas.hayRetorno en VisitaVecinas.lean y Franjas.recta en IgualdadPico.lean.",
+      "notas": "Lean 4.32.2 para la cota. La igualdad hasta el primer retorno se deduce por escrito de la familia de fusión en 88. Se excluye n=1, que retorna en dos pasos."
+    },
+    {
+      "clave": "zorro_visita_retorno",
+      "fichero": "depuracion/zorro20261213/VISITA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para n>1 con retorno equilibrado de n y n+1 bajo suelo izquierdo n y techo común 17n/2, antes de todo retorno positivo hay i≥28 con yᵢ=3xᵢ+11, qᵢ=pᵢ+1, xᵢ≡20 módulo 27 y 500xᵢ≤761n. Para m=(16xᵢ−23)/27 se tiene T⁴(m)=xᵢ y 0<1000m<902n.",
+      "fuente": "Franjas.visitaVuelta, Franjas.hayRetorno y Franjas.visita en VisitaVecinas.lean.",
+      "notas": "Lean 4.32.2 para todo plazo. Una fusión equilibrada bajo las mismas cotas garantiza el retorno. Quedan fuera los pares sin retorno o con alturas mayores."
+    },
+    {
+      "clave": "zorro_visita_prefijo",
+      "fichero": "depuracion/zorro20261213/VISITA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Ratón y Perdices. En la visita anterior al retorno bajo 17n/2 puede elegirse i con r=n mod 2ⁱ>5i, un entero 0<m₀<r y b=16·3^(pᵢ−3)<2ⁱ tales que T⁴(m₀+bt)=Tⁱ(r+2ⁱt) para todo entero t≥0.",
+      "fuente": "Franjas.lectura en VentanasVisita.lean y Franjas.longitud, completaVuelta y completa en PrefijoVisita.lean.",
+      "notas": "Lean 4.32.2 con 77317 códigos de fila y ventana de 18 pasos. El representante mínimo del prefijo puede carecer de la fusión exigida al origen."
+    },
+    {
+      "clave": "zorro_cuatro_necesarios",
+      "fichero": "depuracion/zorro20261213/VISITA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Gatas y Ratón. Para n=40563962315142332239667407808052404066081787+27·2^145 t con t natural, bajo suelo izquierdo n y techo común 17n/2 hay primer retorno equilibrado en 140 y primer encuentro equilibrado en 145. Para i<140 no existen 0<m<n y 0≤j≤3 con Tʲ(m)=Tⁱ(n).",
+      "fuente": "Franjas.Cuatro.cuatroNecesarios en CuatroVisita.lean.",
+      "notas": "Lean 4.32.2. El presupuesto de cuatro pasos es óptimo incluso admitiendo visitas individuales."
+    },
+    {
+      "clave": "zorro_plazos_cuatro",
+      "fichero": "depuracion/zorro20261213/VISITA_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Para n>1 bajo suelo izquierdo n y techo común 17n/2 sin visita de hasta tres pasos antes del primer retorno equilibrado, el filtro hasta 145 deja como primeros plazos 114 para retorno y 145 para fusión equilibrada. Se realizan ambos.",
+      "fuente": "control_cuatro.py --hasta 145 y evidencia_cuatro.txt.",
+      "notas": "Exclusión por condiciones necesarias de altura y congruencia con enteros. Los testigos son distintos. La minimalidad de los plazos no está formalizada en Lean."
+    },
+    {
+      "clave": "zorro_margen_visita",
+      "fichero": "depuracion/zorro20261213/MARGEN_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para n>1 y un retorno de n y n+1 con pesos iguales en R>0, sin descenso izquierdo y con máximo común M hasta R, si 27M<256n+462 existen 0<i<R y 0<m<n con T⁴(m)=Tⁱ(n) y 256m+462≤27M. La visita cumple 27m+23=16Tⁱ(n).",
+      "fuente": "Franjas.Margen.visita en VisitaMargen.lean, BarreraMargen.lean y PasoMargen.lean.",
+      "notas": "Lean 4.32.2 para el visitante físico. Se permite que el recorrido derecho lleve dos impares de ventaja. No se exige fusión posterior."
+    },
+    {
+      "clave": "zorro_igualdad_margen",
+      "fichero": "depuracion/zorro20261213/MARGEN_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. El 462 es óptimo en 256m+462≤27M con hasta cuatro pasos del visitante. Existe un caso con máximo derecho en 225, primer retorno equilibrado en 263 y una única reunión con un menor antes de él, en i=237 y j=4, dentro de ese presupuesto.",
+      "fuente": "Franjas.Margen.Ejemplo.igualdad en IgualdadMargen.lean y evidencia_aproximacion.txt.",
+      "notas": "Lean 4.32.2. Se alcanza la igualdad con el visitante m. No se deduce que pueda alcanzarse 27M=256n+462 en ausencia de visita."
+    },
+    {
+      "clave": "zorro_infimo_sin_visita",
+      "fichero": "depuracion/zorro20261213/MARGEN_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para todo presupuesto entero 4≤J≤64, el ínfimo de M/n en los primeros retornos equilibrados de n>1 sin descenso izquierdo ni visita Tʲ(m)=Tⁱ(n) con 0<m<n, 0≤i<R y 0≤j≤J es 256/27. No se alcanza. Se conserva al exigir fusión equilibrada posterior y extender suelo y máximo hasta ella.",
+      "fuente": "MARGEN_VISITA.md, control_aproximacion.py y control_presupuesto.py --pasos 64.",
+      "notas": "Cota inferior en Lean. Aproximación por rotación y control finito de inversas por escrito. Desde abajo se conserva la optimalidad del 462 para esos presupuestos. La ausencia de visitas se exige sólo antes del primer retorno."
+    },
+    {
+      "clave": "zorro_uno_retorno",
+      "fichero": "depuracion/zorro20261213/UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para n>1 y un retorno equilibrado de n y n+1 en R>0 sin descenso izquierdo, si el máximo común M hasta R cumple 243M<2048n+2878, hay 0<i<R y 0<m<n con T(m)=Tⁱ(n) y 2048m+2878≤243M.",
+      "fuente": "Franjas.Margen.unPaso en UnoRetorno.lean.",
+      "notas": "Lean 4.32.2. La visita de un paso llega a la misma fecha que la de cuatro. Se puede tomar el primer retorno."
+    },
+    {
+      "clave": "zorro_infimo_tres",
+      "fichero": "depuracion/zorro20261213/UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para cada presupuesto 1≤J≤3, el ínfimo de M/n en los primeros retornos equilibrados de n>1 sin descenso izquierdo ni visita de 0<m<n en hasta J pasos antes del primer retorno es 2048/243. Se conserva al pedir una fusión equilibrada posterior extendiendo suelo y máximo hasta ella.",
+      "fuente": "UN_PASO.md, control_uno.py --vueltas 22 y evidencia_uno.txt.",
+      "notas": "Cota inferior en Lean y construcción escrita por rotación con comprobación finita. El ínfimo no se alcanza. La ordenada 2878 es óptima en la cota del visitante."
+    },
+    {
+      "clave": "zorro_uno_fusion",
+      "fichero": "depuracion/zorro20261213/UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para n>1, si hay fusión equilibrada en H sin descenso izquierdo y con máximo común M<12n+8, existe un primer retorno equilibrado con xᵢ par y xᵢ≥2n. Satisface 0<i<i+1<H, y m=(xᵢ−1)/3 cumple 0<m<n, T(m)=xᵢ₊₁ y 12m+8≤M.",
+      "fuente": "AlturaVecinas.Visita.primero y visita en VisitaFusion.lean.",
+      "notas": "Lean 4.32.2. El retorno par con esa altura y la cota 4xᵢ+4≤M ya se obtienen bajo M<16n. Puede haber retornos anteriores."
+    },
+    {
+      "clave": "zorro_igualdad_fusion",
+      "fichero": "depuracion/zorro20261213/UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. El 8 de 12m+8≤M para la visita de un paso es óptimo. Para n=132200098899740482555 y su primera fusión equilibrada H=70 sin descenso izquierdo, el único origen menor que llega en un paso hasta H inclusive es m=130693354582390181031, en la fecha 66. M=y₆₃=12m+8.",
+      "fuente": "AlturaVecinas.Visita.Ejemplo.igualdad en IgualdadFusion.lean y evidencia_fusion.txt.",
+      "notas": "Igualdad para el visitante, certificada en Lean 4.32.2. No decide si M=12n+8 puede darse en ausencia de visita."
+    },
+    {
+      "clave": "zorro_infimo_fusion",
+      "fichero": "depuracion/zorro20261213/UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para 1≤J≤64, el ínfimo de M/n hasta la primera fusión equilibrada de n>1 sin descenso izquierdo ni visita Tʲ(m)=Tⁱ(n) con 0<m<n, 0≤i<H y 0≤j≤J es 12. Se conserva incluyendo i=H. No se alcanza.",
+      "fuente": "UN_PASO.md, control_fusion.py --pasos 64, control_presupuesto.py y evidencia_fusion.txt.",
+      "notas": "Cota inferior en Lean. Aproximación y optimalidad de la ordenada para esos presupuestos por rotación y cálculo finito de inversas. Se excluyen visitas también después del primer retorno."
+    },
+    {
+      "clave": "zorro_tercera_marca",
+      "fichero": "depuracion/zorro20261213/TRES_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Vicuñas. En S, el primer intercambio que sale sin M ni N tarda 12 pasos. Para x=740+4096t con 3∣t se intercambia a y=44+243t. Los pares de salida normalizados de esa fila son exactamente los de k≥2 y U≡20 módulo 81, marca O.",
+      "fuente": "TresMarcas.pasos y ejemplo en TresMarcas.lean, control_marcas.py y evidencia_marcas.txt.",
+      "notas": "Lean 4.32.2 para el intercambio y la pérdida en 44. Fecha mínima por cotejo de clases completas e inversa exacta por escrito. El origen 13028 tiene M y lleva al par 1160 con O."
+    },
+    {
+      "clave": "zorro_orden_ponderado",
+      "fichero": "depuracion/zorro20261213/TRES_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Vicuñas. Si las filas transportan P a entradas admitidas, la selección Queda equivale a Collatz al exigir P en todos sus elementos de S. Se admite un peso natural por marca en la inducción sobre cₐ(z+1).",
+      "fuente": "TresMarcas.general y ponderada en TresMarcas.lean.",
+      "notas": "Lean 4.32.2. Se conservan todas las preguntas fuera de las filas. La identificación del mínimo de rango con H₄ y el paso a tres pesos reales positivos son escritos."
+    },
+    {
+      "clave": "zorro_optimo_cuatro_marcas",
+      "fichero": "depuracion/zorro20261213/TRES_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Vicuñas. Para las cuatro filas de residuos 56,108,1052,740 y tres pesos positivos constantes sobre H₄+1, el mínimo de densidad de la selección en S es 3932791493/4353564672. Los pesos enteros mínimos por componente son 19,31,42.",
+      "fuente": "TRES_MARCAS.md, control_marcas.py y TresMarcas.minima.",
+      "notas": "Con pesos iguales la selección ocupa 11798396693/13060694016. Óptimo por comparación de los tres pares. Lean comprueba la minimalidad entera dentro de los intervalos, no la optimización de densidad."
+    },
+    {
+      "clave": "zorro_treinta_intercambios",
+      "fichero": "depuracion/zorro20261213/TRES_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Vicuñas. Se tienen 30 clases disjuntas de primer intercambio hasta doce pasos en S y todas las salidas cumplen M, N u O. Su unión pesa 179/1024 en S. Collatz equivale a P en la selección de estas filas con pesos 13,21,43.",
+      "fuente": "TresMarcas.Treinta.control, llega y reduccion en Treinta.lean, control_treinta.py.",
+      "notas": "Lean 4.32.2 verifica las filas dadas y la reducción. La exhaustividad hasta doce pasos y la masa corresponden al cálculo finito."
+    },
+    {
+      "clave": "zorro_optimo_treinta",
+      "fichero": "depuracion/zorro20261213/TRES_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Vicuñas. Para las treinta filas de primer intercambio hasta doce pasos, el mínimo de densidad natural de la selección en S con tres pesos positivos constantes sobre H₄+1 es 106072784359937/128536820158464. Los pesos enteros mínimos por componente son 13,21,43.",
+      "fuente": "TRES_MARCAS.md, control_treinta.py --hasta 12, evidencia_treinta.txt y TresMarcas.Treinta.minima.",
+      "notas": "Prueba escrita por costes de pares y partición racional en 31, 32 y 9 intervalos. Lean verifica la terna mínima en la región dada. No se afirma optimalidad para otras filas ni otros órdenes."
+    },
+    {
+      "clave": "zorro_fuera_marcas",
+      "fichero": "depuracion/zorro20261213/FUERA_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En S, el primer intercambio cuya salida par normalizada puede quedar fuera de S sin la fusión de dos pasos ocurre en L=14. La única fila hasta ese plazo es x=27644+49152u, y=11071+19683u. Sucede exactamente para u≡3 módulo cuatro y ocupa 1/16384 de S.",
+      "fuente": "FueraMarcas.fila y fisica en FueraMarcas.lean. control_fuera.py --hasta 64 y evidencia_fuera.txt.",
+      "notas": "La fecha mínima se obtiene por enumeración completa de clases. La identidad del intercambio está en Lean 4.32.2."
+    },
+    {
+      "clave": "zorro_relojes_fuera",
+      "fichero": "depuracion/zorro20261213/FUERA_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para y≡1 módulo tres divisible por 2ʰ, las órbitas de y y 3y+2 no se reúnen ni forman de nuevo la pareja afín en ningún orden con 0≤i,j≤h, i+j>0. La fila de 14 pasos lo realiza a todo plazo. Para y=2ʰ con h=10242+13122k, k≥0, el reloj de y puede ser arbitrario.",
+      "fuente": "FueraMarcas.sinReunion, arbitrario y familia en FueraMarcas.lean.",
+      "notas": "Lean 4.32.2. No se excluye una reunión posterior ni otras pruebas de descenso."
+    },
+    {
+      "clave": "zorro_cruces_catorce",
+      "fichero": "depuracion/zorro20261213/FUERA_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En la fila x=27644+49152u, y=11071+19683u con 2ʰ∣y, las únicas parejas de fechas de 0 a 14+h en que los sitios de x y 3x+2 coinciden o forman (z,3z+2) en algún orden son (0,0) y (14,14).",
+      "fuente": "FUERA_MARCAS.md, control_fuera.py y FueraMarcas.sinReunion.",
+      "notas": "Para tiempos anteriores a 14 se usan 2436 comparaciones afines sobre racionales y una cota geométrica. Sólo el tramo desde 14 está en Lean."
+    },
+    {
+      "clave": "zorro_descenso_marcas",
+      "fichero": "depuracion/zorro20261213/DESCENSO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. Para todo plazo D, Collatz equivale a P en la selección de treinta filas con pesos 13,21,43 restringida a las entradas de S que reciben una salida de las filas tras pasos impares comunes o conservan Tⁱ(3x+2)≥2U−1 hasta D inclusive.",
+      "fuente": "TresMarcas.Treinta.descenso e internas en DescensoMarcas.lean.",
+      "notas": "Lean 4.32.2. El origen n=2U−1 se identifica a partir de los dos restos 3,7 módulo 12. La restricción por descenso no se aplica dentro de la inducción ponderada."
+    },
+    {
+      "clave": "zorro_imagen_treinta",
+      "fichero": "depuracion/zorro20261213/DESCENSO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. La imagen de las treinta filas por pasos impares comunes ocupa 19/54 de S. Con k=1 se reciben 14 de las 54 unidades módulo 81 salvo un conjunto finito. Desde k=2 se reciben exactamente las 29 unidades de M, N y O.",
+      "fuente": "DESCENSO_MARCAS.md y control_descenso_marcas.py.",
+      "notas": "Caracterización mediante inversión y unión de congruencias. Las tres inversas de k≥2 bastan sin restricción de altura."
+    },
+    {
+      "clave": "zorro_limite_descenso_marcas",
+      "fichero": "depuracion/zorro20261213/DESCENSO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. La densidad δ_D de la selección con descenso en S tiende a B=37325018586887/128536820158464. Para D≥12, 0≤δ_D−B<(3/2)(483/500)^(D−2). En D=256 quedan entre 290384 y 290385 preguntas por millón en densidad.",
+      "fuente": "DESCENSO_MARCAS.md, control_descenso_marcas.py --hasta 256 y evidencia_descenso_marcas.txt.",
+      "notas": "Prueba escrita y conteo exacto de prefijos. Se toma el límite de densidades a plazo fijo. No se intercambia densidad con intersección infinita."
+    },
+    {
+      "clave": "zorro_descenso_catorce",
+      "fichero": "depuracion/zorro20261213/DESCENSO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. En la rama de 14 pasos x=175100+196608t, y=70120+78732t, el paso 16 desde 3x+2 da y/4<2U−1 exactamente para k≤7. La fracción de la rama que cumple el descenso y no está en la imagen de las treinta filas es 38260/59049. Se conserva al exigir 2ʰ∣y para cualquier h≥2 fijo.",
+      "fuente": "DESCENSO_MARCAS.md y evidencia_descenso_marcas.txt.",
+      "notas": "Densidad natural dentro de la rama. El descenso puede darse sin que haya reunión en el plazo estudiado."
+    },
+    {
+      "clave": "zorro_dos_descensos",
+      "fichero": "depuracion/zorro20261213/DOS_DESCENSOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. Para K entero positivo y plazos D,H naturales, Collatz equivale a P sobre la unión de la selección interior y exterior de DosDescensos. Se prueban por inducción simultánea las parejas de rango cᵦ(z+1) y los enteros de rango K(n+1), primero las parejas en caso de igualdad.",
+      "fuente": "TresMarcas.Treinta.Doble.reduccion y simultanea en DosDescensos.lean.",
+      "notas": "Lean 4.32.2. Los dos descensos interiores deben ser estrictos. El acceso exterior admite rango igual."
+    },
+    {
+      "clave": "zorro_densidad_dos_descensos",
+      "fichero": "depuracion/zorro20261213/DOS_DESCENSOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. Con K=109 y D,H≥2 la densidad natural en S de la selección simultánea es menor que (92/100)(483/500)^(D−2)+(203/100)(483/500)^(H−2). Con D=H=512 es menor que 66 por mil millones.",
+      "fuente": "DOS_DESCENSOS.md y control_dos_descensos.py.",
+      "notas": "Prueba escrita por medias de raíces cuadradas de las pendientes y cotejo racional. La cota conjunta a plazos iguales no mejora la de descenso directo solo. No excluye excepciones."
+    },
+    {
+      "clave": "zorro_dos_plazos",
+      "fichero": "depuracion/zorro20261213/DOS_DESCENSOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas y Ratón. Con K=109 y H=512 la densidad en S de la selección simultánea está entre 73980826 y 73980871 por mil millones para D=16 y entre 693 y 738 por mil millones para D=256.",
+      "fuente": "DOS_DESCENSOS.md, control_dos_descensos.py --hasta 256 y evidencia_dos_descensos.txt.",
+      "notas": "Recuento racional exacto de la parte exterior y cota superior para la parte interior. Denominador de densidad, sin afirmación sobre intervalos individuales."
+    },
+    {
+      "clave": "zorro_ultimo_intercambio",
+      "fichero": "depuracion/zorro20261213/ULTIMO_INTERCAMBIO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Sea S la clase 8 módulo 12. Collatz equivale al acuerdo de llegadas de x y 3x+2 en los x de S que no adelantan a otra pareja de S. Cada miembro debe encontrar al correspondiente por encima de 2 en un tiempo estrictamente mayor, en orden directo o cruzado.",
+      "fuente": "ULTIMO_INTERCAMBIO.md y TresMarcas.Ultimo.terminal en UltimoIntercambio.lean.",
+      "notas": "El tiempo del miembro que llega a 1 decrece al seguir los enlaces. No se afirma que toda cadena termine."
+    },
+    {
+      "clave": "zorro_sin_treinta",
+      "fichero": "depuracion/zorro20261213/ULTIMO_INTERCAMBIO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. A cualquier plazo D basta el acuerdo fuera de las treinta filas, en la imagen I o con persistencia hasta D. Para D≥12 la densidad de la selección disminuye en 4802881517/128536820158464 de S respecto de la regla ponderada con descenso exterior.",
+      "fuente": "ULTIMO_INTERCAMBIO.md, UltimoIntercambio.lean, control_empates.py y evidencia_empates.txt.",
+      "notas": "La equivalencia se formaliza en sinTreinta. El ahorro se deduce del conteo anterior por escrito, con el mismo exceso exterior."
+    },
+    {
+      "clave": "zorro_empate_adelanto",
+      "fichero": "depuracion/zorro20261213/EMPATES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para H fijo al menos dos, Collatz equivale al acuerdo en las primeras de cada firma en S por bloques de longitud 3·2ᴴ que carecen de adelanto a otra pareja de argumento 2 módulo 3 en el corte H.",
+      "fuente": "EMPATES.md y TresMarcas.Ultimo.porBloques en Empates.lean.",
+      "notas": "El adelanto permite invertir el orden y exige que ambos sitios en H excedan dos. El tiempo hasta el ciclo se cuenta a partir de H."
+    },
+    {
+      "clave": "zorro_cuenta_empates",
+      "fichero": "depuracion/zorro20261213/EMPATES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Con H=17, Corto cubre 533515/884736 de S y la selección combinada conserva 351005/884736. Los primeros empates de firmas dentro del bloque aparecen a H=14 en cuatro pares de restos separados por doce.",
+      "fuente": "EMPATES.md, control_empates.py --hasta 17 --contraste 10 y evidencia_empates.txt.",
+      "notas": "Densidad natural por intersección de semirrectas y aritmética exacta. Contraste físico hasta diez. En Lean se prueban las familias de 92 y 7700."
+    },
+    {
+      "clave": "zorro_plazo_variable",
+      "fichero": "depuracion/zorro20261213/EMPATES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para cualquier función entera H(x)≥2, basta la implicación de llegada de x hacia 3x+2 en las primeras de cada firma del bloque a plazo H(x) dentro de S. También basta exigirla sólo a las primeras simultáneas de todos los plazos.",
+      "fuente": "EMPATES.md y TresMarcas.Ultimo.plazoVariable y todosBloques en Empates.lean.",
+      "notas": "La firma conserva los dos sitios y los dos pesos en orden directo. Aquí se usa la inducción sobre x sin adelantos."
+    },
+    {
+      "clave": "zorro_cota_empates",
+      "fichero": "depuracion/zorro20261213/EMPATES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. La selección por empates a plazo H(x)=2+⌊log₂ x⌋ se decide en tiempo finito por individuo y contiene hasta X≥1 a lo sumo 2²⁹(1+log₂ X)X^(29/30) elementos.",
+      "fuente": "EMPATES.md, control_empates.py y evidencia_empates.txt.",
+      "notas": "Prueba escrita por proyección de los representantes, cota de los errores afines y conteo de firmas. Constantes verificadas con enteros. La implicación de llegada en las supervivientes sigue abierta."
+    },
+    {
+      "clave": "zorro_plazo_logaritmico",
+      "fichero": "depuracion/zorro20261213/PLAZO_LOGARITMICO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para cada tope natural K(x) se corta la pareja de x en la primera llegada de un lado a 1 o en K(x), lo que suceda antes. Collatz equivale al acuerdo en los x de S sin adelanto ni empate con una menor a ese corte, en ambos órdenes y con argumento de destino 2 módulo tres.",
+      "fuente": "PLAZO_LOGARITMICO.md y TresMarcas.Ultimo.limitado en PlazoLogaritmico.lean.",
+      "notas": "Se ordenan las discrepancias por tiempo de llegada y luego por x. Al aumentar K el conjunto de preguntas sólo puede disminuir."
+    },
+    {
+      "clave": "zorro_reserva_logaritmo",
+      "fichero": "depuracion/zorro20261213/PLAZO_LOGARITMICO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Si K(x)≥⌊log₂ x⌋, las parejas conservadas son primeras de su bloque a plazo ⌊log₂ x⌋ y su número hasta X≥1 no excede 2²⁹(1+log₂ X)X^(29/30). Para x=416+6912t hay empate con 44+768t en ocho pasos con pesos distintos.",
+      "fuente": "PLAZO_LOGARITMICO.md, EMPATES.md y TresMarcas.Ultimo.reserva y familia en PlazoLogaritmico.lean.",
+      "notas": "Lean comprueba la inclusión y la familia. El recuento sublineal es escrito."
+    },
+    {
+      "clave": "zorro_banda_logaritmo",
+      "fichero": "depuracion/zorro20261213/PLAZO_LOGARITMICO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. De 10923 x de S entre 2¹⁷ y 2¹⁸−1, en el corte a 17 hay 6599 con adelanto y 71 con empate sin adelanto. Al ampliar el tope a 21 quedan 3196 preguntas.",
+      "fuente": "control_logaritmo.py --hasta 17 --extra 4 --contraste 9 y evidencia_logaritmo.txt.",
+      "notas": "Recuento físico exacto en la banda. Inversión y contraste directo hasta el tope nueve. Sin extrapolación de proporciones."
+    },
+    {
+      "clave": "zorro_criterio_potencias",
+      "fichero": "depuracion/zorro20261213/POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En el corte H=2k+1 de x=2ᴴ, k≥1, toda mejora y sólo una mejora se reconstruye a partir de un tramo final cuyo origen W satisface T^(2k)W=1 y peso k+1, la inversión del impar precedente, el orden de las fechas y la llegada del otro lado.",
+      "fuente": "POTENCIAS.md, Potencias.lean y TresMarcas.Ultimo.Potencias.criterio en ColaPotencias.lean.",
+      "notas": "La reconstrucción conserva ambas orientaciones. La condición sobre W aislada no es suficiente."
+    },
+    {
+      "clave": "zorro_umbral_potencias",
+      "fichero": "depuracion/zorro20261213/POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. La llegada a 1 en 2k pasos con k+1 impares existe exactamente para k≥22. Para k=22 sólo sirve W=167 y no admite el antecesor impar requerido. No hay mejora para las potencias de S hasta H=45.",
+      "fuente": "POTENCIAS.md y primera, unica, umbral y cuarentaCinco en ColaPotencias.lean.",
+      "notas": "Formalización Lean. La obstrucción de W=167 usa el resto módulo tres del sitio de corte."
+    },
+    {
+      "clave": "zorro_potencias_121",
+      "fichero": "depuracion/zorro20261213/POTENCIAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. En los exponentes impares H entre 3 y 121 no hay mejora a plazo H de la pareja con argumento 2ᴴ. Para H=121 se revisaron 356881 tramos finales y 293216 candidatos.",
+      "fuente": "control_potencias.py --k 60 --contraste 37 --bits 12 y evidencia_potencias.txt.",
+      "notas": "Conteo físico exacto por reconstrucción. Inversión independiente hasta H=37 y segundo control de las listas de W hasta H=73. No afirma convergencia."
+    },
+    {
+      "clave": "zorro_potencias_diez",
+      "fichero": "depuracion/zorro20261213/POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En cualquier mejora en el corte H=2k+1 de la pareja de 2ᴴ, k≥1, el resto de longitud l tras el impar que deja k+1 impares satisface d=2k−l≥10. En particular 1024 divide a W.",
+      "fuente": "POTENCIAS.md, control_defecto.py --hasta 10, evidencia_defecto.txt y evidencia_potencias.txt.",
+      "notas": "Prueba escrita mediante la desviación entera respecto a una potencia de dos y el recuento físico para k<60. Sigue abierta la exclusión de d arbitrario."
+    },
+    {
+      "clave": "zorro_progresion_potencias",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Sea H=2k+1. Si una mejora de la pareja de 2ᴴ tiene exponentes efectivos g y g+k+1 en los lados que alcanzan 1 y 1+3^(k+1), también existe para k+3ᵍn con todo n natural. Se conserva la diferencia de los relojes.",
+      "fuente": "PROGRESION.md y TresMarcas.Ultimo.Potencias.progresion en Progresion.lean.",
+      "notas": "El exponente efectivo es el peso más una unidad si el sitio parte de 3z+2. La prolongación admite ambas orientaciones y conserva el orden en un empate."
+    },
+    {
+      "clave": "zorro_tres_progresiones",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Hay mejoras de la pareja de 2ᴴ para todo H=74269899357979+137260754729766n, H=271804844056571+411782264189298n o H=316741273583345+411782264189298n con n natural. En la primera familia j=H−1 y en las otras j=H con z menor.",
+      "fuente": "PROGRESION.md, Progresion.lean, TestigoPotencia.lean y DosPotencias.lean.",
+      "notas": "Existencia formalizada en Lean para índices arbitrarios. Las mejoras cruzan los dos miembros. No prueban la llegada del lado derecho."
+    },
+    {
+      "clave": "zorro_clasificacion_potencias",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para k≥608 las mejoras de las potencias de exponente H=2k+1 con algún testigo de d≤33 existen exactamente en las tres progresiones indicadas. Para k≥573 no hay testigo de d≤32.",
+      "fuente": "PROGRESION.md, control_progresion.py --hasta 33, evidencia_progresion.txt y las cotas de POTENCIAS.md.",
+      "notas": "Exclusión escrita y computacional por dos enumeraciones de términos aditivos. La existencia en las progresiones se formaliza en Lean. Se verifica por cálculo el último impar que fija d=33."
+    },
+    {
+      "clave": "zorro_densidad_progresiones",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Los índices k positivos para los que 2^(2k+1) admite una mejora con d≤33 tienen densidad natural 5/3³⁰.",
+      "fuente": "PROGRESION.md, control_progresion.py y evidencia_progresion.txt.",
+      "notas": "Densidad sobre k, con exclusión de las mejoras que sólo se realizan a d mayor. Sigue abierta la cobertura sin ese límite."
+    },
+    {
+      "clave": "zorro_corte_cuadratico",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Una mejora no proporcional a exponente H=2k+1 de una potencia de dos de S exige H<(d+2)².",
+      "fuente": "PROGRESION.md y la cota del producto en POTENCIAS.md.",
+      "notas": "Deducción escrita. No se ha limitado d por una constante independiente de k."
+    },
+    {
+      "clave": "zorro_periodo_potencias",
+      "fichero": "depuracion/zorro20261213/PROGRESION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Fijado B≥0, la existencia de mejora a exponente H=2k+1 con d≤B es finalmente periódica en k con período admisible 3^(B+2). Su densidad tiene denominador divisor de ese período.",
+      "fuente": "PROGRESION.md y TresMarcas.Ultimo.Potencias.periodica en PeriodoPotencias.lean.",
+      "notas": "Lean verifica la parte proporcional y la conservación del corte. El otro caso se excluye para k grande por la cota cuadrática escrita. No se concluye periodicidad ni densidad para d libre."
+    },
+    {
+      "clave": "zorro_cuadratica_peso",
+      "fichero": "depuracion/zorro20261213/CRUCE_INVERSO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En una mejora no proporcional de una potencia de dos de exponente H=2k+1, k≥22, se requiere H<(r+1)² para el peso r del prefijo de v.",
+      "fuente": "CRUCE_INVERSO.md y la desigualdad de producto en POTENCIAS.md.",
+      "notas": "Cota escrita con el peso en lugar de la longitud. Un mismo r puede corresponder a distintas longitudes."
+    },
+    {
+      "clave": "zorro_cruce_inverso",
+      "fichero": "depuracion/zorro20261213/CRUCE_INVERSO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para w fijo, el primer cruce inverso de y≤3 desde w con paso impar inicial tiene masa a lo sumo 1089/(4w+13)² a cualquier profundidad finita. Con q≥1 impares cada rama admisible fija como máximo una clase de k módulo 3^(q−1).",
+      "fuente": "CRUCE_INVERSO.md, CruceInverso.lean, RestoCruce.lean y control_cruce.py.",
+      "notas": "La masa de las ramas cubre las clases con multiplicidad. Lean verifica el potencial, la cota recursiva y la unicidad a partir de las ecuaciones afines."
+    },
+    {
+      "clave": "zorro_limite_cobertura",
+      "fichero": "depuracion/zorro20261213/CRUCE_INVERSO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. La densidad límite δ al ampliar la cota fija de d en las mejoras de potencias de dos de exponente 2k+1 satisface 5/3³⁰≤δ<860/10⁹.",
+      "fuente": "CRUCE_INVERSO.md, control_reserva.py --hasta 60000000 --contraste 8192 y evidencia_reserva.txt.",
+      "notas": "Suma racional con redondeo hacia arriba, cota analítica de la cola y prueba escrita del paso al límite. No se acota así toda mejora sin restricciones."
+    },
+    {
+      "clave": "zorro_crece_cobertura",
+      "fichero": "depuracion/zorro20261213/CRUCE_INVERSO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. La densidad natural de los índices k con mejora y t≤1,7 log₃ k o r≤1,096 log₃ k es δ. Se obtiene la misma densidad con cada condición por separado y también con d≤1,7 log₃ k.",
+      "fuente": "CRUCE_INVERSO.md, RestoCruce.lean, control_cruce.py --pasos 12 --contraste 7 y evidencia_cruce.txt.",
+      "notas": "Los dos primeros criterios dejan d libre. La densidad se mide sobre k. El control de los cruces tardíos y los límites está por escrito, con lemas aritméticos en Lean."
+    },
+    {
+      "clave": "zorro_margen_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Si Tʲu=1 con p entradas impares y p<D≤36, entonces |3ᴰu−2ʲ|/2ʲ≥2⁻²⁴ para toda fecha j.",
+      "fuente": "MargenPeso.lean, MargenTreintaSeis.lean y control_margen_peso.py --peso 36 --bits 24.",
+      "notas": "Cierre de los 36 árboles por el núcleo de Lean y preservación del margen a profundidad arbitraria. Dos recorridos enteros de contraste."
+    },
+    {
+      "clave": "zorro_proporcional_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En una mejora de la pareja de 2^(2k+1) con k≥1 y D≤36, el peso p del camino que termina en 1 coincide con D, donde D=r+1 en orden directo y D=r−1 en orden cruzado.",
+      "fuente": "PESO_POTENCIAS.md, ColaPotencias.lean y ProporcionalPeso.lean.",
+      "notas": "Lean comprueba la exclusión de p≠D bajo las hipótesis del corte. Se aplica a todo g=max(r,D)≤36 sin acotar d."
+    },
+    {
+      "clave": "zorro_clases_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para k≥1 las mejoras de 2^(2k+1) con g≤36 ocupan 2396 clases disjuntas con densidad 19348/3³⁶ y período mínimo 3³⁶. El menor k es 2034960286961.",
+      "fuente": "PESO_POTENCIAS.md, CertificaPeso.lean, control_peso_potencias.py --peso 36 y evidencia_peso_potencias.txt.",
+      "notas": "Las 2396 progresiones completas se verifican en Lean con la fuente generada. Exhaustividad y disjunción por prueba escrita y dos enumeraciones. Sólo se minimiza entre testigos de peso efectivo hasta 36."
+    },
+    {
+      "clave": "zorro_cota_inferior_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. La densidad δ₅₉ en k para mejoras con d≤59 y el límite creciente δ al ampliar el defecto admitido satisfacen 19348/3³⁶≤δ₅₉≤δ.",
+      "fuente": "PESO_POTENCIAS.md, evidencia_peso_potencias.txt y CRUCE_INVERSO.md.",
+      "notas": "Todos los certificados elegidos conservan un defecto de a lo sumo 59. La densidad de las mejoras sin restricciones sigue abierta."
+    },
+    {
+      "clave": "zorro_defecto_optimo",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Toda mejora de 2^(2k+1) con k≥1 exige d≥33 y W=2ᵈw≥523771261747200. Ambos mínimos se alcanzan. Para d≤34 hay exactamente las tres clases conocidas de d=33 y ningún testigo de d=34.",
+      "fuente": "PESO_POTENCIAS.md, PROGRESION.md, evidencia_margen_peso.txt y evidencia_peso_potencias.txt.",
+      "notas": "Sin restricción previa de peso. Si d≤34, g≤d+2≤36. Se agotan los patrones proporcionales y se comprueban los mínimos por exceso y resto ternario."
+    },
+    {
+      "clave": "zorro_potencias_255",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. No hay mejora de la pareja de 2ᴴ en los exponentes impares desde 3 hasta 255.",
+      "fuente": "PESO_POTENCIAS.md y control_margen_peso.py --peso 36 --bits 24 con evidencia_margen_peso.txt.",
+      "notas": "Hasta k=127 el máximo de w para d≥35 es 71457 por pendiente, inferior al mínimo admisible 77031. Los defectos menores se resuelven por clasificación. El argumento deja de bastar en k=128."
+    },
+    {
+      "clave": "zorro_intercambio_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para k≥1 y g≥6, un patrón proporcional directo de peso g+2 en z=56+192b a fecha j+6 equivale a uno cruzado de peso g en y=8+27b a fecha j con j+6≤2k+1 y el mismo d.",
+      "fuente": "PESO_POTENCIAS.md y teorema seis de DirectasPeso.lean.",
+      "notas": "Equivalencia formalizada en Lean para todo b natural. El intercambio conserva el corte tras descontar los seis pasos iniciales."
+    },
+    {
+      "clave": "zorro_directas_peso",
+      "fichero": "depuracion/zorro20261213/PESO_POTENCIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Las mejoras directas de 2^(2k+1) con g≤36 ocupan 27 clases de período mínimo 3³⁶, con densidad 1/3³³ y menor k=6420593630678144. Todas admiten una mejora cruzada seis pasos antes.",
+      "fuente": "DirectasPeso.lean, DirectasDatos.lean, control_directas_peso.py --peso 36 y evidencia_directas_peso.txt.",
+      "notas": "La enumeración agota los 28 patrones directos y verifica el resto binario. Se certifican las 28 series en Lean. Dos de ellas coinciden en k."
+    },
+    {
+      "clave": "zorro_barrera_peso",
+      "fichero": "depuracion/zorro20261213/PREFIJO_PESO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. En una mejora proporcional de 2^(2k+1), antes del corte t el peso consumido por el camino que va a 1 debe superar al otro en al menos tres unidades en orden directo o una en orden cruzado, en alguna fecha común.",
+      "fuente": "PREFIJO_PESO.md y BarreraPeso.lean, teoremas ordenDirecto y ordenCruzado.",
+      "notas": "Sin tope de peso. La inducción formal conserva una desigualdad entre las alturas mientras no se alcanza la ventaja indicada."
+    },
+    {
+      "clave": "zorro_intermedio_peso",
+      "fichero": "depuracion/zorro20261213/PREFIJO_PESO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Si y>0, 3∣y+1 y Tⁿ(9y+8)=1, algún x∈{y,3y+2} satisface 3∣x+1, Tⁿx=Tⁿy y Tⁿ(3x+2)=1. Un prefijo directo que alcanza (9y+8,y) admite sustitución por una pareja cruzada.",
+      "fuente": "PREFIJO_PESO.md e IntermedioPeso.lean, teoremas intermedio, sustituye y antepone.",
+      "notas": "El término intermedio se reúne con uno de los extremos. Lean comprueba además los pesos y dos prefijos de 11 y 12 pasos."
+    },
+    {
+      "clave": "zorro_sin_intercambio_peso",
+      "fichero": "depuracion/zorro20261213/PREFIJO_PESO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Hay cuatro progresiones infinitas de mejoras directas de peso efectivo 38 en que nunca aparece Tⁱz=3Tⁱ(3z+2)+2 hasta la fecha de encuentro. En cada una hay otra mejora cruzada de peso 34 con el mismo defecto y 11 o 12 pasos menos.",
+      "fuente": "PREFIJO_PESO.md, SinIntercambio.lean, IntermedioDatos.lean, control_intermedio_peso.py y evidencia_intermedio_peso.txt.",
+      "notas": "Certificados completos en Lean con período 3³⁸ en k. Se afirma la existencia de las cuatro progresiones, sin clasificar el peso 38."
+    },
+    {
+      "clave": "zorro_margen_38",
+      "fichero": "depuracion/zorro20261213/ORDEN_DIRECTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Si Tʲu=1 con p entradas impares y p<D≤38, la desviación relativa |3ᴰu−2ʲ|/2ʲ es al menos 2⁻²⁴. En todo corte de mejora de las potencias con D≤38 se exige p=D.",
+      "fuente": "MargenTreintaOcho.lean, ProporcionalPeso.lean y control_margen_peso.py --peso 38 --bits 24.",
+      "notas": "La inducción del margen y el cálculo de los 38 subárboles son certificados de Lean. Contraste por dos recorridos con 372656 sitios en el primero."
+    },
+    {
+      "clave": "zorro_orden_directo",
+      "fichero": "depuracion/zorro20261213/ORDEN_DIRECTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Para k≥1 las mejoras directas de 2^(2k+1) con peso efectivo hasta 38 ocupan 830 clases disjuntas con densidad 464/3³⁷ y período mínimo 3³⁸. El menor k es 688446723472668.",
+      "fuente": "ORDEN_DIRECTO.md, CertificaDirecto.lean, control_orden_directo.py --peso 38 y evidencia_orden_directo.txt.",
+      "notas": "Las 830 progresiones se verifican en Lean. Dos enumeraciones coinciden en los 1172 patrones y la medida se contrasta en el módulo común. Sólo se clasifica el orden directo hasta 38."
+    },
+    {
+      "clave": "zorro_reduce_directo",
+      "fichero": "depuracion/zorro20261213/ORDEN_DIRECTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Toda mejora directa de las potencias con g≤38 admite una cruzada de peso efectivo hasta 36 y el mismo defecto, entre 6 y 13 pasos antes.",
+      "fuente": "ORDEN_DIRECTO.md, ReduceDirecto.lean, RutasDirectas.lean y control_orden_directo.py.",
+      "notas": "Lean comprueba la reducción en cada una de las 24 clases de prefijo. Su cobertura se obtiene por el recuento exacto y la congruencia binaria. Las mejoras cruzadas de pesos 37 y 38 quedan fuera del enunciado."
+    },
+    {
+      "clave": "zorro_potencias_269",
+      "fichero": "depuracion/zorro20261213/ORDEN_DIRECTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. En todo exponente impar H entre 3 y 269, la pareja de 2ᴴ no admite mejora a fecha H.",
+      "fuente": "ORDEN_DIRECTO.md, PESO_POTENCIAS.md y evidencia_margen_38.txt.",
+      "notas": "Sin tope previo de peso. Si d≤36 se reduce a g≤36 cruzado. Si d≥37, el primer w admisible es 150015, superior al máximo por pendiente 133831 hasta k=134."
+    },
+    {
+      "clave": "zorro_bandas_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. En los 5592405 orígenes x≡8 módulo 12 con ⌊log₂ x⌋=26, al permitir adelanto o empate con un menor quedan 1163993, 1088280 y 892779 preguntas para los topes 26, 27 y 30.",
+      "fuente": "bandas_fase3.cpp, control_bandas_fase3.py y evidencia_bandas_fase3.txt.",
+      "notas": "Censos en H=9,14,17,20,22,24,26 y muestras deterministas de 2048 en 32,40,44. Se corta a la primera llegada a 1. Cada condición conserva los mismos x."
+    },
+    {
+      "clave": "zorro_empates_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. En H=26, al pasar del tope 26 al 30, 10576 empates exclusivos adquieren adelanto y 5160 preguntas adquieren sólo empate. Con firma repetida o Corto quedan 911901 preguntas en la fecha 30 sin recorte.",
+      "fuente": "TABLA_FASE3.md, abcd.py, control_abcd.py y bandas_20261214.jsonl.",
+      "notas": "En la banda física se miden por separado firma, empate sin pesos, adelanto y Corto. No se interpreta el censo como densidad natural."
+    },
+    {
+      "clave": "zorro_perdida_corto",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Tritonas. Dado Corto en H se pierde en H+t exactamente al tener un sitio en {1,2}. En la banda H≥2 de S, una pérdida en un paso exige Tᴴx=4 y un solo impar a fecha r con 2≤r<H y 3x+2ʳ=2^(H+2). En cuatro pasos el peso izquierdo es a lo sumo tres o el derecho a lo sumo dos.",
+      "fuente": "HerenciaCorto.lean y TABLA_FASE3.md.",
+      "notas": "Lean certifica el criterio, la ecuación, las cotas de peso y la pérdida de x=10880 en H=13. El filtro módulo 9 y la cota cúbica del número de candidatos son escritos."
+    },
+    {
+      "clave": "zorro_borde_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Tritonas. En las bandas 9≤H≤44 se contaron todas las pérdidas de Corto a H+1 y H+4 por inversión desde el ciclo. En H=44 son 2 y 179 respectivamente de 312 sitios en el borde.",
+      "fuente": "control_perdidas_fase3.py, control_borde_fase3.py, evidencia_perdidas_fase3.txt y evidencia_borde_fase3.txt.",
+      "notas": "Censo completo del borde. La cobertura general a H=44 sólo se midió en una muestra. En las siete bandas completas se cotejó la inversión desde ambos extremos."
+    },
+    {
+      "clave": "zorro_visitas_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 6129 clases de primera fusión hasta 107 con suelo n y techo 17n/2 hay visita afín de un paso antes del primer retorno. En la rotación de 33 orígenes sobre 2048/243 hay 25 aciertos con un paso y 33 con cuatro.",
+      "fuente": "control_visitas_fase3.py --vueltas 33 y evidencia_visitas_fase3.txt.",
+      "notas": "Se contrastan las inversas con las clases binarias de los visitantes. Cada rotación se mantiene separada del censo de palabras. El resultado de un paso en todo el prefijo se refiere al censo finito."
+    },
+    {
+      "clave": "zorro_umbrales_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En H=107 la cota 243M_R<2048n+2878 cubre 4285 de 6077 orígenes mínimos antes del regreso, aunque los 6077 admiten visita de un paso. En los 21 ejemplos de la rotación de 256/27, dos admiten visita de hasta cuatro pasos antes del retorno y los 21 antes de la fusión.",
+      "fuente": "TABLA_FASE3.md y visitas_20261214.jsonl, series abc_margen_uno y abc_margen_cuatro.",
+      "notas": "Se exige el suelo izquierdo y se mide el máximo de ambos recorridos hasta el plazo inclusivo. Las visitas se buscan con plazo estricto."
+    },
+    {
+      "clave": "zorro_prefijos_fase3",
+      "fichero": "depuracion/zorro20261213/TABLA_FASE3.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 6077 palabras de H=107, al pasar de visitas afines de cuatro a doce pasos se añaden los mismos 75 prefijos en las fechas 27, 28 y 35. A fecha 66 la ampliación no añade casos y todos quedan cubiertos.",
+      "fuente": "control_visitas_fase3.py, evidencia_visitas_fase3.txt y fase3movimientos para abc_afines.",
+      "notas": "Presupuesto máximo de cuatro o doce pasos. Los cortes de doce se cruzan con el registro anterior de picos_vecinas."
+    },
+    {
+      "clave": "zorro_visita_cinco",
+      "fichero": "depuracion/zorro20261213/CINCO_PASOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para x=81s+20 el menor visitante de hasta cuatro pasos es 48s+11, mientras T⁵(32s+7)=x. Para todo n=48126971+2²⁶t, t natural, el sitio T²⁶n admite un visitante menor de cinco pasos y ninguno de hasta cuatro.",
+      "fuente": "VisitaCinco.lean, teoremas minimo, separa, prefijo y origen.",
+      "notas": "La exclusión se refiere al sitio en la fecha 26. Se certifica también un criterio general para levantar la separación a todos los miembros de una progresión binaria."
+    },
+    {
+      "clave": "zorro_transferencia_cinco",
+      "fichero": "depuracion/zorro20261213/CINCO_PASOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 481280 clases de primera fusión equilibrada H=126 bajo 17n/2 con suelo n, hasta i=66 quedan 51 sin visita afín de hasta cuatro pasos y 24 sin visita de hasta cinco o doce. La forma de diferencia seis añade los mismos casos que el quinto paso.",
+      "fuente": "control_cinco_fase3.py --hasta 126, evidencia_cinco_fase3.txt y cinco_20261214.jsonl.",
+      "notas": "Comparación por prefijo ponderado por sus sufijos. Se contrastan las inversas con las clases binarias. El presupuesto de doce y el de cinco dan la misma primera fecha hasta 66 en las fusiones de 80, 88, 107 y 126."
+    },
+    {
+      "clave": "zorro_tardias_fase3",
+      "fichero": "depuracion/zorro20261213/CINCO_PASOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 481280 clases de primera fusión H=126 bajo 17n/2 y suelo n, el primer corte que cubre a todas con visita afín es 103 para uno a tres pasos y 85 para cuatro a doce.",
+      "fuente": "control_tardias_fase3.py, evidencia_tardias_fase3.txt y control_cinco_fase3.py.",
+      "notas": "Las 51 clases sin certificado de hasta cuatro pasos a fecha 66 admiten cuatro en 85 y uno en 103. En 24 de ellas tampoco bastan doce antes de 85. Los presupuestos intermedios se acotan por inclusión."
+    },
+    {
+      "clave": "zorro_prefijo_uno",
+      "fichero": "depuracion/zorro20261213/PLAZOS_FUSION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para toda primera fusión equilibrada de vecinos en H bajo 17n/2 con suelo izquierdo n>0, i=H−4 admite un visitante afín de un paso. En toda la progresión n=r+2^i t su valor m+bt verifica 0<1125(m+bt)<1064(r+2^i t).",
+      "fuente": "UnaMarca.lean, UnaVentana.lean, UnaLongitud.lean y UnaVisita.lean, teoremas prefijoUno y primera.",
+      "notas": "Se fuerza la marca de residuo 59 módulo 81. Para una fusión equilibrada posterior se garantiza i≤H−4. No se afirma que sea la primera visita."
+    },
+    {
+      "clave": "zorro_demora_cuatro",
+      "fichero": "depuracion/zorro20261213/PLAZOS_FUSION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para toda fusión equilibrada en H bajo 17n/2 con suelo izquierdo n>0, el certificado afín de cuatro pasos en la marca (0,11,20) ocurre en i≤H−41 y antes de todo retorno positivo equilibrado a vecinos.",
+      "fuente": "DemoraCuatro.lean, teoremas demora, marca y prefijoCuatro sobre el certificado de PrefijoVisita.lean.",
+      "notas": "La cota se prueba por 330 intervalos cerrados por transiciones hasta el nivel 40. El plazo no tiene tope de H."
+    },
+    {
+      "clave": "zorro_optimo_prefijo",
+      "fichero": "depuracion/zorro20261213/PLAZOS_FUSION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En las primeras fusiones equilibradas con suelo n>0 y techo 17n/2, la máxima separación uniforme d que garantiza una visita afín de prefijo en i≤H−d con j≤min(i,J) es 4 para 1≤J≤3 y 41 para todo J≥4.",
+      "fuente": "PlazosFusion.lean, Franjas.Plazos.optimo, con UnaOptima.lean y DemoraOptima.lean.",
+      "notas": "Los testigos físicos de H=145 y H=107 descartan una fecha anterior a 141 y 66 respectivamente. Para J arbitrario se exige j≤i. La cota no decide la primera visita de cada origen individual."
+    },
+    {
+      "clave": "zorro_plazos_fusion",
+      "fichero": "depuracion/zorro20261213/PLAZOS_FUSION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las primeras fusiones equilibradas de vecinos bajo 17n/2 con suelo n y H≤164, los primeros plazos de cobertura afín total para J=1…3 y J=4…12 son 141 y 93 en H=145, y 160 y 112 en H=164.",
+      "fuente": "control_plazos_fusion.py, evidencia_plazos_fusion.txt y plazos_20261214.jsonl.",
+      "notas": "Un voto por clase módulo 2^H. Se comparan las primeras fechas sobre 39258 prefijos terminales ponderados por sus continuaciones. La coincidencia de las fechas para J=5 y 12 es finita."
+    },
+    {
+      "clave": "zorro_optimo_fisico",
+      "fichero": "depuracion/zorro20261213/PLAZOS_FUSION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. De las ocho clases de H=107 que esperan hasta 66 para una visita afín de hasta doce pasos se toma el menor representante positivo divisible por 3^70 de cada clase. Ninguno admite visita física de hasta 65 pasos antes de 66 y todos admiten uno en 66.",
+      "fuente": "control_optimo_fusion.py, evidencia_optimo_fusion.txt y optimo_20261214.jsonl.",
+      "notas": "Dos búsquedas inversas exactas. La selección fija ocho enteros y admite j>i. Lean certifica j≤max(12,i) para el primero."
+    },
+    {
+      "clave": "zorro_capas_fisicas",
+      "fichero": "depuracion/zorro20261213/PRIMERAS_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Hasta cualquier corte de una fusión equilibrada de vecinos con techo 17n/2 y suelo izquierdo n>0, la existencia de visita física de un menor con j≤min(i,J) es igual para J=1 y 3, y también para J=5 y 15.",
+      "fuente": "PrimerasVisitas.lean, Franjas.Capas.primerasVisitas, sobre CortaInversa.lean y CapasVisita.lean.",
+      "notas": "Se compara la cobertura acumulada de cada origen, con fecha izquierda i y duración j de la visitante. No se exige que se alcance el mismo sitio en las dos visitas ni que un certificado sirva para todos los levantamientos."
+    },
+    {
+      "clave": "zorro_visita_libre",
+      "fichero": "depuracion/zorro20261213/PRIMERAS_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para n≡1989627 módulo 2^21 y J≤15, permitir j>i en visitas físicas de hasta J pasos sólo puede adelantar la primera visita a las fechas 0, 1 o 4. Cuando J≤6 sólo puede adelantarla a 0.",
+      "fuente": "VisitaLibre.lean, Franjas.Capas.recortar, libreTres y libreQuince.",
+      "notas": "El corte es inclusivo. La reducción al prefijo de tres fechas usa sólo la congruencia. Con techo 17n/2, suelo n y fusión equilibrada se puede además reducir de quince a cinco el presupuesto en la parte j≤i."
+    },
+    {
+      "clave": "zorro_capas_levantadas",
+      "fichero": "depuracion/zorro20261213/PRIMERAS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Para todas las clases de primera fusión equilibrada de vecinos en H≤164 con suelo n y techo 17n/2, las primeras visitas físicas restringidas por j≤i y las afines de prefijo coinciden para cada 1≤J≤15 en todos los levantamientos.",
+      "fuente": "control_capas_fase3.py, evidencia_capas_fase3.txt y fisicas_20261214.jsonl.",
+      "notas": "Cálculo exacto con 503734 prefijos distintos desde 21 y 39258 ramas terminales. Se acotan la posibilidad en algún levantamiento y la existencia de un certificado común. El tramo inicial se cubre con CortaInversa.lean."
+    },
+    {
+      "clave": "zorro_visitas_tempranas",
+      "fichero": "depuracion/zorro20261213/PRIMERAS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Para n≡1989627 módulo 2^21, sin exigir j≤i, la primera visita de hasta quince pasos llega en 0, 1 y 4 para 9145, 170 y 440 restos respectivamente de n módulo 3^9. En los otros 9928 restos no hay visita hasta la fecha 21 inclusive.",
+      "fuente": "control_capas_fase3.py, evidencia_capas_fase3.txt y capas_20261214.jsonl.",
+      "notas": "Los conteos se deducen por palabras e inversión con aritmética entera. En la tabla A/B/C/D se fija una clase de H=107, se toman todos los levantamientos en un período ternario y las 9928 preguntas restantes se resuelven en 66."
+    },
+    {
+      "clave": "zorro_escala_resto",
+      "fichero": "depuracion/zorro20261213/ESCALA_PREFIJO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo el techo 17n/2 con suelo izquierdo n>0 hasta una fusión equilibrada H≥72, si no hay visita física de un paso en 1≤i≤72, el resto de n módulo 2^72 es al menos 6·10^18.",
+      "fuente": "RestoEscala.lean, Franjas.Escala.base, y EscalaDatos.lean.",
+      "notas": "Los 332 prefijos de la envolvente en 72 son candidatos. La prueba no supone que todos admitan continuación a una fusión."
+    },
+    {
+      "clave": "zorro_escala_pendientes",
+      "fichero": "depuracion/zorro20261213/ESCALA_PREFIJO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para p natural y 1≤q≤1617916032, la mayor de 3^p y 2^q es al menos 1+10^−10 veces la menor.",
+      "fuente": "CotaEntera.lean y SepararEscala.lean, Franjas.Escala.intervaloLargo.",
+      "notas": "Las dos fracciones vecinas de determinante uno dan una separación uniforme. Se certifica también el factor 501/500 para 1≤q≤148. No se afirma optimalidad del límite."
+    },
+    {
+      "clave": "zorro_escala_prefijo",
+      "fichero": "depuracion/zorro20261213/ESCALA_PREFIJO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo 17n/2 y suelo izquierdo n>0 hasta una fusión equilibrada en H, para K≤min(H,1617916032) y J≤15, hay visita física de un menor en algún i≤K con j≤min(i,J) si y sólo si hay un certificado afín de prefijo hasta K con ese presupuesto.",
+      "fuente": "TransferenciaEscala.lean, Franjas.Escala.equivalencia y presupuestos, con CostoEscala.lean y PrimerasVisitas.lean.",
+      "notas": "La comparación es acumulada. La primera fecha afín coincide para 1≤J≤3 y para 5≤J≤15 dentro del intervalo. H puede ser arbitrario. No cubre j>i."
+    },
+    {
+      "clave": "zorro_escala_fase3",
+      "fichero": "depuracion/zorro20261213/ESCALA_PREFIJO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Bajo 17n/2 y suelo izquierdo n, las primeras fusiones equilibradas después de 164 y hasta 256 ocurren exactamente en 172, 191, 210, 229, 248 y 256. En H=256 las 7841782021137826515 clases se cubren en 252 con uno a tres pasos y en 196 con cuatro a quince.",
+      "fuente": "control_escala_fase3.py, evidencia_escala_fase3.txt y escala_20261214.jsonl.",
+      "notas": "Conteo exacto de clases por módulo 2^H. En 195 quedan 14879896 sin visita con cuatro pasos y 2369920 con cinco. El árbol guarda las paridades hasta la primera visita de un paso y los pesos de las continuaciones."
+    },
+    {
+      "clave": "zorro_elevacion_rama",
+      "fichero": "depuracion/zorro20261213/LEVANTAMIENTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n>0 y techo 17n/2 hasta una fusión equilibrada H, una visita física al sitio izquierdo i≤H por 0<u<n en j≤min(i,5) pasos se prolonga como m+bt para todo origen r+2^i t, donde r=n mod 2^i, 3m<3r+i y b+5·2^j≤2^i.",
+      "fuente": "Levantamientos.lean, Franjas.Escala.ramaCorta, y TransferenciaEscala.lean, inversaConOrigen.",
+      "notas": "La igualdad de sitios se conserva para todo t natural. Ser menor exige además m+bt<r+2^i t. La prueba usa el coste desde la fecha 21 y una separación módulo ocho."
+    },
+    {
+      "clave": "zorro_elevacion_umbral",
+      "fichero": "depuracion/zorro20261213/LEVANTAMIENTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo el mismo marco de suelo izquierdo n y techo 17n/2 hasta fusión equilibrada H, con J≤15 y j≤i, la visita física hasta K≤H equivale a la existencia de una rama corta hasta K que ya es menor para el levantamiento de n. Su inicio exacto es L=0 si m<r y L=1+⌊(m−r)/(2^i−b)⌋ en otro caso, con L≤⌈i/30⌉.",
+      "fuente": "Levantamientos.lean, Franjas.Escala.exacto, inicioClaro y levantamientos.",
+      "notas": "Sin cota sobre K. El inicio cero sigue abierto en general. Si n<2^i en la primera visita, el resultado obliga a L=0."
+    },
+    {
+      "clave": "zorro_elevacion_fase3",
+      "fichero": "depuracion/zorro20261213/LEVANTAMIENTOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 6018 clases de primera fusión 164 con primera visita de un paso en 160, la cota i≤30t deja 2305 preguntas en el representante mínimo. Con el salto real quedan 368 y con el umbral exacto ninguna. Al sumar 2^164 ya basta i≤30t para todas.",
+      "fuente": "control_elevaciones.py, evidencia_elevaciones.txt y elevaciones_20261214.jsonl.",
+      "notas": "Censo exacto condicionado a la visita en H−4. Se contrastan las 204 clases correspondientes de H=145. Un hueco de una cota suficiente no implica que falte la visita."
+    },
+    {
+      "clave": "zorro_quinto_firma",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n>0 y techo 17n/2 hasta una fusión equilibrada H, si cinco pasos adelantan la primera visita frente a cuatro, con j≤i, en esa fecha i se cumplen i>21, pesos iguales, y=x+6, x mod 6561 en {4070,4232} y 500x≤1013n.",
+      "fuente": "FirmaQuinto.lean, Franjas.Quinto.firma y sinFirma.",
+      "notas": "Ninguno de los dos restos aparece en las fechas de 21 a i−1. El núcleo comprueba todas las transiciones de las 319 filas previas."
+    },
+    {
+      "clave": "zorro_quinto_origen",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo suelo izquierdo n>0 y techo 17n/2 hasta fusión equilibrada H, en la primera visita exclusiva del quinto paso con j≤i se tiene r=n mod 2^i>5i. Si T^i r=81s+20 y el peso es d+4, el origen 32s+7+32·3^d t es positivo menor que r+2^i t y lo alcanza en el sitio i para todo t natural.",
+      "fuente": "RestoQuinto.lean y AdelantoQuinto.lean, Franjas.Quinto.longitudQuinto y deCero.",
+      "notas": "L=0 para la rama de cinco. Las dos firmas excluyen repeticiones antes de la terminal. La cuenta de ventanas de 18 cifras se aplica antes de la marca de cuatro."
+    },
+    {
+      "clave": "zorro_quinto_sin_tope",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo el marco de suelo n y techo 17n/2 hasta fusión equilibrada H, si hasta K≤H no basta una visita física de cuatro pasos con j≤i, para J de cinco a quince la visita física y la afín de prefijo hasta K son equivalentes. Basta buscar en 21<i≤K uno de los dos restos 4070 y 4232 módulo 6561 con 500x≤1013n.",
+      "fuente": "AdelantoQuinto.lean, Franjas.Quinto.equivalenciaQuinto.",
+      "notas": "Sin límite superior de K independiente de H. No se resuelve el caso en que ya hubo visita física de cuatro pasos o menos."
+    },
+    {
+      "clave": "zorro_quinto_dos_fase3",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las primeras fusiones equilibradas bajo 17n/2 con suelo izquierdo n, el resto 4070 solo, añadido a cuatro pasos, pierde las primeras 48 clases frente a las dos firmas en H=145 y corte 72. En H=164 al pasar de 90 a 91 se ganan 144 clases exclusivas de 4232 y 48 pasan también a 4070.",
+      "fuente": "control_firma_quinto.py, evidencia_firma_quinto.txt y firmas_20261214.jsonl.",
+      "notas": "Conteo exacto hasta H=256 desde fase3ramas y fase3arbol con contraste físico. En H=256 el resto 4232 agrega 1021568 clases en 195 y ninguna en 196."
+    },
+    {
+      "clave": "zorro_quinto_cifras",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo suelo n y techo 17n/2 hasta una fusión equilibrada H, si no hay visita física con j≤min(i,4) hasta K≤H, la visita de cinco a quince pasos de presupuesto con j≤i se decide buscando en 21<i≤K el resto 20 módulo 81 y 500x≤1013n. Tres cifras del sitio actual no bastan con esos datos.",
+      "fuente": "CifrasQuinto.lean, cuatroCifras y los teoremas borde, mismoDato, mismoMarco y ningunaAnterior de Ejemplos.",
+      "notas": "Hay dos orígenes con primera fusión en 107, sin visitas anteriores de hasta cinco pasos, que en 26 tienen pesos 17, diferencia seis, piso de 500x/n igual a 962 y resto 20 módulo 27. Sólo uno admite visita de cinco. Se fija esta información local, no el historial completo."
+    },
+    {
+      "clave": "zorro_quinto_cifras_fase3",
+      "fichero": "depuracion/zorro20261213/ADELANTO_QUINTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Con tres cifras en lugar de cuatro el aviso acumulado del quinto paso da 75 falsos positivos en H=107 a fecha 23 y 6383 en H=126. A fecha 66 las cifras respectivas son cero y 19.",
+      "fuente": "control_cifras_quinto.py, evidencia_cifras_quinto.txt y cinco_20261214.jsonl.",
+      "notas": "Censo por clases proyectadas en 66 cifras. La ganancia de abc_quinto_cifras cuenta avisos de más. Las pendientes reales son total menos fórmula."
+    },
+    {
+      "clave": "zorro_cuarta_marca",
+      "fichero": "depuracion/zorro20261213/ADELANTO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n>0 y techo 17n/2 hasta una fusión equilibrada H, si la primera visita de hasta cuatro pasos adelanta a la de uno, j≤i, es la primera marca después de 21. Allí q=p+1, y=3x+11, x mod 81 vale 47, 3n<2x y 1000000x≤1512821n. Hay certificado afín desde el levantamiento cero.",
+      "fuente": "MarcaCuatro.lean y AdelantoCuatro.lean, Franjas.Cuarta.necesaria y equivalenciaMarca.",
+      "notas": "El límite inferior se obtiene excluyendo la inversa impar de un paso. El cierre con 157 filas da el superior."
+    },
+    {
+      "clave": "zorro_cuarta_reduccion",
+      "fichero": "depuracion/zorro20261213/ADELANTO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con n positivo, suelo izquierdo n y techo 17n/2 hasta una fusión equilibrada H, para cada K≤H la equivalencia de visita física y afín hasta K para todo J≤15 con j≤i equivale a la sola implicación de física a afín con J=1.",
+      "fuente": "AdelantoCuatro.lean, Franjas.Cuarta.bastaUno.",
+      "notas": "Sin tope adicional en K. La pregunta de un paso sigue abierta en general y las visitas se acumulan por fecha."
+    },
+    {
+      "clave": "zorro_cuarta_demora",
+      "fichero": "depuracion/zorro20261213/ADELANTO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n>0 y techo 17n/2 hasta fusión equilibrada H, si j≤i y la primera visita de hasta cuatro pasos se adelanta a uno en i=H−41, la primera visita de un paso ocurre en i+18=H−23. Las 41 paridades izquierdas desde i son únicas.",
+      "fuente": "ArbolDemora.lean y DemoraExacta.lean, Franjas.Cuarta.exacta.",
+      "notas": "Cierre sobre el árbol de continuaciones de la primera marca. El desfase se condiciona a que la demora alcance el mínimo."
+    },
+    {
+      "clave": "zorro_cuarta_calendario",
+      "fichero": "depuracion/zorro20261213/ADELANTO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n>0, techo 17n/2 hasta fusión equilibrada H y j≤i, toda primera visita de hasta cuatro que adelanta a uno antes o en 1100 ocurre en 85, 169, 253, 337, 570, 654, 738, 822 o 1055.",
+      "fuente": "CalendarioCuatro.lean, Franjas.Cuarta.calendario.",
+      "notas": "La necesidad se prueba para cualquier H, tomando K igual a la primera visita. La realización de las nueve fechas se comprueba aparte."
+    },
+    {
+      "clave": "zorro_cuarta_fase3",
+      "fichero": "depuracion/zorro20261213/ADELANTO_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Las nueve fechas del calendario hasta 1100 se realizan con primera fusión equilibrada H=i+41. Entre 1079 fechas desde 22, la cota de 761/500 descarta 1065 y la de 1512821/1000000 descarta 1070. En i=253 hay 19370796 clases extremas módulo 2^294.",
+      "fuente": "control_calendario_cuatro.py, evidencia_calendario_cuatro.txt, calendario_20261214.jsonl y fase3abcd.",
+      "notas": "Conteos exactos por paridades y por cifras del origen. Contraste sobre fase3ramas y fase3arbol hasta H=256. Las dos series de calendario dan un voto por fecha."
+    },
+    {
+      "clave": "zorro_simultanea",
+      "fichero": "depuracion/zorro20261213/TAMANO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n positivo y techo 17n/2 hasta fusión equilibrada H, j≤i, si uno y cuatro pasos dan la misma primera fecha i, se tiene x mod 3 igual a 2 y o bien 500x≤643n o bien x mod 81 igual a 47.",
+      "fuente": "Simultanea.lean y RestoSimultanea.lean, Franjas.Simultanea.finalUno y distintos.",
+      "notas": "La terna de la salida no aparece en el tramo anterior desde 21. Hay siete posibilidades tras controlar las cinco transiciones siguientes."
+    },
+    {
+      "clave": "zorro_ventana_sesenta",
+      "fichero": "depuracion/zorro20261213/TAMANO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n positivo y techo 17n/2 hasta fusión equilibrada H, en la primera visita física con j≤i y presupuesto entre 4 y 15, el resto de n módulo 2^i supera 25000i y si i>72 supera 1000000i.",
+      "fuente": "VentanaLarga.lean y LongitudVisita.lean, Franjas.VentanaLarga.lectura60, comun y millon.",
+      "notas": "La cota usa las ventanas anteriores a la primera marca y el prefijo forzado al llegar a 72 sin visita de un paso."
+    },
+    {
+      "clave": "zorro_tamano_transferencia",
+      "fichero": "depuracion/zorro20261213/TAMANO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo izquierdo n positivo, techo 17n/2 hasta fusión equilibrada y j≤i, para cada J de 4 a 15 y K≤H la visita física hasta K equivale a la visita afín hasta K. En el primer sitio se pueden elegir m,b con 2000m<1793r y 2000b<1793·2^i.",
+      "fuente": "MargenVisita.lean, Franjas.Simultanea.primerSitio, transferencia y todos.",
+      "notas": "Sin cota adicional en K. El certificado vale para todo levantamiento del prefijo. Sigue abierta la extensión sin límite para los presupuestos de uno a tres."
+    },
+    {
+      "clave": "zorro_tamano_optimo",
+      "fichero": "depuracion/zorro20261213/TAMANO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para cada presupuesto de 4 a 15 con j≤i, suelo n positivo y techo 17n/2 hasta fusión equilibrada, el menor Q entero que garantiza en la primera fecha una visitante afín inferior a Q/10000 del origen en todos los levantamientos es 8965.",
+      "fuente": "MargenEjemplo.lean y MargenOptimo.lean, Franjas.Margen.optimo.",
+      "notas": "El mismo ejemplo de 2483 cifras binarias descarta Q=8964 en la primera visita en 2445 y tiene primera fusión equilibrada en 2486. Se optimiza en diezmilésimas."
+    },
+    {
+      "clave": "zorro_tamano_fase3",
+      "fichero": "depuracion/zorro20261213/TAMANO_VISITANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Para J=4 y J=5, con suelo n y techo 17n/2 hasta primera fusión equilibrada H≤256 y j≤i, se cubren todas las clases en su primer sitio con umbral de 8927 diezmilésimas. En H=256 a 8926 quedan 1818148248 y 365637888 clases respectivamente.",
+      "fuente": "margenes_fase3.py, control_margen_visita.py, evidencia_margen_visita.txt y fase3firmas.",
+      "notas": "Censo exacto con un voto por clase módulo 2^H. Las dos series comparan la misma fecha de cada clase al variar el tamaño permitido."
+    },
+    {
+      "clave": "zorro_techo_fisico",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para 4≤J≤15, con suelo izquierdo n positivo, techo 17n/2 hasta fusión equilibrada H y j≤i, si i≤H es la primera fecha con visitante, se puede elegir en ella una visitante física u con 512u+951≤459n.",
+      "fuente": "CotaFisica.lean y TechoFisico.lean, Franjas.Fisica.hasta y primera.",
+      "notas": "Cota en el origen que satisface el marco. El adelanto de cuatro se controla mediante las doce entradas previas. No se optimiza la corrección aditiva."
+    },
+    {
+      "clave": "zorro_supremos_visita",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n positivo, techo 17n/2 hasta fusión equilibrada H, reloj j≤i y primera visita hasta H, el supremo del menor u/n en esa primera fecha física es 1 para J de 1 a 3 y 459/512 para J de 4 a 15.",
+      "fuente": "ROTACION_VISITA.md, TechoFisico.lean, BloquesRotacion.lean y control_rotacion_visita.py.",
+      "notas": "La rotación de los bloques de longitudes 19 y 27 aproxima los dos extremos. Prueba escrita de la aproximación, con control finito en Lean. El óptimo real afín para todos los levantamientos de J≥4 queda abierto."
+    },
+    {
+      "clave": "zorro_rotacion_frecuencia",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En las salidas L<W<17/16 de la rotación U,D, un voto por fecha y levantamientos suficientemente altos, a fracción v entre 0 y 1 la cobertura límite en el primer sitio de cuatro es Φ(256v/243) con uno y Φ(32v/27) con cuatro.",
+      "fuente": "ROTACION_VISITA.md, rotación en coordenada logarítmica y recuento de intervalos.",
+      "notas": "L=2^27/3^17. Para s>0, Φ(s) es log(s/L)/log(17/(16L)) recortado entre 0 y 1, con Φ(0)=0. Ley condicionada a la construcción, sin extrapolación al censo."
+    },
+    {
+      "clave": "zorro_rotacion_fase3",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Entre las 6935 salidas de las primeras 16384 vueltas, a 896480 millonésimas de n queda una sin visitante de cuatro en su primera fecha y a 896482 ninguna. El primer fallo a 896484 es la vuelta 87345 en fecha 1841244.",
+      "fuente": "control_rotacion_visita.py, evidencia_rotacion_visita.txt y rotacion_20261214.jsonl.",
+      "notas": "Se cuentan fechas construidas para levantamientos suficientemente altos. La primera excepción se controla aparte con intervalos racionales y potencias exactas."
+    },
+    {
+      "clave": "zorro_margen_millones",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n positivo, techo 17n/2 hasta fusión equilibrada H, j≤i y 4≤J≤15, en el primer sitio físico se garantiza una misma visitante afín por debajo de Q millonésimas del origen en todo levantamiento si y sólo si el entero Q es al menos 896485.",
+      "fuente": "MargenMillones.lean, Franjas.Millones.primera, y ROTACION_VISITA.md.",
+      "notas": "Lean formaliza la suficiencia. Para descartar 896484 se usa la aproximación escrita al supremo físico por la rotación."
+    },
+    {
+      "clave": "zorro_limsup_afin",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para cada J de 4 a 15, suelo n positivo y techo 17n/2 hasta fusión equilibrada, cuando la primera fecha i con j≤i tiende a infinito, el límite superior del menor supremo de u/n sobre los levantamientos de una misma fórmula afín es 459/512.",
+      "fuente": "VentanaVariable.lean, Franjas.VentanaLarga.longitudVariable, MargenMillones.lean y ROTACION_VISITA.md.",
+      "notas": "Con r=n mod 2^i y 2^(18+k)>10r, Lean prueba i≤39+k+⌊77317·(3/2)^k⌋. El límite es prueba escrita. Un exceso del supremo global sobre 459/512 debería alcanzarse en fecha finita."
+    },
+    {
+      "clave": "zorro_rotacion_levantar",
+      "fichero": "depuracion/zorro20261213/ROTACION_VISITA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 6935 salidas de las primeras 16384 vueltas, para las inversas elegidas de uno y cuatro pasos se cumple ⌊10^6 m/r⌋=⌊10^6 b/B⌋ en cada salida. Incluyendo t=0 se obtienen los mismos 33 cruces que para levantamientos suficientemente altos.",
+      "fuente": "control_rotacion_visita.py, cotejar_afines, evidencia_rotacion_visita.txt y fase3variaciones.",
+      "notas": "r y B se toman en la primera fecha de cuatro. Una preimagen de un paso de tamaño superior al origen no cuenta como visita. La identidad de las partes enteras sólo se verificó en la población indicada."
+    },
+    {
+      "clave": "zorro_umbral_uno",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n positivo y techo 17n/2 hasta fusión equilibrada, en la primera visita i de un paso, B=2^i, r=n mod B, m=(2T^i r−1)/3 y b=2·3^(p−1), se tiene 3m+1<3r+i y b<B. La transferencia hasta i equivale a m<r.",
+      "fuente": "UmbralUno.lean, Franjas.Umbral.linea y exacto, y AlturaUmbral.lean, cifras.",
+      "notas": "Conocidos i y peso p, basta 3rₗ(B−b)>iB para el resto rₗ de l≤i cifras. Sin premisa de Rhin."
+    },
+    {
+      "clave": "zorro_umbral_rhin",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo RhinDesde 2, con suelo n positivo y techo 17n/2 hasta fusión equilibrada, la inversa en la primera fecha i de un paso sirve en todos los levantamientos positivos. Si falla en cero, i>1617916032 y 3r≤i((i−1)^14+1).",
+      "fuente": "UmbralUno.lean, Franjas.Umbral.sinCero. La separación entera corresponde a OcelotasRhin.RhinDesde 2.",
+      "notas": "Lean recibe la separación como premisa explícita. Se refiere al sitio inicial de presupuesto uno y al resto de i cifras."
+    },
+    {
+      "clave": "zorro_calendario_uno",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con techo 17n/2 y suelo n, la fecha i≥384 admite primeras visitas de uno con fusión equilibrada en plazo adicional acotado y orígenes arbitrariamente grandes si y sólo si existe p con 1<3^p/2^i<3/2. Once ventanas dan el menor plazo.",
+      "fuente": "CALENDARIO_UNO.md, rutas_minimas.txt, control_calendario_uno.py y AlturaUmbral.lean.",
+      "notas": "Prueba escrita con intervalos exactos. Para pedir un solo origen n≥2^i se usa la separación entera de Rhin, verificada sin premisas externas en los cortes hasta 4096."
+    },
+    {
+      "clave": "zorro_plazo_cuarenta_siete",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para i≥384 realizable con orígenes arbitrariamente grandes, el peor mínimo de H−i es 47. Con n≥2^52 y 1166n≤1000xᵢ≤1167n en la primera visita de uno se requiere H≥i+47 bajo el suelo n y techo 17n/2 hasta la fusión equilibrada.",
+      "fuente": "CuarentaSiete.lean, Franjas.Umbral.plazo, y CALENDARIO_UNO.md.",
+      "notas": "Lean formaliza el descarte hasta 46 en la banda indicada. Se verifica un testigo en i=946 con H=993 y p=597. La construcción general se prueba por rotación."
+    },
+    {
+      "clave": "zorro_multiplicidad_uno",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Bajo RhinDesde 2, para cada i≥384 admisible con n≥2^i, entre los restos de i cifras que realizan la primera visita de uno bajo el marco de fusión, la proporción que podría fallar en el levantamiento cero es a lo sumo 2^(−⌊i/331⌋).",
+      "fuente": "CALENDARIO_UNO.md, control_calendario_uno.py, UmbralUno.lean y TransferenciaEscala.lean.",
+      "notas": "Un voto por resto realizable en algún plazo H. El intercambio de dos bloques da por lo menos 2^max(0,⌊(i−407)/330⌋) restos. No decide si hay excepciones."
+    },
+    {
+      "clave": "zorro_calendario_uno_fase3",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. De 384 a 4096 hay 1370 primeras fechas de uno admisibles con origen n≥2^i. Con 46 pasos para fusionar quedan 14 sin cubrir. Con 47 se cubren todas.",
+      "fuente": "control_calendario_uno.py, calendario_uno_20261214.jsonl y evidencia_calendario_uno.txt.",
+      "notas": "Se compara el catálogo inicial de 64 rutas con 74 rutas por plazo mínimo. Una trayectoria física verificada por fecha, en el marco de fusión con suelo n y techo 17n/2."
+    },
+    {
+      "clave": "zorro_cifras_uno_fase3",
+      "fichero": "depuracion/zorro20261213/CALENDARIO_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En H=164 las 31 primeras fechas de un paso registradas en fase3ramas quedan cubiertas por la prueba de diferencia de pendientes con doce cifras del origen. Con once quedan tres.",
+      "fuente": "control_calendario_uno.py, fase3ramas y evidencia_calendario_uno.txt.",
+      "notas": "Un voto por fecha dentro de H. Se conocen fecha y peso y se exige cubrir todos sus prefijos. Mide una condición suficiente, sin afirmar minimalidad de las cifras para decidir la visita."
+    },
+    {
+      "clave": "zorro_ventana_fisica",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n, techo 17n/2 hasta fusión equilibrada H y sin visita de uno antes de i≤min(H,1617915882). En 3≤j≤min(H,i+150), W=3^pⱼ/2^j supera 1. Si xⱼ≡2 módulo tres y aún falta uno hasta j, W supera 3/2.",
+      "fuente": "VentanaFisica.lean, Franjas.Reloj.ventana. Usa SepararEscala y RestoEscala.",
+      "notas": "Incluye n<2^i, sin premisa de Rhin. Extiende al mismo rango la necesidad de las once ventanas de uno para i≥384."
+    },
+    {
+      "clave": "zorro_reloj_cuatro_estricto",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n y techo 17n/2 hasta fusión equilibrada, en las fechas i de 22 a 1617915882 puede adelantarse cuatro a uno exactamente si existe p con 3/2<3^p/2^i<12393/8192. El mínimo de H−i vale 41 y al alcanzarlo uno llega en i+18.",
+      "fuente": "RelojCuatro.lean, adelanto y separar, VentanaFisica.lean y construcción escrita con la salida de ROTACION_VISITA.md.",
+      "notas": "También en toda fecha fija con orígenes arbitrariamente grandes. Para n≥2^i fuera del rango se aplica RhinDesde 2. Lean prueba cotas necesarias y el desfase, la construcción usa la rotación."
+    },
+    {
+      "clave": "zorro_reloj_cuatro_simultaneo",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n y techo 17n/2 hasta fusión equilibrada, una primera visita simultánea de uno y cuatro en i de 22 a 1617915882 existe exactamente si 3^p/2^i cae en uno de los cuatro intervalos abiertos de la ficha. El mayor de los plazos mínimos H−i es 93. Se alcanza por primera vez en i=98.",
+      "fuente": "RELOJ_CUATRO.md, Simultanea.lean, VentanaFisica.lean, control_reloj_cuatro.py y rutas_simultaneas.txt.",
+      "notas": "También en toda fecha fija para orígenes arbitrariamente grandes, o con RhinDesde 2 para n≥2^i. Se verifican las siete firmas, las 32 rutas y el descarte de continuaciones largas con Fraction. Prueba escrita y computacional, Lean parcial."
+    },
+    {
+      "clave": "zorro_costes_simultaneos",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En 384≤i≤1617915882 con suelo n y techo 17n/2 hasta fusión equilibrada, cuando se puede exigir la coincidencia de las primeras visitas de uno y cuatro, el mínimo de H−i aumenta en 19, 27, 38, 46, 57 o 65 respecto a pedir sólo uno. Los seis aumentos se realizan.",
+      "fuente": "CostesSimultaneos.lean, Franjas.Costes.costes y control_reloj_cuatro.py, contrastar_plazos.",
+      "notas": "Los mínimos varían el origen en cada problema. Misma conclusión para toda i≥384 con orígenes arbitrariamente grandes. Lean verifica el cruce de intervalos. Los calendarios de partida incluyen cálculo racional y prueba escrita."
+    },
+    {
+      "clave": "zorro_reloj_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Entre 22 y 4096 hay 592 primeras fechas simultáneas de uno y cuatro, 35 de adelanto estricto y 3448 imposibles para cuatro. De las simultáneas, 58 requieren los 93 pasos de margen.",
+      "fuente": "control_reloj_cuatro.py, evidencia_reloj_cuatro.txt y serie abc_reloj_cuatro.",
+      "notas": "Un voto por fecha. Construcción entera por cada combinación de fecha y firma, con suelo n y techo 17n/2."
+    },
+    {
+      "clave": "zorro_simultaneas_fase3",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. De las 1370 primeras fechas admisibles para uno entre 384 y 4096, exactamente 537 admiten simultaneidad con cuatro. En las otras 833, cuatro debe haber llegado antes.",
+      "fuente": "control_reloj_cuatro.py, serie abc_simultaneas y cruce con abc_calendario_uno.",
+      "notas": "Se compra plazo de fusión y se compara la firma (0,11,47) con la unión de las siete. Se varía el origen, conservando suelo n y techo 17n/2."
+    },
+    {
+      "clave": "zorro_coste_empate_fase3",
+      "fichero": "depuracion/zorro20261213/RELOJ_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En las 537 fechas comunes entre 384 y 4096, el incremento del plazo mínimo para empatar es 19, 27, 38, 46, 57 o 65 en 130, 46, 186, 90, 46 y 39 fechas respectivamente.",
+      "fuente": "control_reloj_cuatro.py, serie abc_coste_empate y evidencia_reloj_cuatro.txt.",
+      "notas": "Un voto por fecha común. Mínimos sobre todos los orígenes admisibles. Los costes múltiplos de 19 cubren 362 fechas y los demás 175."
+    },
+    {
+      "clave": "zorro_cuenta_impares",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Si z positivo no baja de z hasta d en el atajo y P cuenta las entradas impares, (3z−P)2^d T^d z≤3z·3^P z. En la primera visita de uno, con suelo n, techo 17n/2 y fusión equilibrada, basta 3r(2^i−2·3^(p−1))>p·2^i para transferir al resto r.",
+      "fuente": "CuentaImpares.lean, impares y necesaria. Aplicación al representante en CUPO_RESTO.md.",
+      "notas": "La fecha i y su peso p se conocen. Se puede sustituir r por el resto de menos cifras en la condición suficiente."
+    },
+    {
+      "clave": "zorro_ciclo_resto",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n y techo 17n/2 hasta fusión equilibrada, un fallo al transferir la primera visita de uno en i al representante r da 3^a<2^q y 9r≤2(q+1)(G+1) para cada entero G con (G+1)3^a≤G2^q. Se puede usar q=i−1 o la longitud de una repetición del representante hasta i.",
+      "fuente": "CuentaImpares.lean y CicloResto.lean, necesaria, periodo, vuelta y acotar.",
+      "notas": "En la segunda vía se toma el mínimo del ciclo de r. No se presupone que una repetición persista al levantar."
+    },
+    {
+      "clave": "zorro_cupo_transferencia",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Para todo n positivo, con suelo n, techo 17n/2 y fusión equilibrada en H, V(J,K) equivale a F(J,K) si J≤15 y K≤min(H,2^4096). La visitante recorre j≤min(i,J) y el certificado afín incluye el levantamiento cero.",
+      "fuente": "CUPO_RESTO.md, CupoResto.lean, AdelantoCuatro.lean, control_cupo_resto.py y verificar_cupo_resto.py.",
+      "notas": "Prueba escrita con dos verificaciones enteras. Lean formaliza la reducción bajo Cupo y Distancias. Sin premisa externa sobre logaritmos. No se enumeran las fechas hasta el tope."
+    },
+    {
+      "clave": "zorro_cupo_aproximacion",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En el mismo marco de suelo n, techo 17n/2 y fusión equilibrada, una excepción para el paso uno en i exige q entre 2^4096 exclusivo e i inclusive y 0<q log 2−a log 3<1/(2048(q+1)^α) para algún a natural. Vale α=23/9 en general y α=21/4 si coincide la primera fecha de cuatro.",
+      "fuente": "CUPO_RESTO.md, FranjaResto.lean, CupoResto.lean y verificación de cupos en 512..1023.",
+      "notas": "Logaritmos naturales. Es una condición necesaria obtenida por producto de códigos. Los exponentes no se presentan como óptimos."
+    },
+    {
+      "clave": "zorro_cupo_condiciones",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Con suelo n, techo 17n/2 y fusión equilibrada, bajo la cota homogénea explícita de Sadeghi, Ma y Pasumarthi no hay fallo del paso uno en el empate con cuatro. Bajo una separación C q^(−5/2) con C>0 sólo quedan finitas fechas excepcionales de uno.",
+      "fuente": "CUPO_RESTO.md, apartado sobre el fallo posterior. Hexagon 2612.01142v1 teorema 1.2 y arXiv 2611.30820 con dos logaritmos.",
+      "notas": "Se demuestran implicaciones. Las dos prepublicaciones se tratan como premisas separadas, sin verificar sus pruebas. La segunda constante no es explícita."
+    },
+    {
+      "clave": "zorro_impares_resto_fase3",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En H=164 las 37052 ramas de la base se agrupan en 39 pares de fecha y modo. A once cifras el criterio de impares cubre 37 frente a 35 por pasos. Siguen pendientes las fechas 66 y 131 hasta la cifra doce.",
+      "fuente": "control_cupo_resto.py, evidencia_cupo_resto.txt, fase3ramas y abc_impares_resto.",
+      "notas": "Un voto por par. Se fija el peso y se exige cubrir todos sus prefijos. Se separan los empates de resto 47 módulo 81, los otros empates y la llegada posterior a cuatro."
+    },
+    {
+      "clave": "zorro_cupo_bloques_fase3",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Entre las 459 longitudes de 53 a 511, el criterio por impares cubre todas al permitir bloques hasta 111 en el ensayo de uno o hasta 69 en el de empate. En el corte anterior queda respectivamente la longitud 111 o 69.",
+      "fuente": "control_cupo_resto.py, evidencia_cupo_resto.txt, abc_cupo_uno y abc_cupo_empate.",
+      "notas": "Un voto por longitud. Se toma el menor producto de bloques iguales más un resto, con franjas de ancho 1/16. Se mide la suficiencia de esta prueba."
+    },
+    {
+      "clave": "zorro_cupo_exponente_fase3",
+      "fichero": "depuracion/zorro20261213/CUPO_RESTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Para las 512 longitudes de 512 a 1023, la primera cota en milésimas que cubre N+L+22 es 282 para el recuento de uno y 159 para el de empate.",
+      "fuente": "control_cupo_resto.py, cupos_resto.txt y abc_exponente_ventana.",
+      "notas": "Se exige (N+L+22)^1000≤2^(tL) con franjas de ancho 1/32. Sólo se usan las 102 ternas en el empate."
+    },
+    {
+      "clave": "zorro_fechas_juntas",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Para fijar las dos primeras fechas h de cuatro e i de uno, h<i, con las fases respectivas en (3/2,12393/8192) y (1,3/2), existe realización si y sólo si i−h≥8. El mínimo H−i es el de las once ventanas más 19 en distancias 8,10,13,16,18,24,37 y sin aumento en las demás, salvo 24 con fase de uno superior a 17·2^47/3^32, que añade 27.",
+      "fuente": "FECHAS_JUNTAS.md, control_fechas_juntas.py y rutas_minimas.txt",
+      "notas": "Para cualquier origen hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Prueba escrita, intervalos exactos hasta distancia 380 y construcción por rotación a partir de 381. Los mínimos varían el origen."
+    },
+    {
+      "clave": "zorro_uno_desde_83",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Desde i=83 la fase de uno en (1,3/2) equivale a que i admita esa primera visita. Desde 93 se puede fijar la primera de cuatro en 85 a plazo mínimo. Desde 123 el mínimo es el de las once ventanas. El mayor mínimo libre sobre todas las fechas es 77, en 68 y 87.",
+      "fuente": "FECHAS_JUNTAS.md, control_fechas_juntas.py y control_reloj_cuatro.py",
+      "notas": "Para cualquier origen hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Hasta 122 se compara el empate con h=85. En 82 falla la suficiencia de la fase y en 122 la fórmula daría 4 en lugar de 23."
+    },
+    {
+      "clave": "zorro_retorno_cuatro",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Las primeras fechas estrictas h de cuatro del calendario de fases retornan con pasos 84,233,317. Para todo i≥123 hay alguna de esas h con 38≤i−h≤354.",
+      "fuente": "FECHAS_JUNTAS.md, RetornoCuatro.lean y control_fechas_juntas.py",
+      "notas": "Se compara 3^p/2^h con (3/2,12393/8192). Lean prueba el recubrimiento. Los primeros retornos se determinan por cocientes exactos."
+    },
+    {
+      "clave": "zorro_desfase_354",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Toda fecha realizable de uno desde 123 admite un origen a plazo mínimo con cuatro entre 38 y 354 pasos antes. Para i=4823 y H=4827 toda realización exige que cuatro haya llegado en 4469 o antes. Hay una realización con igualdad.",
+      "fuente": "FECHAS_JUNTAS.md, Desfase354.lean y control_fechas_juntas.py",
+      "notas": "Para cualquier origen hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Lean prueba la exclusión física del borde y descarta el empate a cuatro pasos de la fusión. La existencia usa la ley del par y un testigo entero."
+    },
+    {
+      "clave": "zorro_brecha_tardia",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Si la primera visita de uno en i no se transfiere al representante mínimo y la primera de cuatro en h cumple h^25≥i^21, existen q>2^4096 y a≥0 con 0<q log 2−a log 3<1/(2048(q+1)^(17/4)).",
+      "fuente": "FECHAS_JUNTAS.md, Simultanea.lean, BrechaTardia.lean y CUPO_RESTO.md",
+      "notas": "Cupo de 102 ternas antes de h. Lean reduce al número de códigos y su cota. La exclusión por el teorema 1.2 de Sadeghi, Ma y Pasumarthi es condicional y no se usa en la desigualdad aquí registrada."
+    },
+    {
+      "clave": "zorro_coste_pareja_fase3",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Hasta i=4096 hay 26535 pares h<i con ambas fases. El plazo de las once ventanas cubre 26220. Se añaden 237 con 19 pasos y 8 con 27. Los 70 restantes no admiten las dos primeras fechas juntas.",
+      "fuente": "control_fechas_juntas.py, evidencia_fechas_juntas.txt y fase3abcd",
+      "notas": "Un voto por par, con los cortes 0,18,19,26,27. En fase3ramas los 33 pares registrados alcanzan su mínimo. En fase3arbol lo hacen 72 de 105."
+    },
+    {
+      "clave": "zorro_cercania_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Entre 123 y 8192 la última fecha estricta anterior realiza el plazo mínimo de uno para 2393 de 2978 fechas. Al permitir la anterior se cubren 2974 con distancia 353 y todas con 354. La primera que exige 354 es 4823.",
+      "fuente": "control_fechas_juntas.py, evidencia_fechas_juntas.txt y fase3abcd",
+      "notas": "Una pregunta por fecha de uno. Se mantiene el plazo mínimo de fusión. Hasta 4096 el peor adelanto mínimo sólo llega a 270."
+    },
+    {
+      "clave": "zorro_reloj_pareja_fase3",
+      "fichero": "depuracion/zorro20261213/FECHAS_JUNTAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Hasta 4096 hay 1489 primeras fechas posibles de uno. Fijando cuatro en 85 y con 47 pasos adicionales se cubren 1475. Admitiendo también empate se cubren 1476. Quedan dos a 74 y ninguna a 77.",
+      "fuente": "control_fechas_juntas.py, evidencia_fechas_juntas.txt y fase3abcd",
+      "notas": "Se varía el presupuesto H−i para la fusión. Un voto por fecha posible de uno, desde 22."
+    },
+    {
+      "clave": "zorro_intermedia_puntual",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Antes de la primera visita de uno, en una fecha exacta k>21 hay visita de hasta cuatro pasos si y sólo si x=T^k n tiene resto 20 o 47 módulo 81 y 3n<2x, 16x<27n. La única visitante u<n sigue 1101 y cumple 27u+23=16x.",
+      "fuente": "VisitaIntermedia.lean y UmbralIntermedio.lean",
+      "notas": "Sin tope con alturas físicas. Para 72<k≤1617915882 se pueden sustituir las alturas relativas por pendientes con los mismos restos. Lean comprueba ambos tramos."
+    },
+    {
+      "clave": "zorro_intermedia_reloj",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Los candidatos k con 3/2<3^p/2^k<27/16 retornan en ocho pasos con peso cinco por encima de 128/81 y en once con peso siete por debajo. De h a b, ambos candidatos, hay 2(b−h)−3(p_b−p_h) saltos.",
+      "fuente": "OchoOnce.lean y la cuenta en INTERMEDIAS.md",
+      "notas": "p es el menor peso con 2^k<3^p. El número de saltos se obtiene sumando la contribución unitaria de cada uno."
+    },
+    {
+      "clave": "zorro_intermedias_libres",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Un conjunto finito no vacío de fechas exactas de cuatro anteriores a la primera de uno se realiza si y sólo si la primera h tiene fase en (3/2,12393/8192) y todas tienen fase en (3/2,27/16). Para h y b fijos las fechas interiores se eligen libremente, incluso con una misma primera fecha de uno y una misma H para todos los patrones.",
+      "fuente": "INTERMEDIAS.md, RutasIntermedias.lean y PatronesCuatro.lean",
+      "notas": "Para cualquier origen hasta última fecha b=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Fase 3^p/2^k con p mínimo por encima de uno. Lean valida palabras y encadenamiento abstracto. El paso a levantamientos es escrito."
+    },
+    {
+      "clave": "zorro_intermedias_minimo",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Fijadas todas las visitas de cuatro antes de uno, el mínimo H−b desde la última es 30,38,41,49 o 57. Frente al cierre de la terna (0,11,47) sólo cabe ahorrar 19 o 27. La opción se habilita si tras omitir un candidato desde h se ocupa el siguiente con fase menor que 51/32.",
+      "fuente": "INTERMEDIAS.md, control_intermedias.py y RutasIntermedias.lean",
+      "notas": "Para cualquier origen hasta última fecha b=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Se deja libre la primera fecha de uno. Tabla exacta por fase final. Cierre por intervalos con 132 ternas. Cota óptima de 57 desde b=134 para h=85 y todas las intermedias ocupadas."
+    },
+    {
+      "clave": "zorro_intermedias_elecciones",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Con primera y última fechas de cuatro antes de uno compatibles y m candidatos interiores, hay al menos 2^m palabras distintas entre ambas fechas. Con un voto por patrón, la fracción sin un 01 que termine por debajo de 51/32 es a lo sumo (3/4)^⌊m/4⌋.",
+      "fuente": "INTERMEDIAS.md, sección de información por patrón",
+      "notas": "El primer bit es la primera visita. Se pueden fijar la primera fecha de uno y la de fusión comunes que da la construcción. Las frecuencias no son por clases de origen."
+    },
+    {
+      "clave": "zorro_vueltas_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. En fase3ramas con H=164 y cuatro antes que uno, 25296 de 35904 prefijos repiten la visita de cuatro antes de uno. Al ponderar por continuaciones se obtienen 66198 de 381786 clases.",
+      "fuente": "control_intermedias.py, evidencia_intermedias.txt y fase3abcd",
+      "notas": "A los 38 pasos después de h=85 se detectan todos los que repiten. Se separa la firma inicial de las dos firmas alternativas observadas."
+    },
+    {
+      "clave": "zorro_patrones_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. Con cuatro por primera vez en 85 y por última vez antes de uno en 218, de 8192 patrones realizables 7220 tienen mínimo H−218 igual a 30 y 972 igual a 57. Si la última es 134 los recuentos respectivos son 7 y 9.",
+      "fuente": "control_intermedias.py, evidencia_intermedias.txt y fase3abcd",
+      "notas": "Se vota por máscara de candidatos interiores. Se comprueban las filas históricas y se ensayan 800 órbitas enteras."
+    },
+    {
+      "clave": "zorro_memoria_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/INTERMEDIAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Gatas y Ratón. De 85 a 218, mirar los ocho primeros enlaces tras la primera cifra interior detecta 6464 patrones de plazo corto. Al incluir también los ocho últimos se detectan los 7220. Quedan 972 sin ahorro.",
+      "fuente": "control_intermedias.py y fase3abcd",
+      "notas": "Cortes en enlaces, un voto por máscara. Se busca un 01 cuya segunda fecha tenga fase menor que 51/32. Se admiten solapamientos."
+    },
+    {
+      "clave": "zorro_patron_ultima",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para una fecha i con fase S en (1,3/2), si hay una candidata anterior con fase en (3/2,27/16), la última queda a distancia 7, 10, 2, 5 u 8 según el intervalo de S con cortes 2187/2048, 9/8, 81/64 y 729/512.",
+      "fuente": "OchoOnce.lean y UltimaCandidata.lean",
+      "notas": "Fase 3^p/2^i para el menor p con 3^p>2^i. El salto a la siguiente candidata acota la distancia y excluye los extremos."
+    },
+    {
+      "clave": "zorro_patron_uno",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Se fijan la primera fecha i de uno y las fechas exactas E no vacías de cuatro anteriores. Bajo las condiciones de fase, el mínimo H−i se obtiene de las 24 filas de PATRON_UNO.md con la fase de i, la aparición de 01 con regreso bajo y el número de candidatas omitidas al final truncado en dos. Si existe, es a lo sumo 69, óptimo.",
+      "fuente": "control_patron_uno.py, TablaPatron.lean y prueba de los plazos",
+      "notas": "Para todos los orígenes hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. La comparación de los cierres es un cálculo racional. Lean verifica la cota bajo la tabla. En i=122 con todas las candidatas elegidas desde 85 se necesitan 69."
+    },
+    {
+      "clave": "zorro_patron_imposible",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Con primera visita de uno en i y conjunto exacto de cuatro anterior no vacío que satisface los requisitos de fase, sólo hay imposibilidad si se ocupa la última candidata y está a dos pasos de i o está a cinco pasos y no hay ningún 01 de regreso bajo. Ambas condiciones de descarte son suficientes.",
+      "fuente": "PATRON_UNO.md y control_patron_uno.py",
+      "notas": "Para todos los orígenes hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Regreso bajo significa fase menor que 51/32. Se cruza con la continuación libre de 150 pasos, incluso cuando se deja H sin tope."
+    },
+    {
+      "clave": "zorro_patron_reserva",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. Con primera fecha de cuatro en 85 y primera de uno en i≥123 con fase en (1,3/2), reservar como máximo seis candidatas de los 53 pasos anteriores a i garantiza el mínimo de las once ventanas para cualquier prefijo de decisiones. Una misma terminación sirve para cada prefijo.",
+      "fuente": "ReservaSeis.lean y la prueba del prefijo de unos en PATRON_UNO.md",
+      "notas": "Para todos los orígenes hasta i=1617915882 y para realizaciones arbitrariamente grandes sin tope de fecha. Se admite variar n. Para h inicial arbitraria compatible se necesita que i−h supere la anticipación mínima indicada en la tabla de catorce filas."
+    },
+    {
+      "clave": "zorro_patron_439",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 hasta fusión equilibrada. En i=439 con primera visita de cuatro en 85 y todas las candidatas hasta 375 ocupadas, alcanzar H=443 requiere omitir 386, ocupar 394 y omitir 421 y 432. Son libres 405 y 413. Fijar también 386 a uno fuerza al menos H=462, alcanzable.",
+      "fuente": "ReservaSeis.lean, PATRON_UNO.md y orbita_patron_uno.txt",
+      "notas": "Caso de igualdad en las cotas de seis decisiones y 53 pasos. Lean verifica la fase. Las órbitas reconstruidas incluyen el caso de todas las candidatas elegidas con H=508."
+    },
+    {
+      "clave": "zorro_patron_uno_fase3",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En i=206 y h=85, de 4096 patrones hay 808 de plazo mínimo cuatro. Con 38 pasos adicionales se cubren 3772. Los 324 restantes requieren 65 adicionales. En i=193 quedan 108 de 2048 sin realización a ningún plazo.",
+      "fuente": "control_patron_uno.py, verificar_patron_uno.py y fase3abcd",
+      "notas": "Un voto por máscara del conjunto de candidatas posterior a 85. El descarte a plazo libre se apoya en la prueba de los plazos."
+    },
+    {
+      "clave": "zorro_seis_uno_fase3",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En i=439 con todas las candidatas desde 85 hasta 375 ocupadas, las máscaras 2, 6, 10 y 14 de las 64 terminaciones permiten D=4. Con 19, 38 y 65 pasos adicionales se admiten 32, 46 y 64.",
+      "fuente": "fase3abcd y orbita_patron_uno.txt",
+      "notas": "El bit de menor peso corresponde a la fecha 386. Se cuenta cada terminación una vez."
+    },
+    {
+      "clave": "zorro_reserva_uno_fase3",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De las 2978 fechas posibles de uno entre 123 y 8192 con primera de cuatro en 85, para 1282 basta reservar a lo sumo dos candidatas. Con cinco se cubren 2944. La primera de las 34 que necesitan seis es 439.",
+      "fuente": "control_patron_uno.py y fase3abcd",
+      "notas": "Se busca garantizar el mínimo de cada fecha con todas las decisiones anteriores a la reserva fijadas arbitrariamente."
+    },
+    {
+      "clave": "zorro_anticipacion_uno_fase3",
+      "fichero": "depuracion/zorro20261213/PATRON_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con h=85, entre las 2978 fechas de uno de 123 a 8192, anticipar las últimas decisiones 52 pasos deja 34 casos sin garantía del mínimo para cualquier prefijo. Al anticiparlas 53 se cubren todos.",
+      "fuente": "evidencia_patron_uno.txt y fase3abcd",
+      "notas": "Una fecha por voto. El índice es la cota superior de la población y el plazo se mide en pasos antes de uno."
+    },
+    {
+      "clave": "zorro_sitios_garantia",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 y fusión equilibrada. Primera de cuatro en 85, de uno en i≥123 con fase admisible. A cualquier plazo, reservar un conjunto de posiciones y responder tras conocer las demás cifras da la misma garantía que prefijar también los valores de la reserva. El criterio exige la cola obligatoria y, cuando haga falta, dos posiciones en el mismo tramo habilitado, contando el 1 auxiliar si procede.",
+      "fuente": "ReservaFija.lean y SITIOS_UNO.md",
+      "notas": "Necesidad para cualquier origen hasta i=1617915882 y sin tope para realizaciones arbitrariamente grandes. La prueba abstracta del tramo y los seis tipos de columnas están comprobados en Lean. El umbral infinito excluye el 1 auxiliar."
+    },
+    {
+      "clave": "zorro_sitios_distribucion",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 y fusión equilibrada. Primera de cuatro en 85, de uno en i≥123 con fase admisible. El coste mínimo garantizado al reservar un subconjunto de posiciones y el coste mínimo de un patrón de visitas tienen idéntica distribución con peso uniforme entre las máscaras. Ordenar los costes por parejas en cada coordenada transforma la primera pregunta sobre visitas en la de reservas en cualquier orden.",
+      "fuente": "OrdenReserva.lean y prueba de equivalencia en ReservaFija.lean",
+      "notas": "Necesidad para cualquier origen hasta i=1617915882 y sin tope para realizaciones arbitrariamente grandes. Se incluyen las imposibilidades. Una misma máscara puede dar respuestas distintas según signifique reservar o exigir una visita."
+    },
+    {
+      "clave": "zorro_sitios_cuatro",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 y fusión equilibrada. Primera de cuatro en 85, de uno en i≥123 con fase admisible. Se garantiza el mínimo de las once ventanas prefijando como máximo cuatro posiciones entre las candidatas de los 53 pasos anteriores a i. Se necesitan ambas cotas en i=439.",
+      "fuente": "SITIOS_UNO.md y ReservaSeis.lean",
+      "notas": "Necesidad para cualquier origen hasta i=1617915882 y sin tope para realizaciones arbitrariamente grandes. En 439 se puede imponer 0,1,0,0 en 386,394,421,432. El resto de la prescripción puede ser arbitrario."
+    },
+    {
+      "clave": "zorro_sitios_tres",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Suelo n positivo, techo 17n/2 y fusión equilibrada. Primera de cuatro en 85, de uno en i≥123 con fase admisible. Desde i=188 se garantiza el mínimo con a lo sumo tres cambios en los últimos 351 pasos tras observar a lo sumo una cifra. En 187 pueden ser necesarios cuatro cambios. En 4804 el alcance de 350 no garantiza el resultado con tres.",
+      "fuente": "TresCambios.lean y SITIOS_UNO.md",
+      "notas": "Necesidad para cualquier origen hasta i=1617915882 y sin tope para realizaciones arbitrariamente grandes. La lectura se usa para elegir el vecino que se corrige en la prescripción. Lean prueba el triple y el alcance aritmético bajo las condiciones de fase."
+    },
+    {
+      "clave": "zorro_sitios_mediana",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con primera de cuatro en 85 y regreso obligatorio para el óptimo, se reservan los b ceros finales y k de los N sitios anteriores sin reemplazo, uniformemente. Si N crece y k/√N tiende a c, la probabilidad de garantía tiende a 1−exp(−ρc²), con ρ=(log(17/16)+log(4131/4096))/log(9/8).",
+      "fuente": "SITIOS_UNO.md, escala de la mediana y rotación de las candidatas",
+      "notas": "Prueba escrita por inclusión y exclusión. Ley de máscaras del calendario para realizaciones arbitrariamente grandes. Para el criterio restringido a pares contiguos se elimina log(4131/4096)."
+    },
+    {
+      "clave": "zorro_patron_reserva_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para i=206 con h=85 y 19 pasos sobre D, hay 2048 máscaras admisibles como patrón y otras 2048 que garantizan el plazo como reserva. Los conjuntos son disjuntos y cubren las 4096 máscaras.",
+      "fuente": "fase3abcd y control_sitios_uno.py",
+      "notas": "Se contrastan 99840 votos de ocho fechas con dos órdenes de las coordenadas."
+    },
+    {
+      "clave": "zorro_sitios_uno_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En i=206 y h=85, 754 de las 4096 reservas garantizan el óptimo por sitios contiguos. Permitir los extremos de un tramo habilitado añade 54 y se cubren 808.",
+      "fuente": "fase3abcd y verificar_sitios_uno.py",
+      "notas": "Cada máscara fija las posiciones disponibles. Se comprueba la garantía en los dos órdenes de cuantificación."
+    },
+    {
+      "clave": "zorro_distancia_uno_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En i=187 y h=85, de 1024 patrones hay 175 que alcanzan D sin cambios, 430 a distancia uno, 336 a dos, 82 a tres y uno a cuatro.",
+      "fuente": "evidencia_sitios_uno.txt y verificar_sitios_uno.py",
+      "notas": "Distancia de Hamming al conjunto de patrones que alcanza el óptimo. Se comprueba sobre el cubo binario completo."
+    },
+    {
+      "clave": "zorro_editar_uno_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De las 2978 fechas admisibles entre 123 y 8192, en 2530 tres posiciones prefijadas bastan para garantizar el óptimo. Con una lectura se cubren 2974. Quedan 141, 160, 168 y 187.",
+      "fuente": "fase3abcd y evidencia_sitios_uno.txt",
+      "notas": "Con h=85, un voto por fecha y límite en el número de cambios, permitiendo elegir qué posición corregir según la observación."
+    },
+    {
+      "clave": "zorro_ventana_uno_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con primera visita de cuatro en 85 y tres cambios en la prescripción, entre las 2954 fechas posibles de uno desde 188 hasta 8192 quedan cuatro sin garantía del óptimo al limitarse a los últimos 350 pasos. Con 351 se cubren todas.",
+      "fuente": "fase3abcd y TresCambios.lean",
+      "notas": "Las cuatro fechas son 4804, 5858, 6912 y 7966. La regla adicional lee el centro de un triple."
+    },
+    {
+      "clave": "zorro_mitad_uno_fase3",
+      "fichero": "depuracion/zorro20261213/SITIOS_UNO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De las 1696 fechas de uno entre 123 y 8192 que exigen regreso al plazo óptimo con h=85, para 1505 bastan 32 reservas adicionales a la cola para cubrir la mitad de las elecciones con parejas contiguas. Admitir parejas separadas en el mismo tramo cubre las 1696.",
+      "fuente": "fase3abcd y verificar_sitios_uno.py",
+      "notas": "Un voto por fecha. Se cuenta la fracción exacta de subconjuntos uniformes de tamaño fijado, saturando en el total disponible."
+    },
+    {
+      "clave": "zorro_retorno_cupo",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo fijo, suelo n y techo 17n/2 hasta fusión equilibrada en H. Para ventanas anteriores a la primera visita de uno o de hasta cuatro, con fase inicial de anchura relativa 1/22000 desde el paso 21, los cupos de códigos de longitud L están acotados por 2^(⌊23735L/100000⌋+16) y 2^(⌊10485L/100000⌋+20), respectivamente.",
+      "fuente": "RETORNO_ESTRECHO.md, RetornoEstrecho.lean y CotasRetorno.lean",
+      "notas": "Se usan las condiciones de pendiente de la reducción a un fallo de uno. Dos recuentos para L de 0 a 126797. La partición usa retornos en 125743 o 126797 y se formaliza la inducción abstracta."
+    },
+    {
+      "clave": "zorro_retorno_separacion",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para enteros 1≤q≤2^65536 y a≥0 con 3^a<2^q se tiene q log 2−a log 3 > 1/(2^26 q), con logaritmos naturales.",
+      "fuente": "RETORNO_ESTRECHO.md, control_retorno_estrecho.py y verificar_retorno_estrecho.py",
+      "notas": "Prueba escrita con cálculo entero por mediantes en lotes y control independiente por convergentes. En Lean se usa la consecuencia entera como hipótesis."
+    },
+    {
+      "clave": "zorro_retorno_transferencia",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo fijo, suelo n y techo 17n/2 hasta fusión equilibrada en H. Para cada 0≤J≤15 y 0≤K≤min(H,2^65536), la visita física V(J,K) equivale a la existencia de certificado afín F(J,K). Sin límite de fecha, un fallo de F(1,i) en la primera visita de uno exige n mod 2^i > 2^275994.",
+      "fuente": "RETORNO_ESTRECHO.md, UmbralRetorno.lean y AdelantoCuatro.lean",
+      "notas": "Deducción escrita con dos cálculos finitos independientes. Lean prueba el umbral bajo las condiciones de separación, cupo y codificación. El límite recae en K."
+    },
+    {
+      "clave": "zorro_retorno_brecha",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo fijo, suelo n y techo 17n/2 hasta fusión equilibrada en H. Si falta el certificado en la primera visita de uno en i y la primera de hasta cuatro es h≥i^β, con 0≤β≤1, existen enteros 2^65536<q≤i y a≥0 con 0<q log 2−a log 3<1/(2048(q+1)^α), donde α=max(61/19,200β/21−1).",
+      "fuente": "RETORNO_ESTRECHO.md, BrechaEstrecha.lean y UmbralRetorno.lean",
+      "notas": "Condición necesaria. Casos particulares 89/21 si h^20≥i^11 y 179/21 en el empate. Sigue abierta la exclusión a fecha libre."
+    },
+    {
+      "clave": "zorro_malla_uno_fase3",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Antes de uno, a tasa 2420/10000, con malla 1536 el presupuesto cubre 1555 de las 4096 longitudes de 4096 a 8191 con salto 126797 y 2411 al reducir el salto. Con malla 22000 la unión baja a 2054.",
+      "fuente": "fase3abcd y evidencia_retorno_estrecho.txt",
+      "notas": "La malla 1536 da la mayor cobertura de las trece medidas. Se usa el recuento relajado de palabras."
+    },
+    {
+      "clave": "zorro_malla_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Antes de cuatro, a tasa 1100/10000, con malla 1536 el presupuesto cubre 1470 de las 4096 longitudes de 4096 a 8191 con salto 126797 y 2200 al reducir el salto. Con malla 22000 la unión baja a 1957.",
+      "fuente": "fase3abcd y evidencia_retorno_estrecho.txt",
+      "notas": "Se compara el mismo conjunto de longitudes al variar la anchura relativa y el salto máximo."
+    },
+    {
+      "clave": "zorro_alcance_retorno_fase3",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con separación hasta 2^65536 se cubren 1844 de las 2189 longitudes de la rejilla con la tasa 9/32 y 2188 con el retorno a la franja estrecha. Queda 275985.",
+      "fuente": "fase3abcd y control_retorno_estrecho.py",
+      "notas": "Desde L=512 de 128 en 128 hasta 276000 añadiendo los dos lados de cada borde. La primera longitud fuera del presupuesto no implica fallo."
+    },
+    {
+      "clave": "zorro_brecha_retorno_fase3",
+      "fichero": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para exigir exponente de brecha 4,238 al variar β en milésimas de 0 a 1 con h≥i^β, de 1001 casos se cubren 162 con los cupos previos y 451 con los retornos. Con 3,210 se cubren los 1001 en la segunda regla.",
+      "fuente": "fase3abcd y verificar_retorno_estrecho.py",
+      "notas": "Cada voto supone una relación entre las primeras fechas de cuatro y de uno. No se cuentan orígenes."
+    },
+    {
+      "clave": "zorro_frecuencia_repeticion",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo, suelo n y techo 17n/2 hasta fusión equilibrada. Si falta F(1,i) en la primera visita de uno, r=n mod 2^i y L mínimo con r≤1024·2^L. En todo j<i se cumple T^j(r)≤9r. Para dos ventanas de L paridades antes de i, con comienzos en la banda de anchura relativa 1/768 a distancia q con 256q≤r, códigos iguales implican igualdad de los sitios del representante sin tope adicional sobre los comienzos.",
+      "fuente": "FRECUENCIA_CUATRO.md y RepeticionLocal.lean",
+      "notas": "La cota inicial se prolonga por una repetición en el representante. Lean comprueba la recuperación con la razón de pendientes y la cota de altura como hipótesis."
+    },
+    {
+      "clave": "zorro_frecuencia_pesos",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo, suelo n y techo 17n/2 hasta fusión equilibrada. Si falta F(1,i) en la primera visita de uno, r=n mod 2^i y L mínimo con r≤1024·2^L. Para las ventanas anteriores a i con comienzo en la franja de anchura relativa 1/768, la suma por códigos del máximo de 4^v, con v visitas puntuales de cuatro en l entradas, no supera 2^(⌊3131l/10000⌋+20). Para el máximo de 4^(−v) sirve 2153 en lugar de 3131.",
+      "fuente": "PesoLocal.lean, control_frecuencia_cuatro.py y verificar_frecuencia_cuatro.py",
+      "notas": "La ficha da doce cotas. Inducción por retornos en 24727 o 25781, con dos recuentos finitos y una prueba escrita del enlace con los códigos."
+    },
+    {
+      "clave": "zorro_frecuencia_alta",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo, suelo n y techo 17n/2 hasta fusión equilibrada. Si falta F(1,i) en la primera visita de uno, r=n mod 2^i y L mínimo con r≤1024·2^L. En un tramo de D=2^⌊gL/10000⌋ fechas antes de i se cuentan V visitas puntuales de cuatro. Basta un tramo con V/D≥1/16 para g=1900 para exigir exponente de aproximación α=81/19. Para g=1000 y V/D≥3/32 se exige α=9. El tramo puede estar en cualquier posición.",
+      "fuente": "DensidadLocal.lean, BrechaLocal.lean y FRECUENCIA_CUATRO.md",
+      "notas": "Se exige 0<q log 2−a log 3<1/(2048(q+1)^α) para ciertos enteros 2^65536<q≤i y a≥0. Es una condición necesaria. El paso de los recuentos a la selección de ventanas se demuestra por escrito."
+    },
+    {
+      "clave": "zorro_frecuencia_intervalo",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen n positivo, suelo n y techo 17n/2 hasta fusión equilibrada. Si falta F(1,i) en la primera visita de uno, r=n mod 2^i y L mínimo con r≤1024·2^L. En un tramo de D=2^⌊gL/10000⌋ fechas antes de i se cuentan V visitas puntuales de cuatro. Para g=2250 se exige aproximación de exponente α=31/9 o bien 46D<10000V<421D en cada tramo. Para g=2075 un solo tramo sin visitas exige α=317/83.",
+      "fuente": "FRECUENCIA_CUATRO.md, DensidadLocal.lean y BrechaLocal.lean",
+      "notas": "Se exige 0<q log 2−a log 3<1/(2048(q+1)^α) para ciertos enteros 2^65536<q≤i y a≥0. Si i≤D ya se obtiene la aproximación directamente. Queda abierta la equivalencia a fecha libre."
+    },
+    {
+      "clave": "zorro_frecuencia_pares",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquier calendario de candidatas de cuatro con ambos extremos obligatorios y al menos 32 fechas contando los extremos, sea r el número de saltos entre extremos. El número de máscaras sin dos visitas en 32 fechas consecutivas es la suma de C(r−3a−1,a−1) para 1≤a≤⌊r/4⌋.",
+      "fuente": "FRECUENCIA_CUATRO.md y OchoOnce.lean",
+      "notas": "Ley de máscaras interiores. Tres saltos suman como máximo 30 pasos y cuatro suman al menos 32. Prueba por composiciones positivas y contraste en tres calendarios."
+    },
+    {
+      "clave": "zorro_tramo_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De las 8192 máscaras de visitas con extremos en 85 y 218, hay 5376 con al menos cuatro visitas en las primeras 64 fechas y 7399 en algún tramo de 64. Al exigir dos en 32 quedan 14 pendientes.",
+      "fuente": "fase3abcd y verificar_frecuencia_cuatro.py",
+      "notas": "Se reutilizan todas las máscaras de abc_patrones_cuatro en plazo 57. Las 134 fechas completas cubren 4096 y la unión de los tramos de 133 cubre 2380."
+    },
+    {
+      "clave": "zorro_ventana_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En ventanas de 25781 entradas con comienzo en la franja de anchura relativa 1/768 y tasa 1900/10000, los pesos de exponente ±1 cubren 822 umbrales de 2795. Con los demás pesos se llega a 1209 y quedan 1586.",
+      "fuente": "fase3abcd y control_frecuencia_cuatro.py",
+      "notas": "Un voto por umbral de visitas. Se admite que una de las dos colas tenga un cupo dentro del presupuesto."
+    },
+    {
+      "clave": "zorro_pocas_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con g=2250, al exigir un máximo de b visitas por 10000 fechas en un tramo, b de 0 a 150, el peso de exponente −1 cubre 15 umbrales y el conjunto de pesos cubre 47.",
+      "fuente": "fase3abcd y verificar_frecuencia_cuatro.py",
+      "notas": "Cada voto es una condición suficiente para exigir la aproximación indicada en caso de fallo."
+    },
+    {
+      "clave": "zorro_muchas_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/FRECUENCIA_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con g=1900, al exigir un mínimo de b visitas por 10000 fechas en un tramo, b de 0 a 1072, el peso de exponente 1 cubre 300 umbrales y la unión de los positivos cubre 453.",
+      "fuente": "fase3abcd y verificar_frecuencia_cuatro.py",
+      "notas": "El primer umbral cubierto pasa de 773 a 620. Para b=625 se incluye una visita por cada 16 fechas en promedio."
+    },
+    {
+      "clave": "zorro_orden_rigidez",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. Si u+1 visitas en t fechas se evitan separando cada elegida de la u-ésima posterior por al menos s índices, con 2≤u<s, en ms saltos caben a lo sumo mu+1 visitas. Al alcanzar ese máximo se eligen todos los múltiplos de s y las u−1 posiciones interiores por bloque son crecientes en sentido débil entre bloques.",
+      "fuente": "OrdenCalendario.lean y ORDEN_CUATRO.md",
+      "notas": "Se supone equivalencia entre el criterio de fechas y el de índices. Cada sucesión con esas condiciones es admisible. Se usa la ley de máscaras entre extremos de INTERMEDIAS.md."
+    },
+    {
+      "clave": "zorro_orden_sesenta_seis",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. Para m≥2 en 7m saltos, 66 es la primera longitud de tramo que garantiza cuatro visitas para cualquier máscara de 3m+1 visitas. Todas las que todavía fallan en 64 fallan en 65 y entran en 66.",
+      "fuente": "OrdenCalendario.lean y ORDEN_CUATRO.md",
+      "notas": "La prueba usa la razón de fases de la candidata inicial y la final de cada segmento. El primer bloque aislado puede exigir 69 fechas."
+    },
+    {
+      "clave": "zorro_orden_perfil",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. En el máximo de mu+1 visitas en ms saltos de la regla de separación, la distribución conjunta de los pares por rango y de los niveles interiores distintos por bloque coincide con la de ocupaciones de las s−1 posiciones. El número total P de pares tiene la misma distribución que las ocupaciones de cualquier conjunto fijo de u posiciones.",
+      "fuente": "ORDEN_CUATRO.md y aplicación de la identidad de Jacobi–Trudi refinada, Kim, teorema 1.2",
+      "notas": "Prueba escrita por determinantes. Peso uniforme por máscara. P es simétrico respecto de m(u−1)/2 si y sólo si s=2u+1 con 2≤u<s."
+    },
+    {
+      "clave": "zorro_orden_ternas",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. En 7m saltos con 3m+1 visitas y sin cuatro visitas en 64 fechas, m≥1. Para una terna de las seis posiciones interiores, comparar P≤k y Q≤k, con Q sus ocupaciones. Si l,h son el mínimo y el máximo de P+Q en un bloque, el primer éxito común se alcanza en ⌈ml/2⌉ y la cobertura completa en ⌊mh/2⌋.",
+      "fuente": "TernasOrden.lean y ORDEN_CUATRO.md",
+      "notas": "Los dos extremos óptimos se alcanzan simultáneamente con las ternas 145, 234, 235, 236, 245 y 345. Se permite variar el bloque en el orden impuesto por las posiciones."
+    },
+    {
+      "clave": "zorro_orden_dispersion",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. En 7m saltos con 3m+1 visitas y sin cuatro visitas en 64 fechas, m≥1. Con máscaras uniformes, el número de patrones es 5 C(m+5,5)²/((m+1)(m+5)), la media de P es m y su varianza es 2m(m+6)/35. La varianza de P/(3m) tiende a 2/315, mientras que sin el filtro de 64 fechas tiende a cero con el mismo total de visitas.",
+      "fuente": "ORDEN_CUATRO.md y los dos recuentos de pares",
+      "notas": "Se cuentan pares de candidatas consecutivas ocupadas. La deducción para todo m usa el polinomio conjunto de los contadores."
+    },
+    {
+      "clave": "zorro_orden_limite",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Calendario de visitas de cuatro anteriores a la primera de uno, con ambos extremos obligatorios. En 7m saltos con 3m+1 visitas y sin cuatro visitas en 64 fechas, m≥1. El número de pares dividido por m bajo la ley uniforme converge en distribución a una ley en [0,2] simétrica en 1 con función de distribución x⁶(28−24x+3x²)/14 en [0,1].",
+      "fuente": "ORDEN_CUATRO.md, RadioPares.lean y verificar_orden_cuatro.py",
+      "notas": "Los radios mínimos en milésimas alrededor de 1/3 para P/(3m) se estabilizan en 54, 133 y 158 para 50, 90 y 95 por ciento. Prueba escrita por sumas de Riemann. Lean comprueba los redondeos."
+    },
+    {
+      "clave": "zorro_orden_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 1287 patrones de siete visitas de 85 a 218, desde 85 se cubren 531 en 64 fechas y 1287 en 69. Al permitir cualquier comienzo se cubren 1182 en 64 y 1287 en 66.",
+      "fuente": "fase3abcd y control_orden_cuatro.py",
+      "notas": "Se mantiene fijo el objetivo de cuatro visitas y el número de visitas del calendario completo."
+    },
+    {
+      "clave": "zorro_rescate_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 793 patrones pendientes de cuatro visitas en 64 fechas de 85 a 218, pasar a 66 rescata 225. Para seis visitas totales se cubre la última pendiente en 112, para cinco en 123. En 134 quedan sólo los 14 patrones con dos o tres visitas.",
+      "fuente": "fase3abcd y verificar_orden_cuatro.py",
+      "notas": "La población inicial se extrae de abc_tramo_cuatro en el recorte 70. Cada máscara conserva ambos extremos."
+    },
+    {
+      "clave": "zorro_pares_cuatro_fase3",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De los 105 patrones de siete visitas entre 85 y 218 sin cuatro en 64 fechas, con corte dos y posiciones 234 los pares y las ocupaciones cubren 75 cada uno y 103 juntos. Con 123 la unión es 95.",
+      "fuente": "fase3abcd y TernasOrden.lean",
+      "notas": "Se prueban las veinte ternas con dos y tres bloques y la terna 234 también con uno, cuatro y cinco."
+    },
+    {
+      "clave": "zorro_radio_pares_fase3",
+      "fichero": "depuracion/zorro20261213/ORDEN_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para 128 bloques de siete saltos con 385 visitas y extremos elegidos, el radio en milésimas para cubrir el 90 por ciento alrededor de la media de P/384 es 33 sin filtro y 136 al exigir ausencia de cuatro visitas en 64 fechas.",
+      "fuente": "evidencia_orden_cuatro.txt y verificar_orden_cuatro.py",
+      "notas": "Se cotejan los repartos exactos hasta 128 bloques y la ficha separa el cálculo límite."
+    },
+    {
+      "clave": "zorro_parejas_huecos",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para n≥2^32, dos visitas puntuales de cuatro anteriores a la primera de uno a distancia positiva de hasta once pasos están a ocho pasos con cinco impares o a once con siete.",
+      "fuente": "ParejasLocales.lean, visitas y hueco",
+      "notas": "Hasta la fecha 21 no hay primera visita. Después se aplica la caracterización puntual a los dos extremos. No hay tope de fecha en el argumento local."
+    },
+    {
+      "clave": "zorro_parejas_ventanas",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, en ausencia de la aproximación (1) para 250≤g≤2374 y para cada fila d,e,R de la ficha, la suma de 2^(dV+eP) sobre todos los comienzos desde u+21 hasta u+D−L−1 de ventanas de longitud L está acotada por 2^(⌊RL/10000⌋+K).",
+      "fuente": "PAREJAS_LOCALES.md, ecuación (3) y evidencia_parejas_locales.txt",
+      "notas": "I=[u,u+D) anterior a i. Cada ventana reinicia sus dos conteos. Para admitir todos los comienzos se adjunta un prefijo de hasta 1053 pasos anterior al retorno. Se usan dos cálculos enteros y prueba escrita."
+    },
+    {
+      "clave": "zorro_parejas_solape",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, para 250≤g≤2374 se exige la aproximación (1) de exponente 10000/g−1 o bien 10000(dV+eP)<(R+2−g)D simultáneamente para las 23 filas de la tabla de tasas. En cada tramo de D=2^⌊gL/10000⌋ fechas antes de i se cuentan V visitas puntuales de cuatro y P con antecesora a distancia de hasta once dentro del tramo.",
+      "fuente": "SolapeLocal.lean y RazonLocal.lean, cota",
+      "notas": "La suma de las diferencias de prefijos conserva todo el tramo salvo sus extremos. La formalización de la desigualdad tiene el presupuesto de pesos como premisa."
+    },
+    {
+      "clave": "zorro_parejas_razon",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, para g=2250 se exige exponente 31/9 o bien 271P<171V. Para g=2374 se exige exponente 3813/1187 o bien 17V<203P y 239P<93V. En cada tramo de D=2^⌊gL/10000⌋ fechas antes de i se cuentan V visitas puntuales de cuatro y P con antecesora a distancia de hasta once dentro del tramo.",
+      "fuente": "RazonLocal.lean, razon2250 y razon2374",
+      "notas": "Se usan las desigualdades mixtas además de las dos proyecciones por separado. Para L≥640000 el cupo anterior ya exige el segundo exponente."
+    },
+    {
+      "clave": "zorro_parejas_rachas",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En un calendario de m≥3 candidatas de cuatro con extremos elegidos, para P/V=1/2 y V=2u aparecen binom(2u−1,u−1) binom(m−2u−1,u−2) máscaras para 2≤u≤⌊(m+1)/3⌋ y ninguna fuera de ese rango.",
+      "fuente": "PAREJAS_LOCALES.md, La mitad de las visitas en calendarios finitos",
+      "notas": "Se distribuyen los unos en u rachas y los ceros en u−1 huecos. ParejasLocales.lean verifica la evaluación independiente en tres calendarios."
+    },
+    {
+      "clave": "zorro_solape_pocas_fase3",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para g=2250 y el umbral superior entero de visitas por diez mil fechas entre 0 y 150, las cotas de ventanas disjuntas cubren 47 umbrales y las de todos los comienzos cubren 48.",
+      "fuente": "fase3abcd y control_parejas_locales.py",
+      "notas": "Comparación con los votos de la ampliación de abc_pocas_cuatro, con exponente 31/9."
+    },
+    {
+      "clave": "zorro_solape_muchas_fase3",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para g=2250 y el umbral inferior entero de visitas por diez mil fechas entre 0 y 1072, la cota anterior cubre 652 umbrales y la de todos los comienzos cubre 655.",
+      "fuente": "fase3abcd y verificar_parejas_locales.py",
+      "notas": "Comparación con los votos de la ampliación de abc_muchas_cuatro. Se gana desde 418 hasta 420."
+    },
+    {
+      "clave": "zorro_razon_alta_fase3",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En g=2374, de los 1001 umbrales en milésimas para P/V por encima o en el umbral, las restricciones separadas descartan 336 y las conjuntas 611. En g=2250 se pasa de 1 a 370.",
+      "fuente": "fase3abcd y control_parejas_locales.py",
+      "notas": "Se contrasta la factibilidad real con V positivo y las 23 desigualdades. Cada voto representa un umbral, sin suponer la realización de ningún fallo."
+    },
+    {
+      "clave": "zorro_razon_baja_fase3",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En g=2374, de los 1001 umbrales en milésimas para P/V por debajo o en el umbral, las restricciones separadas descartan 58 y las conjuntas 84. En g=2332 se descarta ya P=0.",
+      "fuente": "fase3abcd y verificar_parejas_locales.py",
+      "notas": "Se compara con la intersección directa por cada pendiente. Los casos restantes son preguntas sobre la suficiencia de las reglas."
+    },
+    {
+      "clave": "zorro_razon_mascaras_fase3",
+      "fichero": "depuracion/zorro20261213/PAREJAS_LOCALES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 8192 máscaras con visitas de cuatro en 85 y 218, al pasar de P/V≥500/1000 a P/V≥501/1000 el total de visitas garantiza 1093 en ambos cortes y el orden da 3823 y 2711. Se pierden 1112.",
+      "fuente": "fase3abcd y ParejasLocales.lean, fronteras",
+      "notas": "Un voto por máscara interior de abc_patrones_cuatro. Extremos ocupados y origen variable."
+    },
+    {
+      "clave": "zorro_margen_particion",
+      "fichero": "depuracion/zorro20261213/MARGEN_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Sea N(l) el número de códigos realizados de longitud l en la franja de retorno de anchura relativa 1/22000 antes de uno. Para k≥0 y l>126797k, se tiene 2^(14k) N(l)≤3^k·2^(⌊23735l/100000⌋+16).",
+      "fuente": "MargenCortes.lean, rondas",
+      "notas": "Se conservan los márgenes de 14 y 13 de los dos cortes en la evidencia de retorno estrecho. La prueba usa como premisas la cota previa y su recurrencia."
+    },
+    {
+      "clave": "zorro_margen_dos_cortes",
+      "fichero": "depuracion/zorro20261213/MARGEN_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se exige L≥276095 y n mod 2^i>2^276104. Existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=190657/59343.",
+      "fuente": "MARGEN_CORTES.md y MargenCortes.lean, dosCortes, minimo y fino",
+      "notas": "Dos rondas dan q+1≤2^(⌊23735L/100000⌋+6). Esto cubre g=2374 sin necesidad de contar visitas. La comparación logarítmica se conserva como prueba escrita."
+    },
+    {
+      "clave": "zorro_margen_razon",
+      "fichero": "depuracion/zorro20261213/MARGEN_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, en ausencia de la aproximación de exponente 7627/2373 se tiene 276095≤L≤887579 y 16V<201P y 120P<47V en cada tramo de 2^⌊2373L/10000⌋ fechas antes de i.",
+      "fuente": "MARGEN_CORTES.md y MargenCortes.lean, razon2373",
+      "notas": "V cuenta las visitas puntuales de cuatro y P las que tienen otra en los once pasos anteriores del tramo. Desde la séptima ronda se obtiene el límite superior sobre L."
+    },
+    {
+      "clave": "zorro_margen_cortes_fase3",
+      "fichero": "depuracion/zorro20261213/MARGEN_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al probar el presupuesto ⌊237372L/1000000⌋ en 850 longitudes con dos rondas de cortes antes de uno, el margen común de 13 cubre 723 votos y los márgenes de 14 y 13 cubren los 850. Para 237300 y siete rondas se pasa de 185 a 227.",
+      "fuente": "fase3abcd y verificar_margen_cortes.py",
+      "notas": "Las longitudes incluyen el primer hueco de abc_alcance_retorno y los dos lados de los cambios de ronda. La rejilla no se usa para probar el alcance universal."
+    },
+    {
+      "clave": "zorro_enlace_estado",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para el retorno de Gatas y Ratón, al partir en c=125743 o 126797 con k pasos comunes al comienzo del segundo tramo, se puede cobrar cada rama por el máximo de v_c(s)/u(s) entre los estados con u(s)>0, según la factorización de la ficha.",
+      "fuente": "ENLACE_CORTES.md y EnlaceCortes.lean",
+      "notas": "Se usa una suma relajada que mantiene en cada corte la terna y el bit de fase. La factorización es escrita. La inducción a partir de esas sumas se formaliza."
+    },
+    {
+      "clave": "zorro_enlace_tasas",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la franja de retorno 1/22000, el número de códigos de longitud l antes de uno está acotado por 2^(⌊23716l/100000⌋+17) y antes de cuatro por 2^(⌊10473l/100000⌋+21).",
+      "fuente": "EnlaceCortes.lean y evidencia_enlace_cortes.txt",
+      "notas": "Se usan 65 y 92 pasos de enlace y repartos 2/5 y 1/4 para la rama corta respectivamente. Dos recuentos contrastan los vectores y las sumas de base."
+    },
+    {
+      "clave": "zorro_enlace_acortar",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para el representante r=n mod 2^i≤1024·2^L con L≥8, en las fechas seleccionadas de fase relativa en [1,1+1/22160) y con 10^7j≤r, el bit de fase, el resto módulo 81 y L−8 paridades distinguen el sitio si se mantiene el suelo r.",
+      "fuente": "AnchoRetorno.lean, ubicar y reconocer",
+      "notas": "Las dos fases son 3^14/2^21 o su triple por el factor relativo. Se usa el resto del propio sitio. En la aplicación al fallo coincide con el del origen desde 21."
+    },
+    {
+      "clave": "zorro_enlace_minimo",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se exige L≥276214 y n mod 2^i>2^276223. Existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=76273/23727.",
+      "fuente": "CupoCorto.lean, antesDeUno y ENLACE_CORTES.md",
+      "notas": "El cupo de códigos y la separación son premisas de la interfaz Lean. La conclusión logarítmica es escrita. Se cubre el caso g=2373."
+    },
+    {
+      "clave": "zorro_enlace_tardia",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si h es la primera visita de cuatro y h≥i^β con 0≤β≤1, el exponente de aproximación exigido es al menos max(76273/23727,50000β/5243−1). Para 17/4 basta β≥110103/200000.",
+      "fuente": "ENLACE_CORTES.md y CupoCorto.lean, antesDeCuatro",
+      "notas": "Se permite que cada deducción use un q distinto. La formalización del segundo caso llega a la comparación de potencias de K y L."
+    },
+    {
+      "clave": "zorro_enlace_razon",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, en ausencia de la aproximación de exponente 1907/593 se tiene 276214≤L≤752344, h<i^(5243/11860) y 15V<199P y 241P<95V en cada tramo de 2^⌊2372L/10000⌋ fechas antes de i.",
+      "fuente": "CupoCorto.lean, desde y razon2372",
+      "notas": "V cuenta las visitas puntuales de cuatro y P las llegadas con otra en los once pasos anteriores dentro del tramo. Se usan las cotas mixtas de parejas locales."
+    },
+    {
+      "clave": "zorro_reparto_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para la tasa 23716 en cienmilésimas antes de uno, con 64 pasos no sirve ningún reparto y con 65 sirven 87 de los 1001 en milésimas. Antes de cuatro, para la tasa 10473, al pasar de 91 a 92 se pasa de cero a cien repartos.",
+      "fuente": "fase3abcd y evidencia_enlace_cortes.txt",
+      "notas": "Los dos repartos certificados para la inducción son 400 y 250 milésimas, respectivamente."
+    },
+    {
+      "clave": "zorro_tasa_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las 31 tasas del ensayo antes de uno, con 65 pasos de enlace caben 24 por mitades y 25 repartiendo libremente. Con 73 caben 25 en ambas reglas. Antes de cuatro, con 92 pasos se pasa de 24 a 25 tasas al liberar el reparto.",
+      "fuente": "fase3abcd y verificar_enlace_cortes.py",
+      "notas": "Se comprueba la condición sobre los dos cortes en cada k de cero a 128. Los cargos de base se verifican para las dos tasas elegidas."
+    },
+    {
+      "clave": "zorro_cifras_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para ahorrar ocho paridades del código con el coste de 10^7j≤r, en los 1024 votos de fase y tamaño se cubren 1023 para m=22159 y los 1024 para m=22160.",
+      "fuente": "fase3abcd y control_enlace_cortes.py",
+      "notas": "El último voto es 2049. La cota suficiente no decide si dos códigos pueden coincidir por debajo del corte."
+    },
+    {
+      "clave": "zorro_largo_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De las 990 longitudes del ensayo de separación hasta 2^65536, los márgenes anteriores y el enlace cubren 110 y 221 antes de acortar la palabra, y 118 y 229 al ahorrar ocho paridades.",
+      "fuente": "fase3abcd y verificar_enlace_cortes.py",
+      "notas": "Se conservan las 850 longitudes de abc_margen_cortes y se incorporan 140 junto al nuevo borde."
+    },
+    {
+      "clave": "zorro_exponente_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 1001 hipótesis h≥i^β con β en milésimas, al pedir exponente de aproximación 3,214 la regla anterior alcanza 558 y la de enlace 1001. Para 4,25 se pasa de 449 a 450.",
+      "fuente": "fase3abcd y control_enlace_cortes.py",
+      "notas": "Se comparan los dos máximos de exponentes con β fijo."
+    },
+    {
+      "clave": "zorro_razon_enlace_fase3",
+      "fichero": "depuracion/zorro20261213/ENLACE_CORTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al incorporar el enlace en g=2373 se pasa de 80 a 1001 umbrales bajos cubiertos y de 609 a 1001 altos. Para g=2372 en las dos reglas quedan 925 bajos y 395 altos.",
+      "fuente": "fase3abcd y verificar_enlace_cortes.py",
+      "notas": "Una pregunta por umbral t en milésimas. Se conserva la proyección conjunta y se cambia la cota general."
+    },
+    {
+      "clave": "zorro_interior_fase",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la franja [1,1+1/22000) de Gatas y Ratón se puede tomar el corte 125743 o bien el corte 126797 con fase inicial menor que 1+1/270000. Ambos devuelven a la franja.",
+      "fuente": "VentanasInteriores.lean, elegir",
+      "notas": "Se prueba primero la bajada de peso auxiliar 79335. Al fallar, se sube con peso 80000."
+    },
+    {
+      "clave": "zorro_interior_cupo",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para ventanas de longitud l con 64 pasos anteriores desde la fecha 21 y 64 posteriores antes de la visita correspondiente y comienzo en la franja 1/22000, los códigos se acotan por 2^(⌊23715l/100000⌋+13) antes de uno y 2^(⌊10472l/100000⌋+14) antes de cuatro.",
+      "fuente": "VENTANAS_INTERIORES.md, EnlaceCortes.lean y evidencia_ventanas_interiores.txt",
+      "notas": "Prueba escrita con conteos exactos contrastados por dos programas. Se conservan los estados posibles al partir. La inducción en Lean toma como hipótesis los certificados."
+    },
+    {
+      "clave": "zorro_interior_minimo",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se exige L≥276243 y n mod 2^i>2^276252. Existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=152551/47449.",
+      "fuente": "VentanasInteriores.lean, antesDeUno y VENTANAS_INTERIORES.md",
+      "notas": "Se reservan dos etiquetas para las fechas extremas. La deducción con logaritmos es escrita. El límite inferior de L usa la separación anterior."
+    },
+    {
+      "clave": "zorro_interior_cuatro",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si la primera visita de cuatro ocurre en h≥i^β con 0≤β≤1, existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=max(152551/47449,500000β/52411−1).",
+      "fuente": "VentanasInteriores.lean, antesDeCuatro y VENTANAS_INTERIORES.md",
+      "notas": "El q puede depender de la rama que da el exponente máximo. Se conserva la separación de potencias."
+    },
+    {
+      "clave": "zorro_interior_2372",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, en ausencia de la aproximación indicada con exponente 1907/593 se requiere 276243≤L≤521817 y h<i^(52411/118600).",
+      "fuente": "VentanasInteriores.lean, ultimoBorde y desde. VENTANAS_INTERIORES.md",
+      "notas": "Se conserva la restricción de visitas y pares para g=2372. El último L no excluido por los pisos no es un ejemplo de fallo."
+    },
+    {
+      "clave": "zorro_entrada_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con 64 pasos de pasado, en los estados iniciales de Gatas y Ratón quedan 87 de 342 antes de uno y 34 de 184 antes de cuatro. Conservar sólo la proyección sin t descarta 144 y 135 respectivamente.",
+      "fuente": "fase3abcd y control_ventanas_interiores.py",
+      "notas": "Horizontes de cero a 64. Se comprueba existencia relajada de un camino de entrada."
+    },
+    {
+      "clave": "zorro_cargo_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hasta 126925, con pasado de 64, añadir el futuro de 64 reduce el cargo entero de 14 a 13 para R=23715 y de 17 a 14 para R=10472.",
+      "fuente": "fase3abcd y evidencia_ventanas_interiores.txt",
+      "notas": "Los primeros máximos al exigir los dos extremos ocurren en 3411 y 4477 respectivamente."
+    },
+    {
+      "clave": "zorro_tasa_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al conservar pasado y fase, en los dos ensayos de 31 tasas y 128 pasos de enlace pasan 26 tasas frente a las 25 que pasaban en el enlace anterior.",
+      "fuente": "fase3abcd y verificar_ventanas_interiores.py",
+      "notas": "Se recuperan los votos individuales anteriores de abc_tasa_enlace. Sólo se compara la desigualdad entre cortes."
+    },
+    {
+      "clave": "zorro_fase_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con la misma restricción de pasado y hasta 128 pasos de enlace, la tasa 23715 antes de uno y la 10472 antes de cuatro sólo se consiguen al acotar la fase de la rama larga. Los primeros éxitos son 103 y 95 pasos.",
+      "fuente": "fase3abcd y verificar_ventanas_interiores.py",
+      "notas": "La comparación conserva el filtro de pasado y cambia sólo la franja admisible para el corte 126797."
+    },
+    {
+      "clave": "zorro_reparto_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "A tasa 23715 con 103 pasos sólo cabe el reparto de 830 milésimas para la rama corta. A tasa 10472 con 95 pasos caben las 29 cuotas desde 935 a 963 milésimas.",
+      "fuente": "fase3clases y evidencia_ventanas_interiores.txt",
+      "notas": "Un voto por reparto de 0 a 1000. El reparto real empleado para cuatro es 15/16."
+    },
+    {
+      "clave": "zorro_largo_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al ahorrar ocho paridades para g=2372, el enlace anterior cubre 280 longitudes y la cota interior 756 de las 1274 de la rejilla. Quedan 518.",
+      "fuente": "fase3abcd y control_ventanas_interiores.py",
+      "notas": "Son preguntas sobre pisos. El muestreo incluye ambos extremos superiores, con densidad distinta en cada zona."
+    },
+    {
+      "clave": "zorro_exponente_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al pedir exponente 3,215, antes se cubrían 559 de las 1001 hipótesis sobre h en milésimas. Con los extremos de ventana se cubren las 1001.",
+      "fuente": "fase3abcd y verificar_ventanas_interiores.py",
+      "notas": "Para exponente 3,216 quedan 442 preguntas con la nueva cota."
+    },
+    {
+      "clave": "zorro_tramo_interior_fase3",
+      "fichero": "depuracion/zorro20261213/VENTANAS_INTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para g=2372 con ocho paridades ahorradas, entre 276214 y 752344 los dos filtros de L dejan 235810 valores frente a 463850. En 521817 queda una clase módulo 2500 con alguna longitud pendiente desde esa fecha. En 521818 quedan cero.",
+      "fuente": "fase3abcd y evidencia_ventanas_interiores.txt",
+      "notas": "Se cuentan por separado las longitudes de todo el intervalo y los 2500 restos que tienen longitud pendiente a partir del corte."
+    },
+    {
+      "clave": "zorro_itinerario_fase",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Al cortar ventanas de longitud L−8 con 276214≤L≤521817 y la selección de fase de la ficha, caben a lo sumo cuatro cortes y uno solo puede ser largo. Antes del largo la fase de entrada de cada corto es menor que 1+1/67000. Después es mayor que 1+1/31000.",
+      "fuente": "Itinerarios.lean, antesDelLargo, despuesDelLargo, obligaCorto y maximo",
+      "notas": "Se elige el corto si el producto por el factor de bajada sigue por encima de uno o coincide con uno. Las franjas adicionales se aplican sólo en palabras con un largo."
+    },
+    {
+      "clave": "zorro_itinerario_cupo",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para ventanas interiores antes de uno de longitud l=L−8 en 276214≤L≤521817 el cupo K de los itinerarios con k=128 satisface K^1000000≤(2^L)^237227.",
+      "fuente": "ITINERARIOS.md, Itinerarios.lean y evidencia_itinerarios.txt",
+      "notas": "Prueba escrita a partir de dos cálculos exactos con redondeo hacia arriba. La formalización toma como hipótesis los límites por estado y los certificados numéricos."
+    },
+    {
+      "clave": "zorro_itinerario_minimo",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se requiere L≥276272 y n mod 2^i>2^276281. Existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=762773/237227.",
+      "fuente": "ITINERARIOS.md e Itinerarios.lean, porVentanas y despuesDelIntervalo",
+      "notas": "El coste de cada longitud residual permite excluir los valores pequeños. Fuera del intervalo basta la cota interior anterior. El paso logarítmico se da por escrito."
+    },
+    {
+      "clave": "zorro_itinerario_cuatro",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si la primera visita de cuatro ocurre en h≥i^β con 0≤β≤1, existen a≥0 y 2^65536<q≤i enteros con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=max(762773/237227,500000β/52411−1).",
+      "fuente": "ITINERARIOS.md y VentanasInteriores.lean, antesDeCuatro",
+      "notas": "Se conserva la cota de cuatro y se elige la rama con el mayor exponente. Los testigos pueden ser distintos."
+    },
+    {
+      "clave": "zorro_itinerario_2372",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si no hay aproximación de exponente 1907/593 con los límites de la ficha entonces L debe pertenecer a las 98686 longitudes entre 276272 y 389113 abiertas en abc_fase_itinerario para índice 128 y plazo 4.",
+      "fuente": "ITINERARIOS.md, fase3longitudes e Itinerarios.lean, holgura",
+      "notas": "Se usa K^2500≤2^(593L+100) como condición suficiente para obtener la aproximación. Siguen vigentes los límites de h y de la razón de visitas y pares."
+    },
+    {
+      "clave": "zorro_cola_itinerario_fase3",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al enlazar 128 pasos, prohibir dos cortes largos consecutivos recupera cero longitudes con el techo binario de cada cola y 1211 al guardar el recuento normalizado con 32 cifras fraccionarias.",
+      "fuente": "fase3abcd y verificar_itinerarios.py",
+      "notas": "Con el comparador de pisos y 476131 longitudes. Cada regla se aplica a todos los orígenes interiores del recuento relajado."
+    },
+    {
+      "clave": "zorro_fase_itinerario_fase3",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con k=128 y la prueba de margen, permitir a lo sumo un corte largo deja 106650 preguntas de longitud. Limitar además la fase de cada corto por su posición deja 98686.",
+      "fuente": "fase3abcd y fase3longitudes",
+      "notas": "Un voto por longitud de 276214 a 752344. Se incluyen los extremos. La diferencia es 7964."
+    },
+    {
+      "clave": "zorro_pasos_itinerario_fase3",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con fases por posición y techos binarios pasar de 103 a 128 pasos gana 31 longitudes y pierde seis. Con 32 cifras fraccionarias no se pierde ninguna y se ganan 2708 usando los mismos pisos.",
+      "fuente": "fase3movimientos y fase3longitudes",
+      "notas": "La unión en el primer ensayo deja 114082 preguntas. La regla de 128 sola deja 114088."
+    },
+    {
+      "clave": "zorro_resto_itinerario_fase3",
+      "fichero": "depuracion/zorro20261213/ITINERARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En g=2372 con fase por posición y la prueba de margen, al examinar desde L=389113 queda un solo resto módulo 2500 con alguna pregunta abierta para k=128. Desde 389114 quedan cero. Con k=103 el último L es 390167.",
+      "fuente": "fase3abcd y fase3clases",
+      "notas": "Un voto por resto, manteniendo el intervalo de 276214 a 752344 y cambiando el principio del tramo final."
+    },
+    {
+      "clave": "zorro_constante_apertura",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para un código interior fijo de L−8 paridades, la compatibilidad de fase en [1,22001/22000) se decide justo a la derecha del mayor piso interior usado o en 1 si no usa ninguno. Asignar allí el código lo cuenta una sola vez.",
+      "fuente": "FASE_CONSTANTE.md y FaseConstante.lean, primero y unico",
+      "notas": "En el intervalo de la ficha todas las restricciones interiores son estrictas. El conteo puede incluir fases no realizadas. Lean prueba la partición una vez dados los pisos y la monotonía de los cierres."
+    },
+    {
+      "clave": "zorro_constante_cupo",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para 276214≤L≤390167 el cupo K del recuento directo de L−8 paridades hasta la visita de uno con una sola fase de entrada cumple K^1000000≤(2^L)^237214.",
+      "fuente": "FASE_CONSTANTE.md, FaseConstante.lean y evidencia_fase_constante.txt",
+      "notas": "Prueba con cálculo entero por exceso y verificación independiente. Se reservan 64 pasos exteriores a cada lado. Lean supone los datos del certificado de la tabla."
+    },
+    {
+      "clave": "zorro_constante_minimo",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se exige L≥276285 y n mod 2^i>2^276294. Existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=381393/118607.",
+      "fuente": "FASE_CONSTANTE.md, FaseConstante.lean y porVentanas de Itinerarios.lean",
+      "notas": "La cota de separación excluye hasta 276284. Por encima de 390167 se conserva la alternativa más fuerte de los itinerarios. El paso al logaritmo se prueba por escrito."
+    },
+    {
+      "clave": "zorro_constante_cuatro",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si la primera visita de cuatro ocurre en h≥i^β con 0≤β≤1, existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α) para α=max(381393/118607,500000β/52411−1).",
+      "fuente": "FASE_CONSTANTE.md y VentanasInteriores.lean, antesDeCuatro",
+      "notas": "Se toma el testigo de la rama de mayor exponente."
+    },
+    {
+      "clave": "zorro_constante_2372",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, si no hay aproximación con exponente 1907/593 en el dominio de la ficha se requiere alguna de las 29609 longitudes abiertas entre 276285 y 315966 en abc_enlace_constante con índice 2372 y plazo 4.",
+      "fuente": "FASE_CONSTANTE.md, Itinerarios.lean y fase3longitudes",
+      "notas": "La cota con margen se aplica tras contar las palabras con una sola fase. Siguen vigentes las restricciones sobre h y la proporción de pares."
+    },
+    {
+      "clave": "zorro_constante_fronteras",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los desplazamientos de 0 a 390223 de la ventana de uno se obtienen 31 umbrales de fase interiores en 46 fechas. Cada una de las 15 aperturas cambia el filtro en dos fechas sucesivas. Los 16 cierres actúan en una fecha cada uno.",
+      "fuente": "evidencia_fase_constante.txt y verificar_fase_constante.py",
+      "notas": "Las fechas son relativas al inicio de la palabra. Los umbrales se ordenan como racionales exactos."
+    },
+    {
+      "clave": "zorro_enlace_constante_fase3",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con margen en g=2372 y enlace de 128 pasos, limitar la entrada de tres cortos deja 94243 preguntas, ajustar la franja del tramo final deja 93022 y fijar allí una fase deja 84571. Una fase común para toda la palabra deja 29609.",
+      "fuente": "fase3abcd, fase3movimientos y fase3longitudes",
+      "notas": "Desde 98686 preguntas iniciales, cada escalón conserva todas las exclusiones del anterior. Con 103 pasos se parte de 101564."
+    },
+    {
+      "clave": "zorro_margen_constante_fase3",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En el recuento directo de fase común en g=2372, pasar de 593L a 593L+100 para certificar K^2500 recupera 517 longitudes y deja 29609 abiertas.",
+      "fuente": "fase3abcd y fase3longitudes",
+      "notas": "Se conserva la exclusión por separación y la cobertura anterior desde L=390168. Un voto por longitud de 276214 a 752344."
+    },
+    {
+      "clave": "zorro_resto_constante_fase3",
+      "fichero": "depuracion/zorro20261213/FASE_CONSTANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En el cálculo directo con margen en g=2372, desde L=310000 quedan preguntas en 1798 restos módulo 2500. Desde 315966 sólo queda el resto 966 y desde 315967 ninguno.",
+      "fuente": "fase3abcd y fase3clases",
+      "notas": "Se examina hasta 752344 inclusive y se exige que todas las longitudes del resto estén cubiertas."
+    },
+    {
+      "clave": "zorro_continuacion_sitios",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Para L=l+8+d, dos sitios del representante en los comienzos interiores con el mismo código de l paridades tienen tras l pasos una diferencia 3^(E(l)+e+3)·s con 0≤s<2^d, ordenando los sitios por tamaño.",
+      "fuente": "CONTINUACIONES.md y Continuaciones.lean, distanciaBaja, multiplicidad y corto",
+      "notas": "Se conserva la terna y el bit inicial. La altura baja da un factor tres adicional. Se exige 10^7·j≤r en los comienzos y la franja de 1/22160."
+    },
+    {
+      "clave": "zorro_continuacion_ocupacion",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. En cada ventana de la ficha, si 2^d≤G(m) se distinguen a lo sumo m sitios por código. G es la menor distancia circular entre restos rotados separados por m índices, tomando la altura más desfavorable.",
+      "fuente": "CONTINUACIONES.md, Continuaciones.lean, inversa, noCaben y rango",
+      "notas": "Se toma la longitud l=L−8−d y se reserva la existencia de B+64 pasos posteriores. La prueba del orden circular y la construcción de los conjuntos se completan por escrito."
+    },
+    {
+      "clave": "zorro_continuacion_cupo",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. En 276214≤L≤315966 se puede elegir l y m≤4 por longitud para que el cupo K de sitios cumpla K≤2^65536 o K^2500≤2^(593L).",
+      "fuente": "CONTINUACIONES.md, testigos_continuaciones_20261214.jsonl y verificar_continuaciones.py",
+      "notas": "Certificación asistida por dos cálculos enteros. No se usa margen ni cobertura heredada en esas 39753 longitudes. Lean toma como hipótesis los datos de la comparación numérica."
+    },
+    {
+      "clave": "zorro_continuacion_minimo",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, se exige L≥276307 y n mod 2^i>2^276316.",
+      "fuente": "CONTINUACIONES.md, Continuaciones.lean y evidencia_continuaciones.txt",
+      "notas": "La prueba de separación usa m≤8. En el borde L=276306 se elige l=276266 y G(8)=4915867616."
+    },
+    {
+      "clave": "zorro_continuacion_2372",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. Origen positivo n con suelo n, techo 17n/2 y fusión equilibrada. Si falta F(1,i) en la primera visita de uno, con L mínimo para n mod 2^i≤1024·2^L, para 0≤β≤1 con primera visita de cuatro h≥i^β existen enteros a≥0 y 2^65536<q≤i con 0<q log 2−a log 3<1/(2048·(q+1)^α), α=max(1907/593,500000β/52411−1).",
+      "fuente": "CONTINUACIONES.md, FASE_CONSTANTE.md y Continuaciones.lean",
+      "notas": "El exponente 1907/593 vale sin condición sobre h tomando β=0. Fuera del intervalo basta la prueba previa. La deducción logarítmica se da por escrito. No se excluye esa aproximación."
+    },
+    {
+      "clave": "zorro_sitios_continuacion_fase3",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para g=2372 con hasta ocho sitios por palabra se pasa de 29609 longitudes abiertas a 22220, 10866, 2272, 11 y cero observando hasta 24, 32, 40, 46 y 52 pasos. Exigir un solo sitio deja 13315 preguntas al final.",
+      "fuente": "fase3abcd y fase3longitudes",
+      "notas": "Un voto por L de 276214 a 752344. Se conserva la cobertura anterior. El máximo de observación se trunca por la ventana elegida."
+    },
+    {
+      "clave": "zorro_margen_continuacion_fase3",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con hasta 52 pasos de observación y hasta tres sitios, las cotas nuevas en g=2372 dejan tres preguntas sin margen y sólo L=286196 con margen. Con hasta cuatro sitios se cubren todas en ambas variantes.",
+      "fuente": "fase3abcd y fase3longitudes",
+      "notas": "Se comparan los numeradores 593L y 593L+100 para el cupo elevado a 2500, conservando la separación y los aciertos previos."
+    },
+    {
+      "clave": "zorro_minimo_continuacion_fase3",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La exclusión por separación en la serie de continuaciones alcanza 93 de las 128 longitudes desde 276214 con hasta ocho sitios y 86 con uno solo.",
+      "fuente": "fase3abcd y fase3clases",
+      "notas": "Sólo se mide el criterio K≤2^65536, con hasta 52 pasos de observación."
+    },
+    {
+      "clave": "zorro_resto_continuacion_fase3",
+      "fichero": "depuracion/zorro20261213/CONTINUACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En g=2372 con margen y hasta ocho sitios por palabra, al pasar de 40 a 46 y 52 pasos de observación se pasa de 1802 a 11 y cero restos de L módulo 2500 con alguna pregunta pendiente.",
+      "fuente": "fase3abcd y fase3clases",
+      "notas": "Un voto por resto en el intervalo 276214 a 752344. Exigir un solo sitio deja 2498 restos con preguntas al final."
     }
   ],
   "nodos": [

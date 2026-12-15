@@ -19,7 +19,7 @@ def verificar_base(pagina):
     pagina.locator('[data-vista="base"]').click()
     pagina.wait_for_selector('#db-datos tbody td')
     assert pagina.locator('#db-nombre').inner_text() == 'fase3variaciones'
-    assert pagina.locator('#db-cuenta').inner_text() == '1622 de 1622 filas'
+    assert pagina.locator('#db-cuenta').inner_text() == '9139 de 9139 filas'
     pagina.locator('#db-serie').select_option('tres_cimas')
     pagina.locator('#db-campo').select_option('plazo')
     pagina.locator('#db-buscar').fill('9')
@@ -27,6 +27,15 @@ def verificar_base(pagina):
     pagina.locator('#db-huecos input').check()
     assert pagina.locator('#db-datos tbody tr').first.locator('td').all_inner_texts() == [
         'tres_cimas', '2026-12-13', '23', '9', '9', '8', '4', '6', '3', '9', '8', '9', '3', '1']
+    pagina.locator('#db-limpiar').click()
+    pagina.locator('#db-serie').select_option('abc_escala_cinco')
+    pagina.locator('#db-campo').select_option('plazo')
+    pagina.locator('#db-buscar').fill('195')
+    assert pagina.locator('#db-datos tbody tr').count() == 2
+    assert pagina.locator('#db-datos tbody tr').last.locator('td').all_inner_texts() == [
+        'abc_escala_cinco', '2026-12-14', '256', '195', '256', '7841782021137826515',
+        '7841782021122946619', '7841782021135456595', '7841782021122946619',
+        '175', '175', '175', '12509976', '2369920']
     pagina.locator('#db-limpiar').click()
     pagina.locator('#db-despues').click()
     assert pagina.locator('#db-pagina').input_value() == '2'
@@ -38,6 +47,14 @@ def verificar_base(pagina):
             !document.querySelector('#db-panel').inert""", arg=nombre, timeout=5000)
         assert pagina.locator('#db-datos th').count() == pagina.evaluate('n => D.tablas[n].columnas.length', nombre)
         assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), nombre
+        if nombre == 'fase3abcd':
+            cabecera = pagina.locator('#db-datos th button[data-col="9"]')
+            cabecera.click()
+            cabecera.click()
+            assert pagina.locator('#db-datos tbody tr').first.locator('td').nth(9).inner_text() == '7841782021137826515'
+            pagina.locator('#db-campo').select_option('D')
+            pagina.locator('#db-buscar').fill('784178202113545659')
+            assert pagina.locator('#db-cuenta').inner_text() == '0 de 6901 filas'
         if nombre == 'fase3conteos':
             cabecera = pagina.locator('#db-datos th button').filter(has_text='total')
             cabecera.click()
@@ -86,9 +103,12 @@ def verificar():
             for ficha in ('zorro_salidas', 'zorro_cimas', 'zorro_reinicios',
                           'zorro_pendientes', 'zorro_intercambios',
                           'zorro_orden', 'zorro_precision', 'zorro_vigentes', 'zorro_ruptura', 'zorro_hojas',
+                          'zorro_tres_marcas', 'zorro_descenso_marcas', 'zorro_empates',
+                          'zorro_potencias', 'zorro_cruce_inverso', 'zorro_peso_potencias',
+                          'zorro_prefijo_peso', 'zorro_orden_directo', 'zorro_tabla_fase3', 'zorro_cinco_pasos', 'zorro_plazos_fusion', 'zorro_primeras_visitas', 'zorro_escala_prefijo', 'zorro_elevaciones', 'zorro_adelanto_quinto', 'zorro_adelanto_cuatro', 'zorro_tamano_visitante', 'zorro_rotacion_visita', 'zorro_calendario_uno', 'zorro_reloj_cuatro', 'zorro_cupo_resto', 'zorro_fechas_juntas', 'zorro_intermedias', 'zorro_patron_uno', 'zorro_sitios_uno', 'zorro_retorno_estrecho', 'zorro_frecuencia_cuatro', 'zorro_orden_cuatro', 'zorro_parejas_locales', 'zorro_margen_cortes', 'zorro_enlace_cortes', 'zorro_ventanas_interiores', 'zorro_itinerarios', 'zorro_fase_constante', 'zorro_continuaciones',
                           'zorro_cajas', 'zorro_empalmes', 'zorro_permutaciones', 'zorro_colas', 'zorro_coste',
                           'zorro_siete', 'zorro_altura_vecinas', 'zorro_ternas', 'zorro_tasa_siete',
-                          'zorro_franjas', 'zorro_final_vecinas'):
+                          'zorro_franjas', 'zorro_final_vecinas', 'zorro_margen', 'zorro_un_paso'):
                 pagina.locator(f'#panel [data-ir="{ficha}"]').first.click()
                 assert pagina.evaluate('fijado') == ficha
                 pagina.locator('#panel [data-ir="zorro"]').first.click()
