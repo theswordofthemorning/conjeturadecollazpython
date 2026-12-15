@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14",
+  "version": "2026-12-15",
   "fase3_variaciones": "../zorro20261213/series.json",
   "mapa_investigacion": "mapa_investigacion.json",
   "huella_base": "6eccf92ffa65f015e8aaa62edb00851fe3f081e3383d21ef8e4cc0d5671db49c",
@@ -10478,6 +10478,1149 @@
       "enunciado": "En g=2372 con margen y hasta ocho sitios por palabra, al pasar de 40 a 46 y 52 pasos de observación se pasa de 1802 a 11 y cero restos de L módulo 2500 con alguna pregunta pendiente.",
       "fuente": "fase3abcd y fase3clases",
       "notas": "Un voto por resto en el intervalo 276214 a 752344. Exigir un solo sitio deja 2498 restos con preguntas al final."
+    },
+    {
+      "clave": "zorro_terminal_misma",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En el marco de fusión equilibrada con n≥500, para 21≤j,k y j+l,k+l≤i≤u, con la marca Punto81 en u≤H, la misma terna al inicio y l paridades comunes del representante n mod 2^i fijan la misma terna final en n.",
+      "fuente": "Terminal.lean, mismaTerna, y UnaLongitud.lean, pasar81",
+      "notas": "Lean 4.32.2. Se conserva también la altura terminal si se parte de la misma altura inicial en la franja de muestreo, por el peso común."
+    },
+    {
+      "clave": "zorro_terminal_tres",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Gatas y Ratón. En 276214≤L≤315966 se puede elegir l y m≤3 con la separación por grupos y K≤2^65536 o K^2500≤2^(593L), sin margen ni coberturas heredadas.",
+      "fuente": "TERMINAL.md, testigos_terminal_20261215.jsonl y verificar_balance_terminal.py",
+      "notas": "Prueba escrita y cálculo entero sobre los pesos del lote anterior. Al agrupar por terna bastan las 661 ventanas refinadas. Con el resto y la ventana adicional 286166 también basta. Lean cubre la conservación de la terna y la desigualdad de separación, no el censo."
+    },
+    {
+      "clave": "zorro_terminal_coste",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si l≥276206, 0≤d≤52, L=l+8+d, z≥2^32 y m≥1 enteros, el coste K=25781(mz·2^(⌊23715l/100000⌋−32)+2)+l+22 cumple K^10000>2^(2371L+400).",
+      "fuente": "Terminal.lean, deficit, coste y fuera2371",
+      "notas": "Lean 4.32.2. Excluye una prueba de tamaño para este mayorante. No excluye una mejora de la cota de códigos ni la vía de separación."
+    },
+    {
+      "clave": "zorro_terminal_dos",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las 908 longitudes que deja la altura con dos sitios, al mantener el resto se cubren 421 en la ventana fija y 432 con elección libre. Con terna se cubren 556 y 571 respectivamente.",
+      "fuente": "fase3clases, abc_terminal_dos y verificar_terminal.py",
+      "notas": "Una observación por longitud. La ventana fija es la mayor l que pasa tamaño para m=2. En el ensayo principal se refinan 661 ventanas."
+    },
+    {
+      "clave": "zorro_terminal_sitios",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con hasta dos sitios quedan 908, 476 y 337 longitudes de 39753 al conservar la altura, el resto y la terna. Con hasta tres quedan 3, 1 y 0.",
+      "fuente": "fase3clases, abc_terminal_sitios y evidencia_terminal.txt",
+      "notas": "Se conservan las 6652 ventanas y se refinan 661. La segunda ventana para L=286196 se estudia aparte."
+    },
+    {
+      "clave": "zorro_terminal_limite",
+      "fichero": "depuracion/zorro20261213/TERMINAL.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las 6652 ventanas de continuaciones el menor z es 8352803663. El déficit mínimo de la cota entera en g=2371 es 151054 diezmilésimas de bit. Incluso con separación perfecta y m=1, K≤2^65536 exige L≤276336.",
+      "fuente": "balance_terminal.py y verificar_balance_terminal.py",
+      "notas": "Se permite d=P al calcular la cota de alcance. No se afirma que se logre el extremo ni que se haya agotado la escala."
+    },
+    {
+      "clave": "zorro_rama_impar",
+      "fichero": "depuracion/zorro20261213/RAMA_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n con resto de Ratón y Leonas entre los 6800, h≥18 y 2^(h−16) divisor de T¹⁶(n)+1, ninguna familia afín menor b+Bt de reloj fijo alcanza para todo t≥0 el centro Tʰ(n+9·2ʰt) ni su vecino derecho 3Tʰ(n+9·2ʰt)+2.",
+      "fuente": "RamaFinal.lean, limiteRatón, y RamaLotes.lean, completas",
+      "notas": "Lean 4.32.2. Se permite cualquier reloj natural por visitante y no se presupone su palabra de paridad. El resultado se limita al módulo y destinos indicados."
+    },
+    {
+      "clave": "zorro_rama_salida",
+      "fichero": "depuracion/zorro20261213/RAMA_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En T, una racha de s entradas impares desde x equivale a 2ˢ divisor de x+1. Para todo x natural hay entrada par antes del instante x+1. Si h≥18, h≤p+3, x es par y 2 módulo 3, la condición Cerrada n h p x pasa al centro T(x) y al derecho 3T(x)+1 con M duplicado.",
+      "fuente": "RamaSalida.lean, racha, finita y primerPar",
+      "notas": "Lean 4.32.2. La condición exige sólo la identidad en el centro y ninguna visita admisible al derecho. La salida finita vale para cada origen por separado."
+    },
+    {
+      "clave": "zorro_rama_cortes",
+      "fichero": "depuracion/zorro20261213/RAMA_IMPAR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 6800 levantamientos de la rama impar en cada corte h=16,17,18, el centro sólo admite la identidad, el derecho no admite visita y el izquierdo admite menor en 3050, 1915 y 1915 casos.",
+      "fuente": "control_rama_impar.py, verificar_rama_impar.py y ramas_impares_20261215.jsonl",
+      "notas": "Dos búsquedas exactas. Se exige la cota de pendiente 9·2ʰ. El certificado Lean usa los destinos central y derecho en h=18."
+    },
+    {
+      "clave": "zorro_salida_ocho",
+      "fichero": "depuracion/zorro20261213/SALIDA_OCHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n≥5 y T¹⁶(n)+1=2^(8+d)q, si 3ᵈq es 2079341 o 2091215 módulo 2²¹ hay un menor positivo que se reúne con n. Para cada d≥0 y cada resto de n módulo 589824 ambas opciones se realizan por encima de cualquier umbral.",
+      "fuente": "SalidaOcho.lean, vecinoOcho, SalidaFamilias.lean, ganaOcho, y SalidaProgresion.lean, abundancia",
+      "notas": "Lean 4.32.2. El tiempo del centro es 45+d y el del visitante 21+d o 37+d. Cada longitud fija da dos progresiones por clase."
+    },
+    {
+      "clave": "zorro_salida_reunion",
+      "fichero": "depuracion/zorro20261213/SALIDA_OCHO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si un menor m llega a (T¹⁶(n)+1)/2ᵏ−1 y se cumple el criterio de reunión por valor y peso tras la salida, los dos orígenes son idénticos. Collatz equivale a la visita de un menor en los 6800 restos fuera de Gana.",
+      "fuente": "SalidaFamilias.lean, trasladar, reunion, ganaMenor y reduccion",
+      "notas": "Lean 4.32.2. Gana usa 1≤k≤8 y 21 pasos posteriores. Admite visitantes adicionales a los afines del conteo."
+    },
+    {
+      "clave": "zorro_salida_vecinos",
+      "fichero": "depuracion/zorro20261213/SALIDA_OCHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con 1 a 8 niveles de vecinos al salir de la racha se dispone de al menos un visitante afín previo a la prueba de reunión en 1915, 4005, 5015, 6094, 6610, 6728, 6790 y 6800 clases respectivamente.",
+      "fuente": "fase3clases, abc_vecinos y verificar_salida_ocho.py",
+      "notas": "El mismo origen fija el nivel y los parámetros. Con sólo k=3 se alcanzan 5010. La disponibilidad no garantiza aún una reunión."
+    },
+    {
+      "clave": "zorro_salida_mascaras",
+      "fichero": "depuracion/zorro20261213/SALIDA_OCHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al permitir los ocho niveles se reúnen por valor y peso en 21 pasos 589970 salidas entre 1048576 impares. Con k=8 se reúnen dos. Para s≥8 el cruce con los visitantes de los 6800 padres da 1486265934 éxitos de 7130316800.",
+      "fuente": "cruces_salida_20261215.json, control_salida_ocho.py y verificar_salida_ocho.py",
+      "notas": "Un voto por W impar módulo 2²¹ y por padre. La búsqueda de los relojes fue exploratoria."
+    },
+    {
+      "clave": "zorro_salida_cruce",
+      "fichero": "depuracion/zorro20261213/SALIDA_OCHO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 6800 restos el test de salida cubre en densidad natural 163522842931/1825361100800. Con los cortes binarios 18 y 19 la unión alcanza 450748780851 y 509636809011 unidades del mismo denominador.",
+      "fuente": "fase3conteos, cruce_salida y evidencia_balance_salida.txt",
+      "notas": "Doble cálculo exacto con suma geométrica de la cola s≥8. En h=18 no hay solape y en h=19 son 64256737280 unidades. Se mide un enlace con un menor."
+    },
+    {
+      "clave": "zorro_rigidez_pares",
+      "fichero": "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sea x+1=3ˢq, u el peso de h pasos de T desde x y p≥13. Para s≥4(h−u)+17, una visita de m a Tʰ(x) admisible con módulo 9·2^(16+s+h) y exponente p+s+u tiene reloj j+h y pasa por Tʲ(m)+1=3^(s+u−v)q, con v el peso de los últimos h pasos del visitante.",
+      "fuente": "RigidezSalida.lean, RigidezCoste.lean y RigidezVecino.lean, rigidez",
+      "notas": "Lean 4.32.2. Admisible exige peso total w≤p+s+u y 2^(j+h)3^(p+s+u−w) dentro del módulo. Se conserva el presupuesto al retroceder h pasos."
+    },
+    {
+      "clave": "zorro_rigidez_ancla",
+      "fichero": "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si p≥22, b positivo múltiplo de 243 y hay visita admisible a 3ᵃb−1 con corte 28+a y exponente p+a, el mismo visitante alcanza 2ᵃb−1 con corte 28 y exponente p, a pasos antes.",
+      "fuente": "RigidezAncla.lean, nueve, ultimoNueve y ancla",
+      "notas": "Lean 4.32.2. La primera inversión par impediría completar seis impares dentro de nueve pares."
+    },
+    {
+      "clave": "zorro_rigidez_ocho",
+      "fichero": "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada uno de los 6800 restos y para cada s≥101, a los 21 pasos de la salida F equivale al éxito del ensayo de los ocho vecinos. La densidad relativa conjunta es 1486265934/7130316800.",
+      "fuente": "RIGIDEZ_SALIDA.md, control_anclas.py y evidencia_anclas.txt",
+      "notas": "Prueba escrita con comprobación entera. Lean verifica la rigidez y la reducción al corte 28. Los dos controles de las filas y los niveles 9 a 20 quedan fuera de Lean."
+    },
+    {
+      "clave": "zorro_rigidez_control",
+      "fichero": "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al volver al corte 28 quedan sin visita admisible las 51248 combinaciones examinadas de resto y vecino. A 21 pasos k=9 añade sólo un testigo ya cubierto en k=8, y de 10 a 20 no aparece otro.",
+      "fuente": "control_anclas.py y evidencia_anclas.txt",
+      "notas": "Dos recorridos, para k de −6 a −1 y de 1 a 7 sin visitante previo. Los exponentes mínimos y máximos se guardan por nivel."
+    },
+    {
+      "clave": "zorro_corte29_terna",
+      "fichero": "depuracion/zorro20261213/CORTE_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n≥5, si T¹⁶(n)+1=2^(9+d)q y 3ᵈq=288248217+2²⁹t, hay un menor positivo idéntico a n. Los niveles 8 y 9 llegan con el centro a los tres valores aumentados A, 3A y 9A con A=2567997+3¹⁴t.",
+      "fuente": "SalidaVeintinueve.lean, terna29, alturas29 y salida29",
+      "notas": "Lean 4.32.2. Se usan dos visitantes y la elección de Cimas.alterna tras la segunda racha."
+    },
+    {
+      "clave": "zorro_corte29_espera",
+      "fichero": "depuracion/zorro20261213/CORTE_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada clase entre las 6800 pendientes, a cada s≥109 y para todo L y todo umbral de origen, hay un n mayor que el umbral en la progresión de la terna de 29 con menor positivo idéntico pero sin visita directa afín hasta 16+s+29+L inclusive.",
+      "fuente": "EsperaVeintinueve.lean, construccion29 y espera29",
+      "notas": "Lean 4.32.2. La progresión se mantiene fija al variar L. La obstrucción permite cualquier reloj fijo del visitante."
+    },
+    {
+      "clave": "zorro_corte29_minimo",
+      "fichero": "depuracion/zorro20261213/CORTE_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los restos pendientes de Ratón y Leonas, n≥5, s=9+d≥109, T¹⁶(n)+1=2ˢq y 3ᵈq=288248217+2²⁹t, F vale en el corte h si y sólo si h≥16+s+29+v₂(2567997+3¹⁴t)+2.",
+      "fuente": "CorteExacto.lean, exacto29, y MinimoDirecto.lean, minimo29",
+      "notas": "Lean 4.32.2. La exclusión permite incluso constante cero. La existencia usa un menor positivo sobre la progresión con módulo 9·2ʰ."
+    },
+    {
+      "clave": "zorro_corte29_ley",
+      "fichero": "depuracion/zorro20261213/CORTE_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Fijada una clase pendiente y s≥109 en la progresión de la terna de 29, la densidad relativa aún sin F en 16+s+29+L es 2^(1−L) para L≥1. La demora media es tres y no tiene máximo.",
+      "fuente": "CORTE_EXACTO.md, distribución de la espera",
+      "notas": "Deducción escrita desde el mínimo formalizado. El parámetro t avanza con paso impar. Una partición binaria finita sólo con F deja una progresión sin certificar."
+    },
+    {
+      "clave": "zorro_corte29_control",
+      "fichero": "depuracion/zorro20261213/CORTE_EXACTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 512 extensiones por padre para 27 y 65535, s=109, la terna siempre basta y F deja 512, 512, 256, 128, 64, 32, 16, 8, 4, 2 y 1 extensiones pendientes con L de 0 a 10.",
+      "fuente": "fase3clases, abc_espera29 y verificar_espera29.py",
+      "notas": "Doble recorrido por los testigos de la cota superior. La exclusión de todo otro visitante requiere el teorema del mínimo."
+    },
+    {
+      "clave": "zorro_umbral35_cuatro",
+      "fichero": "depuracion/zorro20261213/UMBRAL_35.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la progresión de 29 con s≥9, peso inicial w entre 11 y 16 y p=w+2, si 16·3^(p+s+2)≤9·2^(45+s) el visitante 16(95111+3¹¹t)−1 de cuatro impares da F en h₀=16+s+29 en cualquier padre pendiente.",
+      "fuente": "CuatroDirecta.lean, menorUmbral, mayorUmbral, tamanoCuatro y directaCuatro",
+      "notas": "Lean 4.32.2. Para w de 11 a 16 se cambia de pendiente al llegar a 35, 33, 30, 27, 25 y 22 respectivamente."
+    },
+    {
+      "clave": "zorro_umbral35_borde",
+      "fichero": "depuracion/zorro20261213/UMBRAL_35.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En una progresión de la clase 91 con s=34 hay F a los 79 pasos. Para el representante 4795352939260536429477979 el plazo h₀+a+2 sería 84. El umbral uniforme para ese plazo no puede ser inferior a 35.",
+      "fuente": "BordeTreintaCuatro.lean, borde34, y evidencia_umbral35.txt",
+      "notas": "Lean 4.32.2 verifica la visita temprana en una progresión, sin afirmar su minimalidad. El testigo refuta la extensión del plazo a 34."
+    },
+    {
+      "clave": "zorro_umbral35_minimo",
+      "fichero": "depuracion/zorro20261213/UMBRAL_35.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada padre pendiente de la progresión de 29 para s≥9, F en h₀ equivale a la pendiente admisible de los cuatro impares. Cuando excede el presupuesto, F en h equivale a h≥h₀+v₂(2567997+3¹⁴t)+2. El umbral uniforme de esta segunda ley es exactamente 35.",
+      "fuente": "UMBRAL_35.md, control_umbral35.py y verificar_umbral35.py",
+      "notas": "Prueba escrita con dos controles enteros de la exclusión. Lean verifica el mínimo para s≥109, la construcción del visitante temprano y la de la terna, y el borde 34. Queda formalizar la exclusión desde cada umbral hasta 108."
+    },
+    {
+      "clave": "zorro_umbral35_frontera",
+      "fichero": "depuracion/zorro20261213/UMBRAL_35.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La inversión en los cortes de espera 0 a 32 deja dos ceros y 26033 pares distintos de frontera en 22≤s≤44. Los 1223445 cruces con el peso y el padre tras la poda no admiten visitante.",
+      "fuente": "inversas_35_20261215.jsonl, frontera_35_20261215.jsonl y evidencia_umbral35.txt",
+      "notas": "El segundo control arranca de enteros efectivos de la clase 91 con s=90 y compara por palabras de paridad las imágenes del tramo restante."
+    },
+    {
+      "clave": "zorro_niveles_salida",
+      "fichero": "depuracion/zorro20261213/BARRERA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los 6800 padres, T¹⁶(n)+1=2ˢq, x=3ˢq−1 y E pares en h pasos desde x. Si s≥4E+17, F en 16+s+h equivale al encuentro a h pasos de x y 3^(s−k)q−1 en algún nivel admitido 1≤k≤E. Desde k=8 siempre se admite y en los niveles restantes basta el corte 28.",
+      "fuente": "BarreraFinal.lean, nivelesRatón, y Disponibilidad.lean, comprime",
+      "notas": "Lean 4.32.2. EncuentroVecino.lean obtiene el peso del valor y AltosLotes.lean comprueba los cinco niveles superiores adicionales en las 6800 clases."
+    },
+    {
+      "clave": "zorro_barrera_salida",
+      "fichero": "depuracion/zorro20261213/BARRERA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las 6800 clases con T¹⁶(n)+1=2ˢq y q impar sean E los pares en H pasos desde x=3ˢq−1, u el peso y D=2ᴴ(Tᴴ(x)+1)−3ᵘ(x+1). Si s≥4E+17 y D<3^(u+1), en cada corte de 16+s+1 a 16+s+H fallan el visitante menor al centro y ambos derechos.",
+      "fuente": "BarreraFinal.lean, barreraRatón, y BarreraSalida.lean, barreraNivel",
+      "notas": "Lean 4.32.2. Visitante positivo en el régimen afín de Listo. Si los niveles menores que K también están excluidos se puede usar el factor 3^K en vez de tres."
+    },
+    {
+      "clave": "zorro_barrera_bloques",
+      "fichero": "depuracion/zorro20261213/BARRERA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada E≥1, cada s≥4E+17 y cada padre pendiente hay orígenes arbitrariamente grandes con racha s y E bloques de un par y tres impares. Las visitas al centro y ambos derechos fallan en los 4E cortes posteriores a la salida.",
+      "fuente": "BarreraFinal.lean, barreraBloques, y BloquesSalida.lean, sumaBloques",
+      "notas": "Lean 4.32.2. Se exige 11·3ˢq+27 divisible por 2^(4E). La suma es 27/11 multiplicado por 1−(16/27)^E. Las cantidades finitas de bloques pueden usar orígenes distintos."
+    },
+    {
+      "clave": "zorro_barrera_igualdad",
+      "fichero": "depuracion/zorro20261213/BARRERA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el padre 91, n=24954998095963, s=25 y h=2, el término D es 3^(u+1) y F ya vale en 43. No se puede admitir igualdad en la barrera uniforme.",
+      "fuente": "IgualdadSalida.lean, igualdadTres",
+      "notas": "Lean 4.32.2. Se alcanza el borde con dos entradas pares y un visitante de reloj 27."
+    },
+    {
+      "clave": "zorro_copa17_lados",
+      "fichero": "depuracion/zorro20261213/COPA_17.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada padre pendiente, q impar y h≥1, si hay E pares tras la salida y s≥4E+22, la admisibilidad de cada lado de la terna equivale al encuentro desde algún nivel admitido k≥1 con peso u+k−1 para la izquierda o u+k+1 para la derecha.",
+      "fuente": "CriterioLados.lean, criterioLado, y DosLados.lean, lados",
+      "notas": "Lean 4.32.2. La salida es 3ˢq−1. Se admite también peso u=0 en el centro. Los visitantes se exigen sobre la misma progresión."
+    },
+    {
+      "clave": "zorro_copa17_primera",
+      "fichero": "depuracion/zorro20261213/COPA_17.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si s≥90 en los padres pendientes, las primeras ternas C₁ o C₂ tras la salida sólo se presentan a partir de h=17. En 17 hay dos restos posibles de W módulo 131072, 11111 y 33333, ambos con D=472851 y tipo C₂.",
+      "fuente": "COPA_17.md, firmas_copa17_20261215.jsonl y evidencia_copa17.txt",
+      "notas": "Deducción del criterio de ambos lados con dos conteos exhaustivos. La minimalidad es para las reglas afines de la población y las longitudes indicadas."
+    },
+    {
+      "clave": "zorro_copa17_demora",
+      "fichero": "depuracion/zorro20261213/COPA_17.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para un padre pendiente y s≥4E+21, si en H=16+s+h hay C₂ sin F, z+1=3·2ᵃb con b impar y se cumple SinVentaja, el menor corte con F es exactamente H+a+2.",
+      "fuente": "DemoraCopa.lean, quitaEspera, sinDirectaEspera y minimoCopa",
+      "notas": "Lean 4.32.2. SinVentaja exige que cada nivel 1≤k≤E con exceso de peso d=v−u−k positivo tenga valor aumentado al menos 3ᵈ(z+1)."
+    },
+    {
+      "clave": "zorro_copa17_cruce",
+      "fichero": "depuracion/zorro20261213/COPA_17.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con 6800 padres y 65536 palabras de salida de 17 pasos, 9020 cruces tienen terna, 1915 también F y 7105 sólo terna. En h=21 se recuperan 1486265934 con F y la terna añade 188414. Las 68 palabras C₂ entre 17 y 21 cumplen SinVentaja.",
+      "fuente": "control_copa17.py, verificar_copa17.py, evidencia_copa17.txt y fase3clases, abc_copa17",
+      "notas": "Dos recorridos de las palabras. A/B/C/D conserva los 27200 votos por padre de las dos primeras salidas en los cortes 16 y 17. La tabla conjunta de 1 a 21 sirve para cada s≥106."
+    },
+    {
+      "clave": "zorro_diferencia_salida",
+      "fichero": "depuracion/zorro20261213/DIFERENCIA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los 6800 padres y s≥4E+17, la visita directa tras h pasos de salida y L impares más se decide con los vecinos de h. Con exceso e=v−u−k≥0, la diferencia d=3ᵉ(z+1)−(y+1) debe estar entre 0 y 2ᵉ−1 y llegar a cero gastando e unidades en los primeros min(L,4e) pasos.",
+      "fuente": "CorteDiferencia.lean, corteD y mesetaD",
+      "notas": "Lean 4.32.2. Si d es par se pasa a 3d/2. Si es impar se pasa a (d−1)/2 y se gasta una unidad. El número E de pares de la salida se conserva."
+    },
+    {
+      "clave": "zorro_fecha_copa",
+      "fichero": "depuracion/zorro20261213/DIFERENCIA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En esos padres con s≥4E+21, terna C₂ en H=16+s+h y a=v₂(Tᴴ(n)+1), F vale en H+i exactamente si i≥a+2 o el criterio de diferencias funciona en min(i,a).",
+      "fuente": "FechaCopa.lean, fechaCopa",
+      "notas": "Lean 4.32.2. Incluye a=0 y el paso que lee la entrada par al final de la racha."
+    },
+    {
+      "clave": "zorro_diferencia_casos",
+      "fichero": "depuracion/zorro20261213/DIFERENCIA_SALIDA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=22 y W≡1447719 módulo 2²² aparecen d=81 con e=3 y d=0 con e=1. La comparación de alturas de SinVentaja falla aunque no haya adelanto. La terna añade 6094 padres y en los ejemplos de h=15,19,25 hay primeras fechas 1,2,3 en otra racha suficientemente larga.",
+      "fuente": "control_diferencias.py, diferencias_20261215.jsonl y evidencia_diferencias.txt",
+      "notas": "Régimen s≥4E+22. Comparación por niveles sobre los 6800 padres y por trayectorias del padre 27 para siete esperas por palabra."
+    },
+    {
+      "clave": "zorro_meseta_universal",
+      "fichero": "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo n positivo, B=H−peso_H(n) y 2ᴸ divisor de Tᴴ(n)+1, F en H+L equivale a F en H+min(L,K) si 2^(K+1)·3ᴮ<3^(K+1). Basta K=3B.",
+      "fuente": "MesetaUniversal.lean, mesetaUniversal y cortaTres",
+      "notas": "Lean 4.32.2. El coste de un último paso par o de un reloj cero es incompatible con la longitud de la racha después de K."
+    },
+    {
+      "clave": "zorro_meseta_terna",
+      "fichero": "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el mismo dominio C₂ en H+L equivale a C₂ en H+min(L,K+1) si 2^(K+1)·3^(B+1)<3^(K+1). Basta cortar a 3B+4.",
+      "fuente": "MesetaTerna.lean, mesetaDos y cortaDos",
+      "notas": "Lean 4.32.2. Los objetivos de ambos lados siguen una racha de L−1 impares desde el primer paso si L>0."
+    },
+    {
+      "clave": "zorro_meseta_control",
+      "fichero": "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 45056 inicios de racha entre n=1 y 8192, H de 0 a 10, los 134858 cortes coinciden por inversas y por imágenes de menores. También se comprueba la estabilidad en rachas construidas de 128 impares.",
+      "fuente": "control_meseta.py y evidencia_meseta.txt",
+      "notas": "La comprobación larga emplea inversas. El número de impares se cuenta antes de cada aplicación de T."
+    },
+    {
+      "clave": "zorro_origen_visita",
+      "fichero": "depuracion/zorro20261213/ARBOL_FINITO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo visitante m de reloj j y peso w, el cociente entero de Tʲ(m) por 3ʷ es el de m por 2ʲ. Si el objetivo es y+3ᵖt, w≤p, se recupera b con igual peso al mismo reloj, llegada a y y m=b+2ʲ·3^(p−w)t.",
+      "fuente": "OrigenVisita.lean, cocienteVisita y origenVisita",
+      "notas": "Lean 4.32.2. Los cocientes son enteros por defecto."
+    },
+    {
+      "clave": "zorro_testigo_progresion",
+      "fichero": "depuracion/zorro20261213/ARBOL_FINITO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n e y positivos, un visitante admisible menor en algún índice t de la pareja n+9·2ᴴt, y+3ᵖt existe exactamente cuando lo hay en t=8y. Si existe, lo hay en cada t≥8y.",
+      "fuente": "TestigoProgresion.lean, testigoUnico y desdePotencial",
+      "notas": "Lean 4.32.2. La pendiente es a lo sumo 9·2ᴴ. Una pendiente estrictamente menor compensa todo desfase inicial en ese plazo."
+    },
+    {
+      "clave": "zorro_arbol_finito",
+      "fichero": "depuracion/zorro20261213/ARBOL_FINITO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si n>0 tiene terna C₂ en H, sea K admisible para la meseta de F y N=n+9·2ᴴr con 2ᴷ divisor de Tᴴ(N)+1. Existe un plazo común de F para toda la progresión de n si y sólo si hay F en J=H+K para el origen N+9·2ᴶ·8·Tᴶ(N).",
+      "fuente": "ArbolFinito.lean, decideArbol y enTestigo",
+      "notas": "Lean 4.32.2. Sin la terna la condición sigue siendo necesaria. La prueba suficiente usa la terna para cubrir las rachas cortas y un número finito de excepciones."
+    },
+    {
+      "clave": "zorro_fecha_universal",
+      "fichero": "depuracion/zorro20261213/ARBOL_FINITO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquier progresión con C₂ en H y sin plazo común de F, si a es la cantidad de impares consecutivos a partir de H en un miembro, su primer corte directo es H+a+2. La única excepción se da con a<2 y reloj cero admisible y menor en H+a+1, que adelanta un paso.",
+      "fuente": "FechaUniversal.lean, fechaUniversal, y ParTerna.lean, bordeTerna",
+      "notas": "Lean 4.32.2. La fecha se refiere al primer corte de la regla afín F. Los otros relojes positivos que llegan al leer el par implicarían un encuentro anterior."
+    },
+    {
+      "clave": "zorro_arbol_ejemplos",
+      "fichero": "depuracion/zorro20261213/ARBOL_FINITO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En 26367 módulo 9·2¹⁵ hay terna C₂ a 15 sin plazo común para F. En 10917631 módulo 9·2²³ hay terna C₂ a 23, F falla entonces para todos y funciona a 24 para todos.",
+      "fuente": "EjemplosArbol.lean, ternaQuince, ternaVeintitres, sinArbol, sinDirectaBase y unPaso",
+      "notas": "Lean 4.32.2. Ambos resultados cubren progresiones completas. El segundo se obtiene viendo las dos paridades del índice."
+    },
+    {
+      "clave": "zorro_meseta_bloque",
+      "fichero": "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si después del corte H se leen E bloques de un par y tres impares y B=H−peso_H(n), la ausencia del centro y ambos derechos en H+4K se conserva hasta H+4E si K≤E y 2^(3K)·3^(B+K+2)·92<11·3^(3K). Para B≤5 basta K=84.",
+      "fuente": "MesetaBloque.lean, mesetaBloque y ochentaCuatro",
+      "notas": "Lean 4.32.2. La coordenada es 11(x+1)+d con d=8,12,18,27 en cada posición. El resultado se aplica sin exigir una clase inicial particular."
+    },
+    {
+      "clave": "zorro_bloques_uno",
+      "fichero": "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cualquier padre pendiente de Ratón, cualquier s≥1 y E≥1, hay orígenes arbitrariamente grandes con T¹⁶(n)+1=2ˢq, q impar y 2^(4E) divisor de 11·3ˢq+27. En cada uno y en todos los orígenes del padre con esas condiciones fallan F y ambos derechos en los 4E cortes posteriores a la salida.",
+      "fuente": "UnImparBloques.lean, bastaUno y unImparBloques",
+      "notas": "Lean 4.32.2. Los cuatro primeros bloques usan la misma cifra ternaria de q para el origen y el visitante. Del quinto al 84 se usa el desplazamiento del visitante. La meseta cubre el resto. El origen puede cambiar con E."
+    },
+    {
+      "clave": "zorro_bloques_umbral",
+      "fichero": "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El umbral s≥1 es mínimo para la exclusión uniforme en todos los padres. En el padre 116571, n=1654572891 tiene s=0 y tres bloques y admite F en el paso 17.",
+      "fuente": "UnImparBloques.lean, fallaCero",
+      "notas": "Lean 4.32.2. El visitante 1490797039 llega en un paso a 2236195559 y tiene pendiente 1062882."
+    },
+    {
+      "clave": "zorro_bloques_cero",
+      "fichero": "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con s=0 y cinco bloques en los 6800 padres, F aparece al primer paso en 1135 progresiones y al sexto en diez. En cinco de estas diez ya hay terna en el primer paso. Las 5655 restantes carecen de F y de terna en los veinte cortes.",
+      "fuente": "control_bloques.py, verificar_bloques.py, evidencia_bloques.txt y fase3clases, abc_bloques",
+      "notas": "Dos controles enteros. Se comprueba la pendiente de todo visitante posible al crecer el índice. Se mantienen los mismos padres y la misma condición de cinco bloques en cada plazo."
+    },
+    {
+      "clave": "zorro_separacion_dos",
+      "fichero": "depuracion/zorro20261213/PARES_SEPARADOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquiera de los 6800 padres, si la palabra de entradas de T en [16,H) empieza con I y deja al menos dos I entre pares, en todo corte h con 16<h≤H faltan el centro y ambos derechos de Falla. Con un solo impar entre pares ya hay una progresión con F en 24.",
+      "fuente": "DosEntrePares.lean, dosEntrePares, prefijoVariable y fallaUno. TresEntrePares.lean da otra derivación para tres o más.",
+      "notas": "Lean 4.32.2. Alineación por número de pasos impares. Los relojes se mantienen libres. Se excluyen las tres reglas afines, sin negar otras conexiones con 1."
+    },
+    {
+      "clave": "zorro_palabra_dos",
+      "fichero": "depuracion/zorro20261213/PARES_SEPARADOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada padre y cada palabra de L entradas admisible con separación dos hay exactamente una progresión módulo 9·2^(16+L) con esa lectura. Para L≥1 quedan al menos 6800·a_L clases sin las tres visitas, con a₀=1, a₁=1, a₂=2 y a_L=a_(L−1)+a_(L−3) desde L=3.",
+      "fuente": "PalabraDos.lean, familia. PARES_SEPARADOS.md, el borde y las familias.",
+      "notas": "Lean 4.32.2 verifica la existencia y el fallo simultáneo. La unicidad y la cuenta se deducen por escrito de la paridad opuesta de los hijos y las terminaciones I e IIP. El entero puede cambiar con L."
+    },
+    {
+      "clave": "zorro_crece_dos",
+      "fichero": "depuracion/zorro20261213/PARES_SEPARADOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h≥16 y k≥0, si se conserva la separación dos desde 16 hasta h+3k y se empieza por impar, 8^k·(T^(h+3k)(n)+5)≥9^k·(T^h(n)+5). Si un mismo entero la conserva indefinidamente, T^h(n)≥K para todo h≥16+3K.",
+      "fuente": "CreceDos.lean, tresPasos, creceTres y fuga",
+      "notas": "Lean 4.32.2. Esta implicación vale fuera de los padres pendientes. La existencia de tal entero positivo sigue abierta."
+    },
+    {
+      "clave": "zorro_ruptura_pares",
+      "fichero": "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada padre, si una palabra desde 16 comienza con I y la separación dos se rompe por primera vez en PIP, en ese corte faltan F y ambas ternas. Si la primera ruptura es PP, F equivale a la visita al izquierdo del corte inmediatamente anterior.",
+      "fuente": "PrimeraRuptura.lean, margenExtra, terminaIP y terminaPP",
+      "notas": "Lean 4.32.2. El coste excluye el reloj cero. En PIP el centro es 1 módulo 3 y falta el derecho 1 necesario. En PP sólo puede entrar el predecesor impar."
+    },
+    {
+      "clave": "zorro_racha_dos_pares",
+      "fichero": "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para toda racha inicial de s≥2 impares desde 16 seguida de PP en un padre pendiente, ninguna terna sirve en 18+s. F en ese corte equivale a la visita al izquierdo del corte 17. La disponibilidad del izquierdo permanece constante durante toda racha inicial desde su primera letra.",
+      "fuente": "RachaDosPares.lean, izquierdoFijo y rachaDosPares",
+      "notas": "Lean 4.32.2. En la racha se excluye X−1 para el mismo origen. Para el derecho se cruza cada cifra ternaria de q con la del origen hasta s=6. Desde s=7 basta la raíz."
+    },
+    {
+      "clave": "zorro_cuenta_ruptura",
+      "fichero": "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 6800 padres en IPP, 2895 tienen sólo F, cinco sólo C₂, 75 ambas y 3825 ninguna en 19. En el corte 17 con I hay izquierdo en 1915 y no puede aparecer en los otros 4885 al variar el índice. Los dos conteos determinan la unión en toda racha inicial seguida de PP.",
+      "fuente": "control_ruptura_pares.py, verificar_ruptura_pares.py, evidencia_ruptura_pares.txt y fase3clases, abc_ruptura",
+      "notas": "Conteos exactos con dos inversiones. El cruce por clase se repite en s=1,2,3,7. La masa conjunta de las reducciones de la forma I^s PP con s≥1 es 489/5440 de los padres con igual peso."
+    },
+    {
+      "clave": "zorro_cinco_ternas",
+      "fichero": "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En n=48127+524288d hay terna C₂ en 19 para todo d≥0. Para d módulo 9 igual a 1,3,4,6,7 el primer corte de F es 21+v₂(T¹⁹(n)+1), sin profundidad común. Para los demás índices F ya vale en 19.",
+      "fuente": "CincoTernas.lean, ternaBase, sinArbolCinco, esperaCinco y cuatroRestantes",
+      "notas": "Lean 4.32.2. La fecha usa la progresión de paso 9·2¹⁹. Las dos visitas afines son b=43363+472392d y c=36095+393216d, a tres y diecisiete pasos. Se obtiene una reducción a un menor."
+    },
+    {
+      "clave": "zorro_vecino_anterior",
+      "fichero": "depuracion/zorro20261213/VECINO_ANTERIOR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si X=Tᴴ(n), se visita X−1 con el exponente del centro y X lee s≥1 impares y dos pares, F vale en H+s+2. Los dos sitios se reúnen en s+2 pasos con igual peso.",
+      "fuente": "VecinoAnterior.lean, dosDesdeMenosUno y cierraDesdeVecino",
+      "notas": "Lean 4.32.2. El primer impar del centro se corresponde con un par del otro sitio. Después de la racha los dos últimos pasos compensan los pesos."
+    },
+    {
+      "clave": "zorro_vecino_minimo",
+      "fichero": "depuracion/zorro20261213/VECINO_ANTERIOR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 6800 padres y entre los cortes 17 a 32 con primera entrada impar desde 16 y al menos dos impares entre pares, la visita a una unidad por debajo del centro sólo aparece en 32, en seis padres y con la única lectura IPIIPIIPIIPIIIPI.",
+      "fuente": "control_vecino_anterior.py, verificar_vecino_anterior.py y evidencia_vecino_anterior.txt",
+      "notas": "Dos enumeraciones con enteros y una deducción escrita. Se comparan 116 pares terminales con los 6800 padres. El alcance de la exclusión llega al corte 32."
+    },
+    {
+      "clave": "zorro_seis_treinta_dos",
+      "fichero": "depuracion/zorro20261213/VECINO_ANTERIOR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n=2854174111+4294967296t con t módulo 9 en 0,2,3,5,8 o n=33226544239+38654705664t con t≥0, hay menor que visita T³²(n)−1. Para cualquier s≥1 se puede imponer que desde 32 se lean s impares y PP. El primer corte directo es 34+s. En los seis padres queda fuera la reunión de ocho niveles a 21 pasos y falla el corte 19.",
+      "fuente": "FamiliaTreintaDos.lean, AlcanceTreintaDos.lean, SextaTreintaDos.lean y control_treinta_dos.py",
+      "notas": "Lean 4.32.2 certifica las dos familias, la fecha, la existencia sin techo y la exclusión previa. La masa adicional 3/891289600 sobre pendientes se deduce por congruencias."
+    },
+    {
+      "clave": "zorro_desplazada",
+      "fichero": "depuracion/zorro20261213/DESPLAZADOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquier corte H, una visita admisible al sitio desplazado en d unidades con el exponente del centro da F en H+L en cada subclase donde centro y sitio se reúnen en L pasos de igual peso. La decisión de reunión depende sólo del centro módulo 2^L y del desplazamiento.",
+      "fuente": "VisitanteDesplazado.lean, mismaDiferencia y desplazadaClase",
+      "notas": "Lean 4.32.2. Se conserva la misma diferencia para trasladar la reunión hacia arriba o hacia abajo en el dominio natural. El visitante se eleva con el mismo índice que el origen."
+    },
+    {
+      "clave": "zorro_cruce_desplazados",
+      "fichero": "depuracion/zorro20261213/DESPLAZADOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 6800 padres, para 0<|d|≤128 en el corte 16 y reunión en 21 pasos de igual peso, la unión con el corte binario 19, los ocho niveles y las seis progresiones del vecino anterior da 2615896216379/7301444403200 de reducción a un menor. Hay ganancias en 4882 padres.",
+      "fuente": "control_desplazados.py, verificar_desplazados.py, evidencia_desplazados.txt y fase3conteos, cruce_desplazados",
+      "notas": "La visita se exige en el representante mínimo del padre. Dos cuentas enteras coinciden en diez cruces, con 51 566 parejas de padre y desplazamiento. La selección de los plazos y radios es exploratoria."
+    },
+    {
+      "clave": "zorro_dos_cifras",
+      "fichero": "depuracion/zorro20261213/DOS_POR_CIFRA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para T y k≥1, toda distancia 1≤d≤2ᵏ admite una progresión positiva de pares x,x+d que coinciden en 2k+2 pasos de igual peso. Cada reunión en L pasos con igual peso exige 6d<2ᴸ.",
+      "fuente": "CualquierDistancia.lean, DosPorCifra.lean y CotaEncuentro.lean",
+      "notas": "Lean 4.32.2 verifica 1024 elecciones locales y su prolongación por una única clase del origen. Se elige x, la garantía no vale para un x prescrito."
+    },
+    {
+      "clave": "zorro_dirigir_cifras",
+      "fichero": "depuracion/zorro20261213/DOS_POR_CIFRA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si c es impar y |b−3ᵍa|+3ᵍ≤2ʳ, existe un resto t módulo 2ˡ, con l≤4g+2r+2, que hace coincidir a+ct y b+3ᵍct en l pasos en toda la clase.",
+      "fuente": "DirigirCifras.lean y DirigirOnce.lean",
+      "notas": "Se conserva la preparación de Ratón y se sustituye el coste de cierre 6r+4 por 2r+2. Lean 4.32.2."
+    },
+    {
+      "clave": "zorro_cada_prefijo",
+      "fichero": "depuracion/zorro20261213/DOS_POR_CIFRA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para r,h naturales, k positivo y 3 elevado al peso de r en h pasos a lo sumo 2ᵏ, hay un i entre 1 y 2^(2k+2) tal que en n=r+9·2ʰ(i+2^(2k+2)t), t≥0, el menor n−2ʰ se reúne con n en h+2k+2 pasos.",
+      "fuente": "CadaPrefijo.lean, enPrefijo y cadaPrefijo",
+      "notas": "Lean 4.32.2. Hay una subclase con F en cada prefijo finito. No se garantiza que se elija un origen predeterminado."
+    },
+    {
+      "clave": "zorro_radios_minimos",
+      "fichero": "depuracion/zorro20261213/RADIOS_MINIMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre los 1918 padres sin visitante inicial a distancia de 1 a 128 en el corte 16, permitir un menor desde un umbral cambia cuatro mínimos. Aparece en 27 y 871 y se acorta la distancia en 1819 y 12135. En la cola los radios mínimos van de 9 a 11691702.",
+      "fuente": "control_radio_minimo.py, verificar_radio_minimo.py, radios_minimos_20261215.jsonl y evidencia_radio_minimo.txt",
+      "notas": "Enumeración de palabras y comprobación física con 1245184 orígenes y 20 relojes. Se exige pendiente admisible, exponente del centro y distancia no nula."
+    },
+    {
+      "clave": "zorro_copa_radios",
+      "fichero": "depuracion/zorro20261213/COPA_RADIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada fila de la tabla de 1918 testigos se tiene n congruente con su padre módulo 589824 y F en 52. Toda la progresión desde ese n con paso 9·2⁵² tiene una reducción a un menor.",
+      "fuente": "certificar_copa_radios.py, copa_radios_20261215.jsonl y evidencia_copa_radios.txt",
+      "notas": "Lean 4.32.2 verifica cada fila y prueba la reducción en la progresión. Identificar la tabla con los padres restantes y comprobar las ganancias requiere el control de datos."
+    },
+    {
+      "clave": "zorro_cruce_radios",
+      "fichero": "depuracion/zorro20261213/COPA_RADIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con el visitante de radio mínimo en la cola y antes del primer nivel disponible, se gana fuera de la cobertura previa en 1917 padres al paso 35 y en los 1918 al paso 36. El último es 458751. La unión alcanza 85514500495703/233646220902400 de los 6800 padres equiponderados.",
+      "fuente": "control_copa_radios.py, verificar_copa_radios.py, evidencia_copa_radios.txt y fase3conteos, cruce_radios",
+      "notas": "Se descuenta el corte binario 19. Dos cuentas enteras coinciden en 9590 resultados. La fecha 36 sólo es mínima para la selección indicada."
+    },
+    {
+      "clave": "zorro_primer_plazo",
+      "fichero": "depuracion/zorro20261213/PRIMER_PLAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 1918 padres la primera reunión de igual peso desde la visita a cualquier distancia admisible necesita como máximo 33 pasos. Excluir el corte 19 eleva el máximo a 34 y excluir además lo cubierto por los ocho niveles lo eleva a 35. En 385 padres el primer encuentro nuevo exige superar el radio mínimo.",
+      "fuente": "control_primer_plazo.py, verificar_primer_plazo.py y evidencia_primer_plazo.txt",
+      "notas": "El radio se agota por 6|d|<2ᴸ. El filtro suficiente de la tanda anterior también da 35 al liberar la distancia y eleva de 385 a 394 los padres donde debe crecer el radio."
+    },
+    {
+      "clave": "zorro_cifras_plazo",
+      "fichero": "depuracion/zorro20261213/CIFRAS_PLAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 1910 de los 1918 padres se certifica una clase entera nueva con tantas cifras como pasos al primer encuentro nuevo. En ocho se necesita más precisión. En cinco de ellos la primera reunión tarda 13 y necesita 16 cifras para una clase entera, pero otra reunión en 14 sólo necesita 14.",
+      "fuente": "control_cifras_plazo.py, verificar_cifras_plazo.py y evidencia_cifras_plazo.txt",
+      "notas": "Se usan las cuatro fechas del primer plazo y se agotan todas las opciones en el corte anterior al mínimo."
+    },
+    {
+      "clave": "zorro_familia_8639",
+      "fichero": "depuracion/zorro20261213/CIFRAS_PLAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n=8639+65536u, el menor m=8191+62208u visita T¹⁶(n)−243 en ocho pasos. En u≡1131 módulo 8192 se reúnen en los pasos 29 y 21. En u≡8706 módulo 16384 se reúnen en los pasos 30 y 22.",
+      "fuente": "Familia8639.lean",
+      "notas": "Lean 4.32.2. Se exige una congruencia distinta en cada fecha. El descuento de la cobertura previa se comprueba por separado."
+    },
+    {
+      "clave": "zorro_adelanto",
+      "fichero": "depuracion/zorro20261213/ANTES_DE_BAJAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si una clase de paso 9·2ᴴ tiene F en H y las pendientes de cada prefijo hasta H son al menos uno, para cada K hay una subclase con F en H que no baja del origen hasta H+K.",
+      "fuente": "AntesDeBajar.lean, adelanto y caso27",
+      "notas": "Se imponen K impares después de la reunión. Lean 4.32.2 certifica también el caso H=31 para el origen 399310875."
+    },
+    {
+      "clave": "zorro_descenso_radios",
+      "fichero": "depuracion/zorro20261213/ANTES_DE_BAJAR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 3611643143150 clases de ganancia por el radio mínimo, en 965181857 la reunión equilibrada se adelanta al primer prefijo de pendiente inferior a uno. En 328124585 no hay tal prefijo hasta 52. Estas últimas se reparten entre 972 padres.",
+      "fuente": "control_descenso_radios.py, verificar_descenso_radios.py y evidencia_descenso_radios.txt",
+      "notas": "Se cuenta con las mismas cifras de X y la misma restricción por niveles que en la copa de los radios. Los tiempos de descenso se clasifican por pendiente en densidad natural."
+    },
+    {
+      "clave": "zorro_adelanto_radios",
+      "fichero": "depuracion/zorro20261213/ANTES_DE_BAJAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada una de las 972 filas con testigo de adelanto en la tabla de radios tiene un enlace F en H≤52 que admite esperas arbitrarias antes del descenso.",
+      "fuente": "certificar_adelanto.py, descenso_radios_20261215.jsonl y evidencia_descenso_radios.txt",
+      "notas": "El núcleo de Lean verifica las filas y la prolongación. La selección de filas es una cuenta independiente."
+    },
+    {
+      "clave": "zorro_niveles_en_pie",
+      "fichero": "depuracion/zorro20261213/NIVELES_EN_PIE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada r de QuinceMenos.pendientes hay un n de ese padre y H≤50 con Adelanto n H. La reducción directa se mantiene en subclases con cualquier espera posterior finita sin bajar del origen.",
+      "fuente": "certificar_niveles.py, adelanto_niveles_20261215.jsonl y evidencia_adelanto_niveles.txt",
+      "notas": "El teorema generado RamaImpar.Niveles.todos de Lean 4.32.2 comprueba también la igualdad exacta con la lista de 6800 padres."
+    },
+    {
+      "clave": "zorro_plazo_niveles",
+      "fichero": "depuracion/zorro20261213/NIVELES_EN_PIE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Dentro de la selección entre ocho niveles, exigiendo todos los prefijos sobre el origen, la primera fecha común es 50. La fijan diez padres que sólo admiten el nivel ocho.",
+      "fuente": "control_adelanto_niveles.py y verificar_adelanto_niveles.py",
+      "notas": "Se agotan los sitios pares a los topes que permitirían igualar o mejorar cada resultado, hasta 26 pasos después de la racha."
+    },
+    {
+      "clave": "zorro_prefijo_niveles",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para r,h positivos con Firme r h se puede obtener un enlace con adelanto en H entre h y h+24⌈3h/5⌉+12, con índice inicial menor que 2^(H−h).",
+      "fuente": "PrefijoEnPie.lean y AlturaEnPie.lean, segunNivel y tresQuintos",
+      "notas": "Lean 4.32.2 combina el nivel elegido con una racha que conserva el suelo. El acotamiento del índice también forma parte de este resultado."
+    },
+    {
+      "clave": "zorro_quince_sesenta",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si Tʰ(n)=64q+15≤2n, el positivo m=32q+7 es menor que n y T^(h+6)(n)=T⁵(m)=81q+20.",
+      "fuente": "QuinceSesenta.lean, quinceSesenta y lecturaQuince",
+      "notas": "Identidad en el origen concreto. Se prueba por separado cómo imponer la lectura en una progresión."
+    },
+    {
+      "clave": "zorro_plazo_por_peso",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si r>0 y todos los n=r+9·2ʰt se mantienen al menos a su altura inicial durante los primeros h pasos, con peso w en h, hay un índice t con Adelanto n H para H=⌊log₂(3ʷ)⌋+6.",
+      "fuente": "ParesEnPie.lean, plazoPorPeso",
+      "notas": "Lean 4.32.2. Se eligen divisiones exactas hasta normalizar la pendiente y seis cifras más. Se puede empezar en una cola de la clase."
+    },
+    {
+      "clave": "zorro_seis_necesarias",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n=3+72t se cumple Firme 3 3 y el peso de tres pasos es dos. No hay Adelanto n H para ningún t y 3≤H≤8. Sí hay Adelanto 1947 9. La constante seis de la cota por peso es óptima con H≥h.",
+      "fuente": "SeisNecesarias.lean, control_seis_necesarias.py y evidencia_prefijo_en_pie.txt",
+      "notas": "Lean 4.32.2 agota 32 subclases en el paso ocho y descarta toda reducción directa que permitiera espera arbitraria en ese plazo."
+    },
+    {
+      "clave": "zorro_enlace_previo",
+      "fichero": "depuracion/zorro20261213/ENLACE_PREVIO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada r de QuinceMenos.pendientes existen n≡r módulo 589824 y H≤25 con Adelanto n H.",
+      "fuente": "certificar_enlace_previo.py, enlace_previo_20261215.jsonl y evidencia_enlace_previo.txt",
+      "notas": "El teorema RamaImpar.EnlacePrevio.todos comprueba la lista de padres y sus enlaces en Lean 4.32.2. Hay una progresión con cualquier espera finita por padre."
+    },
+    {
+      "clave": "zorro_plazos_adelanto",
+      "fichero": "depuracion/zorro20261213/ENLACE_PREVIO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El primer plazo común para hallar alguna reducción directa con espera arbitraria en cada uno de los 6800 padres, con H≥16, es 25. El método por peso llega a 30 y el de los ocho niveles a 50.",
+      "fuente": "control_enlace_previo.py, verificar_enlace_previo.py, control_pares_en_pie.py, control_plazos_adelanto.py y fase3conteos, plazos_adelanto",
+      "notas": "Se descartan las fechas anteriores por inversas de la imagen en cada clase compatible con el no descenso. Se cuentan padres con algún testigo, sin asignarles la cobertura íntegra."
+    },
+    {
+      "clave": "zorro_fraccion_en_pie",
+      "fichero": "depuracion/zorro20261213/FRACCION_EN_PIE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En el corte 25 de los 6800 padres, 1967140 clases de paso 9·2²⁵ conservan todas las pendientes al menos en uno. De ellas 357070 tienen enlace directo F y 118546 lo reciben por primera vez en 25.",
+      "fuente": "control_fraccion_en_pie.py, verificar_fraccion_en_pie.py y evidencia_verificar_fraccion_en_pie.txt",
+      "notas": "Dentro de cada corte se comparan las dos condiciones en una misma clase. Ninguna primera visita en 16 a 25 requiere esperar en la clase viva."
+    },
+    {
+      "clave": "zorro_mezcla_en_pie",
+      "fichero": "depuracion/zorro20261213/FRACCION_EN_PIE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En H=25, de 2426 grupos de las clases vivas por peso final y palabra desde 16, en 1254 aparecen clases con y sin F.",
+      "fuente": "control_peso_en_pie.py, peso_en_pie_20261215.jsonl y evidencia_peso_en_pie.txt",
+      "notas": "En el corte 17 los padres 91 y 159 con entrada par y peso 11 ya distinguen ambos resultados."
+    },
+    {
+      "clave": "zorro_recupera_fraccion",
+      "fichero": "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con alturas x,y de la forma 3ʷ/2ʰ y palabras vivas V, el número R de palabras de t pasos que alcanzan y desde x antes de bajar de uno cumple R·V(y,k)≤2ᵗV(x,k) para todo k y objetivo y≥1.",
+      "fuente": "RecuperaFraccion.lean, recupera y cambia",
+      "notas": "Se cuentan todas las terminaciones tras la primera llegada. El plazo k puede ser menor que t."
+    },
+    {
+      "clave": "zorro_cuatro_por_ciento",
+      "fichero": "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo H≥25, entre las clases vivas de los 6800 padres al menos un 4 % ya tienen enlace directo en 25.",
+      "fuente": "RecuperaFraccion.lean, cuatroPorCiento, control_recupera_fraccion.py y evidencia_recupera_fraccion.txt",
+      "notas": "Lean certifica la desigualdad entre sumas para todo k=H−25. Los coeficientes por peso proceden de dos recuentos exactos externos. La población depende de H."
+    },
+    {
+      "clave": "zorro_por_padre",
+      "fichero": "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo r pendiente y L≥9, el número de palabras vivas de L pasos desde 16 es a lo sumo 63159 veces el número de hojas vivas con F en el corte 16+L.",
+      "fuente": "FraccionEnPie.lean, FraccionPadres.lean y RecuperaPadres.lean, porPadre",
+      "notas": "Las ramas utilizadas ya tenían visita hasta 25. Se comprueba la lista en Lean. La primera comparación por racha da 2²²."
+    },
+    {
+      "clave": "zorro_un_paso_por_peso",
+      "fichero": "depuracion/zorro20261213/FECHA_DE_UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para toda clase positiva de paso 9·2ʰ firme hasta h, de peso w, existe una subprogresión con visita afín de un menor en un solo paso y adelanto en algún corte entre ⌊log₂(3ʷ)⌋+4 y ⌊log₂(3ʷ)⌋+6.",
+      "fuente": "VisitaEnUnPaso.lean, fisica y unoPorPeso",
+      "notas": "Se puede adelantar el principio de la progresión hasta que se garantice el orden de los dos orígenes. La obstrucción de seis cifras sigue vigente."
+    },
+    {
+      "clave": "zorro_fecha_de_un_paso",
+      "fichero": "depuracion/zorro20261213/FECHA_DE_UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para un prefijo firme de longitud h y peso w, una subprogresión con visitante de un paso y adelanto en H=h+d≥2 existe si y sólo si para algún v≥0 se cumple 2ᴴ≤3^(w+v)<3·2ᴴ/2 y además v=0 con Tʰ(r)≡2^(d+1) módulo 3 o bien 0<v≤d−2.",
+      "fuente": "FechaDeUnPaso.lean, fecha",
+      "notas": "Con v positivo se ordenan v−1 impares, d−v−2 pares, un impar y dos pares. La regla decide existencia dentro del prefijo."
+    },
+    {
+      "clave": "zorro_veintiocho_un_paso",
+      "fichero": "depuracion/zorro20261213/VEINTIOCHO_UN_PASO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda clase firme de longitud 16 admite una subprogresión con visita de un paso y adelanto en algún corte de 16 a 28. Los 6800 padres son firmes y el padre 65535 excluye las fechas de 16 a 27.",
+      "fuente": "VeintiochoUnPaso.lean, hasta28, todos28, no27 y testigo",
+      "notas": "En cada padre se puede elegir una progresión. Las visitas con reloj libre permiten un plazo común menor."
+    },
+    {
+      "clave": "zorro_cruce_un_paso",
+      "fichero": "depuracion/zorro20261213/VEINTIOCHO_UN_PASO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre las 357070 clases vivas en 25 con F, 229195 tienen visita de reloj uno entre 16 y 25 y 130935 la tienen justo en 25.",
+      "fuente": "control_un_paso_previo.py, verificar_un_paso_previo.py y evidencia_verificar_un_paso.txt",
+      "notas": "Los 27852800 representantes de nivel 28 reproducen las máscaras de la prueba por peso y resto."
+    },
+    {
+      "clave": "zorro_reloj_minimo",
+      "fichero": "depuracion/zorro20261213/RELOJ_MINIMO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las 357070 clases con visita F que conservan las pendientes al menos en uno hasta H=25, esperar después de la primera F reduce el mínimo reloj del menor en 14185 clases. El máximo ahorro es de 17 pasos en 70.",
+      "fuente": "control_reloj_minimo.py, verificar_reloj_minimo.py, cruce_reloj_minimo_20261215.jsonl",
+      "notas": "Se mide el mismo origen, permitiendo elegir otro visitante. En cinco clases el mínimo excede 25."
+    },
+    {
+      "clave": "zorro_tres_pasos_mas",
+      "fichero": "depuracion/zorro20261213/TRES_PASOS_MAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada H≥23 existe una progresión infinita de origen n congruente con 578671 módulo 589824 cuya primera F ocurre en H y cuyo único menor admisible m en ese corte tiene reloj H+3 y cumple 9m=8n+7.",
+      "fuente": "UnicaTardia.lean, RelojTardio.lean, TresPasosMas.lean y FamiliaTardia.lean",
+      "notas": "Se alcanza la cota máxima permitida por la pendiente. La unicidad se refiere a visitas afines en el corte indicado."
+    },
+    {
+      "clave": "zorro_tardia_en_pie",
+      "fichero": "depuracion/zorro20261213/TRES_PASOS_MAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las progresiones de reloj H+3 de FamiliaTardia, para cada K natural se puede elegir una subprogresión que no baja del origen hasta H+K.",
+      "fuente": "FamiliaTardia.lean, mantiene, adelanta y familia",
+      "notas": "La fecha H se conserva. La subprogresión puede variar con K."
+    },
+    {
+      "clave": "zorro_prefijo_pip",
+      "fichero": "depuracion/zorro20261213/PREFIJO_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n=4707439+4718592u, u natural, la primera F es en 20 si u es par y en 21 si u≡3 módulo 4. Si u=4t+1 es en 23+v₂(7165977+14348907t).",
+      "fuente": "TodosLosIndices.lean y PrefijoPIP.lean",
+      "notas": "La fecha se calcula sin modificar u. Hay enlace para cada miembro, sin plazo uniforme."
+    },
+    {
+      "clave": "zorro_veintiseis_pip",
+      "fichero": "depuracion/zorro20261213/PREFIJOS_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada una de las 26 filas de VeintiseisPIP da un prefijo completo con primera F en 20 para PIPP y en 21 o 22+a para PIPI según a=v₂(T²⁰(n)+1) sea cero o positivo. No existe plazo común en la rama PIPI.",
+      "fuente": "VeintiseisPIP.lean y CalendarioPIP.lean",
+      "notas": "La distribución de las dos clases de cada padre se determina en el mismo n."
+    },
+    {
+      "clave": "zorro_sin_dos_racha",
+      "fichero": "depuracion/zorro20261213/PREFIJOS_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si en toda la progresión del representante con K impares tras H faltan el visitante central y el derecho y 2^(K+1)·3^(H−w)<3^(K+1), ambos faltan durante cualquier racha de impares desde H en el padre.",
+      "fuente": "SinDosRacha.lean, todaProgresion",
+      "notas": "Se conservan las restricciones de las visitas afines durante la racha. Los dos lados se prueban sin suponer visita a la izquierda."
+    },
+    {
+      "clave": "zorro_salida_sin_derecha",
+      "fichero": "depuracion/zorro20261213/PREFIJOS_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda fila que satisface ladoSolo en el corte 20 carece de F hasta 22+a inclusive al leer a≥1 impares y luego PI.",
+      "fuente": "BaseSalidaPIP.lean, SinDosRacha.lean y SalidaSinDerecha.lean",
+      "notas": "La condición se aplica al origen inicial de la progresión PIPI. La rama PP recibe el visitante izquierdo."
+    },
+    {
+      "clave": "zorro_prefijos_pip",
+      "fichero": "depuracion/zorro20261213/PREFIJOS_PIP.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 2625 padres de peso 11 se reducen 1081 prefijos PIP completos y siete octavos de cada uno de los otros 1544. Al descontar la unión anterior queda una ganancia de 149195421/14260633600 en los 6800 padres.",
+      "fuente": "control_prefijos_pip.py, verificar_prefijos_pip.py, evidencia_verificar_prefijos_pip.txt",
+      "notas": "La cobertura acumulada de reducciones vale 87958918273367/233646220902400. El 0,07386 % de los padres equiponderados se gana antes de bajar."
+    },
+    {
+      "clave": "zorro_siete_impares_seis_pares",
+      "fichero": "depuracion/zorro20261213/TERCERA_ENTRADA_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una trayectoria de T que termina en 1 módulo 3⁷ y lee al menos siete impares necesita más de seis entradas pares.",
+      "fuente": "SeisParesSieteImpares.lean, siete",
+      "notas": "Se invierten los últimos siete impares sobre el resto ternario, permitiendo seis pares."
+    },
+    {
+      "clave": "zorro_tercera_entrada_pip",
+      "fichero": "depuracion/zorro20261213/TERCERA_ENTRADA_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada una de las 1544 filas tipo I, tras a≥1 impares desde 20 y PI no hay F en 22+a. Hay F en 23+a si y sólo si a=1 y la entrada tras PI es par.",
+      "fuente": "TerceraEntradaPIP.lean, certificar_prefijos_pip.py y certificar_tercera_pip.py",
+      "notas": "El núcleo verifica las filas suministradas y la conclusión para cada una. La clasificación de las filas es externa."
+    },
+    {
+      "clave": "zorro_cuatro_sin_visita",
+      "fichero": "depuracion/zorro20261213/CUATRO_ENTRADAS_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las 1544 filas de tipo I, con a≥9 impares tras el corte 20 y salida PI, no hay F en los cuatro pasos siguientes.",
+      "fuente": "CUATRO_ENTRADAS_PIP.md y verificar_tercera_pip.py",
+      "notas": "Deducción escrita por restos de potencias de tres y 27792 inversiones para completar los intervalos restantes. En Lean sólo está formalizada la primera de las cuatro entradas."
+    },
+    {
+      "clave": "zorro_tercera_pip",
+      "fichero": "depuracion/zorro20261213/CUATRO_ENTRADAS_PIP.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El cruce de las primeras visitas de las cuatro entradas posteriores a PI con las coberturas anteriores añade 3664177/2852126720 de los 6800 padres pendientes. Hay cinco progresiones de reloj extremo.",
+      "fuente": "control_tercera_pip.py, verificar_tercera_pip.py y evidencia_verificar_tercera_pip.txt",
+      "notas": "Las densidades se refieren a reducción al menor. Se agrupan las primeras visitas de a entre 1 y 8 en veinte filas."
+    },
+    {
+      "clave": "zorro_unico_derecho",
+      "fichero": "depuracion/zorro20261213/CUATRO_CALENDARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el lado derecho sólo admite a reloj h+3 visitantes con 9m=8n+7 en toda la clase del corte de estabilidad, la misma restricción vale durante cualquier racha impar del padre con el reloj del corte correspondiente.",
+      "fuente": "UnicoDerecho.lean, unicoRacha",
+      "notas": "La exclusión se conserva al bajar el índice porque el coste extremo fuerza la pendiente exacta."
+    },
+    {
+      "clave": "zorro_cuatro_calendarios",
+      "fichero": "depuracion/zorro20261213/CUATRO_CALENDARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las cuatro filas de OtrasTardias, para cada índice de n=b+9·2ʰt, la primera F ocurre en h+a+2 con a=v₂(Tʰ(n)+1), salvo h=23 y a=0, cuando ocurre en 24. En PI sin esa excepción el único menor cumple 9m=8n+7 y tarda tres pasos más.",
+      "fuente": "OtrasTardias.lean, CalendarioExtremo.lean y CuatroCalendarios.lean",
+      "notas": "Las filas tienen cortes 21, 23, 23 y 27 y pertenecen a tres padres."
+    },
+    {
+      "clave": "zorro_cruce_calendarios",
+      "fichero": "depuracion/zorro20261213/CUATRO_CALENDARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Extender las cinco excepciones a sus tres progresiones de origen añade 2101/7130316800 de los 6800 padres. La unión llega a 3530366259951/9345848836096.",
+      "fuente": "control_cuatro_calendarios.py y evidencia_cuatro_calendarios.txt",
+      "notas": "El control cruza por el índice físico y por el sitio en 16."
+    },
+    {
+      "clave": "zorro_salida_universal",
+      "fichero": "depuracion/zorro20261213/SALIDA_UNIVERSAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En positivos con T, tras H pasos con B pares, s impares y h pasos con E pares, poner A=max(0,E−1). Si s>A y (3/2)^(s−A)>3^(B+1+A), toda visita admisible se recupera en un nivel L entre max(0,s−E) y s+B+1.",
+      "fuente": "CosteSalidaUniversal.lean y SalidaUniversal.lean, separa y criterio",
+      "notas": "F equivale a una visita al nivel con reunión y peso compensado. No se requiere maximalidad de s."
+    },
+    {
+      "clave": "zorro_borde_salida_universal",
+      "fichero": "depuracion/zorro20261213/SALIDA_UNIVERSAL.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para n=9, H=0, s=1 y h=3, el menor 7 visita el sitio 17 en dos pasos con pendiente 108. No se recupera ningún menor por la lista de niveles.",
+      "fuente": "control_salida_universal.py y evidencia_salida_universal.txt",
+      "notas": "Ejemplo fuera de la hipótesis de longitud. Se cotejan además 1953 clases en el umbral."
+    },
+    {
+      "clave": "zorro_dos_lados_pip",
+      "fichero": "depuracion/zorro20261213/NIVELES_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En toda fila de tipo I los niveles izquierdos L<a están disponibles. En el centro y hasta ocho niveles a la derecha sólo pueden estar disponibles los invitados de distancia positiva de TablaNivelesPIP y éstos siempre lo están.",
+      "fuente": "NivelDerecho.lean, DosLadosPIP.lean y certificar_niveles_pip.py",
+      "notas": "La tabla se comprobó en Lean para las 1544 filas. BordeNivelesPIP.lean admite además k=a+1 cuando z>1."
+    },
+    {
+      "clave": "zorro_criterio_niveles_pip",
+      "fichero": "depuracion/zorro20261213/NIVELES_PIP.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada una de las 1544 filas de tipo I con a≥93 y salida PI, hay F en 20+a+21 si y sólo si uno de los niveles indicados se reúne con peso compensado en 21 pasos.",
+      "fuente": "CriterioNivelesPIP.lean y ConclusionNivelesPIP.lean, todasLasFilas",
+      "notas": "Los 21 pasos incluyen PI. La decisión se refiere al corte afín de módulo 9·2ᴴ."
+    },
+    {
+      "clave": "zorro_conteo_niveles_pip",
+      "fichero": "depuracion/zorro20261213/CRUCE_NIVELES_PIP.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Desde a≥93, de 2¹⁹ progresiones de salida PI de tipo I por fila y longitud, hay F en 20+a+21 en 65682, 127173 o 69696 según el nivel derecho disponible sea ninguno, dos o cuatro.",
+      "fuente": "control_niveles_pip.py y verificar_niveles_pip.py",
+      "notas": "El criterio es formal y las cuentas se contrastan con dos cálculos enteros. Desde a≥7 dan condiciones suficientes."
+    },
+    {
+      "clave": "zorro_niveles_pip",
+      "fichero": "depuracion/zorro20261213/CRUCE_NIVELES_PIP.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En la salida PI de los 1544 prefijos de tipo I los dos lados añaden 803577969/14602888806400 de los 6800 padres, con unión acumulada 88272013746279/233646220902400.",
+      "fuente": "niveles_pip_20261215.jsonl y cruce_niveles_pip_20261215.jsonl",
+      "notas": "Densidad de reducciones a un menor. Se incluyen todas las longitudes y se descuenta lo previo en cada origen."
+    },
+    {
+      "clave": "zorro_termino_siete",
+      "fichero": "depuracion/zorro20261213/CINCO_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En cada uno de los 1360 padres con resto siete módulo nueve se puede lograr una visita afín con 9m=8n+7 al paso 38. Tres necesitan ese plazo para ese visitante de reloj H+3.",
+      "fuente": "control_termino_siete.py y evidencia_termino_siete.txt",
+      "notas": "Dos cálculos enteros por diferencias de sitios y pesos. Sin imponer primera fecha ni unicidad."
+    },
+    {
+      "clave": "zorro_cinco_extremos",
+      "fichero": "depuracion/zorro20261213/CINCO_EXTREMOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada H≥42 y cada resto 0, 1, 3, 6 o 7 módulo nueve hay una progresión de paso 9·2ᴴ con primera F en H y único visitante menor al paso H+3. Los términos 9m−8n de las construcciones son 27, −17, −33, 15 y 7 respectivamente.",
+      "fuente": "InversaExtrema.lean, ExtremoRacha.lean, CincoExtremos.lean, PrimeraExtrema.lean, DosSalidasExtremas.lean, FamiliasExtremas.lean y ResiduosExtremos.lean",
+      "notas": "cincoRestos en Lean. La fecha se refiere al mapa T y a F."
+    },
+    {
+      "clave": "zorro_recorte_visitante",
+      "fichero": "depuracion/zorro20261213/COTA_TERMINO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquier primera F con único visitante admisible (m,H+3), ninguno de los dos caminos baja de su origen hasta la reunión. Si la propiedad se conserva en la progresión, ambos pueden esperar cualquier cantidad finita adicional en una misma subprogresión.",
+      "fuente": "RecorteVisitante.lean y SerieExtrema.lean",
+      "notas": "Si se pudiera recortar el camino del menor dentro del presupuesto se perdería la unicidad."
+    },
+    {
+      "clave": "zorro_cota_termino",
+      "fichero": "depuracion/zorro20261213/COTA_TERMINO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si la primera F en H tiene único visitante admisible (m,H+3) en toda la progresión de paso 9·2ᴴ con paso 2^(H+3) en m, entonces −8w−17≤3(9m−8n)≤8w con w el peso hasta H.",
+      "fuente": "SerieExtrema.lean y CotaTermino.lean",
+      "notas": "Cota de los dos excesos afines con las pendientes de cada prefijo."
+    },
+    {
+      "clave": "zorro_individual_extrema",
+      "fichero": "depuracion/zorro20261213/COTA_TERMINO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n≥378 y H≤42 la condición Forzada en el origen equivale a Serie en toda la progresión que parte de él.",
+      "fuente": "MargenCuarentaDos.lean, OrdenCuarentaDos.lean e IndividualExtrema.lean",
+      "notas": "La separación de pendientes garantiza el orden al deshacer el desplazamiento."
+    },
+    {
+      "clave": "zorro_minimos_extremos",
+      "fichero": "depuracion/zorro20261213/MINIMOS_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 6800 padres los primeros H con primera F y visitante único de reloj H+3, al variar el origen por resto 7, 1, 0, 6 y 3 módulo nueve, son 23, 26, 34, 34 y 42. En esos mínimos hay respectivamente 1, 13, 2, 9 y 5 clases.",
+      "fuente": "control_minimos_extremos.py y verificar_minimos_extremos.py",
+      "notas": "Exclusión por conteo entero exhaustivo. La existencia para cada fecha igual o posterior se demuestra en Lean."
+    },
+    {
+      "clave": "zorro_fechas_extremas",
+      "fichero": "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada una de las treinta filas de mínimos, para toda longitud a se consigue una progresión con primera visita forzada en h+a+2. Diez filas tienen primera F en esa fecha para todo índice con esa longitud. En las otras veinte sucede en PP y en PI no hay F hasta esa fecha.",
+      "fuente": "AlternasExtremas.lean, FechaAlterna.lean, certificar_minimos_extremos.py y TreintaCalendarios.lean",
+      "notas": "Se verifican las treinta filas, desde el primer representante del prefijo."
+    },
+    {
+      "clave": "zorro_treinta_calendarios",
+      "fichero": "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las diez filas completas y la mitad de cada una de las veinte parciales añaden 924515991/233646220902400 de los 6800 padres. La unión llega a 8827293826227/23364622090240.",
+      "fuente": "control_treinta_calendarios.py y verificar_treinta_calendarios.py",
+      "notas": "Densidad natural relativa de reducciones a menores, con solapes descontados en cada índice."
+    },
+    {
+      "clave": "zorro_cierre_fechas",
+      "fichero": "depuracion/zorro20261213/CIERRE_FECHAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Collatz equivale a que cada n≥2 en los 6800 padres tenga alguna fecha finita con F. Para cada padre y cada plazo L existen orígenes arbitrariamente grandes unidos a un menor y sin F hasta L inclusive.",
+      "fuente": "CierreFechas.lean, MesetaUniversal.lean, QuinceMenos.lean y EsperaVeintinueve.lean",
+      "notas": "bastaFecha y sinPlazo. Todo descenso da F con el reloj cero del menor. El plazo puede depender de n."
+    },
+    {
+      "clave": "zorro_una_clase",
+      "fichero": "depuracion/zorro20261213/UNA_CLASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada una de las cuatro hipótesis de reunión de 2q−1 con 4q−1 para todo q de su clase equivale a Collatz. Las clases son 7 y 11 módulo 12, 3 y 15 módulo 36.",
+      "fuente": "UnaClase.lean, caminos_una_clase.py y caminos_una_clase_20261215.txt",
+      "notas": "Cuatro pruebas por separado en Lean, con 22, 22, 159 y 147 hojas de descenso. Se certificó la equivalencia en cada clase. Las reuniones para todo q de la clase siguen abiertas."
+    },
+    {
+      "clave": "zorro_dos_visitantes_pi",
+      "fichero": "depuracion/zorro20261213/UNA_CLASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cualquiera de los veinte prefijos parciales, tomar (Tʰ(n)+1)/9=4ʲq con j≥1 y q≡3 módulo 4. Que todo n así elegido se reúna con ambos menores 2q−1 y 4q−1 equivale a Collatz.",
+      "fuente": "UNA_CLASE.md, GiroCuatro.lean, verificar_cierre.py y evidencia_cierre.txt",
+      "notas": "El levantamiento y los descensos están formalizados. La identificación de la clase de q en cada fila y las identidades con R son prueba escrita. Falta demostrar las reuniones."
+    },
+    {
+      "clave": "zorro_enlaces_posteriores",
+      "fichero": "depuracion/zorro20261213/ENLACES_POSTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al paso 30 siguen en pie 44665360 clases en los 6800 padres. Había 4990742 con enlace afín al paso 25 y hay 10090254 hasta 30 en la misma población.",
+      "fuente": "enlaces_posteriores.cpp, verificar_posteriores.cpp, control_posteriores.py y evidencia_posteriores.txt",
+      "notas": "Dos censos enteros coinciden por peso, paso y padre. Plazo de T, un voto por clase viva de paso 9·2ᴴ."
+    },
+    {
+      "clave": "zorro_caidas_posteriores",
+      "fichero": "depuracion/zorro20261213/ENLACES_POSTERIORES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En el corte 30, 66745840 clases de los 6800 padres ya bajaron y 10090254 tienen visita afín sin bajar. La fracción con reducción por estas reglas es 38418047/55705600.",
+      "fuente": "verificar_cierre.py, evidencia_cierre.txt y pesos_posteriores_20261215.jsonl",
+      "notas": "Se verifican los 26 bordes. Se cuentan 76836094 de 111411200 subclases de paso 9·2³⁰. Quedan 34575106 sin esta reducción al corte. Hay solapamiento con las reglas de plazo variable."
+    },
+    {
+      "clave": "zorro_cociente_vivas",
+      "fichero": "depuracion/zorro20261213/COCIENTE_VIVAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para p≥q>0 con 2^(p+q)≤3ᵖ, Z(h,w)=max(0,(p+q)w−ph) y todo k, las continuaciones en pie satisfacen q Z(h,w) V(h,w+1,k) ≤ p Z(h,w+1) V(h,w,k).",
+      "fuente": "CocienteVivas.lean",
+      "notas": "Inducción en k, con la distancia a la recta recortada a cero."
+    },
+    {
+      "clave": "zorro_garantia_treinta",
+      "fichero": "depuracion/zorro20261213/COCIENTE_VIVAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada H≥30, al menos el 6,76 % de las clases en pie en el conjunto de los 6800 padres tiene enlace afín hasta 30. Los enlaces de 26 a 30 aportan al menos 1,35 puntos porcentuales y aumentan en al menos un 25 % los heredados de 25.",
+      "fuente": "GarantiaTreinta.lean, CocienteVivas.lean y pesos_posteriores_20261215.jsonl",
+      "notas": "El cociente y la aplicación a los coeficientes se prueban en Lean. Los coeficientes de los 6800 padres se obtienen con dos censos externos. El mismo método da 5,40 % con enlaces hasta 25."
     }
   ],
   "nodos": [

@@ -4,6 +4,17 @@
 
 [Consultar los cambios en SQLite](VARIACIONES.md) · [Ver los primeros resultados por clase](evidencia_tablero.txt)
 
+## Balance del 15 de diciembre
+
+Se mantienen los **76 animales** del inventario. Las 47 fichas nuevas del Zorro añaden 127 afirmaciones a las ya registradas. Se cuentan una sola vez bajo la ficha que las documenta, aunque intervengan dos animales. El [balance de cada mejora](TANDAS.md#balance-de-cada-mejora) explica cómo comparar la fórmula y las conexiones de la copa.
+
+| Frente | Qué mejoró | Qué conecta y qué queda pendiente |
+|---|---|---|
+| Gatas y Ratón · 1 ficha, 3 demostradas y 3 medidas | [Terna terminal](TERMINAL.md). En el tramo de 39 753 longitudes de la escala 2372 bastan tres sitios por palabra. | Se simplifica el certificado sobre longitudes. Falta excluir la aproximación de exponente 1907/593. La cuenta de longitudes no acredita familias nuevas de orígenes. |
+| Ratón y Leonas · 46 fichas, 85 demostradas y 36 medidas | [Tras una racha larga](SALIDA_UNIVERSAL.md) se decide la visita con una lista finita de sitios. [Después del paso 25](ENLACES_POSTERIORES.md) se añaden 5 099 512 subclases en pie al corte 30. | Se conoce una reducción a un menor en 76 836 094 subclases al incluir los descensos. Quedan 34 575 106 sin ella al corte. [La garantía conjunta](COCIENTE_VIVAS.md) deja abierta la existencia individual. |
+
+Dos vías de cierre siguen abiertas. Una [fecha por origen](CIERRE_FECHAS.md) en los 6800 restos pendientes bastaría para la inducción. También bastaría [reunir 2q−1 con 4q−1](UNA_CLASE.md) para cada q positivo en una sola de las cuatro progresiones indicadas. Las equivalencias explican qué se ganaría al probar esas reuniones.
+
 ## Primera vuelta por el índice
 
 Se clasificaron las 78 entradas de partida del [inventario versionado](../coherencia20260913/mapa_investigacion.json) según la pregunta que admiten. Son 76 animales, un alias y una subteoría. Este es el orden de lectura por dependencias. Las nueve ramas incluyen además los fundamentos del atajo y otras exploraciones sin nombre animal. La fase El Zorro de 3 Collatz tiene su propia entrada desde este recorrido.
@@ -22,7 +33,7 @@ Se clasificaron las 78 entradas de partida del [inventario versionado](../cohere
 | Perdices, Jinetas | Qué prefijos aún admiten extensiones y qué posición puede conservar una órbita individual a todos los plazos. | [Duración según subpalabras](VIGENTES.md#cuánto-puede-durar-desde-un-n-dado) y [todos los órdenes con techo](TASA_SIETE.md). Queda comparar con el resto móvil de Camaleonas. |
 | Tritonas, Murciélagas | Permitir relojes desiguales en las cinco filas y controlar qué marcas sobreviven al cambio. | [Intercambios](INTERCAMBIOS.md) y [árbol de la marca](HOJAS.md). Quedan las cinco filas de [la copa de Tritonas](../raton20261212/COPA_TRITONAS.md). |
 
-## Mediciones del 13 y 14 de diciembre
+## Mediciones del 13 al 15 de diciembre
 
 1. Con la regla de descenso intacta, el tercer paso posterior a −5 dejó de dar aciertos extra y volvió a darlos en otro resto. La comparación a cinco pasos llevó a Vicuñas. Al acortar sus visitantes se obtuvo control de tamaño. El cálculo se transfirió a una clase diferente de −17.
 2. Al regresar a agosto, Gatas y Panteras explicaron los máximos observados hasta 16. La cadena de Leonas separó la pérdida de unicidad en 27, el nuevo retorno en 51 y la pérdida de la cota en 58. Dos clases al mismo reloj pueden tener pendientes a lados distintos de uno.
@@ -112,6 +123,60 @@ Se clasificaron las 78 entradas de partida del [inventario versionado](../cohere
 
 45. [Cuántos sitios caben por palabra](CONTINUACIONES.md). Las continuaciones cierran la escala 2372. Con hasta cuatro sitios se resuelven las 29609 preguntas pendientes. Un fallo exige L≥276307 y una aproximación de exponente 1907/593.
 
+46. [Qué conserva la terna terminal](TERMINAL.md). Tres sitios bastan sin margen en el tramo de 39753 longitudes. En g=2371, incluso con un sitio y separación perfecta falla el control de tamaño con los mismos pesos y d≤52.
+
+47. [La rama de entradas impares](RAMA_IMPAR.md). Para cada profundidad queda una progresión de cada padre que resiste los tres cierres afines. Todo origen positivo acaba por abandonarla.
+
+48. [Ocho vecinos a la salida](SALIDA_OCHO.md). En cada padre, a cada longitud s≥8 le corresponden al menos dos progresiones con menor. El cruce con el corte 19 resuelve el 27,91978 % de los orígenes pendientes en densidad natural.
+
+49. [El paso obligado por un vecino](RIGIDEZ_SALIDA.md). Para s≥4E+17, E entradas pares tras la salida, el presupuesto afín obliga a pasar por el sitio exacto que fija la diferencia de pesos.
+
+50. [La copa y el primer corte directo](CORTE_EXACTO.md). En una misma progresión de cada padre, a cada s≥109 la terna cubre todo mientras el menor plazo de F tiene media tres pasos adicionales y carece de máximo.
+51. [Los seis umbrales](UMBRAL_35.md). En el corte de la terna hay una visita directa si y sólo si sirve la de cuatro impares. La demora empieza entre s=22 y s=35 según el peso inicial.
+
+52. [La barrera por la posición de los pares](BARRERA_SALIDA.md). Los encuentros deciden F. La suma inferior a 3 excluye las tres reglas incluso tras muchos bloques.
+53. [La primera terna tras salir](COPA_17.md). En las rachas largas, dos palabras permiten ternas en el paso 17. Añaden 7105 cruces frente a la regla directa.
+
+54. [Cuándo alcanza un vecino al centro](DIFERENCIA_SALIDA.md). El criterio de diferencias sigue funcionando al fallar la comparación de alturas en h=22.
+55. [Estabilidad universal](MESETA_UNIVERSAL.md). Los pares ya vistos acotan los pasos decisivos de la racha impar.
+56. [La profundidad común de una terna](ARBOL_FINITO.md). Un corte en un índice basta para decidir. Si no hay plazo común, se conoce el primero de cada miembro.
+57. [Bloques sin tope](BLOQUES_SIN_TOPE.md). Un impar inicial basta para cualquier cantidad de bloques de un par y tres impares. Es el mínimo uniforme.
+58. [Dos impares entre pares](PARES_SEPARADOS.md). La separación puede variar. Si un mismo entero la mantiene siempre, su órbita tiende a infinito.
+59. [La primera ruptura](PRIMERA_RUPTURA.md). Al leer IPP hay cinco clases con terna y sin plazo común de F. Con más impares iniciales y luego PP basta el corte 17.
+60. [Una unidad por debajo](VECINO_ANTERIOR.md). El primer corte tras 16 con separación dos es 32. Una misma lectura abre seis progresiones.
+61. [Visitantes desplazados](DESPLAZADOS.md). La unión con lo anterior alcanza el 35,82711 % de lo pendiente en los padres.
+62. [Dos pasos por cifra y dos de base](DOS_POR_CIFRA.md). Para 1≤d≤2ᵏ y k≥1 hay una progresión de encuentros en 2k+2. Toda reunión de igual peso exige 6d<2ᴸ.
+63. [El radio mínimo](RADIOS_MINIMOS.md). Esperar un índice cambia cuatro de los 1918 mínimos.
+64. [La copa de los radios](COPA_RADIOS.md). Los 1918 padres ganan al paso 36. La unión se eleva al 36,59999 % de la población pendiente.
+65. [Primer plazo](PRIMER_PLAZO.md). En 385 padres ganar lo antes posible exige alejarse más allá del visitante más cercano.
+66. [Cifras tras la reunión](CIFRAS_PLAZO.md). En ocho padres hacen falta más cifras para certificar la ganancia en toda la clase.
+67. [Enlazar antes de bajar](ANTES_DE_BAJAR.md). En 972 padres hay testigo por el radio mínimo sin descenso hasta el paso 52.
+68. [Ocho niveles con altura](NIVELES_EN_PIE.md). En los 6800 padres hay enlace con espera adicional arbitraria hasta un plazo común de 50 para la reunión.
+69. [Las seis cifras necesarias](PREFIJO_EN_PIE.md). Para cualquier prefijo que conserva la altura y tiene peso w basta ⌊log₂(3ʷ)⌋+6. La constante es óptima en general.
+70. [Visita directa antes del descenso](ENLACE_PREVIO.md). Al liberar el visitante basta 25 en los 6800 padres y 24 falla en 25 de ellos.
+71. [Quiénes siguen arriba](FRACCION_EN_PIE.md). En el paso 25 ya tienen enlace 357070 de 1967140 clases sin descenso.
+72. [Para todo horizonte](RECUPERA_FRACCION.md). La fracción con enlace hasta 25 entre las que siguen arriba en H≥25 es al menos un 4 %.
+73. [Fecha de una visita de un paso](FECHA_DE_UN_PASO.md). Se caracteriza en cualquier prefijo y bastan seis cifras después del corte por peso.
+74. [Veintiocho frente a uno](VEINTIOCHO_UN_PASO.md). El plazo óptimo en los 6800 padres es 28 con un paso del menor. En el corte 25 esta regla explica 229195 enlaces.
+75. [Los dos relojes](RELOJ_MINIMO.md). Esperar hasta 25 permite acortar el reloj del menor en 14185 clases.
+76. [Tres pasos más](TRES_PASOS_MAS.md). Para cada H≥23 hay una progresión que obliga a usar el reloj H+3 en la primera reunión.
+77. [El prefijo entero](PREFIJO_PIP.md). La fecha es 20, 21 o 23 más la valoración de un entero dado por el origen.
+78. [Los demás prefijos PIP](PREFIJOS_PIP.md). Hay calendario exacto en otras 25 progresiones. Se reducen 1081 prefijos completos y siete octavos de otros 1544. La unión contabilizada alcanza el 37,64620 % de los 6800 padres.
+79. [Una entrada tras PI](TERCERA_ENTRADA_PIP.md). Sólo hay F en el paso siguiente si a=1 y la entrada es par. Se comprueban las 1544 filas en Lean.
+80. [Cuatro entradas tras PI](CUATRO_ENTRADAS_PIP.md). No dan visita desde a=9. En longitudes menores aparecen cinco excepciones de reloj máximo.
+81. [Cuatro calendarios](CUATRO_CALENDARIOS.md). La misma identidad 9m=8n+7 se vuelve necesaria en salidas de otros dos padres. La unión sube al 37,77470 %.
+82. [Todas las visitas tras una racha larga](SALIDA_UNIVERSAL.md). Los pares de antes y después acotan el número de sitios en cualquier corte.
+83. [Los dos lados](NIVELES_PIP.md). En ocho de los 1544 prefijos hay un nivel derecho de distancia dos o cuatro. En los demás bastan los izquierdos bajo la cota.
+84. [Reuniones desde PI](CRUCE_NIVELES_PIP.md). Desde 93 impares se decide F a 21 pasos. La unión con las reducciones previas llega al 37,78020 % de los 6800 padres.
+85. [Los cinco restos](CINCO_EXTREMOS.md). Cada uno admite una primera visita con único menor de reloj H+3 para todo H≥42.
+86. [Cota para 9m−8n](COTA_TERMINO.md). Ambos caminos se mantienen en pie. Los pesos de sus prefijos limitan el término.
+87. [Fechas mínimas](MINIMOS_EXTREMOS.md). En los restos 7, 1, 0, 6 y 3 módulo nueve se empieza en 23, 26, 34, 34 y 42 respectivamente.
+88. [Treinta prefijos](TREINTA_CALENDARIOS.md). Se reducen diez completos y veinte a medias. La cobertura acumulada sube al 37,78060 % de los 6800 padres.
+89. [Qué cierran las fechas](CIERRE_FECHAS.md). Una fecha por origen pendiente equivale a Collatz.
+90. [Una sola clase](UNA_CLASE.md). Cada una de cuatro clases de q bastaría si se demuestra 2q−1∼4q−1.
+91. [Enlaces después de 25](ENLACES_POSTERIORES.md). Entre quienes siguen arriba en 30 se ganan 5099512 clases. Incluidos los descensos se alcanza el 68,96622 % de las subclases de los 6800 padres.
+92. [Cociente de continuaciones](COCIENTE_VIVAS.md). En cada horizonte desde 30 los cinco pasos adicionales garantizan al menos un 25 % más de enlaces.
+
 ## Siguiente prueba
 
-En Gatas y Ratón, cuantificar las preguntas en la escala 2371 y comparar las continuaciones por altura con las que conservan información del estado terminal. Separar la libertad de variar el origen al fijar un patrón de las restricciones físicas sobre la palabra de un único origen. Estudiar si los bloques admiten inversas de ganancia suficiente cuando crece J y si el techo individual se extiende al prefijo completo. En Tritonas, la [primera salida fuera de S sin fusión corta](FUERA_MARCAS.md) no admite un plazo uniforme de fusión o vuelta a la forma afín, ni con relojes libres. El [descenso desde el origen](DESCENSO_MARCAS.md) permite eliminar preguntas fuera de la imagen. La [inducción simultánea](DOS_DESCENSOS.md) admite descenso de ambos lados en el interior de la inducción. Con [plazo individual](PLAZO_LOGARITMICO.md) se puede admitir la llegada a 1 en el corte. En [las potencias de dos](POTENCIAS.md) el corte tras un impar lleva a [tres progresiones](PROGRESION.md) que agotan d≤34. El [análisis por peso](PESO_POTENCIAS.md) excluye las mejoras hasta H=255 y clasifica todas las de g≤36 en 2396 progresiones. El [término intermedio](PREFIJO_PESO.md) completa la [reducción al orden cruzado](ORDEN_DIRECTO.md) hasta peso directo 38 y amplía la exclusión a H=269. El [cruce inverso](CRUCE_INVERSO.md) acota la cobertura incluso con d libre y plazo o peso logarítmicos. Estudiar los testigos que superan ambos ritmos.
+Aplicar las [tres preguntas](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda) en [cada tanda](TANDAS.md). En Ratón, distinguir las clases en pie sin enlace al paso 30 y la condición de reunión de los dos visitantes de una fila. En Gatas y Ratón, cambiar el recuento o la cota de tamaño antes de extender la búsqueda de g=2371. Separar la libertad de variar el origen al fijar un patrón de las restricciones físicas sobre la palabra de un único origen. Estudiar si los bloques admiten inversas de ganancia suficiente cuando crece J y si el techo individual se extiende al prefijo completo. En Tritonas, la [primera salida fuera de S sin fusión corta](FUERA_MARCAS.md) no admite un plazo uniforme de fusión o vuelta a la forma afín, ni con relojes libres. El [descenso desde el origen](DESCENSO_MARCAS.md) permite eliminar preguntas fuera de la imagen. La [inducción simultánea](DOS_DESCENSOS.md) admite descenso de ambos lados en el interior de la inducción. Con [plazo individual](PLAZO_LOGARITMICO.md) se puede admitir la llegada a 1 en el corte. En [las potencias de dos](POTENCIAS.md) el corte tras un impar lleva a [tres progresiones](PROGRESION.md) que agotan d≤34. El [análisis por peso](PESO_POTENCIAS.md) excluye las mejoras hasta H=255 y clasifica todas las de g≤36 en 2396 progresiones. El [término intermedio](PREFIJO_PESO.md) completa la [reducción al orden cruzado](ORDEN_DIRECTO.md) hasta peso directo 38 y amplía la exclusión a H=269. El [cruce inverso](CRUCE_INVERSO.md) acota la cobertura incluso con d libre y plazo o peso logarítmicos. Estudiar los testigos que superan ambos ritmos.

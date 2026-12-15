@@ -28,6 +28,8 @@ En [el lugar del corte largo](ITINERARIOS.md#tablas-abcd-de-fase-3) se añaden 5
 
 [Cuántos sitios caben por palabra](CONTINUACIONES.md#tablas-abcd-de-fase-3) añade 53 cruces. En g=2372 las 29609 preguntas pendientes pasan a cero con hasta cuatro sitios por palabra y hasta 52 pasos de observación. Con tres sitios y margen queda sólo L=286196. El límite de ocho eleva la exclusión por tamaño hasta L=276306.
 
+[La terna terminal](TERMINAL.md#abcd-en-las-908-longitudes) añade cuatro cruces. En las 908 longitudes pendientes con dos sitios y sin margen se recuperan 432 al guardar el resto y 571 con la terna. Con tres sitios ya se cubre el tramo completo.
+
 ## Selección de Tritonas
 
 Como en [plazo logarítmico](PLAZO_LOGARITMICO.md), x≡8 módulo 12 y 2ᴴ≤x<2^(H+1). Para K=H,H+1,H+4, h es el mínimo entre K y la primera llegada a 1 de algún lado de (x,3x+2). Se compara la pareja a fecha h con (z,3z+2) a fecha j, en cualquier orden, z positivo y congruente con 2 módulo 3. En `abc_tritonas` F es adelanto (j<h, incluso z>x). Se añade el empate (j=h con z<x), aunque ya se conozca un adelanto. Una pregunta abierta exige todavía comprobar el acuerdo de llegadas. No indica divergencia.
@@ -142,6 +144,12 @@ Ahora el plazo es la fecha i inclusiva y se mantiene fija la primera fusión. Pa
 
 Aquí el saldo cero en 27→28 y 27→35 corresponde a **los mismos 75**. Los 75 pasan de 2 a 2 y en 66 de 2 a 3. El menor es 409856750141478375335269391355. El [quinto paso](CINCO_PASOS.md) resuelve los 75 en i=26 y se transfiere a H=126. No se deduce un límite universal de la meseta.
 
+## Los ocho vecinos de Ratón y Leonas
+
+En [la salida de la racha impar](SALIDA_OCHO.md) cada voto de `abc_vecinos` identifica un padre. La primera regla pide visitante de distancia k exacta. La segunda acepta cualquier distancia desde 1 hasta k. La comparación horizontal en k=3 recupera cinco padres que quedarían fuera con el tercero solo. Es una comparación de disponibilidad. La reunión efectiva se cuenta en `cruce_salida`, con densidad natural relativa.
+
+En [el primer corte directo](CORTE_EXACTO.md), `abc_espera29` compara la disponibilidad de F con la terna en el instante 154. Los dos padres tienen las mismas cantidades sin F y se conserva el índice de cada caso para comprobar si las posiciones coinciden.
+
 ## Reproducción y alcance
 
 * [Censo C++](bandas_fase3.cpp), [contraste independiente](control_bandas_fase3.py) y [salida](evidencia_bandas_fase3.txt). Se invierte desde el primer sitio y se comprueba el otro por bloques binarios. Un antecesor múltiplo de tres sólo tiene antecesores múltiplos de tres. Tras un adelanto, si faltan d pasos hasta un posible empate, se descarta w cuando (w+1)(2/3)ᵈ supera el límite del origen más uno. Para H≤44 y K≤48, Tᴷ(v)+1≤(3/2)ᴷ(v+1) acota cada extremo por 3⁴⁹·2⁴⁵ tras multiplicar por 2ᴷ. Se usan enteros de 128 bits, o 64 con cota previa. Se invirtió desde el segundo sitio en todos los casos de H=9,14 y en bordes y testigos de las bandas mayores. Se cotejó además el barrido directo de z en H=3,…,6.
@@ -161,3 +169,27 @@ python3 -B control_perdidas_fase3.py --programa "$d/bandas" --bandas "$d/bandas_
 python3 -B control_visitas_fase3.py --vueltas 33 --base ../../afirmaciones.db --salida "$d/visitas_20261214.jsonl"
 python3 -B verificar_variaciones.py --solo-base
 ```
+
+En [las primeras ternas](COPA_17.md), `abc_copa17` mantiene fijos los dos restos de W módulo 131072. Del paso 16 al 17 la copa añade 4005 padres en 11111 y 3100 en 33333. En el segundo hay además 1915 que ya tenían F.
+
+En [el borde de los bloques](BLOQUES_SIN_TOPE.md#la-frontera-s0), `abc_bloques` fija cinco bloques con s=0 y compara los cortes 1, 5, 6 y 20 desde 16. En cinco padres la terna ya funciona en el primer paso y F se incorpora en el sexto.
+
+En [la primera ruptura](PRIMERA_RUPTURA.md#conteo-exacto-en-los-padres), `abc_ruptura` compara las mismas 6800 progresiones de cada racha inicial tras leer el primer par y tras leer el segundo. En s=1 hay 2895 con sólo F, cinco con sólo terna y 75 con ambas en el corte 19.
+
+En [visitantes desplazados](DESPLAZADOS.md#resultado-en-los-diez-cruces), `cruce_desplazados` compara la cobertura previa con la regla de distancias en `fase3conteos`. El plazo guarda el radio. El índice es la longitud de lectura para la reunión a partir del corte 16.
+
+En [la copa de los radios mínimos](COPA_RADIOS.md), la serie `cruce_radios` de `fase3conteos` fija un visitante por padre restante. Se filtran los solapes antes de contar. Por eso la columna de ambas reglas es cero.
+
+En [el enlace antes del descenso](ENLACE_PREVIO.md), la serie `plazos_adelanto` de `fase3conteos` compara los padres con testigo entre ocho niveles y con visitante directo libre. El índice es el reloj máximo del origen. La unidad es el padre con algún testigo.
+
+En [los prefijos vivos](FRACCION_EN_PIE.md), `cruce_en_pie` conserva la población del nuevo corte al medir las visitas anteriores. Sobre esa misma población [el reloj uno](VEINTIOCHO_UN_PASO.md) da `cruce_un_paso`. Ambos cruces se consultan en `fase3conteos`.
+
+En [reloj_minimo](RELOJ_MINIMO.md) se acota el reloj del menor en dos fechas del mismo origen. En [prefijos_pip](PREFIJOS_PIP.md) se cruzan las reglas del prefijo con la cobertura anterior en quince grupos disjuntos. Ambas series se consultan en `fase3conteos`.
+
+Los veinte grupos de [tercera_pip](CUATRO_ENTRADAS_PIP.md) distinguen las palabras que aportan primera visita. La cobertura anterior se descuenta por el sitio del mismo origen. Las diferencias nuevas se suman aunque una palabra prolongue a otra.
+
+[niveles_pip](CRUCE_NIVELES_PIP.md) compara las dos vías de reunión a 21 pasos desde PI. Las tres filas separan los padres por nivel derecho y descuentan previamente toda reducción ya contabilizada en la misma progresión.
+
+En [minimos_extremos](MINIMOS_EXTREMOS.md) las dos condiciones se prueban en los dos sitios del paso anterior a la reunión. En [treinta_calendarios](TREINTA_CALENDARIOS.md) la unidad cambia a densidad en los padres. Sólo los aumentos de la segunda serie se suman a la unión previa.
+
+En [enlaces_posteriores](ENLACES_POSTERIORES.md) el corte H de altura se mantiene fijo al comparar las reuniones hasta 25 y hasta H. En H=30 hay 4990742 y 10090254 entre los mismos 44665360 restos. El [cociente de continuaciones](COCIENTE_VIVAS.md) conserva el peso al variar la longitud restante.

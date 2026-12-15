@@ -1,0 +1,2219 @@
+[
+  {
+    "id": "V00",
+    "fecha": "2026-12-15",
+    "metodo": "Relectura de la copa de fase 2",
+    "mapa": "C",
+    "unidad": "par de orígenes",
+    "dominio": "7 y 3 en el mapa clásico",
+    "meta": "Conservar el encuentro y seguir los vértices hasta 1.",
+    "criterio": "Verificar ambos relojes y cada tramo posterior del camino compartido.",
+    "decision": "Separar el encuentro de la conexión con 1 al pasar de un par a una familia.",
+    "casos": [
+      {
+        "via": "primera reunión",
+        "vinculo": "En el 10 confluyen la entrada par 20 y la impar 3.",
+        "limite": "El ejemplo describe un par concreto.",
+        "clave": "raton_base_y_reduccion",
+        "encuentro": {
+          "origen": "7",
+          "visitante": "3",
+          "pasos_origen": "10",
+          "pasos_visitante": "1",
+          "sitio": "10",
+          "tramos": [
+            {"desde": "10", "hasta": "16", "pasos": 2},
+            {"desde": "16", "hasta": "4", "pasos": 2},
+            {"desde": "4", "hasta": "1", "pasos": 2}
+          ]
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "7 y 3",
+        "alcance": "llegada individual",
+        "enlace": "Ambos llegan al 10 y desde allí al 1.",
+        "falta": "Para cubrir una familia infinita se necesita una regla para cada miembro."
+      }
+    ]
+  },
+  {
+    "id": "V01",
+    "fecha": "2026-12-15",
+    "metodo": "Relectura de Vicuñas",
+    "mapa": "T",
+    "unidad": "familia",
+    "dominio": "n=12k+11 con k entero no negativo",
+    "meta": "Encontrar un menor que llegue al mismo sitio para todo k.",
+    "criterio": "T(8k+7)=12k+11 y 0<8k+7<12k+11, incluido k=0.",
+    "decision": "Usar como control de una reducción válida para toda una familia.",
+    "casos": [
+      {
+        "via": "entrada impar",
+        "vinculo": "El mismo k determina el origen y el visitante.",
+        "limite": "Se conoce el encuentro. La llegada del menor pertenece a la inducción.",
+        "clave": "vicunas_cobertura_dos_restos",
+        "encuentro": {
+          "origen": "12k+11",
+          "visitante": "8k+7",
+          "pasos_origen": "0",
+          "pasos_visitante": "1",
+          "sitio": "12k+11"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "12k+11, k>=0",
+        "alcance": "reducción previa",
+        "enlace": "El origen n y el menor 8k+7 coinciden en n a los pasos 0 y 1.",
+        "falta": "Para la inducción global quedan los restos 3 y 7 módulo 12."
+      }
+    ]
+  },
+  {
+    "id": "A00",
+    "fecha": "2026-12-15",
+    "metodo": "Relectura de la comparación de márgenes",
+    "mapa": "T",
+    "unidad": "longitud L",
+    "dominio": "Gatas y Ratón, g=2372, L de 276214 a 752344, observación hasta 52 pasos",
+    "meta": "Determinar si la última longitud pendiente con margen se cubre al permitir cuatro sitios.",
+    "criterio": "Comparar el voto de la misma L en ambos cortes y conservar las dos reglas.",
+    "decision": "Volver a C. El cambio de voto exige interpretar la condición obtenida.",
+    "casos": [
+      {
+        "via": "continuaciones",
+        "vinculo": "Se conserva L=286196 al pasar de tres a cuatro sitios.",
+        "limite": "L agrupa posibilidades. La fila no identifica una trayectoria.",
+        "clave": "zorro_margen_continuacion_fase3"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Orígenes bajo las hipótesis de transferencia",
+        "alcance": "condición necesaria",
+        "enlace": "La mejora completa el control de longitudes en g=2372.",
+        "falta": "La exclusión de la aproximación y la identificación de familias nuevas con visitante."
+      }
+    ],
+    "contrastes": [
+      {
+        "serie": "abc_margen_continuacion",
+        "fecha": "2026-12-14",
+        "indice": 52,
+        "inicial": 3,
+        "final": 4,
+        "longitud": 286196,
+        "antes": 0,
+        "despues": 3
+      }
+    ]
+  },
+  {
+    "id": "C01",
+    "fecha": "2026-12-15",
+    "metodo": "Análisis de las dos vías de transferencia",
+    "mapa": "T",
+    "unidad": "origen hipotético",
+    "dominio": "Gatas y Ratón, suelo n, techo 17n/2, fusión equilibrada en H, primera visita de uno en i y ausencia de F(1,i)",
+    "meta": "Excluir la aproximación necesaria para un fallo con los pares que admite ese mismo origen.",
+    "criterio": "Para cada posible fallo excluir el par que da la cota elegida, incluidas las constantes y todo el intervalo de q. Véase C01 en TANDAS.md.",
+    "decision": "Pasar a B. Separar las dos procedencias de q al comparar las continuaciones por altura, resto y terna.",
+    "casos": [
+      {
+        "via": "primera visita",
+        "vinculo": "Con n, i y r=n mod 2^i fijos, q=i-1 y a=p_i-1 en la comparación inicial.",
+        "limite": "Comprobar qué cota de tamaño se aplica a este par antes de usar el exponente final.",
+        "clave": "zorro_retorno_brecha"
+      },
+      {
+        "via": "repetición del representante",
+        "vinculo": "Con el mismo r, X_j=X_k da q=k-j y a es el peso impar de esa vuelta.",
+        "limite": "La igualdad ocurre en r. No se deduce que ocurra en n ni que el par coincida con el de la primera visita.",
+        "clave": "zorro_retorno_brecha"
+      },
+      {
+        "via": "elección del exponente",
+        "vinculo": "Las primeras visitas i y h pertenecen a n. Se escoge la deducción más fuerte con su propio par.",
+        "limite": "La aproximación necesaria sigue sin excluirse.",
+        "clave": "zorro_continuacion_2372"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "R+2^j t para todo entero t>=0, si se obtiene F(1,i)",
+        "alcance": "reducción condicional",
+        "enlace": "El visitante m+bt es menor para todo t. Los parámetros dependen del certificado.",
+        "falta": "Identificar las progresiones nuevas, cubrir los orígenes sin visita conocida y tratar los que quedan fuera del marco."
+      }
+    ]
+  },
+  {
+    "id": "B01",
+    "fecha": "2026-12-15",
+    "metodo": "Partición por estado al final de la palabra",
+    "mapa": "T",
+    "unidad": "longitud L",
+    "dominio": "Gatas y Ratón, g=2372, L de 276214 a 315966, sin margen ni cobertura heredada.",
+    "meta": "Recuperar la separación sin cambiar la palabra.",
+    "criterio": "En una misma ventana exigir tanto 2^d≤G(m) como la cota sobre K.",
+    "decision": "Bastan tres sitios. Contrastar el efecto del cambio de ventana y el alcance para g=2371.",
+    "casos": [
+      {
+        "via": "terna",
+        "vinculo": "El código fija la terna final. En L=286196 y l=286172 pasa G(3) al separar ternas.",
+        "limite": "La cifra de 337 pendientes con dos sitios depende de las 661 ventanas refinadas.",
+        "clave": "zorro_terminal_sitios"
+      },
+      {
+        "via": "otra ventana",
+        "vinculo": "En L=286196 con l=286166 y P=46 ya basta el resto.",
+        "limite": "Este ensayo posterior está separado de los 5448 votos.",
+        "clave": "zorro_terminal_tres"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Orígenes hipotéticos del fallo de transferencia",
+        "alcance": "condición necesaria",
+        "enlace": "Se conserva el exponente 1907/593 con tres sitios.",
+        "falta": "Excluir esa aproximación y construir encuentros de familias enteras."
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "fecha": "2026-12-15",
+    "metodo": "Límite de la prueba de tamaño",
+    "mapa": "T",
+    "unidad": "ventana",
+    "dominio": "6652 ventanas de continuaciones del 14 de diciembre",
+    "meta": "Decidir si bastaría mejorar sólo G al pasar a g=2371.",
+    "criterio": "Admitir separación perfecta, m=1 y d=P antes de medir.",
+    "decision": "Cambiar la cota de códigos o el argumento. Volver ahora a familias de Ratón.",
+    "casos": [
+      {
+        "via": "tamaño",
+        "vinculo": "El coste y el horizonte pertenecen a la misma ventana.",
+        "limite": "El control de tamaño falla aun con un sitio. La separación por sí sola exige L≤276336.",
+        "clave": "zorro_terminal_limite"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Ventanas del certificado g=2372",
+        "alcance": "límite del método",
+        "enlace": "Ninguna familia nueva.",
+        "falta": "Otra cota o una deducción diferente para g=2371."
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "fecha": "2026-12-15",
+    "metodo": "Límite del corte binario",
+    "mapa": "T",
+    "unidad": "rama de entradas impares",
+    "dominio": "6800 clases de Ratón y Leonas desde h=16, M=9·2ʰ.",
+    "meta": "Decidir si basta abrir más cifras para cerrar un padre con F, C₁ y C₂.",
+    "criterio": "En cada padre seguir el único levantamiento con entradas impares desde 16. Excluir todo visitante afín admisible al derecho y todo menor al centro.",
+    "decision": "Usar la fecha del primer par de cada origen. La obstrucción persiste en todo corte fijo.",
+    "casos": [
+      {
+        "via": "levantamiento",
+        "vinculo": "El mismo n fija la palabra de paridades y la pendiente posible del visitante.",
+        "limite": "El reloj de cada visitante es fijo en la progresión.",
+        "clave": "zorro_rama_impar"
+      },
+      {
+        "via": "salida",
+        "vinculo": "La racha tiene longitud v₂(T¹⁶(n)+1).",
+        "limite": "Ningún entero conserva para siempre esa condición.",
+        "clave": "zorro_rama_salida"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Los 6800 restos de la lista QuinceMenos",
+        "alcance": "límite del método",
+        "enlace": "Cada corte deja un descendiente pendiente.",
+        "falta": "Estudiar reuniones después del primer par."
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "fecha": "2026-12-15",
+    "metodo": "Reunión al salir de la racha",
+    "mapa": "T",
+    "unidad": "progresión infinita",
+    "dominio": "Cualquier resto módulo 589824, s≥8 y q=(T¹⁶(n)+1)/2ˢ impar.",
+    "meta": "Construir un menor al que se llegue tras un número variable de pasos.",
+    "criterio": "Comprobar para el mismo q el tamaño del menor y las dos igualdades de valor y peso tras 21 pasos.",
+    "decision": "Dos progresiones por clase y longitud. Medir cuántas reuniones gana la unión de ocho vecinos.",
+    "casos": [
+      {
+        "via": "ocho niveles",
+        "vinculo": "Al salir se cotejan W−1 y W/6561−1 para W=3ˢq.",
+        "limite": "Hay dos residuos favorables en el ensayo del nivel ocho.",
+        "clave": "zorro_salida_ocho",
+        "encuentro": {
+          "origen": "184344054235135",
+          "visitante": "157662373198444",
+          "sitio": "13317783558362",
+          "pasos_origen": "45",
+          "pasos_visitante": "21"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "3^(s−8)q igual a 2079341 o 2091215 módulo 2²¹",
+        "alcance": "reducción a un menor",
+        "enlace": "T^(37+s)(n)=T^(j+s+13)(m), j=0 o 16.",
+        "falta": "Demostrar que los visitantes llegan a la base o reducir los casos fuera de la regla."
+      }
+    ]
+  },
+  {
+    "id": "A01",
+    "fecha": "2026-12-15",
+    "metodo": "Cruce de los ocho vecinos con los cortes binarios",
+    "mapa": "T",
+    "unidad": "densidad relativa",
+    "dominio": "6800 clases con igual peso. La suma sobre s incluye la cola desde 8.",
+    "meta": "Cuantificar las familias añadidas sobre la cobertura anterior.",
+    "criterio": "Usar un único W módulo 2²¹ para todos los niveles y cruzar con los bits iniciales del mismo origen.",
+    "decision": "Se alcanza el 27,91978 % de lo pendiente en el cruce con h=19. Examinar las salidas que quedan excluidas por todos los niveles.",
+    "casos": [
+      {
+        "via": "visitas",
+        "vinculo": "El parámetro del origen fija los ocho posibles visitantes.",
+        "limite": "Un visitante disponible aún debe reunirse con el centro.",
+        "clave": "zorro_salida_vecinos"
+      },
+      {
+        "via": "reuniones",
+        "vinculo": "Todos los vecinos se evalúan en el mismo W.",
+        "limite": "El reloj de reunión se limita a 21 pasos después de la salida.",
+        "clave": "zorro_salida_mascaras"
+      },
+      {
+        "via": "solape",
+        "vinculo": "En h=19 el cruce exige s=1. Se conserva W módulo 4.",
+        "limite": "Se cuentan enlaces a menores.",
+        "clave": "zorro_salida_cruce"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Unión de los cortes binarios a 19 y las salidas",
+        "alcance": "reducción a un menor",
+        "enlace": "509636809011/1825361100800 de los orígenes pendientes.",
+        "falta": "Quedan subfamilias abiertas en cada padre."
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "fecha": "2026-12-15",
+    "metodo": "Invertir el encuentro desde el final",
+    "mapa": "T",
+    "unidad": "entrada par tras la salida",
+    "dominio": "p≥13, h pasos desde el primer par y E pares entre esas h entradas.",
+    "meta": "Decidir si algún visitante directo podría evitar todos los vecinos.",
+    "criterio": "Comparar las dos cotas de distancia del mismo visitante con su pendiente.",
+    "decision": "Basta s≥4E+17. Prolongar entradas impares conserva la hipótesis.",
+    "casos": [
+      {
+        "via": "pendiente",
+        "vinculo": "El visitante de reloj J debe pasar por el sitio del nivel k a tiempo J−h.",
+        "limite": "Se exige el presupuesto afín.",
+        "clave": "zorro_rigidez_pares"
+      },
+      {
+        "via": "ocho vecinos",
+        "vinculo": "Para h=21 la búsqueda agota F cuando s≥101.",
+        "limite": "El control de las filas al volver al corte 28 es un conteo entero.",
+        "clave": "zorro_rigidez_ocho"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Salidas de s≥101 en los 6800 restos",
+        "alcance": "equivalencia de criterios",
+        "enlace": "En h=21 se obtiene exactamente la misma cobertura que F.",
+        "falta": "Hallar familias en que mirar la copa resuelva más que F a todo plazo fijo."
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "fecha": "2026-12-15",
+    "metodo": "Clasificar la terna y cada posible visitante directo",
+    "mapa": "T",
+    "unidad": "progresión infinita",
+    "dominio": "T¹⁶(n)+1=2ˢq y 3^(s−9)q=288248217+2²⁹t, s≥9.",
+    "meta": "Resolver toda una progresión en cada padre antes de esperar la reunión efectiva.",
+    "criterio": "Exigir al mismo n las tres alturas y una obstrucción para cualquier visitante directo anterior.",
+    "decision": "Se obtiene la primera fecha exacta de F para s≥109 y un menor desde s≥9.",
+    "casos": [
+      {
+        "via": "construcción",
+        "vinculo": "Los niveles 8 y 9 llegan con el centro a A, 3A y 9A en coordenadas aumentadas.",
+        "limite": "El ejemplo s=9 ilustra el encuentro. El mínimo requiere s≥109.",
+        "clave": "zorro_corte29_terna",
+        "encuentro": {
+          "origen": "7645085098495",
+          "visitante": "121084203416",
+          "sitio": "3640734074",
+          "pasos_origen": "57",
+          "pasos_visitante": "32"
+        }
+      },
+      {
+        "via": "exclusión",
+        "vinculo": "Las 30 firmas dejan sólo dos índices y la rama impar los descarta.",
+        "limite": "Se excluye una identidad afín anterior para toda la clase.",
+        "clave": "zorro_corte29_minimo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada resto pendiente con s≥109 y la condición de 29",
+        "alcance": "reducción a un menor",
+        "enlace": "La terna cubre la progresión completa en el corte 16+s+29.",
+        "falta": "Los visitantes pueden pertenecer a otras familias aún abiertas."
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "fecha": "2026-12-15",
+    "metodo": "Distribución del primer corte directo",
+    "mapa": "T",
+    "unidad": "índice de la progresión",
+    "dominio": "Resto pendiente y s≥109 fijos. Controles en 27 y 65535 con s=109.",
+    "meta": "Cuantificar el coste de esperar una fórmula directa después de la terna.",
+    "criterio": "Fijar la misma progresión para todos los plazos L. Comparar una cifra adicional con las dos elecciones de visitante.",
+    "decision": "Media tres y ausencia de máximo. Estudiar la suficiencia de 109 y la extensión a otras palabras de salida.",
+    "casos": [
+      {
+        "via": "espera",
+        "vinculo": "El mismo padre y la misma s admiten todos los valores de a.",
+        "limite": "Se usa densidad relativa en una progresión.",
+        "clave": "zorro_corte29_ley"
+      },
+      {
+        "via": "cifras",
+        "vinculo": "Se conserva el índice de la progresión módulo 512.",
+        "limite": "La medición llega hasta L=10.",
+        "clave": "zorro_corte29_control"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Dos progresiones de control y ley general",
+        "alcance": "primer plazo afín",
+        "enlace": "Queda 2^(1−L) sin fórmula directa para L≥1, ya cubierto por la terna.",
+        "falta": "El resultado no da el primer encuentro individual."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "fecha": "2026-12-15",
+    "metodo": "Invertir la llegada conservando el peso",
+    "mapa": "T",
+    "unidad": "longitud inicial",
+    "dominio": "En los 6800 padres, misma progresión de 29 que en B03 y espera sin máximo.",
+    "meta": "Determinar el menor umbral uniforme para el primer corte exacto.",
+    "criterio": "Una inversión debe respetar el mismo resto del padre y la pendiente que le queda al visitante.",
+    "decision": "El umbral uniforme es 35. El caso de 34 sugiere comparar la pendiente de cuatro impares con la de cualquier otro visitante.",
+    "casos": [
+      {
+        "via": "borde",
+        "vinculo": "Una visita a tiempo 79 precede a la fecha propuesta 84.",
+        "limite": "Este testigo excluye extender el mínimo uniforme a 34.",
+        "clave": "zorro_umbral35_borde",
+        "encuentro": {
+          "origen": "4795352939260536429477979",
+          "visitante": "3374969666961338171995519",
+          "sitio": "17085783938991774495727319",
+          "pasos_origen": "79",
+          "pasos_visitante": "4"
+        }
+      },
+      {
+        "via": "frontera",
+        "vinculo": "Los cruces conservan el peso y el resto de cada padre.",
+        "limite": "Dos conteos enteros, uno por constantes y otro por enteros positivos y palabras binarias.",
+        "clave": "zorro_umbral35_frontera"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada padre con s≥35 en la progresión de 29",
+        "alcance": "primer plazo afín",
+        "enlace": "Se conserva la ley de espera con media tres y sin máximo.",
+        "falta": "Formalizar la exclusión por debajo de 109."
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar la fórmula de cuatro impares con todas las demás",
+    "mapa": "T",
+    "unidad": "peso inicial",
+    "dominio": "En cada uno de los 6800 padres, la progresión de 29 con s≥9.",
+    "meta": "Decidir con un solo visitante si ya hay alguna fórmula directa en el instante de la terna.",
+    "criterio": "Obtener la cota de tamaño y usar el mismo peso para el coste del visitante y todas las inversiones posibles.",
+    "decision": "F se decide por la pendiente de cuatro impares. El cambio ocurre en 35, 33, 30, 27, 25 o 22 según el peso.",
+    "casos": [
+      {
+        "via": "visita",
+        "vinculo": "El mismo parámetro t fija el menor y el encuentro tras cuatro impares.",
+        "limite": "Lean verifica la construcción y las seis pendientes.",
+        "clave": "zorro_umbral35_cuatro"
+      },
+      {
+        "via": "exclusión",
+        "vinculo": "Agotar las inversiones con el mismo presupuesto del centro.",
+        "limite": "La exclusión intermedia usa prueba escrita y conteo entero.",
+        "clave": "zorro_umbral35_minimo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Todas las progresiones de 29 desde s=9 en los padres pendientes",
+        "alcance": "decisión en el corte de la terna",
+        "enlace": "Antes del umbral F ya sirve. Desde él su primera fecha es h₀+a+2.",
+        "falta": "Buscar otras progresiones donde una sola visita decida F o donde cambie el criterio."
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "fecha": "2026-12-15",
+    "metodo": "Reconstruir el encuentro desde la posición de los pares",
+    "mapa": "T",
+    "unidad": "prefijo de salida",
+    "dominio": "En los 6800 padres, racha s≥4E+17 y E pares entre h entradas posteriores.",
+    "meta": "Caracterizar la fórmula directa para cualquier h y localizar una obstrucción que persista tras varios pares.",
+    "criterio": "La misma palabra determina la altura del centro y el peso de cada vecino que puede llegar a ella. Verificar el umbral en igualdad.",
+    "decision": "Los niveles de 1 a E agotan F. Una suma inferior a 3 también bloquea los derechos, aun tras un número arbitrario de bloques finitos.",
+    "casos": [
+      {
+        "via": "niveles",
+        "vinculo": "La visita se decide en el corte 28 y con el encuentro a h.",
+        "limite": "Se requiere s≥4E+17.",
+        "clave": "zorro_niveles_salida"
+      },
+      {
+        "via": "suma",
+        "vinculo": "La posición de cada entrada par da una contribución positiva.",
+        "limite": "La cota estricta excluye las tres reglas afines.",
+        "clave": "zorro_barrera_salida"
+      },
+      {
+        "via": "igualdad",
+        "vinculo": "Con dos pares iniciales en la salida se alcanza la igualdad.",
+        "limite": "F ya sirve en este ejemplo.",
+        "clave": "zorro_barrera_igualdad",
+        "encuentro": {
+          "origen": "24954998095963",
+          "visitante": "22484858437631",
+          "sitio": "425826708357272807",
+          "pasos_origen": "43",
+          "pasos_visitante": "27"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Un par y tres impares repetidos E veces en cada padre",
+        "alcance": "límite del método",
+        "enlace": "Cada E y s≥4E+17 admite una progresión entera sin los tres visitantes en los 4E pasos.",
+        "falta": "El origen puede variar con E. Decidir qué pasa cuando la suma cruza 3."
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "fecha": "2026-12-15",
+    "metodo": "Clasificar simultáneamente el centro y ambos lados",
+    "mapa": "T",
+    "unidad": "palabra de paridad",
+    "dominio": "Con h≥1 y s≥4E+22, fijar W en cada padre y clasificar por peso y término aditivo.",
+    "meta": "Decidir las dos visitas laterales y qué ganan cuando el centro aún carece de visita.",
+    "criterio": "Recuperar la clase de cada visitante a partir del término aditivo, comprobando que pertenece al mismo W.",
+    "decision": "El primer plazo con ambos lados es 17 para s≥90. La ley del corte 29 se extiende bajo una condición de altura.",
+    "casos": [
+      {
+        "via": "dos lados",
+        "vinculo": "El primer paso del tramo añadido recupera el factor tres del nivel exigido.",
+        "limite": "Las reglas exigen una pendiente por visitante.",
+        "clave": "zorro_copa17_lados"
+      },
+      {
+        "via": "espera",
+        "vinculo": "La clase 27 con W igual a 11111 módulo 131072 y s=90 obtiene un menor tras la terna.",
+        "limite": "El primer plazo es para la fórmula afín.",
+        "clave": "zorro_copa17_demora",
+        "encuentro": {
+          "origen": "8343788678981503427024112148150616091",
+          "visitante": "7517889064104901059911297580507594751",
+          "sitio": "1989897025053128780310808751614226563194893218718465",
+          "pasos_origen": "125",
+          "pasos_visitante": "109"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada progresión C₂ sin F que cumple la comparación de alturas",
+        "alcance": "primer plazo afín",
+        "enlace": "La primera fórmula directa aparece exactamente a+2 pasos más tarde.",
+        "falta": "Determinar si la comparación basta en toda terna o aparece una vía más rápida."
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar los dos primeros restos con terna",
+    "mapa": "T",
+    "unidad": "cruce de padre y salida",
+    "dominio": "6800 padres, W módulo 131072 en 11111 y 33333. Cortes 16 y 17, s≥90.",
+    "meta": "Cuantificar la ganancia al conservar las dos visitas de la copa.",
+    "criterio": "Un voto por padre y W en ambos plazos. Repetir desde las trayectorias efectivas y cotejar el total anterior en h=21.",
+    "decision": "En el primer corte con terna hay 7105 enlaces adicionales. Se obtiene el mismo total de F en el control a 21 pasos.",
+    "casos": [
+      {
+        "via": "primer plazo",
+        "vinculo": "Ambos restos comparten un término aditivo y difieren en una unidad de peso.",
+        "limite": "Censo entero hasta el primer plazo.",
+        "clave": "zorro_copa17_primera"
+      },
+      {
+        "via": "ganancia",
+        "vinculo": "Se mantiene la clase al leer al centro y a los dos lados.",
+        "limite": "No sumar los distintos plazos como conjuntos disjuntos.",
+        "clave": "zorro_copa17_cruce"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "4005 progresiones en el primer resto y 3100 adicionales en el segundo",
+        "alcance": "reducción a un menor",
+        "enlace": "La terna reconoce toda la progresión, incluso con demoras arbitrarias en F.",
+        "falta": "Los enlaces a menores siguen requiriendo conectar los destinos."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "fecha": "2026-12-15",
+    "metodo": "Seguir la diferencia de alturas",
+    "mapa": "T",
+    "unidad": "nivel de salida",
+    "dominio": "En los 6800 padres, E pares desde la salida y s≥4E+17. Para la fecha con terna s≥4E+21.",
+    "meta": "Decidir si un vecino alcanzará al centro al leer otra racha impar.",
+    "criterio": "El peso de la misma palabra fija el número de pares por gastar y las alturas fijan la diferencia.",
+    "decision": "Bastan cuatro pasos por unidad de exceso. En la terna se incluyen la racha completa y la lectura del par siguiente.",
+    "casos": [
+      {
+        "via": "diferencia",
+        "vinculo": "Se siguen ambas trayectorias en el mismo número de pasos.",
+        "limite": "Se requiere un nivel disponible para ese origen.",
+        "clave": "zorro_diferencia_salida"
+      },
+      {
+        "via": "fecha",
+        "vinculo": "La primera visita se calcula con el mínimo del tiempo disponible y la longitud de la racha.",
+        "limite": "Para esta prueba hace falta s≥4E+21.",
+        "clave": "zorro_fecha_copa"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada palabra con C₂ en el régimen indicado",
+        "alcance": "fecha exacta",
+        "enlace": "La espera es la primera fecha alcanzable dentro de la racha o a+2.",
+        "falta": "Extender el análisis fuera del régimen de salida larga."
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "fecha": "2026-12-15",
+    "metodo": "Retroceder por la racha desde el visitante",
+    "mapa": "T",
+    "unidad": "racha consecutiva",
+    "dominio": "Todo n positivo con B pares antes del corte H.",
+    "meta": "Eliminar la dependencia de la salida inicial y de la lista de padres.",
+    "criterio": "Si el coste prohíbe un último paso par o el reloj cero, la llegada obliga al mismo último impar.",
+    "decision": "F se estabiliza en la racha a más tardar en 3B pasos y C₂ en 3B+4.",
+    "casos": [
+      {
+        "via": "directa",
+        "vinculo": "El visitante paga los pares anteriores con la misma pendiente.",
+        "limite": "Al leer un nuevo par termina la hipótesis.",
+        "clave": "zorro_meseta_universal"
+      },
+      {
+        "via": "terna",
+        "vinculo": "Una entrada impar inicia rachas en los dos objetivos laterales.",
+        "limite": "Se usa un par adicional de margen.",
+        "clave": "zorro_meseta_terna"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Todos los orígenes positivos en una racha impar",
+        "alcance": "límite del método",
+        "enlace": "El número de pares pasados acota los cortes relevantes.",
+        "falta": "Falta pasar de un mismo origen a la progresión simultánea."
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "fecha": "2026-12-15",
+    "metodo": "Contrastar visitantes por trayectorias",
+    "mapa": "T",
+    "unidad": "corte de una racha",
+    "dominio": "Cuatro palabras en los 6800 padres y control independiente en n≤8192, H≤10.",
+    "meta": "Buscar si la comparación suficiente de alturas puede fallar y cotejar las dos cotas de estabilidad.",
+    "criterio": "Levantar por cifras el mismo origen, medir ambos lados y comprobar el momento de encuentro.",
+    "decision": "La comparación falla en 22 sin producir un adelanto. Coinciden las dos lecturas de los 134858 cortes del control general.",
+    "casos": [
+      {
+        "via": "palabras",
+        "vinculo": "Cada nivel se compara con el mismo centro levantado.",
+        "limite": "Cuatro palabras concretas.",
+        "clave": "zorro_diferencia_casos"
+      },
+      {
+        "via": "inversas",
+        "vinculo": "Las visitas de los menores se contrastan con sus imágenes.",
+        "limite": "El control general de trayectorias llega a 8192.",
+        "clave": "zorro_meseta_control"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "W igual a 1447719 módulo 2²² y s≥78",
+        "alcance": "primer plazo afín",
+        "enlace": "En los 6094 padres con terna la primera fecha sigue siendo H+a+2.",
+        "falta": "Los otros padres precisan otra regla."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "fecha": "2026-12-15",
+    "metodo": "Decidir la profundidad común de las fórmulas directas",
+    "mapa": "T",
+    "unidad": "progresión con terna",
+    "dominio": "Para n>0 con C₂ en H, todos los orígenes n+9·2ᴴt, t≥0.",
+    "meta": "Distinguir las familias que se cubren con un árbol finito de F de las que requieren demoras arbitrarias.",
+    "criterio": "Recuperar los visitantes del mismo representante y comparar pendientes sobre el único descendiente con K impares.",
+    "decision": "Una prueba decide la profundidad común. Si falla se determina la fecha individual incluyendo el caso de reloj cero.",
+    "casos": [
+      {
+        "via": "inversa",
+        "vinculo": "Se conserva el peso al recuperar el origen.",
+        "limite": "Se admite el peso compatible con la pendiente.",
+        "clave": "zorro_origen_visita"
+      },
+      {
+        "via": "testigo",
+        "vinculo": "El índice 8Y basta para decidir si algún miembro admite F.",
+        "limite": "Se requiere Y positivo.",
+        "clave": "zorro_testigo_progresion"
+      },
+      {
+        "via": "familia",
+        "vinculo": "Se aplica el test en el descendiente con K impares.",
+        "limite": "La suficiencia usa ambos lados de la terna.",
+        "clave": "zorro_arbol_finito"
+      },
+      {
+        "via": "espera",
+        "vinculo": "El par sólo permite una llegada nueva con reloj cero.",
+        "limite": "Fecha universal en el caso sin plazo común.",
+        "clave": "zorro_fecha_universal"
+      },
+      {
+        "via": "ejemplos",
+        "vinculo": "Dos ternas separan los casos con y sin profundidad común.",
+        "limite": "Las fechas conciernen a visitantes afines.",
+        "clave": "zorro_arbol_ejemplos",
+        "encuentro": {
+          "origen": "10917631",
+          "visitante": "8188223",
+          "sitio": "28012292",
+          "pasos_origen": "24",
+          "pasos_visitante": "22"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Toda progresión con C₂ en cualquier corte",
+        "alcance": "decisión de plazo uniforme",
+        "enlace": "Si el test falla la primera fecha es H+a+2 salvo posible adelanto unitario con a<2.",
+        "falta": "Buscar otras formas de cubrir las progresiones que aún no tienen los dos lados."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "fecha": "2026-12-15",
+    "metodo": "Conservar la longitud de la racha al aumentar los bloques",
+    "mapa": "T",
+    "unidad": "bloque de cuatro entradas",
+    "dominio": "Un par y tres impares repetidos E veces en cualquier padre pendiente, después de s impares desde el corte 16.",
+    "meta": "Decidir si la obstrucción necesita que s crezca con E.",
+    "criterio": "Seguir los dos residuos de un mismo q para el origen y el posible visitante. Al crecer E, comparar la posición del bloque con el coste de la pendiente.",
+    "decision": "El umbral baja de 4E+17 a 353 y después a uno. Con cero hay un encuentro inmediato.",
+    "casos": [
+      {
+        "via": "cota",
+        "vinculo": "La comparación de las potencias se conserva porque 27 supera a 24.",
+        "limite": "Con cinco pares previos bastan 84 bloques.",
+        "clave": "zorro_meseta_bloque"
+      },
+      {
+        "via": "cifras",
+        "vinculo": "Si el origen descarta un residuo, ese mismo residuo queda fuera para el visitante.",
+        "limite": "La hipótesis se refiere al patrón de cuatro entradas.",
+        "clave": "zorro_bloques_uno"
+      },
+      {
+        "via": "borde",
+        "vinculo": "Un visitante menor alcanza el primer par con s=0 en el padre 116571.",
+        "limite": "La obstrucción se refiere a las visitas afines.",
+        "clave": "zorro_bloques_umbral",
+        "encuentro": {
+          "origen": "1654572891",
+          "visitante": "1490797039",
+          "sitio": "2236195559",
+          "pasos_origen": "17",
+          "pasos_visitante": "1"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada padre con s≥1 fijado y E bloques",
+        "alcance": "límite del método",
+        "enlace": "La exclusión cubre los 4E cortes de la progresión.",
+        "falta": "Decidir si se puede variar la cantidad de impares entre pares."
+      }
+    ]
+  },
+  {
+    "id": "A05",
+    "fecha": "2026-12-15",
+    "metodo": "Medir el borde de cero impares",
+    "mapa": "T",
+    "unidad": "progresión de cinco bloques",
+    "dominio": "6800 padres con s=0. Se reconstruye el mismo origen con cinco bloques para los veinte cortes.",
+    "meta": "Separar las visitas en el primer paso, las de llegada posterior y las coincidencias de la copa.",
+    "criterio": "Levantar los orígenes por congruencia y por paridades. Comparar cada visitante y revisar si el orden cambia al aumentar el índice.",
+    "decision": "En 1135 padres F llega al primer paso y en diez al sexto. De esos diez, cinco tienen terna desde el primero.",
+    "casos": [
+      {
+        "via": "cruce",
+        "vinculo": "Al conservar los mismos cinco bloques la comparación entre plazos mantiene fijas las progresiones.",
+        "limite": "Se llega a 20 pasos desde el corte 16.",
+        "clave": "zorro_bloques_cero"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "1145 progresiones con reducción en el borde s=0",
+        "alcance": "reducción a un menor",
+        "enlace": "El plazo común seis sirve en las 1145.",
+        "falta": "Faltan las 5655 restantes del mismo corte y condición."
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "fecha": "2026-12-15",
+    "metodo": "Separar los pares por cantidades variables de impares",
+    "mapa": "T",
+    "unidad": "palabra desde el corte 16",
+    "dominio": "Cualquier padre pendiente con primera entrada impar. Cada corte considera los pasos ya leídos.",
+    "meta": "Encontrar la separación mínima que excluye F y ambas ternas en todo prefijo.",
+    "criterio": "Retroceder un impar del visitante por cada impar del origen y hacer que los dos usen el mismo residuo en el corte 16.",
+    "decision": "Bastan dos impares. Distinguir PP y PIP en la primera ruptura.",
+    "casos": [
+      {
+        "via": "relojes",
+        "vinculo": "El entero n fija el mismo residuo en la prueba del origen y la del visitante.",
+        "limite": "Con un solo impar ya hay una visita directa.",
+        "clave": "zorro_separacion_dos",
+        "encuentro": {
+          "origen": "55043931",
+          "visitante": "47076958",
+          "sitio": "47076958",
+          "pasos_origen": "24",
+          "pasos_visitante": "0"
+        }
+      },
+      {
+        "via": "palabras",
+        "vinculo": "Una clase por padre y palabra, con todos los prefijos a la vez.",
+        "limite": "El número de clases por padre crece, su fracción tiende a cero.",
+        "clave": "zorro_palabra_dos"
+      },
+      {
+        "via": "cuantificadores",
+        "vinculo": "El crecimiento se aplica a un origen concreto y a cada grupo de tres pasos.",
+        "limite": "La existencia de un entero que sostenga la separación para siempre queda abierta.",
+        "clave": "zorro_crece_dos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada padre y cada palabra finita que empieza por I y evita PP y PIP",
+        "alcance": "límite del método",
+        "enlace": "Los tres criterios fallan a lo largo de toda la lectura.",
+        "falta": "Estudiar la primera ruptura y otras maneras de encontrar un menor."
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "fecha": "2026-12-15",
+    "metodo": "Invertir el último paso en la primera ruptura",
+    "mapa": "T",
+    "unidad": "primera aparición de PIP o PP",
+    "dominio": "Palabras de los 6800 padres con I inicial desde 16 y separación dos hasta la última entrada.",
+    "meta": "Decidir si las tres reglas se activan al leer el par que rompe la separación.",
+    "criterio": "Conservar el mismo origen al elegir la paridad del último paso del visitante y al invertir cada paso del izquierdo.",
+    "decision": "PIP no cierra. En PP basta el izquierdo anterior para F. Al empezar por dos o más impares y seguir con PP la decisión se remonta al corte 17.",
+    "casos": [
+      {
+        "via": "predecesor",
+        "vinculo": "La paridad de la última visita queda forzada por las ausencias en el prefijo.",
+        "limite": "Se evalúa sólo el corte de la primera ruptura.",
+        "clave": "zorro_ruptura_pares"
+      },
+      {
+        "via": "racha",
+        "vinculo": "El mismo q descarta las inversas a la derecha y fija el vecino izquierdo.",
+        "limite": "La decisión en 17 para PP exige una racha inicial de al menos dos impares.",
+        "clave": "zorro_racha_dos_pares"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada racha inicial de al menos dos impares seguida de PP",
+        "alcance": "reducción a un menor",
+        "enlace": "En 1915 padres la visita al izquierdo de 17 da la reducción.",
+        "falta": "Buscar el vecino X−1 cuando hay pares intermedios."
+      }
+    ]
+  },
+  {
+    "id": "A06",
+    "fecha": "2026-12-15",
+    "metodo": "Cruzar la fórmula y la copa al leer el segundo par",
+    "mapa": "T",
+    "unidad": "progresión tras una racha inicial",
+    "dominio": "Los mismos 6800 padres con s=1,2,3,7 seguidos de PP, en los dos cortes de salida.",
+    "meta": "Determinar la cobertura y si la terna aporta una ventaja persistente.",
+    "criterio": "Identificar las progresiones con sólo terna y aplicar el criterio de plazo común para cada una.",
+    "decision": "Cinco clases de IPP tienen terna en 19 y ningún plazo común de F. El primer corte de F en cada miembro está determinado.",
+    "casos": [
+      {
+        "via": "cobertura",
+        "vinculo": "Los dos cortes de cada racha utilizan exactamente la misma progresión.",
+        "limite": "Las otras longitudes se deducen de la prueba de C11.",
+        "clave": "zorro_cuenta_ruptura"
+      },
+      {
+        "via": "fecha",
+        "vinculo": "La altura del origen en 19 elige cuál de los visitantes alcanza el centro y en qué fecha.",
+        "limite": "El plazo de cada encuentro depende del mismo miembro de la progresión.",
+        "clave": "zorro_cinco_ternas",
+        "encuentro": {
+          "origen": "572415",
+          "visitante": "515755",
+          "sitio": "652754",
+          "pasos_origen": "22",
+          "pasos_visitante": "6"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "48127+524288d para d módulo 9 en 1,3,4,6,7",
+        "alcance": "reducción a un menor",
+        "enlace": "La terna de 19 funciona para todos. El primer corte de F es 21 más la valoración de la altura aumentada en 19.",
+        "falta": "La llegada a 1 de los menores requiere una justificación adicional."
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "fecha": "2026-12-15",
+    "metodo": "Buscar la primera visita a X−1 tras pares intermedios",
+    "mapa": "T",
+    "unidad": "prefijo separado y racha final",
+    "dominio": "Los 6800 padres con separación dos desde 16. Se busca el primer corte posterior a 16 con visita a X−1.",
+    "meta": "Convertir esa visita en un encuentro fuera de los ocho niveles y el corte 19.",
+    "criterio": "Invertir por piezas y por lecturas físicas. Conservar el mismo origen en la racha final y excluir el solape anterior.",
+    "decision": "El primer corte es 32 con seis padres. Probar más distancias.",
+    "casos": [
+      {
+        "via": "fecha",
+        "vinculo": "Se retrocede hasta el mismo padre con los dos relojes separados.",
+        "limite": "La búsqueda de la primera visita cubre los cortes 17 a 32.",
+        "clave": "zorro_vecino_minimo"
+      },
+      {
+        "via": "reunión",
+        "vinculo": "Tras s impares y PP la diferencia de pesos se compensa.",
+        "limite": "Hace falta la lectura indicada en el centro.",
+        "clave": "zorro_vecino_anterior"
+      },
+      {
+        "via": "familias",
+        "vinculo": "Las seis progresiones descartan todas las reuniones previas ensayadas.",
+        "limite": "El plazo crece con la racha final.",
+        "clave": "zorro_seis_treinta_dos",
+        "encuentro": {
+          "origen": "24329010591",
+          "visitante": "20527602687",
+          "sitio": "66659715812",
+          "pasos_origen": "35",
+          "pasos_visitante": "30"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Las seis progresiones del corte 32 seguidas de s≥1 impares y PP",
+        "alcance": "reducción a un menor",
+        "enlace": "El primer corte directo es 34+s.",
+        "falta": "Faltan las otras lecturas del sufijo."
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "fecha": "2026-12-15",
+    "metodo": "Separar la visita y la reunión",
+    "mapa": "T",
+    "unidad": "sitio desplazado",
+    "dominio": "Cualquier corte H y plazo L con visita a otro sitio de igual exponente.",
+    "meta": "Permitir otras diferencias sin perder el vínculo con la clase del origen.",
+    "criterio": "Guardar la diferencia y el peso. Comparar los dos sitios sobre las mismas cifras del centro.",
+    "decision": "Cada reunión con igual peso da F para una subclase. Medir el alcance en 16.",
+    "casos": [
+      {
+        "via": "traslación",
+        "vinculo": "La diferencia se conserva y ambos sitios reciben el mismo incremento.",
+        "limite": "Se exige igualdad de pesos además de la igualdad de altura.",
+        "clave": "zorro_desplazada"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada subclase donde coinciden una visita y una reunión con igual peso",
+        "alcance": "reducción a un menor",
+        "enlace": "La reunión da F en H+L.",
+        "falta": "Determinar si toda diferencia permite alguna reunión."
+      }
+    ]
+  },
+  {
+    "id": "A07",
+    "fecha": "2026-12-15",
+    "metodo": "Cruce de visitantes a varias distancias",
+    "mapa": "T",
+    "unidad": "densidad relativa",
+    "dominio": "6800 padres con igual peso, radios 1,4,16,64,128 y plazos 16 y 21 en el corte inicial 16.",
+    "meta": "Cuantificar la ganancia fuera de las tres coberturas previas.",
+    "criterio": "Conservar el mismo X módulo 2^L al elegir las distancias, el corte binario y las salidas posibles.",
+    "decision": "El máximo ensayado da el 35,82711 % de lo pendiente. Investigar las distancias disponibles en los 1918 padres restantes.",
+    "casos": [
+      {
+        "via": "unión",
+        "vinculo": "Los niveles comparten la cifra de salida deducida del centro.",
+        "limite": "Se exige que el visitante sea menor en el representante mínimo.",
+        "clave": "zorro_cruce_desplazados"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Subclases por desplazamientos en 4882 padres con ganancia",
+        "alcance": "reducción a un menor",
+        "enlace": "Se añaden 7,907325 puntos porcentuales al alcance previo.",
+        "falta": "Faltan orígenes incluso en los padres con ganancia."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "fecha": "2026-12-15",
+    "metodo": "Acotar desde ambos lados la reunión con igual peso",
+    "mapa": "T",
+    "unidad": "distancia, cifras y pasos de T",
+    "dominio": "Pares positivos a distancia d, plazos L y prefijos de longitud h.",
+    "meta": "Decidir si hay distancias que impidan toda reunión, y cuánto prefijo se puede fijar.",
+    "criterio": "Comparar la corrección de la fórmula con bloques que reducen la distancia y verificar la congruencia de enlace en el mismo origen.",
+    "decision": "Bastan 2k+2 pasos cuando 1≤d≤2ᵏ y k≥1. Averiguar qué visitantes tienen los padres pendientes.",
+    "casos": [
+      {
+        "via": "distancia",
+        "vinculo": "Se prolonga un solo origen y con él se traslada el otro sitio.",
+        "limite": "La necesidad 6d<2ᴸ no garantiza la reunión.",
+        "clave": "zorro_dos_cifras"
+      },
+      {
+        "via": "pendientes",
+        "vinculo": "Se aprovecha la misma clase al llegar al nivel cero de Ratón.",
+        "limite": "La cota depende también del desnivel de los pesos.",
+        "clave": "zorro_dirigir_cifras"
+      },
+      {
+        "via": "prefijo",
+        "vinculo": "El menor n−2ʰ comparte las primeras h paridades del origen.",
+        "limite": "Fijar un prefijo no fija todo el origen.",
+        "clave": "zorro_cada_prefijo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Una subclase de cada progresión de paso 9·2ʰ",
+        "alcance": "reducción a un menor",
+        "enlace": "Directa en h+2k+2 para 3 elevado al peso físico de h pasos a lo sumo 2ᵏ.",
+        "falta": "Cubrir los enteros que nunca quedan en la clase escogida."
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "fecha": "2026-12-15",
+    "metodo": "Calcular el radio mínimo con y sin espera",
+    "mapa": "T",
+    "unidad": "distancia en el corte 16",
+    "dominio": "1918 padres que no tenían visitante inicial en 0<|d|≤128.",
+    "meta": "Determinar qué cambia al pedir que el visitante sea menor a partir de algún índice.",
+    "criterio": "Contrastar la enumeración por palabras con el recorrido de todos los visitantes físicos posibles en los dos primeros índices.",
+    "decision": "Dos radios pasan de inexistentes a finitos y otros dos disminuyen. Exigir una reunión en las mismas cifras.",
+    "casos": [
+      {
+        "via": "umbral",
+        "vinculo": "El menor tiene pendiente admisible en el parámetro del centro.",
+        "limite": "Falta el encuentro posterior.",
+        "clave": "zorro_radios_minimos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Colas de los 1918 padres desde t=1",
+        "alcance": "visita desplazada",
+        "enlace": "Hay una fórmula para visitar X+d en cada cola.",
+        "falta": "Determinar las continuaciones donde se unen las trayectorias."
+      }
+    ]
+  },
+  {
+    "id": "A08",
+    "fecha": "2026-12-15",
+    "metodo": "Un visitante de radio mínimo por padre",
+    "mapa": "T",
+    "unidad": "densidad relativa",
+    "dominio": "1918 padres dentro de los 6800 con igual masa. Plazos 16,21,30,35 y 36 desde el corte 16.",
+    "meta": "Encontrar una ganancia en cada padre que faltaba y medir la unión con lo anterior.",
+    "criterio": "Rechazar solapes por el corte 19 y los niveles disponibles. Comparar el recorrido por estados con los orígenes físicos y prolongar un testigo por padre en Lean.",
+    "decision": "El plazo común mínimo con esta selección es 36. Comprobar si distancias mayores permiten mejores plazos.",
+    "casos": [
+      {
+        "via": "familias",
+        "vinculo": "Cada origen y su menor alcanzan el mismo sitio y se prolongan en una progresión.",
+        "limite": "La prueba de la tabla no certifica los conteos.",
+        "clave": "zorro_copa_radios",
+        "encuentro": {
+          "origen": "37358165681176575",
+          "visitante": "33207258383280127",
+          "sitio": "7028410798106",
+          "pasos_origen": "52",
+          "pasos_visitante": "55"
+        }
+      },
+      {
+        "via": "unión",
+        "vinculo": "El mismo índice decide si había niveles disponibles y si se reúnen los sitios.",
+        "limite": "Se dejan fuera los niveles disponibles que hubieran fallado.",
+        "clave": "zorro_cruce_radios"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Subclases de los 1918 padres con ganancia en el corte 52",
+        "alcance": "reducción a un menor",
+        "enlace": "La unión alcanza el 36,59999 % de lo pendiente.",
+        "falta": "Siguen libres orígenes en cada padre."
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "fecha": "2026-12-15",
+    "metodo": "Liberar la distancia",
+    "mapa": "T",
+    "unidad": "pasos desde el corte 16",
+    "dominio": "Los 1918 padres que carecían de visitante inicial de radio hasta 128.",
+    "meta": "Acortar el primer plazo de reunión con ganancia y saber si conviene el vecino más cercano.",
+    "criterio": "Usar 6|d|<2ᴸ para agotar las distancias y filtrar las intersecciones con los ocho niveles en las mismas cifras.",
+    "decision": "Admitiendo todas las distancias el máximo pasa de 36 a 35. Separar reunión y certificación de una clase entera.",
+    "casos": [
+      {
+        "via": "plazo",
+        "vinculo": "Se prolonga el mismo origen para salir de coberturas anteriores.",
+        "limite": "La primera reunión puede exigir cifras posteriores.",
+        "clave": "zorro_primer_plazo",
+        "encuentro": {
+          "origen": "7015545323585535",
+          "visitante": "6236040287644159",
+          "sitio": "586611415415",
+          "pasos_origen": "50",
+          "pasos_visitante": "53"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Nuevas clases de enlace por desplazamiento en los 1918 padres",
+        "alcance": "reducción a un menor",
+        "enlace": "En 385 padres se necesita más que el radio mínimo para la primera ganancia.",
+        "falta": "Contar las cifras que certifican la ganancia en toda la clase."
+      }
+    ]
+  },
+  {
+    "id": "A09",
+    "fecha": "2026-12-15",
+    "metodo": "Certificar la clase nueva",
+    "mapa": "T",
+    "unidad": "cifras de T¹⁶(n)",
+    "dominio": "Primeras reuniones en los 1918 padres con descuento exacto.",
+    "meta": "Hallar las cifras necesarias después de la reunión y permitir otro plazo si resulta más barato.",
+    "criterio": "Exigir que toda prolongación del mismo resto conserve la ganancia.",
+    "decision": "Ocho casos requieren más cifras. Separar a continuación el plazo de reunión del de descenso.",
+    "casos": [
+      {
+        "via": "cifras",
+        "vinculo": "Se comprueban las prolongaciones del mismo testigo.",
+        "limite": "El corte sólo compara las reglas anteriores.",
+        "clave": "zorro_cifras_plazo"
+      },
+      {
+        "via": "fórmula",
+        "vinculo": "Un solo índice u fija n y m.",
+        "limite": "La visita al sitio desplazado aún requiere la reunión.",
+        "clave": "zorro_familia_8639"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Orígenes 8639+65536u",
+        "alcance": "visita desplazada",
+        "enlace": "El menor 8191+62208u llega a X−243.",
+        "falta": "Imponer la reunión y descontar coberturas anteriores."
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar la reunión con el primer descenso",
+    "mapa": "T",
+    "unidad": "pasos de T y clases módulo 2³⁶ del parámetro",
+    "dominio": "Ganancias con la selección de radio mínimo en los 1918 padres.",
+    "meta": "Saber en qué familias la copa adelanta el descenso ordinario.",
+    "criterio": "Seguir el peso del origen sin intercambiarlo con el del visitante y contrastar la condición de altura en cada prefijo.",
+    "decision": "Hay 972 padres con testigo que sigue arriba hasta el paso 52. Buscarlo en los 6800 padres.",
+    "casos": [
+      {
+        "via": "espera",
+        "vinculo": "La salida de la propia reunión permite imponer K impares.",
+        "limite": "La progresión puede variar con K.",
+        "clave": "zorro_adelanto",
+        "encuentro": {
+          "origen": "399310875",
+          "visitante": "379033371",
+          "sitio": "648345305",
+          "pasos_origen": "31",
+          "pasos_visitante": "23"
+        }
+      },
+      {
+        "via": "orden",
+        "vinculo": "Las dos fechas se miden en cada clase.",
+        "limite": "Sólo se cuentan las ganancias seleccionadas.",
+        "clave": "zorro_descenso_radios"
+      },
+      {
+        "via": "testigos",
+        "vinculo": "Se verifica una progresión por padre con reunión y altura.",
+        "limite": "El cuadro de testigos no da la población total.",
+        "clave": "zorro_adelanto_radios"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Progresiones de 972 padres",
+        "alcance": "reducción a un menor",
+        "enlace": "Hay enlace a tiempo y espera adicional arbitraria.",
+        "falta": "Examinar otras fórmulas en los demás padres."
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "fecha": "2026-12-15",
+    "metodo": "Imponer altura a los ocho niveles",
+    "mapa": "T",
+    "unidad": "pasos de T desde el origen",
+    "dominio": "Todos los padres pendientes en el corte 16.",
+    "meta": "Dar un plazo común para hallar en cada padre alguna progresión con enlace previo al descenso.",
+    "criterio": "Fijar un solo parámetro para el nivel, la reunión y las desigualdades de cada prefijo.",
+    "decision": "Basta 50. Examinar si la forma del prefijo permite construir el enlace en general.",
+    "casos": [
+      {
+        "via": "existencia",
+        "vinculo": "Se comprueba la pertenencia de cada testigo al padre y su trayectoria.",
+        "limite": "Se puede elegir el origen dentro de cada padre.",
+        "clave": "zorro_niveles_en_pie"
+      },
+      {
+        "via": "mínimo",
+        "vinculo": "Se agotan las alternativas en la misma regla.",
+        "limite": "Pueden existir visitantes fuera de los ocho niveles.",
+        "clave": "zorro_plazo_niveles"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Subprogresiones en todos los 6800 padres",
+        "alcance": "reducción a un menor",
+        "enlace": "Con los niveles basta H≤50, incluso con espera adicional.",
+        "falta": "Determinar plazos para otras fórmulas."
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "fecha": "2026-12-15",
+    "metodo": "Normalizar la altura por el peso",
+    "mapa": "T",
+    "unidad": "pasos de T y peso impar w",
+    "dominio": "Progresiones de paso 9·2ʰ positivas sin descenso hasta h en toda la clase.",
+    "meta": "Obtener un plazo uniforme en función del peso y decidir su constante óptima para H≥h.",
+    "criterio": "Imponer las mitades y las seis cifras sobre el mismo índice. Contrastar las prolongaciones de 3+72t.",
+    "decision": "Basta ⌊log₂(3ʷ)⌋+6 y seis es necesario en general. Optimizar en los padres concretos.",
+    "casos": [
+      {
+        "via": "niveles",
+        "vinculo": "Se llega a una subclase de un solo prefijo.",
+        "limite": "La cota depende de h.",
+        "clave": "zorro_prefijo_niveles"
+      },
+      {
+        "via": "encuentro",
+        "vinculo": "El menor se calcula con la lectura física de Tʰ(n).",
+        "limite": "La cifra 15 por sí sola no asegura el orden.",
+        "clave": "zorro_quince_sesenta",
+        "encuentro": {
+          "origen": "1947",
+          "visitante": "1095",
+          "sitio": "2774",
+          "pasos_origen": "9",
+          "pasos_visitante": "5"
+        }
+      },
+      {
+        "via": "peso",
+        "vinculo": "El índice resuelve las condiciones sucesivas de paridad.",
+        "limite": "Puede hacer falta avanzar en la progresión.",
+        "clave": "zorro_plazo_por_peso"
+      },
+      {
+        "via": "necesidad",
+        "vinculo": "Las mismas cifras deben evitar el descenso y admitir visitante.",
+        "limite": "La obstrucción se demuestra para h=3.",
+        "clave": "zorro_seis_necesarias"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Una subprogresión de cada prefijo que conserva la altura",
+        "alcance": "reducción a un menor",
+        "enlace": "El plazo está controlado por el peso del prefijo.",
+        "falta": "Decidir qué ocurre al fijar el entero de antemano."
+      }
+    ]
+  },
+  {
+    "id": "A10",
+    "fecha": "2026-12-15",
+    "metodo": "Admitir todo visitante afín directo",
+    "mapa": "T",
+    "unidad": "reloj H del origen",
+    "dominio": "6800 padres con H≥16 y altura conservada.",
+    "meta": "Determinar el primer plazo común sin restringir a ocho niveles.",
+    "criterio": "Comprobar la tabla de testigos y contrastar por dos vías la ausencia de enlaces anteriores incluso en colas.",
+    "decision": "Basta 25 y 24 falla en 25 padres. Medir los orígenes en lugar de contar sólo padres con algún testigo.",
+    "casos": [
+      {
+        "via": "tabla",
+        "vinculo": "Se comprueban el origen, su menor, el sitio y las pendientes de cada prefijo.",
+        "limite": "La formalización prueba la cota superior.",
+        "clave": "zorro_enlace_previo"
+      },
+      {
+        "via": "plazos",
+        "vinculo": "Se comparan ambas reglas en cada padre.",
+        "limite": "Los recuentos de padres no miden la densidad de orígenes.",
+        "clave": "zorro_plazos_adelanto"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Subprogresiones en todos los padres hasta H=25",
+        "alcance": "reducción a un menor",
+        "enlace": "Se obtiene adelanto en cada uno, incluso pidiendo esperas arbitrarias.",
+        "falta": "Medir cuánto queda fuera en los mismos prefijos que siguen sin bajar."
+      }
+    ]
+  },
+  {
+    "id": "A11",
+    "fecha": "2026-12-15",
+    "metodo": "Contar enlaces entre las clases sin descenso",
+    "mapa": "T",
+    "unidad": "restos de paso 9·2ᴴ",
+    "dominio": "6800 padres en cada corte de 16 a 25, conservando todas las pendientes al menos en uno.",
+    "meta": "Determinar la población enlazada y si el peso y la palabra deciden la visita.",
+    "criterio": "Cruzar con el corte anterior en la misma clase. Contrastar por inversión en cada representante físico.",
+    "decision": "En 25 hay 357070 con F entre 1967140 clases vivas. Estudiar la proporción al prolongar el corte.",
+    "casos": [
+      {
+        "via": "frecuencias",
+        "vinculo": "Se anotan las primeras F por padre y palabra.",
+        "limite": "La población viva varía con H.",
+        "clave": "zorro_fraccion_en_pie"
+      },
+      {
+        "via": "grupos",
+        "vinculo": "El peso y la palabra no identifican el sitio del padre.",
+        "limite": "En 1254 grupos de 2426 hay visitas y ausencias.",
+        "clave": "zorro_mezcla_en_pie",
+        "encuentro": {
+          "origen": "589983",
+          "visitante": "531585",
+          "sitio": "797378",
+          "pasos_origen": "17",
+          "pasos_visitante": "1"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Clases de paso 9·2²⁵ aún sin descenso con visita",
+        "alcance": "reducción a un menor",
+        "enlace": "357070 ramas vivas permanecen enlazadas al prolongarlas.",
+        "falta": "Controlar cuántas prolongaciones siguen arriba."
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "fecha": "2026-12-15",
+    "metodo": "Recuperar la altura de otra rama",
+    "mapa": "T",
+    "unidad": "fracción de clases vivas en cada horizonte H≥25",
+    "dominio": "Padres completos y por separado, conservando sólo visitas hasta 25.",
+    "meta": "Probar una fracción positiva de enlaces uniforme en H.",
+    "criterio": "Comparar las continuaciones por altura tras fijar la visita en el mismo origen. Verificar la cota conjunta y la de cada padre por separado.",
+    "decision": "Se obtiene al menos un 4 % en conjunto y una de cada 63159 en cada padre. Examinar las cuatro visitas simples de los últimos 25 padres.",
+    "casos": [
+      {
+        "via": "altura",
+        "vinculo": "Se cuentan palabras hasta la primera recuperación sin bajar.",
+        "limite": "La comparación de poblaciones no transfiere visitantes.",
+        "clave": "zorro_recupera_fraccion"
+      },
+      {
+        "via": "conjunto",
+        "vinculo": "Los dos coeficientes iniciales de cada peso proceden de las mismas clases.",
+        "limite": "El recuento inicial es externo a Lean.",
+        "clave": "zorro_cuatro_por_ciento"
+      },
+      {
+        "via": "padre",
+        "vinculo": "Las ramas se levantan en el índice de cada padre.",
+        "limite": "El horizonte es finito y arbitrario.",
+        "clave": "zorro_por_padre"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Subprogresiones todavía vivas en cualquier corte H≥25",
+        "alcance": "reducción a un menor",
+        "enlace": "La cota usa encuentros ya presentes en 25.",
+        "falta": "Una fracción positiva deja abierta la trayectoria de un entero fijo."
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "fecha": "2026-12-15",
+    "metodo": "Imponer un solo paso al menor",
+    "mapa": "T",
+    "unidad": "reloj del origen H=h+d y peso añadido v",
+    "dominio": "Prefijos firmes positivos de cualquier longitud h, H≥2.",
+    "meta": "Caracterizar las fechas que admiten visita de un paso y espera arbitraria.",
+    "criterio": "Usar el mismo sitio para determinar el resto y el orden. Construir una sola palabra que realice todas las condiciones.",
+    "decision": "Hay equivalencia y sigue bastando la cota de seis. Medir el plazo común en los padres.",
+    "casos": [
+      {
+        "via": "plazo",
+        "vinculo": "Cuando X es 2 módulo 3 y 2X≤3N se obtiene m=(2X−1)/3.",
+        "limite": "La elección de cifras de una progresión puede cambiar el origen.",
+        "clave": "zorro_un_paso_por_peso",
+        "encuentro": {
+          "origen": "1947",
+          "visitante": "1849",
+          "sitio": "2774",
+          "pasos_origen": "9",
+          "pasos_visitante": "1"
+        }
+      },
+      {
+        "via": "equivalencia",
+        "vinculo": "El corte final y la palabra elegida cumplen la altura simultáneamente.",
+        "limite": "El criterio decide existencia en el prefijo.",
+        "clave": "zorro_fecha_de_un_paso"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Una subprogresión de todo prefijo sin descenso",
+        "alcance": "reducción a un menor",
+        "enlace": "El menor llega en un paso y H≤⌊log₂(3ʷ)⌋+6.",
+        "falta": "Precisar qué orígenes concretos ya admiten la visita."
+      }
+    ]
+  },
+  {
+    "id": "A12",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar el reloj uno con todos los visitantes",
+    "mapa": "T",
+    "unidad": "pasos de T y clases del mismo tamaño",
+    "dominio": "6800 padres. Fechas hasta 28 y cruce con cualquier F hasta 25.",
+    "meta": "Decidir el primer plazo común y la fracción explicada por el visitante de un paso.",
+    "criterio": "Contrastar la tabla de peso y resto con los enteros en cada clase y verificar la frontera en el padre 65535.",
+    "decision": "Basta 28 y 27 falla. Quedan 127875 enlaces hasta 25 que requieren un visitante más largo.",
+    "casos": [
+      {
+        "via": "frontera",
+        "vinculo": "Se construye la palabra dentro de cada clase firme.",
+        "limite": "El plazo cambia al liberar el visitante.",
+        "clave": "zorro_veintiocho_un_paso",
+        "encuentro": {
+          "origen": "64356351",
+          "visitante": "61921699",
+          "sitio": "92882549",
+          "pasos_origen": "28",
+          "pasos_visitante": "1"
+        }
+      },
+      {
+        "via": "cruce",
+        "vinculo": "El encuentro se busca sobre la misma clase en todas las fechas.",
+        "limite": "Se distingue la visita justo en H de las ya obtenidas hasta H.",
+        "clave": "zorro_cruce_un_paso"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Progresiones de todos los padres con menor de reloj uno",
+        "alcance": "reducción a un menor",
+        "enlace": "Hasta 25 se explican 229195 de 357070 enlaces.",
+        "falta": "Determinar el reloj necesario en las clases restantes."
+      }
+    ]
+  },
+  {
+    "id": "A13",
+    "fecha": "2026-12-15",
+    "metodo": "Dos relojes de un encuentro",
+    "mapa": "T",
+    "unidad": "pasos de T del menor",
+    "dominio": "357070 clases sin pendiente de descenso y con F hasta 25.",
+    "meta": "Saber si el primer encuentro también minimiza el reloj del visitante.",
+    "criterio": "Conservar la misma clase del origen hasta 25 y buscar por separado el menor reloj en la primera fecha y en todas las fechas.",
+    "decision": "En 14185 clases esperar ahorra pasos. Las cinco clases con más de 25 pasos proceden de un solo padre.",
+    "casos": [
+      {
+        "via": "fechas",
+        "vinculo": "Las dos fechas se comparan en la misma clase física.",
+        "limite": "El visitante puede cambiar y el horizonte es 25.",
+        "clave": "zorro_reloj_minimo",
+        "encuentro": {
+          "origen": "210575359",
+          "visitante": "177672959",
+          "sitio": "1080581996",
+          "pasos_origen": "23",
+          "pasos_visitante": "18"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Clases con visitas hasta 25",
+        "alcance": "reducción a un menor",
+        "enlace": "Un menor distinto puede ahorrar hasta 17 pasos en esta cuenta.",
+        "falta": "Explicar la necesidad de tres pasos más que el origen."
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "fecha": "2026-12-15",
+    "metodo": "Fijar la primera visita y su único menor",
+    "mapa": "T",
+    "unidad": "corte del origen H y reloj del visitante j",
+    "dominio": "Orígenes de la progresión 9426031+18874368t, H≥23, salida PI.",
+    "meta": "Probar si la cota de tres pasos adicionales puede reducirse.",
+    "criterio": "Retroceder sobre el mismo par de trayectorias y prohibir todos los demás visitantes en el primer encuentro.",
+    "decision": "La cota se alcanza para cada H≥23 y la espera del descenso se puede prolongar sin cota cambiando de origen.",
+    "casos": [
+      {
+        "via": "unicidad",
+        "vinculo": "El sitio común y el coste fuerzan 9m=8n+7 y j=H+3.",
+        "limite": "Se imponen visitas afines en la primera fecha.",
+        "clave": "zorro_tres_pasos_mas",
+        "encuentro": {
+          "origen": "9426031",
+          "visitante": "8378695",
+          "sitio": "16123448",
+          "pasos_origen": "23",
+          "pasos_visitante": "26"
+        }
+      },
+      {
+        "via": "espera",
+        "vinculo": "Se levanta la misma progresión de visita.",
+        "limite": "La espera arbitraria se realiza en distintas subprogresiones.",
+        "clave": "zorro_tardia_en_pie"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Una progresión por cada H≥23",
+        "alcance": "reducción a un menor",
+        "enlace": "El menor único tarda tres pasos más.",
+        "falta": "Incluir los índices que eligen la otra salida."
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "fecha": "2026-12-15",
+    "metodo": "Recuperar la progresión completa",
+    "mapa": "T",
+    "unidad": "primera fecha de F en cada índice",
+    "dominio": "PIP desde 16 en el padre 578671 y en las 26 filas con dos lados y sin centro en 20.",
+    "meta": "Determinar la fecha sin escoger un representante distinto del origen dado.",
+    "criterio": "Separar las dos salidas al primer par y usar la valoración propia para la longitud de la racha.",
+    "decision": "El calendario decide el primer encuentro en cada uno de los 26 prefijos sin imponer un plazo uniforme.",
+    "casos": [
+      {
+        "via": "origen",
+        "vinculo": "El índice decide la salida y el menor en el padre 578671.",
+        "limite": "Se estudia una octava parte de ese padre.",
+        "clave": "zorro_prefijo_pip"
+      },
+      {
+        "via": "extensión",
+        "vinculo": "Una sola inversión tras 18 impares permite excluir plazos comunes.",
+        "limite": "Sólo las filas con ambas visitas laterales tienen aquí las dos salidas.",
+        "clave": "zorro_veintiseis_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "26 progresiones de paso 9·2¹⁹",
+        "alcance": "reducción a un menor",
+        "enlace": "Todos los índices tienen primera fecha calculable.",
+        "falta": "Determinar el alcance de una sola visita lateral."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "fecha": "2026-12-15",
+    "metodo": "Faltan el centro y la derecha",
+    "mapa": "T",
+    "unidad": "longitud a de la racha",
+    "dominio": "Todo padre con ambas ausencias en el corte que fija la meseta. Aplicación a PIPI.",
+    "meta": "Probar hasta qué salida se conserva la ausencia en todas las prolongaciones.",
+    "criterio": "Levantar los dos objetivos en el mismo índice. Al primer par y el siguiente impar invertir las dos posibles entradas.",
+    "decision": "La salida PI con a≥1 en las filas de un solo lado sigue sin F hasta 22+a incluido.",
+    "casos": [
+      {
+        "via": "meseta",
+        "vinculo": "Un índice que prolonga las dos rachas basta para ambos sitios.",
+        "limite": "El umbral depende del número de pares ya leídos.",
+        "clave": "zorro_sin_dos_racha"
+      },
+      {
+        "via": "salida",
+        "vinculo": "La visita directa obligaría a visitar el centro o la derecha de esta misma racha.",
+        "limite": "Tras PI puede haber visitas posteriores.",
+        "clave": "zorro_salida_sin_derecha"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Salidas PP y PI con un solo lado",
+        "alcance": "reducción a un menor",
+        "enlace": "El izquierdo basta en PP.",
+        "falta": "En PI debe usarse un corte posterior."
+      }
+    ]
+  },
+  {
+    "id": "A14",
+    "fecha": "2026-12-15",
+    "metodo": "Descuento de solapes en PIP",
+    "mapa": "T",
+    "unidad": "densidad natural en los 6800 padres",
+    "dominio": "2625 padres de peso 11 con PIP desde el corte 16.",
+    "meta": "Medir cuánto añaden los calendarios completos y la rama de un lado.",
+    "criterio": "Cruzar por el mismo sitio al corte 16 con el corte binario y todos los desplazamientos anteriores.",
+    "decision": "La unión alcanza el 37,64620 %. En las filas de tipo I el caso PI deja 74358832 unidades fuera de ambas reglas.",
+    "casos": [
+      {
+        "via": "cruce",
+        "vinculo": "La masa de cada salida se descuenta en los orígenes que ya tenían reducción.",
+        "limite": "Las densidades son de enlace a un menor.",
+        "clave": "zorro_prefijos_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "1081 prefijos completos y siete octavos de otros 1544",
+        "alcance": "reducción a un menor",
+        "enlace": "Se añade 149195421/14260633600 del total pendiente.",
+        "falta": "Distinguir la entrada siguiente a la salida PI."
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "fecha": "2026-12-15",
+    "metodo": "Retroceder la tercera entrada de la salida",
+    "mapa": "T",
+    "unidad": "pasos de T desde el corte 20",
+    "dominio": "1544 progresiones PIPI de tipo I, a≥1 impares y salida PI.",
+    "meta": "Probar si la entrada siguiente permite la primera visita.",
+    "criterio": "Separar la entrada del origen y la alternativa en el mismo sitio. Fijar la cantidad de pares e impares necesarios.",
+    "decision": "El paso siguiente sólo da F en a=1 con entrada par. Se comprobaron las filas en el núcleo y se amplía la prueba a otra ventana.",
+    "casos": [
+      {
+        "via": "resto",
+        "vinculo": "El sitio 9Y+10 impone siete cifras ternarias desde a=4.",
+        "limite": "Quedan tres longitudes por comprobar por fila.",
+        "clave": "zorro_siete_impares_seis_pares"
+      },
+      {
+        "via": "filas",
+        "vinculo": "Las dos inversiones se aplican al mismo índice y se controla el primer par.",
+        "limite": "Se limita el reloj al paso siguiente a PI.",
+        "clave": "zorro_tercera_entrada_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "PIPI seguido de un impar y PIP en los 1544 padres",
+        "alcance": "reducción a un menor",
+        "enlace": "La primera fecha es 24 por descenso.",
+        "falta": "Caracterizar las siguientes oportunidades en los demás casos."
+      }
+    ]
+  },
+  {
+    "id": "A15",
+    "fecha": "2026-12-15",
+    "metodo": "Abrir cuatro entradas después de PI",
+    "mapa": "T",
+    "unidad": "primer encuentro por palabra y longitud de racha",
+    "dominio": "Mismos 1544 padres y cualquier a≥1.",
+    "meta": "Medir las primeras visitas en la ventana y excluir longitudes mayores.",
+    "criterio": "Combinar el resto racional de la entrada alternativa y el peso. Descontar coberturas por el mismo sitio en 16.",
+    "decision": "Desde a=9 la ventana no da F. Para a de 1 a 8 aparecen veinte grupos, incluidos cinco casos de reloj máximo.",
+    "casos": [
+      {
+        "via": "cola",
+        "vinculo": "La cifra disponible en el objetivo está fijada por la racha.",
+        "limite": "La longitud no se acota, la ventana sí.",
+        "clave": "zorro_cuatro_sin_visita"
+      },
+      {
+        "via": "solape",
+        "vinculo": "Se comparan el origen del primer enlace y su desplazado anterior.",
+        "limite": "La cuenta distingue el descenso del enlace en pie.",
+        "clave": "zorro_tercera_pip",
+        "encuentro": {
+          "origen": "342225007",
+          "visitante": "304200007",
+          "sitio": "658556723",
+          "pasos_origen": "26",
+          "pasos_visitante": "29"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Primeras visitas en los cuatro pasos siguientes a PI",
+        "alcance": "reducción a un menor",
+        "enlace": "Se añaden 3664177/2852126720 de los 6800 padres.",
+        "falta": "Explicar las cinco excepciones de reloj largo."
+      }
+    ]
+  },
+  {
+    "id": "B13",
+    "fecha": "2026-12-15",
+    "metodo": "Transmitir la unicidad del lado derecho",
+    "mapa": "T",
+    "unidad": "orígenes por progresión y valoración",
+    "dominio": "Cuatro progresiones en los padres 578671, 127087 y 523375.",
+    "meta": "Deducir la primera fecha y decidir si 9m=8n+7 sigue siendo necesario en la salida PI.",
+    "criterio": "Conservar ambos relojes y el coeficiente del menor al desplazar el origen, alargar los impares y retroceder.",
+    "decision": "El calendario es exacto. El mismo reloj extremo reaparece en tres padres. Buscar la identidad en niveles más distantes.",
+    "casos": [
+      {
+        "via": "rigidez",
+        "vinculo": "El máximo reloj obliga a gastar el exponente entero.",
+        "limite": "Se necesita certificar el nivel al corte de estabilidad.",
+        "clave": "zorro_unico_derecho"
+      },
+      {
+        "via": "calendarios",
+        "vinculo": "Se usa la valoración del propio origen.",
+        "limite": "El caso temprano en 23 se separa.",
+        "clave": "zorro_cuatro_calendarios"
+      },
+      {
+        "via": "incremento",
+        "vinculo": "Cada resta se hace en el mismo índice del padre.",
+        "limite": "El aumento cuantitativo es pequeño.",
+        "clave": "zorro_cruce_calendarios"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Tres nuevas progresiones con primera fecha exacta",
+        "alcance": "reducción a un menor",
+        "enlace": "La unión alcanza 3530366259951/9345848836096.",
+        "falta": "Determinar si el segundo o el cuarto nivel pueden suplir al primero."
+      }
+    ]
+  },
+  {
+    "id": "C20",
+    "fecha": "2026-12-15",
+    "metodo": "Recuperar todas las visitas desde el corte final",
+    "mapa": "T",
+    "unidad": "niveles de un mismo q",
+    "dominio": "Cada n positivo, corte H con B pares, s impares y h entradas con E pares.",
+    "meta": "Encontrar un límite al número de sitios que haría falta examinar incluso con rachas arbitrariamente largas.",
+    "criterio": "Con A=max(0,E−1), basta s>A y (3/2)^(s−A)>3^(B+1+A). Comprobar el umbral, su borde inferior y el caso sin hipótesis.",
+    "decision": "Aplicar a los prefijos PIPI con salida PI. Para h=21 y B=7 bastan 93 impares.",
+    "casos": [
+      {
+        "via": "necesidad",
+        "vinculo": "Cada visitante se recupera con su reloj en un nivel del mismo q.",
+        "limite": "El criterio decide un plazo fijo.",
+        "clave": "zorro_salida_universal"
+      },
+      {
+        "via": "borde",
+        "vinculo": "En el 9 llega el 7 antes de los tres pasos requeridos para descomponer su reloj.",
+        "limite": "Fuera de la hipótesis puede haber más visitas.",
+        "clave": "zorro_borde_salida_universal",
+        "encuentro": {
+          "origen": "9",
+          "visitante": "7",
+          "sitio": "17",
+          "pasos_origen": "4",
+          "pasos_visitante": "2"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada corte y palabra de salida que cumple el umbral",
+        "alcance": "criterio necesario y suficiente",
+        "enlace": "Se examinan a lo sumo B+E+2 sitios.",
+        "falta": "Decidir qué niveles están efectivamente disponibles."
+      }
+    ]
+  },
+  {
+    "id": "B14",
+    "fecha": "2026-12-15",
+    "metodo": "Identificar cada nivel admisible en el origen",
+    "mapa": "T",
+    "unidad": "fila de tipo I y longitud",
+    "dominio": "1544 prefijos PIPI, a impares adicionales, PI y otras 19 entradas.",
+    "meta": "Decidir si los niveles derechos superiores explican alguna reunión.",
+    "criterio": "Cruzar la misma progresión, su cota de tamaño y el presupuesto del visitante en todos los niveles hasta distancia ocho.",
+    "decision": "El único nivel derecho está a distancia dos en una fila y cuatro en siete. Contar los encuentros a izquierda y derecha.",
+    "casos": [
+      {
+        "via": "disponibilidad",
+        "vinculo": "El mismo t determina todos los niveles de su fila.",
+        "limite": "La presencia de visitante en el nivel deja pendiente la reunión.",
+        "clave": "zorro_dos_lados_pip"
+      },
+      {
+        "via": "equivalencia",
+        "vinculo": "El peso y el sitio final deben coincidir con la fórmula del mismo origen.",
+        "limite": "La necesidad en todo PI se justifica desde a≥93.",
+        "clave": "zorro_criterio_niveles_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "1544 progresiones b+9·2²⁰t con salida PI y a≥93",
+        "alcance": "criterio necesario y suficiente",
+        "enlace": "Se conoce la lista exacta para decidir F hasta 20+a+21.",
+        "falta": "Medir los encuentros de esa lista."
+      }
+    ]
+  },
+  {
+    "id": "A16",
+    "fecha": "2026-12-15",
+    "metodo": "Cruzar las reuniones de los dos lados",
+    "mapa": "T",
+    "unidad": "unidades de 1/(6800·2⁴¹)",
+    "dominio": "Toda salida PI de tipo I con a≥1, hasta el paso 21 desde el primer par.",
+    "meta": "Medir cuántos orígenes añaden los niveles y en qué familias la lista agota todas las visitas afines.",
+    "criterio": "Proyectar las reuniones en W sobre el mismo X usado por las coberturas previas y verificar en sentido inverso.",
+    "decision": "La unión alcanza el 37,78020 %. Estudiar la identidad 9m=8n+7 en otros padres.",
+    "casos": [
+      {
+        "via": "plazo",
+        "vinculo": "Con a fijo cada resto de W fija una progresión de orígenes.",
+        "limite": "Para a corto el recuento sólo da suficiencia.",
+        "clave": "zorro_conteo_niveles_pip"
+      },
+      {
+        "via": "ganancia",
+        "vinculo": "La cola a≥17 se integra en el resto correspondiente de X.",
+        "limite": "Son reducciones locales.",
+        "clave": "zorro_niveles_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Salidas PI de los 1544 prefijos",
+        "alcance": "reducción a un menor",
+        "enlace": "Se añaden 822863840256 unidades nuevas.",
+        "falta": "Estudiar visitas posteriores o de otros visitantes."
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "fecha": "2026-12-15",
+    "metodo": "Intercambiar las entradas al mismo sitio",
+    "mapa": "T",
+    "unidad": "pareja de orígenes y fecha de T",
+    "dominio": "Restos 0, 1, 3, 6 y 7 módulo nueve.",
+    "meta": "Averiguar si el reloj H+3 puede ser obligatorio fuera de 9m=8n+7.",
+    "criterio": "Mantener ambos sitios, pesos y pendientes al alargar la racha. Examinar quién más llega a cada sitio.",
+    "decision": "Los cinco restos admiten familias para todo H≥42. Buscar los límites del término.",
+    "casos": [
+      {
+        "via": "pista",
+        "vinculo": "En el resto siete se impone m=(8n+7)/9.",
+        "limite": "Reunirse deja abierta la unicidad.",
+        "clave": "zorro_termino_siete"
+      },
+      {
+        "via": "papeles intercambiados",
+        "vinculo": "En el resto uno la entrada del menor viene por la izquierda.",
+        "limite": "La fórmula fija una progresión por longitud.",
+        "clave": "zorro_cinco_extremos",
+        "encuentro": {
+          "origen": "39775231",
+          "visitante": "35355759",
+          "sitio": "76541006",
+          "pasos_origen": "26",
+          "pasos_visitante": "29"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cinco fórmulas 9m=8n+c y H≥42",
+        "alcance": "reducción a un menor",
+        "enlace": "El menor es único en la primera F al paso H.",
+        "falta": "Determinar qué términos son posibles antes de esas fechas."
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "fecha": "2026-12-15",
+    "metodo": "Acortar el camino del visitante",
+    "mapa": "T",
+    "unidad": "cada prefijo de ambas trayectorias",
+    "dominio": "Primera F con único visitante menor de reloj máximo.",
+    "meta": "Pasar de un plazo dado a una lista finita de valores de 9m−8n independiente del tamaño del origen.",
+    "criterio": "Un recorte admisible del visitante que lo deja por debajo del origen contradice la unicidad.",
+    "decision": "En cada progresión se acotan las dos pendientes y el término. Hasta 42 estudiar por separado los orígenes menores que 378.",
+    "casos": [
+      {
+        "via": "recorte",
+        "vinculo": "El propio visitante tendría un sustituto más corto.",
+        "limite": "El recorte debe cumplir la cota de pendiente.",
+        "clave": "zorro_recorte_visitante"
+      },
+      {
+        "via": "constante",
+        "vinculo": "Los errores de ambas fórmulas se restan en el mismo sitio.",
+        "limite": "La cota lineal usa toda la progresión.",
+        "clave": "zorro_cota_termino"
+      },
+      {
+        "via": "representante",
+        "vinculo": "El orden se conserva al deshacer el desplazamiento.",
+        "limite": "Equivalencia individual demostrada para n≥378 y H≤42.",
+        "clave": "zorro_individual_extrema"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Todas las progresiones de primera visita extrema única",
+        "alcance": "límite del método",
+        "enlace": "Se necesita −8w−17≤3c≤8w.",
+        "falta": "Buscar qué fechas permiten el encuentro real."
+      }
+    ]
+  },
+  {
+    "id": "A17",
+    "fecha": "2026-12-15",
+    "metodo": "Excluir fechas anteriores por dos recorridos",
+    "mapa": "T",
+    "unidad": "pareja de clases módulo 9·2ᴴ y 2^(H+3)",
+    "dominio": "6800 padres y cada plazo hasta el primer ejemplo construido para su resto.",
+    "meta": "Determinar si alguna fecha menor sirve en cada uno de los cinco restos.",
+    "criterio": "Comparar el máximo alcanzable de cada corrección con un segundo recorrido por diferencias firmadas.",
+    "decision": "Los cinco mínimos son 23, 26, 34, 34 y 42. Revisar los dos pasos anteriores en las treinta clases.",
+    "casos": [
+      {
+        "via": "rival",
+        "vinculo": "En el paso 24 llega el menor propuesto pero tiene competidores de reloj 6 y 8.",
+        "limite": "Se necesita la unicidad además del encuentro.",
+        "clave": "zorro_minimos_extremos",
+        "encuentro": {
+          "origen": "131280895",
+          "visitante": "116694127",
+          "sitio": "336838490",
+          "pasos_origen": "24",
+          "pasos_visitante": "27"
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Treinta clases en los cinco mínimos",
+        "alcance": "reducción a un menor",
+        "enlace": "La exclusión anterior se comprueba por dos conteos.",
+        "falta": "Ver si la otra salida del prefijo también tiene visitante."
+      }
+    ]
+  },
+  {
+    "id": "B16",
+    "fecha": "2026-12-15",
+    "metodo": "Volver a las dos salidas de cada prefijo",
+    "mapa": "T",
+    "unidad": "fila y longitud de la racha del origen",
+    "dominio": "Treinta prefijos en 25 padres, con reloj desde cero y salida PP o PI.",
+    "meta": "Decidir qué fracción del prefijo permite fijar la primera fecha de F.",
+    "criterio": "Comprobar los lados y el centro al corte de estabilidad. Cruzar por el índice físico y por el sitio en 16.",
+    "decision": "Diez prefijos completos y veinte parciales. Estudiar la salida PI en los veinte restantes.",
+    "casos": [
+      {
+        "via": "dos salidas",
+        "vinculo": "La valoración del sitio del origen determina la fecha y el resto decide la salida.",
+        "limite": "En veinte filas PI queda pendiente después de h+a+2.",
+        "clave": "zorro_fechas_extremas"
+      },
+      {
+        "via": "solape",
+        "vinculo": "Se descuenta la cobertura del mismo origen en cada prefijo.",
+        "limite": "La contribución de la fila de término siete ya estaba incluida.",
+        "clave": "zorro_treinta_calendarios"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Diez progresiones completas y veinte con PP",
+        "alcance": "reducción a un menor",
+        "enlace": "La unión alcanza 8827293826227/23364622090240.",
+        "falta": "Aprovechar el visitante izquierdo único en las salidas que faltan."
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "fecha": "2026-12-15",
+    "metodo": "Distinguir una fecha por origen de un origen por fecha",
+    "mapa": "T",
+    "unidad": "origen positivo n",
+    "dominio": "n≥2 en los 6800 padres pendientes.",
+    "meta": "Responder qué cerraría conocer todas las fechas.",
+    "criterio": "Comparar ambas implicaciones con la ley de reducción a menores y construir excepciones a cada plazo.",
+    "decision": "Cualquier fecha para cada origen basta. No hace falta localizar la primera. Recuperar la población en pie.",
+    "casos": [
+      {
+        "via": "demora",
+        "vinculo": "Se obtiene en cada padre una reunión física sin F hasta un plazo arbitrario.",
+        "limite": "Falta la fecha individual para todo n.",
+        "clave": "zorro_cierre_fechas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Cada miembro de los 6800 padres",
+        "alcance": "equivalencia",
+        "enlace": "La reducción exterior ya se conoce.",
+        "falta": "Garantizar una fecha de F para cada n pendiente."
+      }
+    ]
+  },
+  {
+    "id": "B17",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar dos menores con el mismo origen",
+    "mapa": "T",
+    "unidad": "índice q y miembro de una fila",
+    "dominio": "Veinte filas parciales con (Tʰ(n)+1)/9=4ʲq, j≥1 y q≡3 módulo 4.",
+    "meta": "Precisar si una sola fila puede contener una condición suficiente para toda la copa.",
+    "criterio": "Comprobar los descensos por clase y levantar el mismo q hasta n con dos visitantes positivos menores.",
+    "decision": "Cada una de las veinte filas basta si se prueban las dos reuniones para todos sus índices seleccionados.",
+    "casos": [
+      {
+        "via": "clases",
+        "vinculo": "Cuatro árboles de descenso usan una clase cada uno.",
+        "limite": "La reunión de 2q−1 con 4q−1 sigue abierta.",
+        "clave": "zorro_una_clase"
+      },
+      {
+        "via": "visitantes",
+        "vinculo": "El exponente y el índice quedan fijados por el origen.",
+        "limite": "Una visita cualquiera no garantiza las dos.",
+        "clave": "zorro_dos_visitantes_pi"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Una de las cuatro clases de q",
+        "alcance": "equivalencia",
+        "enlace": "Se identifican dos menores suficientes en un mismo n.",
+        "falta": "Demostrar que los dos comparten futuro con n."
+      }
+    ]
+  },
+  {
+    "id": "A18",
+    "fecha": "2026-12-15",
+    "metodo": "Medir los enlaces posteriores a 25",
+    "mapa": "T",
+    "unidad": "resto del origen de paso 9·2ᴴ",
+    "dominio": "Clases en pie para cada H entre 25 y 30.",
+    "meta": "Saber cuánto gana la copa al ampliar los enlaces después de 25.",
+    "criterio": "Mantener el horizonte de altura y confrontar dos recorridos por padre y peso. Comprobar aparte los bordes del descenso.",
+    "decision": "Al paso 30 se ganan 5099512 de las 44665360 subclases en pie. Con los descensos se reduce el 68,96622 % de las 111411200 subclases. Ningún padre se agota con este plazo.",
+    "casos": [
+      {
+        "via": "en pie",
+        "vinculo": "Se comparan las dos visitas en los mismos índices.",
+        "limite": "Se mide F hasta 30.",
+        "clave": "zorro_enlaces_posteriores"
+      },
+      {
+        "via": "descenso",
+        "vinculo": "El representante mínimo baja en los 26 bordes.",
+        "limite": "La cuenta se solapa con las reglas antiguas.",
+        "clave": "zorro_caidas_posteriores"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "76836094 clases de paso 9·2³⁰",
+        "alcance": "reducción a un menor",
+        "enlace": "Descenso o F antes de bajar.",
+        "falta": "Quedan 34575106 clases sin esta reducción al corte."
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "fecha": "2026-12-15",
+    "metodo": "Comparar pesos vecinos para cualquier continuación",
+    "mapa": "T",
+    "unidad": "clase en pie al horizonte H",
+    "dominio": "6800 padres en conjunto y H≥30.",
+    "meta": "Separar la mejora del antiguo 4 % del efecto de incorporar cinco pasos.",
+    "criterio": "Conservar la misma continuación por peso y comprobar cuatro desigualdades independientes.",
+    "decision": "Al menos 6,76 % hasta 30 y ganancia de al menos 25 % respecto de los enlaces heredados de 25.",
+    "casos": [
+      {
+        "via": "inducción",
+        "vinculo": "Una cota de cocientes conserva el borde de altura en cada prefijo.",
+        "limite": "Cota de continuaciones por peso.",
+        "clave": "zorro_cociente_vivas"
+      },
+      {
+        "via": "garantía",
+        "vinculo": "Se usa la tabla de 30 con la misma distribución de pesos.",
+        "limite": "Los coeficientes provienen de dos censos externos.",
+        "clave": "zorro_garantia_treinta"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Clases en pie para todo horizonte finito desde 30",
+        "alcance": "cota conjunta",
+        "enlace": "Al menos 1,35 puntos adicionales atribuibles a los enlaces de 26 a 30.",
+        "falta": "Reducir el resto origen por origen."
+      }
+    ]
+  }
+]

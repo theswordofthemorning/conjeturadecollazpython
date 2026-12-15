@@ -12,6 +12,12 @@ El [certificado de clases](Contraofensiva.lean) da un menor para los n≥2 fuera
 
 [El Zorro de 3 Collatz](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md) compara la regla de descenso y las visitas en la [quinta salida](../zorro20261213/QUINTA_SALIDA.md). La [extensión con Leonas](../zorro20261213/QUINCE_MENOS.md) deja **6800** restos abiertos con el mismo módulo. Las tres familias retiradas son distintas de las imitaciones de −1, −5 y −17 a 16 pasos.
 
+## Qué queda por enlazar en fase 3
+
+En los 6800 restos pendientes, [una fecha de visita afín por cada origen](../zorro20261213/CIERRE_FECHAS.md) equivale a Collatz. Ningún plazo fijo sirve para un resto entero. En el [corte 30](../zorro20261213/ENLACES_POSTERIORES.md) los descensos y las visitas de menores reducen 76 836 094 de las 111 411 200 subclases. Las 34 575 106 restantes pueden tener otros enlaces.
+
+[Una sola progresión](../zorro20261213/UNA_CLASE.md) da otra condición suficiente. Elegir una de las clases 7 u 11 módulo 12, 3 o 15 módulo 36. Bastaría probar 2q−1∼4q−1 para cada q positivo de la clase elegida. Los caminos de descenso están certificados bajo esa hipótesis. Queda demostrar la reunión.
+
 ## Tres caminos a partir de la misma pregunta
 
 | Frente | Qué se pide | Qué falta |

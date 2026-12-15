@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14",
+  "version": "2026-12-15",
   "raiz": {
     "id": "collatz",
     "titulo": "El arca del laboratorio",
@@ -379,11 +379,14 @@
       "animal": "Leonas",
       "alias": [],
       "rama": "cadena",
-      "resumen": "Reúne las formas de los pares en una cadena de seis reglas exactas.",
+      "resumen": "Reúne las formas de los pares en una cadena de seis reglas exactas. En fase 3, al abrir una cifra, se conserva la reducción ya probada para el padre y se cuentan los enlaces nuevos.",
       "limite": "La moneda es la paridad del ancla. La absorción de clases y los encuentros del ciclo terminal son distintos.",
       "situacion": "vigente",
       "fuentes": [
-        "cadenakc.lean"
+        "cadenakc.lean",
+        "depuracion/zorro20261213/QUINCE_MENOS.md",
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md",
+        "depuracion/zorro20261213/COCIENTE_VIVAS.md"
       ],
       "nodos": [
         "cadena_kc"
@@ -1353,11 +1356,13 @@
       "titulo": "Gatas",
       "animal": "Gatas",
       "rama": "fusion",
-      "resumen": "Dos pasos contraen una familia a otro par consecutivo; el reinicio produce una ecuación de renovación.",
+      "resumen": "Dos pasos contraen una familia a otro par consecutivo; el reinicio produce una ecuación de renovación. Al estudiar la transferencia con Ratón bastan tres sitios por palabra en el tramo terminal de la escala 2372.",
       "limite": "La contracción local y la ecuación no determinan por sí solas toda la probabilidad de fusión.",
       "situacion": "vigente",
       "fuentes": [
-        "teoremadegatas.txt"
+        "teoremadegatas.txt",
+        "depuracion/zorro20261213/CONTINUACIONES.md",
+        "depuracion/zorro20261213/TERMINAL.md"
       ]
     },
     {
@@ -3083,8 +3088,8 @@
       "alias": [],
       "rama": "gao",
       "padre": null,
-      "resumen": "Collatz equivale a reunir cada n>1 con un positivo menor. El certificado inicial cubre todos los restos salvo 6815 de 589824. De aquí salen Camaleonas, Tritonas y Murciélagas.",
-      "limite": "Queda probar la existencia del menor en los restos pendientes. El encuentro permite dos tiempos distintos.",
+      "resumen": "Collatz equivale a reunir cada n>1 con un positivo menor. El certificado inicial deja 6815 restos módulo 589824 y en fase 3 quedan 6800. De Ratón salen Camaleonas, Tritonas y Murciélagas.",
+      "limite": "Falta un enlace por cada origen pendiente. También bastaría reunir 2q−1 con 4q−1 para todo q positivo de una sola de cuatro progresiones.",
       "situacion": "vigente",
       "fuentes": [
         "depuracion/raton20261212/RATON.md",
@@ -3316,7 +3321,10 @@
         "depuracion/raton20261212/control_treinta_dos.py",
         "depuracion/raton20261212/evidencia_treinta_dos.txt",
         "depuracion/raton20261212/Contraofensiva.lean",
-        "depuracion/raton20261212/visuales/mapa-familias.html"
+        "depuracion/raton20261212/visuales/mapa-familias.html",
+        "depuracion/zorro20261213/QUINCE_MENOS.md",
+        "depuracion/zorro20261213/CIERRE_FECHAS.md",
+        "depuracion/zorro20261213/UNA_CLASE.md"
       ],
       "nodos": [],
       "afirmaciones": [
@@ -4363,11 +4371,14 @@
       ],
       "rama": "otras",
       "padre": null,
-      "resumen": "Fase 3 de Omar. Medir el alcance de la fórmula y la profundidad del árbol en cada cambio. Las tres cimas de Camaleonas permiten retirar quince restos del certificado de Ratón.",
-      "limite": "La suma de coberturas puede superar uno y dejar casos sin resolver. La copa universal sigue abierta.",
+      "resumen": "Fase 3 de Omar. Cada mejora de la fórmula se contrasta con el mismo origen, las ramas de la copa que conecta y lo que falta para cerrar la inducción.",
+      "limite": "Una fecha por cada origen pendiente bastaría. Un plazo fijo por padre es imposible. La proporción de enlaces deja abierta la cuestión individual.",
       "situacion": "vigente",
       "fuentes": [
         "FASE_3_EL_ZORRO_DE_3_COLLATZ.md",
+        "depuracion/zorro20261213/TANDAS.md",
+        "depuracion/zorro20261213/tandas.json",
+        "depuracion/zorro20261213/tandas.sql",
         "depuracion/zorro20261213/RECORRIDO.md",
         "depuracion/zorro20261213/VARIACIONES.md",
         "depuracion/zorro20261213/series.json",
@@ -6125,6 +6136,1311 @@
         "zorro_margen_continuacion_fase3",
         "zorro_minimo_continuacion_fase3",
         "zorro_resto_continuacion_fase3"
+      ]
+    },
+    {
+      "id": "zorro_terminal",
+      "titulo": "Gatas y Ratón · Qué conserva la terna terminal",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Tres sitios bastan en g=2372. Con dos se rescatan 571 de las 908 longitudes pendientes.",
+      "limite": "La misma cota de códigos impide el control de tamaño en g=2371 con d≤52. La transferencia universal sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TERMINAL.md",
+        "depuracion/zorro20261213/Terminal.lean",
+        "depuracion/zorro20261213/control_terminal.py",
+        "depuracion/zorro20261213/balance_terminal.py",
+        "depuracion/zorro20261213/verificar_terminal.py",
+        "depuracion/zorro20261213/verificar_balance_terminal.py",
+        "depuracion/zorro20261213/evidencia_terminal.txt",
+        "depuracion/zorro20261213/testigos_terminal_20261215.jsonl",
+        "depuracion/zorro20261213/segunda_ventana_20261215.jsonl",
+        "depuracion/zorro20261213/clases_terminal_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_terminal_misma",
+        "zorro_terminal_tres",
+        "zorro_terminal_coste",
+        "zorro_terminal_dos",
+        "zorro_terminal_sitios",
+        "zorro_terminal_limite"
+      ]
+    },
+    {
+      "id": "zorro_rama_impar",
+      "titulo": "Ratón y Leonas · La rama de entradas impares",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En cada clase pendiente hay una rama que impide cerrar el árbol con las tres reglas afines a una profundidad fija.",
+      "limite": "Cada positivo abandona la rama. Quedan libres los relojes variables y otros destinos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMA_IMPAR.md",
+        "depuracion/zorro20261213/RamaImpar.lean",
+        "depuracion/zorro20261213/RamaCortes.lean",
+        "depuracion/zorro20261213/RamaControl.lean",
+        "depuracion/zorro20261213/RamaFamilias.lean",
+        "depuracion/zorro20261213/RamaAfin.lean",
+        "depuracion/zorro20261213/RamaSalida.lean",
+        "depuracion/zorro20261213/RamaLotes.lean",
+        "depuracion/zorro20261213/RamaFinal.lean",
+        "depuracion/zorro20261213/control_rama_impar.py",
+        "depuracion/zorro20261213/verificar_rama_impar.py",
+        "depuracion/zorro20261213/evidencia_rama_impar.txt",
+        "depuracion/zorro20261213/ramas_impares_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rama_impar",
+        "zorro_rama_salida",
+        "zorro_rama_cortes"
+      ]
+    },
+    {
+      "id": "zorro_salida_ocho",
+      "titulo": "Ratón y Leonas · Ocho vecinos a la salida",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos condiciones dan progresiones infinitas con menor en las 6800 clases. El cruce con el corte 19 alcanza el 27,91978 % de lo pendiente.",
+      "limite": "Hay orígenes pendientes en cada clase. Un enlace con un menor deja por justificar su llegada a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_OCHO.md",
+        "depuracion/zorro20261213/SalidaOcho.lean",
+        "depuracion/zorro20261213/SalidaFamilias.lean",
+        "depuracion/zorro20261213/SalidaProgresion.lean",
+        "depuracion/zorro20261213/control_salida_ocho.py",
+        "depuracion/zorro20261213/verificar_salida_ocho.py",
+        "depuracion/zorro20261213/balance_salida_ocho.py",
+        "depuracion/zorro20261213/verificar_balance_salida.py",
+        "depuracion/zorro20261213/evidencia_salida_ocho.txt",
+        "depuracion/zorro20261213/evidencia_balance_salida.txt",
+        "depuracion/zorro20261213/clases_vecinos_20261215.jsonl",
+        "depuracion/zorro20261213/vecinos_20261215.jsonl",
+        "depuracion/zorro20261213/cruces_salida_20261215.json",
+        "depuracion/zorro20261213/balance_salida_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_salida_ocho",
+        "zorro_salida_reunion",
+        "zorro_salida_vecinos",
+        "zorro_salida_mascaras",
+        "zorro_salida_cruce"
+      ]
+    },
+    {
+      "id": "zorro_rigidez_salida",
+      "titulo": "Ratón y Leonas · Paso obligado por un vecino",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El número de pares posteriores decide una longitud suficiente. El ensayo de ocho vecinos agota la visita directa en la cola a 21 pasos.",
+      "limite": "Se exige el presupuesto afín. Las reuniones individuales pueden escapar de ese régimen.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+        "depuracion/zorro20261213/RigidezSalida.lean",
+        "depuracion/zorro20261213/RigidezCoste.lean",
+        "depuracion/zorro20261213/RigidezVecino.lean",
+        "depuracion/zorro20261213/RigidezAncla.lean",
+        "depuracion/zorro20261213/control_anclas.py",
+        "depuracion/zorro20261213/evidencia_anclas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rigidez_pares",
+        "zorro_rigidez_ancla",
+        "zorro_rigidez_ocho",
+        "zorro_rigidez_control"
+      ]
+    },
+    {
+      "id": "zorro_corte29",
+      "titulo": "Ratón y Leonas · El primer corte directo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una progresión completa en cada padre admite una terna. La primera fórmula directa tiene espera media tres y sin cota uniforme.",
+      "limite": "El instante se refiere a la certificación afín. La reducción a un menor aún deja abierta la llegada a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_EXACTO.md",
+        "depuracion/zorro20261213/SalidaVeintinueve.lean",
+        "depuracion/zorro20261213/RigidezTabla.lean",
+        "depuracion/zorro20261213/RigidezDemora.lean",
+        "depuracion/zorro20261213/RigidezFinal.lean",
+        "depuracion/zorro20261213/EsperaVeintinueve.lean",
+        "depuracion/zorro20261213/MinimoDirecto.lean",
+        "depuracion/zorro20261213/ListoAfin.lean",
+        "depuracion/zorro20261213/VecinosListos.lean",
+        "depuracion/zorro20261213/CorteExacto.lean",
+        "depuracion/zorro20261213/buscar_terna29.py",
+        "depuracion/zorro20261213/control_espera29.py",
+        "depuracion/zorro20261213/verificar_espera29.py",
+        "depuracion/zorro20261213/evidencia_espera29.txt",
+        "depuracion/zorro20261213/ejemplos_espera29_20261215.jsonl",
+        "depuracion/zorro20261213/firmas_espera29_20261215.jsonl",
+        "depuracion/zorro20261213/clases_espera29_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_corte29_terna",
+        "zorro_corte29_espera",
+        "zorro_corte29_minimo",
+        "zorro_corte29_ley",
+        "zorro_corte29_control"
+      ]
+    },
+    {
+      "id": "zorro_umbral35",
+      "titulo": "Ratón y Leonas · Cuándo basta el visitante de cuatro pasos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En la progresión de 29 la pendiente de una visita de cuatro impares decide si sirve alguna visita directa en ese corte. Si falla, la terna se adelanta exactamente a+2 pasos.",
+      "limite": "Los seis umbrales dependen del peso inicial en las 6800 clases. Se caracteriza la regla afín F. En el lado temprano puede haber visitas aún anteriores.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/UMBRAL_35.md",
+        "depuracion/zorro20261213/CuatroDirecta.lean",
+        "depuracion/zorro20261213/BordeTreintaCuatro.lean",
+        "depuracion/zorro20261213/control_umbral35.py",
+        "depuracion/zorro20261213/verificar_umbral35.py",
+        "depuracion/zorro20261213/evidencia_umbral35.txt",
+        "depuracion/zorro20261213/inversas_35_20261215.jsonl",
+        "depuracion/zorro20261213/frontera_35_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_umbral35_cuatro",
+        "zorro_umbral35_borde",
+        "zorro_umbral35_minimo",
+        "zorro_umbral35_frontera"
+      ]
+    },
+    {
+      "id": "zorro_barrera_salida",
+      "titulo": "Ratón y Leonas · La posición de los pares",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El valor del encuentro fuerza su peso. Una suma por posición de los pares excluye F y ambas ternas a lo largo de prefijos arbitrariamente largos después de salir.",
+      "limite": "Se exige s≥4E+17. Las obstrucciones se refieren a los visitantes afines en cortes de la progresión.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/BARRERA_SALIDA.md",
+        "depuracion/zorro20261213/Disponibilidad.lean",
+        "depuracion/zorro20261213/CriterioVecinos.lean",
+        "depuracion/zorro20261213/EncuentroVecino.lean",
+        "depuracion/zorro20261213/SumaSalida.lean",
+        "depuracion/zorro20261213/BarreraSalida.lean",
+        "depuracion/zorro20261213/AltosCortes.lean",
+        "depuracion/zorro20261213/AltosLotes.lean",
+        "depuracion/zorro20261213/AltosReduccion.lean",
+        "depuracion/zorro20261213/BloquesSalida.lean",
+        "depuracion/zorro20261213/PrefijosSalida.lean",
+        "depuracion/zorro20261213/SalidaInferior.lean",
+        "depuracion/zorro20261213/IgualdadSalida.lean",
+        "depuracion/zorro20261213/BarreraFinal.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_niveles_salida",
+        "zorro_barrera_salida",
+        "zorro_barrera_bloques",
+        "zorro_barrera_igualdad"
+      ]
+    },
+    {
+      "id": "zorro_copa17",
+      "titulo": "Ratón y Leonas · Las primeras ternas de la salida",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una misma tabla de términos aditivos clasifica centro y lados. Los dos primeros restos producen la misma terna con distinto peso y distinta disponibilidad por padre.",
+      "limite": "El primer plazo 17 se prueba para s≥90. La demora exacta usa una condición de altura que se comprueba por palabra.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_17.md",
+        "depuracion/zorro20261213/CriterioLados.lean",
+        "depuracion/zorro20261213/DosLados.lean",
+        "depuracion/zorro20261213/DemoraCopa.lean",
+        "depuracion/zorro20261213/control_copa17.py",
+        "depuracion/zorro20261213/verificar_copa17.py",
+        "depuracion/zorro20261213/evidencia_copa17.txt",
+        "depuracion/zorro20261213/firmas_copa17_20261215.jsonl",
+        "depuracion/zorro20261213/clases_copa17_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_copa17_lados",
+        "zorro_copa17_primera",
+        "zorro_copa17_demora",
+        "zorro_copa17_cruce"
+      ]
+    },
+    {
+      "id": "zorro_diferencia_salida",
+      "titulo": "Ratón y Leonas · El tiempo de encuentro en otra racha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una diferencia entre alturas determina cuándo se encuentran el visitante y el centro dentro de otra racha impar. Permite calcular la fecha exacta con terna incluso cuando falla la comparación de alturas.",
+      "limite": "Se usa s≥4E+17 para F y s≥4E+21 para incluir el par final en la prueba por niveles.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DIFERENCIA_SALIDA.md",
+        "depuracion/zorro20261213/DiferenciaSalida.lean",
+        "depuracion/zorro20261213/LimiteDiferencia.lean",
+        "depuracion/zorro20261213/CorteDiferencia.lean",
+        "depuracion/zorro20261213/FechaCopa.lean",
+        "depuracion/zorro20261213/control_diferencias.py",
+        "depuracion/zorro20261213/diferencias_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_diferencias.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_diferencia_salida",
+        "zorro_fecha_copa",
+        "zorro_diferencia_casos"
+      ]
+    },
+    {
+      "id": "zorro_meseta_universal",
+      "titulo": "Ratón y Leonas · Cuánto mirar dentro de una racha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El número de pares ya vistos acota la parte de la racha donde pueden cambiar F y C₂. Se admite cualquier origen positivo.",
+      "limite": "Al leer el siguiente par se acaba la hipótesis sobre el centro.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+        "depuracion/zorro20261213/CosteRacha.lean",
+        "depuracion/zorro20261213/RetrocesoRacha.lean",
+        "depuracion/zorro20261213/MesetaUniversal.lean",
+        "depuracion/zorro20261213/MesetaTerna.lean",
+        "depuracion/zorro20261213/control_meseta.py",
+        "depuracion/zorro20261213/evidencia_meseta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_meseta_universal",
+        "zorro_meseta_terna",
+        "zorro_meseta_control"
+      ]
+    },
+    {
+      "id": "zorro_arbol_finito",
+      "titulo": "Ratón y Leonas · Un test para la profundidad común",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una visita en un solo índice decide si una terna puede sustituirse por un árbol finito de visitas directas. En caso negativo se conoce la primera fecha para cada origen.",
+      "limite": "La terna da reducción a menores. La decisión sobre el árbol concierne a las visitas afines, sin afirmar la llegada universal a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ARBOL_FINITO.md",
+        "depuracion/zorro20261213/OrigenVisita.lean",
+        "depuracion/zorro20261213/TestigoProgresion.lean",
+        "depuracion/zorro20261213/FamiliaTerna.lean",
+        "depuracion/zorro20261213/ArbolFinito.lean",
+        "depuracion/zorro20261213/ParTerna.lean",
+        "depuracion/zorro20261213/FechaUniversal.lean",
+        "depuracion/zorro20261213/EjemplosArbol.lean",
+        "depuracion/zorro20261213/control_arbol.py",
+        "depuracion/zorro20261213/evidencia_arbol.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_origen_visita",
+        "zorro_testigo_progresion",
+        "zorro_arbol_finito",
+        "zorro_fecha_universal",
+        "zorro_arbol_ejemplos"
+      ]
+    },
+    {
+      "id": "zorro_bloques_sin_tope",
+      "titulo": "Ratón y Leonas · Un impar basta en todos los bloques",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se fija una sola racha inicial antes de pedir cualquier número de bloques. La decisión ternaria conjunta y el coste de la pendiente dan el umbral exacto uno.",
+      "limite": "Se imponen bloques de un par y tres impares. La construcción produce orígenes distintos para distintas longitudes y restringe tres reglas de visita afín.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+        "depuracion/zorro20261213/DesvioBloque.lean",
+        "depuracion/zorro20261213/CosteBloque.lean",
+        "depuracion/zorro20261213/RegresoBloque.lean",
+        "depuracion/zorro20261213/PosicionBloque.lean",
+        "depuracion/zorro20261213/MesetaBloque.lean",
+        "depuracion/zorro20261213/BloquesSinTope.lean",
+        "depuracion/zorro20261213/CuentaBloque.lean",
+        "depuracion/zorro20261213/CierreDesvio.lean",
+        "depuracion/zorro20261213/DesviosLotes.lean",
+        "depuracion/zorro20261213/ArbolResiduo.lean",
+        "depuracion/zorro20261213/CasosCortos.lean",
+        "depuracion/zorro20261213/CortosLotes.lean",
+        "depuracion/zorro20261213/CruceCorto.lean",
+        "depuracion/zorro20261213/RamasCortas.lean",
+        "depuracion/zorro20261213/MarcaBloque.lean",
+        "depuracion/zorro20261213/DerechosBloque.lean",
+        "depuracion/zorro20261213/AntesBloque.lean",
+        "depuracion/zorro20261213/CentroBloque.lean",
+        "depuracion/zorro20261213/CuatroIniciales.lean",
+        "depuracion/zorro20261213/UnImparBloques.lean",
+        "depuracion/zorro20261213/control_bloques.py",
+        "depuracion/zorro20261213/verificar_bloques.py",
+        "depuracion/zorro20261213/bloques_s0_20261215.jsonl",
+        "depuracion/zorro20261213/clases_bloques_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_bloques.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_meseta_bloque",
+        "zorro_bloques_uno",
+        "zorro_bloques_umbral",
+        "zorro_bloques_cero"
+      ]
+    },
+    {
+      "id": "zorro_pares_separados",
+      "titulo": "Ratón y Leonas · Separación variable de dos impares",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Retroceder un impar en cada trayectoria conserva la altura y el coste aun con relojes distintos. Basta dejar dos impares entre pares. Con uno la exclusión uniforme falla.",
+      "limite": "La progresión que realiza cada palabra puede cambiar al alargarla. La separación infinita en un solo origen implicaría divergencia.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_SEPARADOS.md",
+        "depuracion/zorro20261213/AnclasVariables.lean",
+        "depuracion/zorro20261213/AnclasLotes.lean",
+        "depuracion/zorro20261213/ZonaVariable.lean",
+        "depuracion/zorro20261213/ZonaImpar.lean",
+        "depuracion/zorro20261213/ZonaPar.lean",
+        "depuracion/zorro20261213/Alineacion.lean",
+        "depuracion/zorro20261213/RelojesVariables.lean",
+        "depuracion/zorro20261213/BaseVariable.lean",
+        "depuracion/zorro20261213/SeparacionVariable.lean",
+        "depuracion/zorro20261213/TresEntrePares.lean",
+        "depuracion/zorro20261213/MascarasDos.lean",
+        "depuracion/zorro20261213/TablaDos.lean",
+        "depuracion/zorro20261213/TablaDosLotes.lean",
+        "depuracion/zorro20261213/UsaTablaDos.lean",
+        "depuracion/zorro20261213/AlturaDos.lean",
+        "depuracion/zorro20261213/RelojesDos.lean",
+        "depuracion/zorro20261213/SeparacionDos.lean",
+        "depuracion/zorro20261213/DosEntrePares.lean",
+        "depuracion/zorro20261213/CreceDos.lean",
+        "depuracion/zorro20261213/PalabraDos.lean",
+        "depuracion/zorro20261213/generar_estados_dos.py",
+        "depuracion/zorro20261213/control_pares_separados.py",
+        "depuracion/zorro20261213/evidencia_estados_dos.txt",
+        "depuracion/zorro20261213/evidencia_pares_separados.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_separacion_dos",
+        "zorro_palabra_dos",
+        "zorro_crece_dos"
+      ]
+    },
+    {
+      "id": "zorro_ruptura_pares",
+      "titulo": "Ratón y Leonas · La primera ruptura y las cinco ternas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "PIP no cierra por las tres reglas. En PP se decide F con el izquierdo anterior. Tras dos o más impares iniciales seguidos de PP sólo hace falta el corte 17. En IPP hay cinco clases con terna y sin plazo común de F.",
+      "limite": "Para palabras con pares intermedios queda por estudiar el vecino una unidad por debajo del centro. La reducción a un menor necesita la inducción global.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+        "depuracion/zorro20261213/PrimeraRuptura.lean",
+        "depuracion/zorro20261213/UnMenos.lean",
+        "depuracion/zorro20261213/UnMenosLotes.lean",
+        "depuracion/zorro20261213/ExcluyeVecino.lean",
+        "depuracion/zorro20261213/IzquierdoRacha.lean",
+        "depuracion/zorro20261213/IzquierdoDosPares.lean",
+        "depuracion/zorro20261213/TablaDosPares.lean",
+        "depuracion/zorro20261213/SinTernaPP.lean",
+        "depuracion/zorro20261213/RachaDosPares.lean",
+        "depuracion/zorro20261213/CincoTernas.lean",
+        "depuracion/zorro20261213/control_ruptura_pares.py",
+        "depuracion/zorro20261213/verificar_ruptura_pares.py",
+        "depuracion/zorro20261213/control_cinco_ternas.py",
+        "depuracion/zorro20261213/evidencia_ruptura_pares.txt",
+        "depuracion/zorro20261213/evidencia_cinco_ternas.txt",
+        "depuracion/zorro20261213/ruptura_20261215.jsonl",
+        "depuracion/zorro20261213/clases_ruptura_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ruptura_pares",
+        "zorro_racha_dos_pares",
+        "zorro_cuenta_ruptura",
+        "zorro_cinco_ternas"
+      ]
+    },
+    {
+      "id": "zorro_vecino_anterior",
+      "titulo": "Ratón y Leonas · Un sitio menos en el corte 32",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera visita una unidad por debajo en el tramo separado se da en 32. Los seis padres aportan progresiones nuevas y el segundo par da la primera fecha directa.",
+      "limite": "Se estudia una sola diferencia y la exclusión anterior se refiere a la separación dos desde 16. Una reducción a un menor no prueba por sí sola la llegada a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINO_ANTERIOR.md",
+        "depuracion/zorro20261213/VecinoAnterior.lean",
+        "depuracion/zorro20261213/FamiliaTreintaDos.lean",
+        "depuracion/zorro20261213/AlcanceTreintaDos.lean",
+        "depuracion/zorro20261213/SextaTreintaDos.lean",
+        "depuracion/zorro20261213/control_vecino_anterior.py",
+        "depuracion/zorro20261213/verificar_vecino_anterior.py",
+        "depuracion/zorro20261213/control_treinta_dos.py",
+        "depuracion/zorro20261213/visitas_menos_uno_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_vecino_anterior.txt",
+        "depuracion/zorro20261213/evidencia_treinta_dos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_vecino_anterior",
+        "zorro_vecino_minimo",
+        "zorro_seis_treinta_dos"
+      ]
+    },
+    {
+      "id": "zorro_desplazados",
+      "titulo": "Ratón y Leonas · Visitantes a varias distancias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Al comparar reuniones de igual peso con los mismos orígenes, el radio 128 y el plazo 21 llevan la cobertura al 35,82711 % de los padres pendientes.",
+      "limite": "La regla sólo ensaya desplazamientos enteros a 16 pasos con un visitante menor desde el primer índice. En 1918 padres no se encontró tal visitante dentro del radio.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DESPLAZADOS.md",
+        "depuracion/zorro20261213/VisitanteDesplazado.lean",
+        "depuracion/zorro20261213/control_desplazados.py",
+        "depuracion/zorro20261213/verificar_desplazados.py",
+        "depuracion/zorro20261213/desplazados_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_desplazados_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_desplazados.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_desplazada",
+        "zorro_cruce_desplazados"
+      ]
+    },
+    {
+      "id": "zorro_dos_cifras",
+      "titulo": "Ratón y Leonas · Dos pasos por cifra y dos de base",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada distancia admite un encuentro de igual peso y toda progresión de paso 9·2ʰ contiene una subclase que se reduce a un menor.",
+      "limite": "La subclase elegida depende de la distancia y del prefijo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_POR_CIFRA.md",
+        "depuracion/zorro20261213/CualquierDistancia.lean",
+        "depuracion/zorro20261213/DosPorCifra.lean",
+        "depuracion/zorro20261213/CotaEncuentro.lean",
+        "depuracion/zorro20261213/DirigirCifras.lean",
+        "depuracion/zorro20261213/CadaPrefijo.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_dos_cifras",
+        "zorro_dirigir_cifras",
+        "zorro_cada_prefijo"
+      ]
+    },
+    {
+      "id": "zorro_radios_minimos",
+      "titulo": "Ratón y Leonas · Qué cambia al esperar un visitante menor",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se conoce el radio mínimo en cada uno de los 1918 padres restantes, al inicio y en la cola.",
+      "limite": "La distancia mínima no minimiza necesariamente el plazo hasta el encuentro.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RADIOS_MINIMOS.md",
+        "depuracion/zorro20261213/control_radio_minimo.py",
+        "depuracion/zorro20261213/verificar_radio_minimo.py",
+        "depuracion/zorro20261213/radios_minimos_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_radio_minimo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_radios_minimos"
+      ]
+    },
+    {
+      "id": "zorro_copa_radios",
+      "titulo": "Ratón y Leonas · Ganancia en los 1918 padres restantes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El plazo 36 tras el corte 16 da al menos una progresión nueva en cada padre sin visitante inicial del radio 128. La unión alcanza el 36,59999 % de lo pendiente.",
+      "limite": "Las subclases no agotan a los padres. El solape se excluye con una condición suficiente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_RADIOS.md",
+        "depuracion/zorro20261213/control_copa_radios.py",
+        "depuracion/zorro20261213/verificar_copa_radios.py",
+        "depuracion/zorro20261213/certificar_copa_radios.py",
+        "depuracion/zorro20261213/evidencia_copa_radios.txt",
+        "depuracion/zorro20261213/copa_radios_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_radios_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_copa_radios",
+        "zorro_cruce_radios"
+      ]
+    },
+    {
+      "id": "zorro_primer_plazo",
+      "titulo": "Ratón y Leonas · La primera reunión con la distancia libre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Fuera de las reducciones previas el paso 35 sirve en los 1918 padres. El último pasa a ser 327679.",
+      "limite": "Los relojes se alinean desde la visita y se exige igual peso posterior.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMER_PLAZO.md",
+        "depuracion/zorro20261213/control_primer_plazo.py",
+        "depuracion/zorro20261213/verificar_primer_plazo.py",
+        "depuracion/zorro20261213/evidencia_primer_plazo.txt",
+        "depuracion/zorro20261213/primer_plazo_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_primer_plazo"
+      ]
+    },
+    {
+      "id": "zorro_cifras_plazo",
+      "titulo": "Ratón y Leonas · Cifras de una clase completa",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una reunión local y la garantía de novedad para toda su clase pueden necesitar distintas cifras del mismo origen.",
+      "limite": "Las ocho excepciones se refieren a estos visitantes y al descuento de los ocho niveles.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CIFRAS_PLAZO.md",
+        "depuracion/zorro20261213/control_cifras_plazo.py",
+        "depuracion/zorro20261213/verificar_cifras_plazo.py",
+        "depuracion/zorro20261213/evidencia_cifras_plazo.txt",
+        "depuracion/zorro20261213/cifras_plazo_20261215.jsonl",
+        "depuracion/zorro20261213/Familia8639.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cifras_plazo",
+        "zorro_familia_8639"
+      ]
+    },
+    {
+      "id": "zorro_antes_bajar",
+      "titulo": "Ratón y Leonas · Reunirse antes de bajar",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En 972 padres de la selección por radios se certifican subclases con un encuentro y una espera posterior tan larga como se quiera.",
+      "limite": "La subclase depende de la espera. El adelanto representa una pequeña parte de la ganancia contada.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ANTES_DE_BAJAR.md",
+        "depuracion/zorro20261213/AntesDeBajar.lean",
+        "depuracion/zorro20261213/control_descenso_radios.py",
+        "depuracion/zorro20261213/verificar_descenso_radios.py",
+        "depuracion/zorro20261213/certificar_adelanto.py",
+        "depuracion/zorro20261213/evidencia_descenso_radios.txt",
+        "depuracion/zorro20261213/descenso_radios_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_adelanto",
+        "zorro_descenso_radios",
+        "zorro_adelanto_radios"
+      ]
+    },
+    {
+      "id": "zorro_niveles_en_pie",
+      "titulo": "Ratón y Leonas · Una espera arbitraria en cada padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La construcción de ocho niveles da en cada padre un enlace en 50 pasos o menos con cualquier espera adicional.",
+      "limite": "El plazo es el de un enlace por padre y la subclase depende de la espera.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/NIVELES_EN_PIE.md",
+        "depuracion/zorro20261213/control_adelanto_niveles.py",
+        "depuracion/zorro20261213/verificar_adelanto_niveles.py",
+        "depuracion/zorro20261213/certificar_niveles.py",
+        "depuracion/zorro20261213/evidencia_adelanto_niveles.txt",
+        "depuracion/zorro20261213/adelanto_niveles_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_niveles_en_pie",
+        "zorro_plazo_niveles"
+      ]
+    },
+    {
+      "id": "zorro_prefijo_en_pie",
+      "titulo": "Ratón y Leonas · El peso y las seis cifras necesarias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para cada prefijo que evita bajar en toda su clase hay un plazo de enlace dado por el peso más una constante óptima de seis tras el logaritmo.",
+      "limite": "En el caso general se escoge el índice en una cola. Queda abierta la cobertura de un origen ya fijado.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+        "depuracion/zorro20261213/PrefijoEnPie.lean",
+        "depuracion/zorro20261213/AlturaEnPie.lean",
+        "depuracion/zorro20261213/QuinceSesenta.lean",
+        "depuracion/zorro20261213/ParesEnPie.lean",
+        "depuracion/zorro20261213/SeisNecesarias.lean",
+        "depuracion/zorro20261213/control_seis_necesarias.py",
+        "depuracion/zorro20261213/evidencia_prefijo_en_pie.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_prefijo_niveles",
+        "zorro_quince_sesenta",
+        "zorro_plazo_por_peso",
+        "zorro_seis_necesarias"
+      ]
+    },
+    {
+      "id": "zorro_enlace_previo",
+      "titulo": "Ratón y Leonas · Un enlace por padre antes de bajar en 25 pasos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La búsqueda directa baja a 25 el plazo común de adelanto para los 6800 padres. En los 25 finales sirve un visitante de un paso.",
+      "limite": "Quedan orígenes libres en cada padre. Las fechas mínimas se certifican por conteo, la existencia por Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENLACE_PREVIO.md",
+        "depuracion/zorro20261213/control_enlace_previo.py",
+        "depuracion/zorro20261213/verificar_enlace_previo.py",
+        "depuracion/zorro20261213/control_pares_en_pie.py",
+        "depuracion/zorro20261213/control_plazos_adelanto.py",
+        "depuracion/zorro20261213/certificar_enlace_previo.py",
+        "depuracion/zorro20261213/evidencia_enlace_previo.txt",
+        "depuracion/zorro20261213/enlace_previo_20261215.jsonl",
+        "depuracion/zorro20261213/plazos_adelanto_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_enlace_previo",
+        "zorro_plazos_adelanto"
+      ]
+    },
+    {
+      "id": "zorro_fraccion_en_pie",
+      "titulo": "Ratón y Leonas · Visitas entre las clases sin descenso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las primeras visitas se cruzan con la altura en la misma clase. El peso y la palabra desde 16 no siempre deciden el enlace.",
+      "limite": "Se estudian las visitas afines hasta 25.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FRACCION_EN_PIE.md",
+        "depuracion/zorro20261213/control_fraccion_en_pie.py",
+        "depuracion/zorro20261213/verificar_fraccion_en_pie.py",
+        "depuracion/zorro20261213/control_peso_en_pie.py",
+        "depuracion/zorro20261213/evidencia_fraccion_en_pie.txt",
+        "depuracion/zorro20261213/evidencia_verificar_fraccion_en_pie.txt",
+        "depuracion/zorro20261213/evidencia_peso_en_pie.txt",
+        "depuracion/zorro20261213/fraccion_en_pie_20261215.jsonl",
+        "depuracion/zorro20261213/peso_en_pie_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_en_pie_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_fraccion_en_pie",
+        "zorro_mezcla_en_pie"
+      ]
+    },
+    {
+      "id": "zorro_recupera_fraccion",
+      "titulo": "Ratón y Leonas · Una garantía para todos los horizontes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una comparación de alturas conserva una fracción positiva con enlace en cada padre y al menos el 4 % en el conjunto.",
+      "limite": "La población que sigue arriba cambia con el corte. Queda fuera el destino de un entero individual.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+        "depuracion/zorro20261213/FraccionEnPie.lean",
+        "depuracion/zorro20261213/FraccionPadres.lean",
+        "depuracion/zorro20261213/RecuperaFraccion.lean",
+        "depuracion/zorro20261213/RecuperaPadres.lean",
+        "depuracion/zorro20261213/control_recupera_fraccion.py",
+        "depuracion/zorro20261213/evidencia_recupera_fraccion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_recupera_fraccion",
+        "zorro_cuatro_por_ciento",
+        "zorro_por_padre"
+      ]
+    },
+    {
+      "id": "zorro_fecha_de_un_paso",
+      "titulo": "Ratón y Leonas · La fecha exacta con visitante de un paso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Un solo paso del menor basta en la cota general de seis. Se caracteriza cada plazo permitido.",
+      "limite": "Al fijar un entero todavía hay que comprobar el resto y la altura físicos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_DE_UN_PASO.md",
+        "depuracion/zorro20261213/VisitaEnUnPaso.lean",
+        "depuracion/zorro20261213/FechaDeUnPaso.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_un_paso_por_peso",
+        "zorro_fecha_de_un_paso"
+      ]
+    },
+    {
+      "id": "zorro_veintiocho_un_paso",
+      "titulo": "Ratón y Leonas · Veintiocho pasos frente a uno",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cinco padres requieren el plazo 28 con el reloj del visitante limitado a un paso. El cruce con visitante libre mide su alcance.",
+      "limite": "Son visitas a menores. La cobertura de cada padre es parcial.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VEINTIOCHO_UN_PASO.md",
+        "depuracion/zorro20261213/VeintiochoUnPaso.lean",
+        "depuracion/zorro20261213/control_un_paso_previo.py",
+        "depuracion/zorro20261213/verificar_un_paso_previo.py",
+        "depuracion/zorro20261213/evidencia_un_paso_previo.txt",
+        "depuracion/zorro20261213/evidencia_verificar_un_paso.txt",
+        "depuracion/zorro20261213/un_paso_previo_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_un_paso_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_veintiocho_un_paso",
+        "zorro_cruce_un_paso"
+      ]
+    },
+    {
+      "id": "zorro_reloj_minimo",
+      "titulo": "Ratón y Leonas · Los dos relojes de una reunión",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se compara el reloj mínimo al primer encuentro con el de cualquier encuentro hasta 25. Sólo un padre exige un reloj superior al del origen.",
+      "limite": "La observación se limita a los encuentros hasta 25 en clases que siguen arriba.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMO.md",
+        "depuracion/zorro20261213/control_reloj_minimo.py",
+        "depuracion/zorro20261213/verificar_reloj_minimo.py",
+        "depuracion/zorro20261213/reloj_minimo_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_reloj_minimo_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_reloj_minimo.txt",
+        "depuracion/zorro20261213/evidencia_verificar_reloj_minimo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reloj_minimo"
+      ]
+    },
+    {
+      "id": "zorro_tres_pasos_mas",
+      "titulo": "Ratón y Leonas · La primera reunión exige tres pasos más",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La inversión de ambos sitios permite forzar el mayor reloj del menor y su valor.",
+      "limite": "La espera finita del descenso no es una órbita infinita sin descenso.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_PASOS_MAS.md",
+        "depuracion/zorro20261213/UnicaTardia.lean",
+        "depuracion/zorro20261213/RelojTardio.lean",
+        "depuracion/zorro20261213/TresPasosMas.lean",
+        "depuracion/zorro20261213/FamiliaTardia.lean",
+        "depuracion/zorro20261213/control_familia_tardia.py",
+        "depuracion/zorro20261213/evidencia_familia_tardia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tres_pasos_mas",
+        "zorro_tardia_en_pie"
+      ]
+    },
+    {
+      "id": "zorro_prefijo_pip",
+      "titulo": "Ratón y Leonas · Todo el prefijo PIP de un padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se comprueban las dos salidas de la racha y las dos ramas con descenso anterior.",
+      "limite": "Esta progresión ocupa un octavo del padre 578671.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_PIP.md",
+        "depuracion/zorro20261213/TodosLosIndices.lean",
+        "depuracion/zorro20261213/PrefijoPIP.lean",
+        "depuracion/zorro20261213/control_familia_tardia.py",
+        "depuracion/zorro20261213/evidencia_familia_tardia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_prefijo_pip"
+      ]
+    },
+    {
+      "id": "zorro_prefijos_pip",
+      "titulo": "Ratón y Leonas · La misma salida en 2625 padres",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En cada prefijo se comprueba si están disponibles ambos lados de la copa. La unión con los resultados previos alcanza un 37,64620 % de los 6800 padres.",
+      "limite": "Continúa abierta la rama PI de un solo lado tras al menos un impar adicional.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJOS_PIP.md",
+        "depuracion/zorro20261213/VeintiseisPIP.lean",
+        "depuracion/zorro20261213/CalendarioPIP.lean",
+        "depuracion/zorro20261213/BaseSalidaPIP.lean",
+        "depuracion/zorro20261213/SinDosRacha.lean",
+        "depuracion/zorro20261213/SalidaSinDerecha.lean",
+        "depuracion/zorro20261213/certificar_prefijos_pip.py",
+        "depuracion/zorro20261213/control_prefijos_pip.py",
+        "depuracion/zorro20261213/verificar_prefijos_pip.py",
+        "depuracion/zorro20261213/prefijos_pip_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_pip_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_prefijos_pip.txt",
+        "depuracion/zorro20261213/evidencia_verificar_prefijos_pip.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_veintiseis_pip",
+        "zorro_sin_dos_racha",
+        "zorro_salida_sin_derecha",
+        "zorro_prefijos_pip"
+      ]
+    },
+    {
+      "id": "zorro_tercera_entrada_pip",
+      "titulo": "Ratón y Leonas · El paso siguiente a PI",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El sitio auxiliar 9Y+10 no permite ni siete impares y seis pares ni las demás combinaciones de coste. La rama PIP con un impar previo da el único encuentro inmediato.",
+      "limite": "Se fija el tipo I y el primer paso tras PI.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TERCERA_ENTRADA_PIP.md",
+        "depuracion/zorro20261213/SeisParesSieteImpares.lean",
+        "depuracion/zorro20261213/NueveMasDiez.lean",
+        "depuracion/zorro20261213/TerceraEntradaPIP.lean",
+        "depuracion/zorro20261213/SalidaSinDerecha.lean",
+        "depuracion/zorro20261213/SinDosRacha.lean",
+        "depuracion/zorro20261213/BaseSalidaPIP.lean",
+        "depuracion/zorro20261213/certificar_prefijos_pip.py",
+        "depuracion/zorro20261213/certificar_tercera_pip.py"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_siete_impares_seis_pares",
+        "zorro_tercera_entrada_pip"
+      ]
+    },
+    {
+      "id": "zorro_cuatro_entradas_pip",
+      "titulo": "Ratón y Leonas · Cuatro entradas y cinco excepciones",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las salidas pendientes se separan por la entrada inversa y el plazo. Quedan cinco casos con reloj H+3, todos con 9m=8n+7.",
+      "limite": "Se acota la ventana después de PI. La longitud de la racha previa puede ser arbitraria.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CUATRO_ENTRADAS_PIP.md",
+        "depuracion/zorro20261213/control_tercera_pip.py",
+        "depuracion/zorro20261213/verificar_tercera_pip.py",
+        "depuracion/zorro20261213/tercera_pip_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_tercera_pip_20261215.jsonl",
+        "depuracion/zorro20261213/evidencia_tercera_pip.txt",
+        "depuracion/zorro20261213/evidencia_verificar_tercera_pip.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cuatro_sin_visita",
+        "zorro_tercera_pip"
+      ]
+    },
+    {
+      "id": "zorro_cuatro_calendarios",
+      "titulo": "Ratón y Leonas · La misma identidad en tres padres",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Un solo control de unicidad por progresión prueba el reloj máximo en las salidas PI sin descenso temprano.",
+      "limite": "Quedan fuera de la tabla las familias con el encuentro a mayor distancia del centro.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CUATRO_CALENDARIOS.md",
+        "depuracion/zorro20261213/UnicoDerecho.lean",
+        "depuracion/zorro20261213/OtrasTardias.lean",
+        "depuracion/zorro20261213/CalendarioExtremo.lean",
+        "depuracion/zorro20261213/CuatroCalendarios.lean",
+        "depuracion/zorro20261213/control_cuatro_calendarios.py",
+        "depuracion/zorro20261213/evidencia_cuatro_calendarios.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_unico_derecho",
+        "zorro_cuatro_calendarios",
+        "zorro_cruce_calendarios"
+      ]
+    },
+    {
+      "id": "zorro_salida_universal",
+      "titulo": "Ratón y Leonas · La lista finita en cualquier corte",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los pares antes y después de la racha acotan la lista completa de sitios en que buscar una visita.",
+      "limite": "La cota de longitud es suficiente. La visita podría faltar en todo el plazo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_UNIVERSAL.md",
+        "depuracion/zorro20261213/CosteSalidaUniversal.lean",
+        "depuracion/zorro20261213/SalidaUniversal.lean",
+        "depuracion/zorro20261213/control_salida_universal.py",
+        "depuracion/zorro20261213/evidencia_salida_universal.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_salida_universal",
+        "zorro_borde_salida_universal"
+      ]
+    },
+    {
+      "id": "zorro_dos_lados_pip",
+      "titulo": "Ratón y Leonas · A qué distancia se encuentra el visitante",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Sólo ocho de los 1544 prefijos admiten algún nivel derecho hasta distancia ocho. Los de la izquierda tienen testigo explícito.",
+      "limite": "Para a pequeño puede haber visitas por otra vía.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/NIVELES_PIP.md",
+        "depuracion/zorro20261213/TablaNivelesPIP.lean",
+        "depuracion/zorro20261213/NivelDerecho.lean",
+        "depuracion/zorro20261213/DosLadosPIP.lean",
+        "depuracion/zorro20261213/CriterioNivelesPIP.lean",
+        "depuracion/zorro20261213/BordeNivelesPIP.lean",
+        "depuracion/zorro20261213/certificar_niveles_pip.py",
+        "depuracion/zorro20261213/ConclusionNivelesPIP.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_dos_lados_pip",
+        "zorro_criterio_niveles_pip"
+      ]
+    },
+    {
+      "id": "zorro_niveles_pip",
+      "titulo": "Ratón y Leonas · Reuniones en 21 pasos desde PI",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Contar los niveles sobre la misma palabra del origen eleva la unión al 37,78020 % de los 6800 padres.",
+      "limite": "Una ausencia en el plazo no excluye la reunión posterior.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_NIVELES_PIP.md",
+        "depuracion/zorro20261213/control_niveles_pip.py",
+        "depuracion/zorro20261213/verificar_niveles_pip.py",
+        "depuracion/zorro20261213/evidencia_niveles_pip.txt",
+        "depuracion/zorro20261213/evidencia_verificar_niveles_pip.txt",
+        "depuracion/zorro20261213/niveles_pip_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_niveles_pip_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_conteo_niveles_pip",
+        "zorro_niveles_pip"
+      ]
+    },
+    {
+      "id": "zorro_cinco_extremos",
+      "titulo": "Ratón y Leonas · Cinco restos con un único visitante de reloj máximo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las dos orientaciones del par de sitios permiten forzar una primera visita con tres pasos más en los cinco restos.",
+      "limite": "Se obtiene una progresión por fecha y resto.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CINCO_EXTREMOS.md",
+        "depuracion/zorro20261213/InversaExtrema.lean",
+        "depuracion/zorro20261213/ExtremoRacha.lean",
+        "depuracion/zorro20261213/CincoExtremos.lean",
+        "depuracion/zorro20261213/PrimeraExtrema.lean",
+        "depuracion/zorro20261213/DosSalidasExtremas.lean",
+        "depuracion/zorro20261213/FamiliasExtremas.lean",
+        "depuracion/zorro20261213/ResiduosExtremos.lean",
+        "depuracion/zorro20261213/control_termino_siete.py",
+        "depuracion/zorro20261213/evidencia_termino_siete.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_termino_siete",
+        "zorro_cinco_extremos"
+      ]
+    },
+    {
+      "id": "zorro_cota_termino",
+      "titulo": "Ratón y Leonas · Acotar el término con las dos trayectorias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los prefijos del origen y del menor acotan el término 9m−8n en función del peso. Hasta 42 se controla también cada origen desde 378.",
+      "limite": "Sin la propiedad en toda la progresión falta justificar el orden en plazos mayores.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COTA_TERMINO.md",
+        "depuracion/zorro20261213/RecorteVisitante.lean",
+        "depuracion/zorro20261213/SerieExtrema.lean",
+        "depuracion/zorro20261213/CotaTermino.lean",
+        "depuracion/zorro20261213/MargenCuarentaDos.lean",
+        "depuracion/zorro20261213/OrdenCuarentaDos.lean",
+        "depuracion/zorro20261213/IndividualExtrema.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_recorte_visitante",
+        "zorro_cota_termino",
+        "zorro_individual_extrema"
+      ]
+    },
+    {
+      "id": "zorro_minimos_extremos",
+      "titulo": "Ratón y Leonas · Fechas mínimas y visitantes rivales",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las dos condiciones del último paso dejan treinta clases en los cinco mínimos.",
+      "limite": "La exclusión exhaustiva de fechas anteriores se hace fuera de Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_EXTREMOS.md",
+        "depuracion/zorro20261213/control_minimos_extremos.py",
+        "depuracion/zorro20261213/verificar_minimos_extremos.py",
+        "depuracion/zorro20261213/evidencia_minimos_extremos.txt",
+        "depuracion/zorro20261213/evidencia_verificar_minimos_extremos.txt",
+        "depuracion/zorro20261213/minimos_extremos_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_minimos_extremos_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_minimos_extremos"
+      ]
+    },
+    {
+      "id": "zorro_treinta_calendarios",
+      "titulo": "Ratón y Leonas · Diez prefijos completos y veinte a medias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La fecha individual se decide desde el primer representante. La unión de reducciones alcanza el 37,78060 %.",
+      "limite": "Faltan las salidas PI de veinte prefijos tras la fecha estudiada.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+        "depuracion/zorro20261213/AlternasExtremas.lean",
+        "depuracion/zorro20261213/FechaAlterna.lean",
+        "depuracion/zorro20261213/certificar_minimos_extremos.py",
+        "depuracion/zorro20261213/TreintaCalendarios.lean",
+        "depuracion/zorro20261213/control_treinta_calendarios.py",
+        "depuracion/zorro20261213/verificar_treinta_calendarios.py",
+        "depuracion/zorro20261213/evidencia_treinta_calendarios.txt",
+        "depuracion/zorro20261213/evidencia_verificar_treinta_calendarios.txt",
+        "depuracion/zorro20261213/treinta_calendarios_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_treinta_calendarios_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_fechas_extremas",
+        "zorro_treinta_calendarios"
+      ]
+    },
+    {
+      "id": "zorro_cierre_fechas",
+      "titulo": "Ratón y Leonas · Qué cerraría conocer todas las fechas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una fecha por origen pendiente basta para la inducción y un plazo común por padre es imposible.",
+      "limite": "Falta demostrar la existencia individual en todo el dominio.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_FECHAS.md",
+        "depuracion/zorro20261213/CierreFechas.lean",
+        "depuracion/zorro20261213/UnaClase.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cierre_fechas"
+      ]
+    },
+    {
+      "id": "zorro_una_clase",
+      "titulo": "Ratón y Leonas · Dos visitantes en una sola fila",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Basta reunir 2q−1 con 4q−1 para todo q positivo de una sola clase elegida entre 7 u 11 módulo 12 y 3 o 15 módulo 36. Cada uno de veinte prefijos parciales contiene representantes para una clase suficiente.",
+      "limite": "Las cuatro equivalencias están certificadas. Falta demostrar las reuniones en una de las clases.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/UNA_CLASE.md",
+        "depuracion/zorro20261213/UnaClase.lean",
+        "depuracion/zorro20261213/GiroCuatro.lean",
+        "depuracion/zorro20261213/caminos_una_clase.py",
+        "depuracion/zorro20261213/caminos_una_clase_20261215.txt",
+        "depuracion/zorro20261213/verificar_cierre.py",
+        "depuracion/zorro20261213/evidencia_cierre.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_una_clase",
+        "zorro_dos_visitantes_pi"
+      ]
+    },
+    {
+      "id": "zorro_enlaces_posteriores",
+      "titulo": "Ratón y Leonas · Después de 25 entre quienes siguen arriba",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "De 44665360 clases en pie al paso 30, las visitas hasta 25 enlazan 4990742 y las de 26 a 30 añaden 5099512.",
+      "limite": "Con los descensos se reducen 76836094 de 111411200 subclases. Quedan 34575106 sin esta reducción al corte.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md",
+        "depuracion/zorro20261213/enlaces_posteriores.cpp",
+        "depuracion/zorro20261213/verificar_posteriores.cpp",
+        "depuracion/zorro20261213/control_posteriores.py",
+        "depuracion/zorro20261213/verificar_cierre.py",
+        "depuracion/zorro20261213/evidencia_posteriores.txt",
+        "depuracion/zorro20261213/evidencia_cierre.txt",
+        "depuracion/zorro20261213/pesos_posteriores_20261215.jsonl",
+        "depuracion/zorro20261213/cruce_posteriores_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_enlaces_posteriores",
+        "zorro_caidas_posteriores"
+      ]
+    },
+    {
+      "id": "zorro_cociente_vivas",
+      "titulo": "Ratón y Leonas · Del censo a una garantía para todo horizonte",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En cualquier horizonte H≥30, al menos el 6,76 % de las clases en pie ya tiene enlace hasta 30. Las visitas de 26 a 30 añaden al menos un 25 % a las heredadas de 25.",
+      "limite": "La garantía reúne los 6800 padres. El censo de partida es externo a Lean. Falta el enlace individual.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COCIENTE_VIVAS.md",
+        "depuracion/zorro20261213/CocienteVivas.lean",
+        "depuracion/zorro20261213/GarantiaTreinta.lean",
+        "depuracion/zorro20261213/control_posteriores.py",
+        "depuracion/zorro20261213/evidencia_posteriores.txt",
+        "depuracion/zorro20261213/pesos_posteriores_20261215.jsonl"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cociente_vivas",
+        "zorro_garantia_treinta"
       ]
     }
   ],
@@ -9972,6 +11288,646 @@
         "depuracion/zorro20261213/ENLACE_CORTES.md",
         "depuracion/zorro20261213/CONTINUACIONES.md"
       ]
+    },
+    {
+      "desde": "zorro_continuaciones",
+      "hasta": "zorro_terminal",
+      "tipo": "usa",
+      "detalle": "Se vuelve a agrupar el conjunto de continuaciones de cada altura según la terna fijada por la palabra.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTINUACIONES.md",
+        "depuracion/zorro20261213/TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_pendientes",
+      "hasta": "zorro_rama_impar",
+      "tipo": "usa",
+      "detalle": "Se conservan los 6800 restos y se levanta cada uno por entradas impares desde el corte 16.",
+      "fuentes": [
+        "depuracion/zorro20261213/QUINCE_MENOS.md",
+        "depuracion/zorro20261213/RAMA_IMPAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_rama_impar",
+      "hasta": "zorro_salida_ocho",
+      "tipo": "usa",
+      "detalle": "El primer par define una fecha variable que permite comparar vecinos del mismo origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMA_IMPAR.md",
+        "depuracion/zorro20261213/SALIDA_OCHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_ocho",
+      "hasta": "zorro_rigidez_salida",
+      "tipo": "usa",
+      "detalle": "Se prueba cuándo las parejas ponderadas del ensayo pasan a ser necesarias para F.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_OCHO.md",
+        "depuracion/zorro20261213/RIGIDEZ_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_rigidez_salida",
+      "hasta": "zorro_corte29",
+      "tipo": "usa",
+      "detalle": "Al prolongar los impares se conservan exactamente 23 entradas pares. Esto permite fijar s y dejar libre la espera.",
+      "fuentes": [
+        "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+        "depuracion/zorro20261213/CORTE_EXACTO.md"
+      ]
+    },
+    {
+      "desde": "zorro_rama_impar",
+      "hasta": "zorro_corte29",
+      "tipo": "usa",
+      "detalle": "Las únicas dos firmas supervivientes vuelven al centro y al vecino derecho de la rama inicial.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMA_IMPAR.md",
+        "depuracion/zorro20261213/CORTE_EXACTO.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte29",
+      "hasta": "zorro_umbral35",
+      "tipo": "usa",
+      "detalle": "Se fija el corte de 29 y se mejora el umbral desde 109 hasta el primer cambio de pendiente en cada peso.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_EXACTO.md",
+        "depuracion/zorro20261213/UMBRAL_35.md"
+      ]
+    },
+    {
+      "desde": "zorro_rama_impar",
+      "hasta": "zorro_umbral35",
+      "tipo": "usa",
+      "detalle": "Los dos ceros del árbol de inversas devuelven a los objetivos ya excluidos en la rama inicial.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMA_IMPAR.md",
+        "depuracion/zorro20261213/UMBRAL_35.md"
+      ]
+    },
+    {
+      "desde": "zorro_rigidez_salida",
+      "hasta": "zorro_barrera_salida",
+      "tipo": "usa",
+      "detalle": "La rigidez y el regreso al corte 28 dejan un criterio exacto en todo plazo que cumpla la desigualdad de pares.",
+      "fuentes": [
+        "depuracion/zorro20261213/RIGIDEZ_SALIDA.md",
+        "depuracion/zorro20261213/BARRERA_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte29",
+      "hasta": "zorro_barrera_salida",
+      "tipo": "usa",
+      "detalle": "La disponibilidad del octavo nivel y superiores se aplica sin fijar la palabra de salida.",
+      "fuentes": [
+        "depuracion/zorro20261213/ListoAfin.lean",
+        "depuracion/zorro20261213/BARRERA_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_barrera_salida",
+      "hasta": "zorro_copa17",
+      "tipo": "usa",
+      "detalle": "Los niveles permitidos y la rigidez para objetivos laterales caracterizan las dos visitas de la terna.",
+      "fuentes": [
+        "depuracion/zorro20261213/BARRERA_SALIDA.md",
+        "depuracion/zorro20261213/COPA_17.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte29",
+      "hasta": "zorro_copa17",
+      "tipo": "usa",
+      "detalle": "Se separa la condición de altura del ejemplo de 29 para obtener un lema de demora aplicable en cualquier corte.",
+      "fuentes": [
+        "depuracion/zorro20261213/CorteExacto.lean",
+        "depuracion/zorro20261213/COPA_17.md"
+      ]
+    },
+    {
+      "desde": "zorro_copa17",
+      "hasta": "zorro_diferencia_salida",
+      "tipo": "usa",
+      "detalle": "La comparación suficiente de la demora se sustituye por la evolución exacta de la diferencia.",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_17.md",
+        "depuracion/zorro20261213/DIFERENCIA_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_diferencia_salida",
+      "hasta": "zorro_meseta_universal",
+      "tipo": "antecedente",
+      "detalle": "El límite de cuatro veces los pares de salida motiva retirar la hipótesis sobre la primera racha con una prueba por coste.",
+      "fuentes": [
+        "depuracion/zorro20261213/DIFERENCIA_SALIDA.md",
+        "depuracion/zorro20261213/MESETA_UNIVERSAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_meseta_universal",
+      "hasta": "zorro_arbol_finito",
+      "tipo": "usa",
+      "detalle": "El tramo en el que F se estabiliza determina el único descendiente que hace falta comprobar.",
+      "fuentes": [
+        "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+        "depuracion/zorro20261213/ARBOL_FINITO.md"
+      ]
+    },
+    {
+      "desde": "zorro_copa17",
+      "hasta": "zorro_arbol_finito",
+      "tipo": "usa",
+      "detalle": "La espera sin cota en las primeras ternas se extiende a una decisión para cualquier progresión con C₂.",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_17.md",
+        "depuracion/zorro20261213/ARBOL_FINITO.md"
+      ]
+    },
+    {
+      "desde": "zorro_barrera_salida",
+      "hasta": "zorro_bloques_sin_tope",
+      "tipo": "usa",
+      "detalle": "La barrera por la posición de los pares permite iniciar la prueba con s≥353. El análisis por posiciones baja después el umbral a uno.",
+      "fuentes": [
+        "depuracion/zorro20261213/BARRERA_SALIDA.md",
+        "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md"
+      ]
+    },
+    {
+      "desde": "zorro_meseta_universal",
+      "hasta": "zorro_bloques_sin_tope",
+      "tipo": "usa",
+      "detalle": "La exclusión por coste del último paso par se adapta a las cuatro posiciones del bloque.",
+      "fuentes": [
+        "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+        "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md"
+      ]
+    },
+    {
+      "desde": "zorro_arbol_finito",
+      "hasta": "zorro_bloques_sin_tope",
+      "tipo": "usa",
+      "detalle": "El criterio de pendiente descarta cambios de orden en los recuentos de las progresiones con s=0.",
+      "fuentes": [
+        "depuracion/zorro20261213/ARBOL_FINITO.md",
+        "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md"
+      ]
+    },
+    {
+      "desde": "zorro_bloques_sin_tope",
+      "hasta": "zorro_pares_separados",
+      "tipo": "usa",
+      "detalle": "La prueba para bloques da la base en el corte 16 y la propagación de la ausencia de visita al centro.",
+      "fuentes": [
+        "depuracion/zorro20261213/BLOQUES_SIN_TOPE.md",
+        "depuracion/zorro20261213/PARES_SEPARADOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pares_separados",
+      "hasta": "zorro_ruptura_pares",
+      "tipo": "usa",
+      "detalle": "La exclusión en todos los prefijos y el margen reforzado fuerzan la última entrada del visitante.",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_SEPARADOS.md",
+        "depuracion/zorro20261213/PRIMERA_RUPTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_arbol_finito",
+      "hasta": "zorro_ruptura_pares",
+      "tipo": "usa",
+      "detalle": "El criterio de plazo uniforme y la fecha individual se aplican a las cinco ternas de IPP.",
+      "fuentes": [
+        "depuracion/zorro20261213/ARBOL_FINITO.md",
+        "depuracion/zorro20261213/PRIMERA_RUPTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_ruptura_pares",
+      "hasta": "zorro_vecino_anterior",
+      "tipo": "usa",
+      "detalle": "El vecino que no podía aparecer en la racha inicial se estudia al permitir pares intermedios.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMERA_RUPTURA.md",
+        "depuracion/zorro20261213/VECINO_ANTERIOR.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecino_anterior",
+      "hasta": "zorro_desplazados",
+      "tipo": "antecedente",
+      "detalle": "La distancia de una unidad sugiere componer una visita afín con reuniones de igual peso para otras distancias.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINO_ANTERIOR.md",
+        "depuracion/zorro20261213/DESPLAZADOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_ocho",
+      "hasta": "zorro_desplazados",
+      "tipo": "usa",
+      "detalle": "Se conserva el código de cada padre y se descuentan las salidas compatibles con la misma cifra binaria de su altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_OCHO.md",
+        "depuracion/zorro20261213/DESPLAZADOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_desplazados",
+      "hasta": "zorro_dos_cifras",
+      "tipo": "usa",
+      "detalle": "La reunión de igual peso se construye por bloques sobre las mismas cifras del centro.",
+      "fuentes": [
+        "depuracion/zorro20261213/DESPLAZADOS.md",
+        "depuracion/zorro20261213/DOS_POR_CIFRA.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_cifras",
+      "hasta": "zorro_radios_minimos",
+      "tipo": "usa",
+      "detalle": "Se acota la distancia mediante el menor n−2¹⁶ y se usa el sexto para acotar los visitantes físicos.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_POR_CIFRA.md",
+        "depuracion/zorro20261213/RADIOS_MINIMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_radios_minimos",
+      "hasta": "zorro_copa_radios",
+      "tipo": "usa",
+      "detalle": "Se fija el visitante de cada padre y se sincronizan los encuentros con las exclusiones previas.",
+      "fuentes": [
+        "depuracion/zorro20261213/RADIOS_MINIMOS.md",
+        "depuracion/zorro20261213/COPA_RADIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_copa_radios",
+      "hasta": "zorro_primer_plazo",
+      "tipo": "usa",
+      "detalle": "Se conserva el visitante afín y se abre todo el radio permitido por la cota necesaria.",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_RADIOS.md",
+        "depuracion/zorro20261213/PRIMER_PLAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_primer_plazo",
+      "hasta": "zorro_cifras_plazo",
+      "tipo": "usa",
+      "detalle": "El primer plazo fija el sitio y el solape exige algunas veces más cifras del mismo origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMER_PLAZO.md",
+        "depuracion/zorro20261213/CIFRAS_PLAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_copa_radios",
+      "hasta": "zorro_antes_bajar",
+      "tipo": "usa",
+      "detalle": "Se compara la primera reunión equilibrada con el descenso ordinario en las mismas subclases.",
+      "fuentes": [
+        "depuracion/zorro20261213/COPA_RADIOS.md",
+        "depuracion/zorro20261213/ANTES_DE_BAJAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_antes_bajar",
+      "hasta": "zorro_niveles_en_pie",
+      "tipo": "usa",
+      "detalle": "Se exige el no descenso en la selección por niveles y se prolonga el encuentro con impares adicionales.",
+      "fuentes": [
+        "depuracion/zorro20261213/ANTES_DE_BAJAR.md",
+        "depuracion/zorro20261213/NIVELES_EN_PIE.md"
+      ]
+    },
+    {
+      "desde": "zorro_niveles_en_pie",
+      "hasta": "zorro_prefijo_en_pie",
+      "tipo": "usa",
+      "detalle": "La racha y el cambio de nivel se pueden elegir después de cualquier prefijo que conserve su altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/NIVELES_EN_PIE.md",
+        "depuracion/zorro20261213/PREFIJO_EN_PIE.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijo_en_pie",
+      "hasta": "zorro_enlace_previo",
+      "tipo": "usa",
+      "detalle": "Se compara el plazo de la construcción por peso con el de cualquier visita admisible en el mismo padre.",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_EN_PIE.md",
+        "depuracion/zorro20261213/ENLACE_PREVIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_enlace_previo",
+      "hasta": "zorro_fraccion_en_pie",
+      "tipo": "usa",
+      "detalle": "Contar la población sobre la que coincidieron la visita directa y la altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENLACE_PREVIO.md",
+        "depuracion/zorro20261213/FRACCION_EN_PIE.md"
+      ]
+    },
+    {
+      "desde": "zorro_fraccion_en_pie",
+      "hasta": "zorro_recupera_fraccion",
+      "tipo": "usa",
+      "detalle": "El recuento por peso da las condiciones iniciales para la garantía conjunta.",
+      "fuentes": [
+        "depuracion/zorro20261213/FRACCION_EN_PIE.md",
+        "depuracion/zorro20261213/RECUPERA_FRACCION.md"
+      ]
+    },
+    {
+      "desde": "zorro_recupera_fraccion",
+      "hasta": "zorro_fecha_de_un_paso",
+      "tipo": "antecedente",
+      "detalle": "Las cuatro visitas de un paso en los últimos 25 padres motivan una regla para todo prefijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+        "depuracion/zorro20261213/FECHA_DE_UN_PASO.md"
+      ]
+    },
+    {
+      "desde": "zorro_fecha_de_un_paso",
+      "hasta": "zorro_veintiocho_un_paso",
+      "tipo": "usa",
+      "detalle": "Aplicar el criterio necesario y suficiente en la población pendiente.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_DE_UN_PASO.md",
+        "depuracion/zorro20261213/VEINTIOCHO_UN_PASO.md"
+      ]
+    },
+    {
+      "desde": "zorro_veintiocho_un_paso",
+      "hasta": "zorro_reloj_minimo",
+      "tipo": "usa",
+      "detalle": "Comparar en el mismo origen el primer encuentro y el reloj mínimo del menor.",
+      "fuentes": [
+        "depuracion/zorro20261213/VEINTIOCHO_UN_PASO.md",
+        "depuracion/zorro20261213/RELOJ_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_minimo",
+      "hasta": "zorro_tres_pasos_mas",
+      "tipo": "usa",
+      "detalle": "Extender el caso extremo a todas las longitudes de la racha.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMO.md",
+        "depuracion/zorro20261213/TRES_PASOS_MAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_pasos_mas",
+      "hasta": "zorro_prefijo_pip",
+      "tipo": "usa",
+      "detalle": "Conservar el origen fijado y resolver la salida distinta de la extrema.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_PASOS_MAS.md",
+        "depuracion/zorro20261213/PREFIJO_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijo_pip",
+      "hasta": "zorro_prefijos_pip",
+      "tipo": "usa",
+      "detalle": "Probar la misma regla en los demás padres de peso 11 y descontar sus solapes.",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_PIP.md",
+        "depuracion/zorro20261213/PREFIJOS_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijos_pip",
+      "hasta": "zorro_tercera_entrada_pip",
+      "tipo": "usa",
+      "detalle": "Determinar la primera entrada en la que deja de funcionar la exclusión de PI.",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJOS_PIP.md",
+        "depuracion/zorro20261213/TERCERA_ENTRADA_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_tercera_entrada_pip",
+      "hasta": "zorro_cuatro_entradas_pip",
+      "tipo": "usa",
+      "detalle": "Probar el paso siguiente y sus otras tres prolongaciones en los mismos orígenes.",
+      "fuentes": [
+        "depuracion/zorro20261213/TERCERA_ENTRADA_PIP.md",
+        "depuracion/zorro20261213/CUATRO_ENTRADAS_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_cuatro_entradas_pip",
+      "hasta": "zorro_cuatro_calendarios",
+      "tipo": "usa",
+      "detalle": "Identificar el sitio derecho que explica los cinco relojes extremos y extender la visita.",
+      "fuentes": [
+        "depuracion/zorro20261213/CUATRO_ENTRADAS_PIP.md",
+        "depuracion/zorro20261213/CUATRO_CALENDARIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_cuatro_calendarios",
+      "hasta": "zorro_salida_universal",
+      "tipo": "usa",
+      "detalle": "Pasar de un lado derecho concreto a todos los niveles posibles para una salida de duración dada.",
+      "fuentes": [
+        "depuracion/zorro20261213/CUATRO_CALENDARIOS.md",
+        "depuracion/zorro20261213/SALIDA_UNIVERSAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_universal",
+      "hasta": "zorro_dos_lados_pip",
+      "tipo": "usa",
+      "detalle": "Aplicar el umbral a las 21 entradas desde el primer par y decidir la disponibilidad de cada nivel.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_UNIVERSAL.md",
+        "depuracion/zorro20261213/NIVELES_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_lados_pip",
+      "hasta": "zorro_niveles_pip",
+      "tipo": "usa",
+      "detalle": "Proyectar cada conjunto de éxitos sobre las cifras que también fijan los encuentros anteriores.",
+      "fuentes": [
+        "depuracion/zorro20261213/NIVELES_PIP.md",
+        "depuracion/zorro20261213/CRUCE_NIVELES_PIP.md"
+      ]
+    },
+    {
+      "desde": "zorro_niveles_pip",
+      "hasta": "zorro_cinco_extremos",
+      "tipo": "usa",
+      "detalle": "Permitir que se intercambien los dos lados en la reunión de peso ajustado.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_NIVELES_PIP.md",
+        "depuracion/zorro20261213/CINCO_EXTREMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_cinco_extremos",
+      "hasta": "zorro_cota_termino",
+      "tipo": "usa",
+      "detalle": "Determinar cuántas fórmulas podrían ser obligatorias en una primera visita.",
+      "fuentes": [
+        "depuracion/zorro20261213/CINCO_EXTREMOS.md",
+        "depuracion/zorro20261213/COTA_TERMINO.md"
+      ]
+    },
+    {
+      "desde": "zorro_cota_termino",
+      "hasta": "zorro_minimos_extremos",
+      "tipo": "usa",
+      "detalle": "Acotar el término y descartar las parejas que no pueden compensar su diferencia en el plazo.",
+      "fuentes": [
+        "depuracion/zorro20261213/COTA_TERMINO.md",
+        "depuracion/zorro20261213/MINIMOS_EXTREMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_extremos",
+      "hasta": "zorro_treinta_calendarios",
+      "tipo": "usa",
+      "detalle": "Retirar los dos pasos finales y estudiar ambas salidas en cada prefijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_EXTREMOS.md",
+        "depuracion/zorro20261213/TREINTA_CALENDARIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_treinta_calendarios",
+      "hasta": "zorro_cierre_fechas",
+      "tipo": "antecedente",
+      "detalle": "Distinguir tener una familia por fecha de tener una fecha por origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+        "depuracion/zorro20261213/CIERRE_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_fechas",
+      "hasta": "zorro_una_clase",
+      "tipo": "contrasta",
+      "detalle": "Exigir dos conexiones concretas en vez de un visitante cualquiera.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_FECHAS.md",
+        "depuracion/zorro20261213/UNA_CLASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_fechas",
+      "hasta": "zorro_enlaces_posteriores",
+      "tipo": "usa",
+      "detalle": "Medir lo que aporta extender la fecha sobre los mismos orígenes.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_FECHAS.md",
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md"
+      ]
+    },
+    {
+      "desde": "zorro_enlaces_posteriores",
+      "hasta": "zorro_cociente_vivas",
+      "tipo": "usa",
+      "detalle": "Ponderar cada peso por la cantidad de continuaciones en pie.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md",
+        "depuracion/zorro20261213/COCIENTE_VIVAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pendientes",
+      "hasta": "zorro_cierre_fechas",
+      "tipo": "usa",
+      "detalle": "La inducción usa la reducción exterior a los 6800 restos módulo 589824.",
+      "fuentes": [
+        "depuracion/zorro20261213/QUINCE_MENOS.md",
+        "depuracion/zorro20261213/CIERRE_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte29",
+      "hasta": "zorro_cierre_fechas",
+      "tipo": "usa",
+      "detalle": "La construcción espera29 con s=109 excluye un plazo común en cada padre.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_EXACTO.md",
+        "depuracion/zorro20261213/CIERRE_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_meseta_universal",
+      "hasta": "zorro_cierre_fechas",
+      "tipo": "usa",
+      "detalle": "La equivalencia directaListo permite extraer un menor del certificado afín.",
+      "fuentes": [
+        "depuracion/zorro20261213/MESETA_UNIVERSAL.md",
+        "depuracion/zorro20261213/CIERRE_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "raton",
+      "hasta": "zorro_una_clase",
+      "tipo": "usa",
+      "detalle": "Las identidades de Banda y el verificador de DescensoRamas certifican los descensos bajo cada hipótesis de reunión.",
+      "fuentes": [
+        "depuracion/raton20261212/RATON.md",
+        "depuracion/zorro20261213/UNA_CLASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_treinta_calendarios",
+      "hasta": "zorro_una_clase",
+      "tipo": "usa",
+      "detalle": "Las veinte filas parciales fijan los parámetros que permiten representar una clase suficiente de q en cada fila.",
+      "fuentes": [
+        "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+        "depuracion/zorro20261213/UNA_CLASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_fraccion_en_pie",
+      "hasta": "zorro_enlaces_posteriores",
+      "tipo": "usa",
+      "detalle": "Se conserva el enlace hasta 25 y se vuelve a contar en las mismas clases que siguen en pie al paso 30.",
+      "fuentes": [
+        "depuracion/zorro20261213/FRACCION_EN_PIE.md",
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md"
+      ]
+    },
+    {
+      "desde": "zorro_recupera_fraccion",
+      "hasta": "zorro_cociente_vivas",
+      "tipo": "contrasta",
+      "detalle": "La garantía previa del 4 % sube al 5,40 % sin ampliar las visitas. Al admitir hasta 30 se garantiza el 6,76 % para todo H≥30.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECUPERA_FRACCION.md",
+        "depuracion/zorro20261213/COCIENTE_VIVAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_treinta_calendarios",
+      "hasta": "zorro_enlaces_posteriores",
+      "tipo": "contrasta",
+      "detalle": "La selección de plazo variable se solapa con la de plazo 30. Falta calcular su unión exacta.",
+      "fuentes": [
+        "depuracion/zorro20261213/TREINTA_CALENDARIOS.md",
+        "depuracion/zorro20261213/ENLACES_POSTERIORES.md"
+      ]
     }
   ],
   "inventario": [
@@ -10761,7 +12717,54 @@
         "zorro_ventanas_interiores",
         "zorro_itinerarios",
         "zorro_fase_constante",
-        "zorro_continuaciones"
+        "zorro_continuaciones",
+        "zorro_terminal",
+        "zorro_rama_impar",
+        "zorro_salida_ocho",
+        "zorro_rigidez_salida",
+        "zorro_corte29",
+        "zorro_umbral35",
+        "zorro_barrera_salida",
+        "zorro_copa17",
+        "zorro_diferencia_salida",
+        "zorro_meseta_universal",
+        "zorro_arbol_finito",
+        "zorro_bloques_sin_tope",
+        "zorro_pares_separados",
+        "zorro_ruptura_pares",
+        "zorro_vecino_anterior",
+        "zorro_desplazados",
+        "zorro_dos_cifras",
+        "zorro_radios_minimos",
+        "zorro_copa_radios",
+        "zorro_primer_plazo",
+        "zorro_cifras_plazo",
+        "zorro_antes_bajar",
+        "zorro_niveles_en_pie",
+        "zorro_prefijo_en_pie",
+        "zorro_enlace_previo",
+        "zorro_fraccion_en_pie",
+        "zorro_recupera_fraccion",
+        "zorro_fecha_de_un_paso",
+        "zorro_veintiocho_un_paso",
+        "zorro_reloj_minimo",
+        "zorro_tres_pasos_mas",
+        "zorro_prefijo_pip",
+        "zorro_prefijos_pip",
+        "zorro_tercera_entrada_pip",
+        "zorro_cuatro_entradas_pip",
+        "zorro_cuatro_calendarios",
+        "zorro_salida_universal",
+        "zorro_dos_lados_pip",
+        "zorro_niveles_pip",
+        "zorro_cinco_extremos",
+        "zorro_cota_termino",
+        "zorro_minimos_extremos",
+        "zorro_treinta_calendarios",
+        "zorro_cierre_fechas",
+        "zorro_una_clase",
+        "zorro_enlaces_posteriores",
+        "zorro_cociente_vivas"
       ],
       "fuente": "depuracion/zorro20261213/RECORRIDO.md"
     }

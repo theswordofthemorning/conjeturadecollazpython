@@ -33,7 +33,13 @@
     "ventanas_interiores_20261214.jsonl",
     "restos_itinerarios_20261214.jsonl",
     "restos_fase_constante_20261214.jsonl",
-    "clases_continuaciones_20261214.jsonl"
+    "clases_continuaciones_20261214.jsonl",
+    "clases_terminal_20261215.jsonl",
+    "clases_vecinos_20261215.jsonl",
+    "clases_espera29_20261215.jsonl",
+    "clases_copa17_20261215.jsonl",
+    "clases_bloques_20261215.jsonl",
+    "clases_ruptura_20261215.jsonl"
   ],
   "series": [
     {
@@ -1630,6 +1636,226 @@
       "formula": "Exigir un solo sitio con margen",
       "copa": "Hasta ocho sitios con margen",
       "evidencia": "depuracion/zorro20261213/evidencia_continuaciones.txt"
+    },
+    {
+      "serie": "abc_terminal_dos",
+      "familia": "Gatas y Ratón",
+      "clave": "zorro_terminal_dos",
+      "parametro": "Escala g=2372 sin margen ni herencia.",
+      "dominio": "Un voto por L entre las 908 pendientes por altura con hasta dos sitios. Se refinan 661 ventanas.",
+      "reloj": "0 altura, 1 altura y resto, 2 altura y terna.",
+      "formula": "La mayor l que admite m=2 en la prueba de tamaño",
+      "copa": "Elección libre con hasta dos sitios",
+      "evidencia": "depuracion/zorro20261213/evidencia_terminal.txt"
+    },
+    {
+      "serie": "abc_terminal_sitios",
+      "familia": "Gatas y Ratón",
+      "clave": "zorro_terminal_sitios",
+      "parametro": "Escala g=2372 sin margen ni herencia.",
+      "dominio": "Un voto por L entre las 908 pendientes por altura con hasta dos sitios. Se refinan 661 ventanas.",
+      "reloj": "0 altura, 1 altura y resto, 2 altura y terna.",
+      "formula": "Elección libre con hasta dos sitios",
+      "copa": "Elección libre con hasta tres sitios",
+      "evidencia": "depuracion/zorro20261213/evidencia_terminal.txt"
+    },
+    {
+      "serie": "abc_vecinos",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_salida_vecinos",
+      "parametro": "Corte 16 y al menos k impares desde ahí.",
+      "dominio": "Un voto por cada uno de los 6800 restos módulo 589824. Se guarda el resto padre.",
+      "reloj": "Distancia k del vecino de 1 a 8.",
+      "formula": "Visitante afín para la distancia exacta k antes de comprobar la reunión.",
+      "copa": "Visitante afín para alguna distancia entre 1 y k.",
+      "evidencia": "depuracion/zorro20261213/evidencia_salida_ocho.txt"
+    },
+    {
+      "serie": "cruce_salida",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_salida_cruce",
+      "parametro": "21 pasos tras el primer par desde el corte 16. Ocho vecinos posibles.",
+      "dominio": "Densidad natural en las 6800 clases con denominador 6800·2²⁸. La cola s≥8 se suma completa.",
+      "reloj": "Corte h de 16 a 19 para la búsqueda binaria anterior.",
+      "formula": "F, C₁ o C₂ con el módulo binario de h cifras.",
+      "copa": "Un vecino disponible se reúne por valor y peso a la salida.",
+      "evidencia": "depuracion/zorro20261213/evidencia_balance_salida.txt"
+    },
+    {
+      "serie": "abc_espera29",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_corte29_control",
+      "parametro": "Padre módulo 589824. Primera racha de 109 impares desde el corte 16.",
+      "dominio": "Un voto por índice b de la progresión de la terna módulo 512. El índice cero es su representante mínimo.",
+      "reloj": "Pasos L después de los 29 de salida, desde el instante 154.",
+      "formula": "Visita directa afín a tiempo 154+L.",
+      "copa": "Terna en el corte 154 que garantiza el menor.",
+      "evidencia": "depuracion/zorro20261213/evidencia_espera29.txt"
+    },
+    {
+      "serie": "abc_copa17",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_copa17_cruce",
+      "parametro": "Resto de W módulo 131072. Racha inicial s≥90.",
+      "dominio": "Un voto por cada uno de los 6800 padres módulo 589824, con el mismo W en los dos cortes.",
+      "reloj": "Pasos de T desde la salida de la racha inicial.",
+      "formula": "Visita directa afín al centro.",
+      "copa": "Ambos lados con visitante menor admisible.",
+      "evidencia": "depuracion/zorro20261213/evidencia_copa17.txt"
+    },
+    {
+      "serie": "abc_bloques",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_bloques_cero",
+      "parametro": "Número de bloques de un par y tres impares después de 16. Se fija s=0.",
+      "dominio": "Un voto por padre para cinco bloques. El mismo origen representa la progresión en todos los cortes.",
+      "reloj": "Pasos de T desde el corte 16.",
+      "formula": "Visita afín al centro.",
+      "copa": "Visitantes de los dos lados del centro en el corte.",
+      "evidencia": "depuracion/zorro20261213/evidencia_bloques.txt"
+    },
+    {
+      "serie": "abc_ruptura",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cuenta_ruptura",
+      "parametro": "Longitud de la racha inicial de impares seguida de dos pares.",
+      "dominio": "Un voto por padre pendiente. La misma progresión se examina al leer cada par.",
+      "reloj": "Pasos de T desde el corte 16.",
+      "formula": "Visita afín al centro.",
+      "copa": "Visitas a los dos lados en la terna compatible con el centro.",
+      "evidencia": "depuracion/zorro20261213/evidencia_ruptura_pares.txt"
+    },
+    {
+      "serie": "cruce_desplazados",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cruce_desplazados",
+      "parametro": "L pasos de reunión del centro y el sitio desplazado desde el corte 16.",
+      "dominio": "Densidad natural relativa entre los 6800 padres con denominador 6800·2^(20+L).",
+      "reloj": "Radio máximo de los desplazamientos enteros en unidades del sitio.",
+      "formula": "Corte binario 19, ocho niveles y seis progresiones en el corte 32.",
+      "copa": "Un visitante admisible a distancia no nula se reúne con el centro en L pasos y con igual peso.",
+      "evidencia": "depuracion/zorro20261213/evidencia_desplazados.txt"
+    },
+    {
+      "serie": "cruce_radios",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cruce_radios",
+      "parametro": "L pasos desde el corte 16 con reunión de igual peso.",
+      "dominio": "Densidad natural relativa en los 6800 padres con denominador 6800·2^41.",
+      "reloj": "Un visitante de distancia mínima en la cola por cada uno de los 1918 padres.",
+      "formula": "Unión previa con el radio 128 y plazo 21.",
+      "copa": "Reunión fuera del corte 19 y antes del primer nivel disponible, en un padre sin visita inicial de radio 128.",
+      "evidencia": "depuracion/zorro20261213/evidencia_copa_radios.txt"
+    },
+    {
+      "serie": "plazos_adelanto",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_plazos_adelanto",
+      "parametro": "Corte H máximo del origen entre 16 y 50.",
+      "dominio": "6800 padres. Se cuenta cada padre que contiene alguna progresión con enlace y espera arbitraria antes de bajar.",
+      "reloj": "Ocho niveles permitidos en la primera regla.",
+      "formula": "Algún testigo de los ocho niveles hasta H.",
+      "copa": "Alguna visita directa admisible hasta H con todos los prefijos sobre el origen.",
+      "evidencia": "depuracion/zorro20261213/evidencia_enlace_previo.txt"
+    },
+    {
+      "serie": "cruce_en_pie",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_fraccion_en_pie",
+      "parametro": "Corte H del origen hasta 25.",
+      "dominio": "Clases de paso 9·2ᴴ de los 6800 padres con pendiente al menos uno en cada prefijo hasta H.",
+      "reloj": "Corte del origen inmediatamente anterior.",
+      "formula": "F hasta H−1.",
+      "copa": "F hasta H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_peso_en_pie.txt"
+    },
+    {
+      "serie": "cruce_un_paso",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_cruce_un_paso",
+      "parametro": "Corte H del origen hasta 25.",
+      "dominio": "Clases de paso 9·2ᴴ de los 6800 padres con pendiente al menos uno en cada prefijo hasta H.",
+      "reloj": "Un paso del visitante.",
+      "formula": "Visita de reloj uno entre 16 y H.",
+      "copa": "Alguna visita directa F hasta H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_un_paso_previo.txt"
+    },
+    {
+      "serie": "reloj_minimo",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_reloj_minimo",
+      "parametro": "Tope del reloj del menor.",
+      "dominio": "357070 clases de paso 9·2²⁵ enlazadas entre las que siguen arriba.",
+      "reloj": "Se comparan las reuniones del mismo origen hasta el corte 25.",
+      "formula": "Menor reloj en la primera F dentro del tope.",
+      "copa": "Menor reloj hasta 25 dentro del tope.",
+      "evidencia": "depuracion/zorro20261213/evidencia_reloj_minimo.txt"
+    },
+    {
+      "serie": "prefijos_pip",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_prefijos_pip",
+      "parametro": "Cinco salidas en cada tipo F, C e I.",
+      "dominio": "Prefijos PIP de los 2625 padres con peso 11. Unidades de 1/(6800·2²²).",
+      "reloj": "El plazo 21 se refiere a desplazamientos desde el corte 16.",
+      "formula": "Reducción de los prefijos PIP por las dos ramas y el primer par de salida.",
+      "copa": "Cobertura previa en la misma clase por el corte binario y los desplazamientos.",
+      "evidencia": "depuracion/zorro20261213/evidencia_prefijos_pip.txt"
+    },
+    {
+      "serie": "tercera_pip",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_tercera_pip",
+      "parametro": "Palabra y longitud de racha en el orden de la evidencia.",
+      "dominio": "1544 padres de tipo I. Cada palabra se mide en unidades de 1/(6800·2²¹).",
+      "reloj": "Corte de la primera visita tras PI.",
+      "formula": "Primera F en ese corte.",
+      "copa": "Desplazamientos anteriores en los mismos padres y la misma palabra.",
+      "evidencia": "depuracion/zorro20261213/evidencia_tercera_pip.txt"
+    },
+    {
+      "serie": "niveles_pip",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_niveles_pip",
+      "parametro": "Distancia derecha disponible, cero si no hay.",
+      "dominio": "Salidas PI de tipo I aún libres, en unidades de 1/(6800·2⁴¹).",
+      "reloj": "21 pasos desde el primer par tras la racha.",
+      "formula": "Reunión izquierda.",
+      "copa": "Reunión derecha.",
+      "evidencia": "depuracion/zorro20261213/evidencia_niveles_pip.txt"
+    },
+    {
+      "serie": "minimos_extremos",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_minimos_extremos",
+      "parametro": "Resto del origen módulo nueve.",
+      "dominio": "Parejas que alcanzan una primera reunión de pesos ajustados tras el filtro inicial en 16.",
+      "reloj": "H del primer encuentro de la pareja.",
+      "formula": "Sin F por la entrada del origen un paso antes.",
+      "copa": "Único menor por la entrada del visitante un paso antes.",
+      "evidencia": "depuracion/zorro20261213/evidencia_minimos_extremos.txt"
+    },
+    {
+      "serie": "treinta_calendarios",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_treinta_calendarios",
+      "parametro": "Resto del origen módulo nueve.",
+      "dominio": "Los 6800 padres en unidades de 1/(6800·2⁴¹).",
+      "reloj": "Una aplicación de la regla con fecha variable h+a+2.",
+      "formula": "Cobertura acumulada anterior.",
+      "copa": "Reducciones de los prefijos del resto elegido.",
+      "evidencia": "depuracion/zorro20261213/evidencia_treinta_calendarios.txt"
+    },
+    {
+      "serie": "enlaces_posteriores",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_enlaces_posteriores",
+      "parametro": "Corte H del origen de 25 a 30.",
+      "dominio": "Clases en pie de los 6800 padres al paso H.",
+      "reloj": "Enlaces ya presentes en 25.",
+      "formula": "F hasta 25.",
+      "copa": "F hasta H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_posteriores.txt"
     }
   ],
   "precision": [
@@ -1640,7 +1866,20 @@
   "conteos": [
     "permutaciones_20261213.jsonl",
     "siete_20261214.jsonl",
-    "picos_20261214.jsonl"
+    "picos_20261214.jsonl",
+    "balance_salida_20261215.jsonl",
+    "cruce_desplazados_20261215.jsonl",
+    "cruce_radios_20261215.jsonl",
+    "plazos_adelanto_20261215.jsonl",
+    "cruce_en_pie_20261215.jsonl",
+    "cruce_un_paso_20261215.jsonl",
+    "cruce_reloj_minimo_20261215.jsonl",
+    "cruce_pip_20261215.jsonl",
+    "cruce_tercera_pip_20261215.jsonl",
+    "cruce_niveles_pip_20261215.jsonl",
+    "cruce_minimos_extremos_20261215.jsonl",
+    "cruce_treinta_calendarios_20261215.jsonl",
+    "cruce_posteriores_20261215.jsonl"
   ],
   "bandas": [
     "bandas_20261214.jsonl"
