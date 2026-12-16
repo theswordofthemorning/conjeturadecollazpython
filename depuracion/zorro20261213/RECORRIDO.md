@@ -4,14 +4,102 @@
 
 [Consultar los cambios en SQLite](VARIACIONES.md) · [Ver los primeros resultados por clase](evidencia_tablero.txt)
 
+## Balance del 16 de diciembre
+
+Ratón y Leonas con Cigarras y Vicuñas añaden ochenta y tres fichas, trescientas veintisiete afirmaciones demostradas y ciento nueve medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.
+
+En el [último cuarto](CONTINUACION_REAL.md), la reunión directa deja demasiados orígenes pendientes. El [doble descenso](FALLO_MENOR.md) resuelve el paso de inducción para 148 934 orígenes adicionales en h=20 y quedan 769 366 sobre 1 048 576. A tiempo h, el [prefijo impar](PREFIJO_IMPAR.md) da el exponente exacto de los pendientes de ambos filtros.
+
+En el [prefijo alto](ENTRADA_EXTERNA.md) puede no existir un visitante suficientemente pequeño con hasta h/100 pasos propios. En x=1944u+551 la [consulta anterior](CONSULTA_ANTERIOR.md) permite exigir el descenso sólo a R(x). En h=20 añade 494 a la unión y quedan 768 872 sobre 1 048 576.
+
+Las [consultas cortas](CONSULTAS_CORTAS.md) incorporan 1944u+767 y la clase 243v+137. El [triángulo](TRIANGULO.md) reduce al mayor de tres índices aun cuando ambos sitios sigan altos. Con la restricción ternaria quedan 739 504 en el mismo bloque. Para k múltiplo de 3^(m+1), [ningún extremo de una consulta menor](ENTRADA_MENOR.md) llega al sitio i de la racha impar en hasta i+m pasos. Persiste el exponente de los pendientes.
+
+El [coste de acceso](COSTE_ACCESO.md) cubre cualquier orden de pasos directos e inversos. En cada franja con h≥7 algún índice exige más de ⌊(h−7)/2⌋ en un sentido. Con h directos y ⌊h/61⌋ inversos los pendientes tienen exponente inferior mayor que 0,9101.
+
+La [entrada por 80](ENTRADA_OCHENTA.md) generaliza el testigo de veinte pasos. La [entrada por 8](PLAZO_OCHO.md) recupera al menos 2^(0,915h) casos con el acceso impedido hasta h directos y ⌊h/100⌋ inversos. El [mínimo sobre los múltiplos de 3ʳ](MINIMO_ENTRADA.md) se determina por el regreso a 2 con peso r+2 desde r=8. Una brecha lineal equivaldría a un tiempo logarítmico uniforme para quienes llegan a 2.
+
+El [grafo de reuniones anteriores](GRAFO_ANTERIORES.md) deja 157 277 pendientes en h=H=20 y 108 514 en h=20, H=24. En 107 524 de estos últimos sólo y carece de contacto previo. La cobertura es condicional a las reuniones de índice menor.
+
+Durante la [racha impar del segundo sitio](RACHA_DERECHA.md) con 9∣k todo visitante del grafo exige al menos once pasos de exceso. En h≥14 hay un pendiente incluso con ⌊h/2⌋+3 pasos por extremo. El [primer pendiente de h=20 a plazo 24](PLAZO_TREINTA_CUATRO.md) se enlaza a 34 y se conserva la fecha óptima en toda una progresión. El [cruce de fechas](FECHAS_GRAFO.md) identifica cinco casos donde el primer contacto del segundo lado precede a la decisión. Cada componente sin corte contiene exactamente tres prefijos. Los [cinco plazos mínimos](CINCO_CONTACTOS.md) son 29, 39, 26, 36 y 30.
+
+La [inducción simultánea](INDUCCION_AISLADAS.md) exige la llegada de los dos extremos anteriores. A 24 en h=20 se ganan 120 casos y se pierden diez. Para plazos no decrecientes, cada ganancia exige una raíz anterior distinta sin ningún apoyo. Las 248 parejas sin apoyo en la franja tienen una primera salida a más tardar en 62. En 238 de ellas se requiere además probar la reunión.
+
+La [criba del primer extremo](CRIBA_IZQUIERDA.md) caracteriza exactamente los k positivos que evitan extremos anteriores hasta el paso 20. Quedan 5385 restos binarios con ocho levantamientos cada uno en el período. Se reducen a siete clases necesarias. En h=20 los 880 pendientes de la inducción simultánea sin apoyo en x pertenecen a tres de ellas.
+
+Con [tres pasos del visitante](VISITANTE_TRES.md) y veinte de x quedan exactamente 99 238 clases módulo 28 311 552. Al plazo [⌊6h/5⌋](TRES_CLASES_IZQUIERDA.md) para h≥20 bastan tres clases y k=39 768 215. Ese índice carece de ambos apoyos hasta 31 y tiene contacto izquierdo a 32. Sus dos extremos llegan a 1. La parte izquierda de la inducción queda restringida a las tres clases y al filtro corto. Quedan por tratar esos candidatos y los índices con apoyo sólo en x.
+
+En la [racha inicial de y](RACHA_INTERIOR.md) una primera entrada con desfase fijo en los pasos uno o dos exige al menos 22 o 28 pasos más del visitante, respectivamente. A 24 pasos en h=20 toda coincidencia en la racha procede del inicio. El [primer corte propio de y](CORTE_DERECHA.md) se decide por peso hasta 31 pasos desde k=43. Entre los 107 524 pendientes con apoyo sólo en x se conservan 1 733 490 fechas posibles de reunión.
+
+En [s+2](SALIDA_RACHA.md), el paso cero del visitante obliga a k≡19 módulo 32. Para una llegada por el otro predecesor el desfase mínimo es 11 o 17 según la rama. Los umbrales dejan 1 720 299 fechas posibles en el mismo grupo. La [consulta por dos metas](CONSULTA_SALIDA.md) decide s+2 a plazo 24 y se incorpora a la inducción para todo k positivo.
+
+Para [s+3](UMBRAL_TERCERO.md) el visitante que cambia de predecesor necesita al menos max(s+20,2s+7) pasos. A plazo 24 hay 92 familias de parejas y 90 clases de k. En cuatro se alcanza antes el inicio de y. Las [86 restantes](PRIMERA_TERCERO.md) son exactamente las primeras llegadas en s+3. Tras decidir s+2 y s+3 restan 1 550 461 consultas de otras fechas en los 107 524 pendientes derechos.
+
+Con las [huellas de los prefijos](HUELLAS_PREFIJO.md) se certifican reuniones mediante cadenas decrecientes. Si los valores aumentados en uno son menores que 2ᴸ, se garantizan ambos relojes hasta H+10L+3. La clase 12 módulo 16 tiene apoyo desde H=4. Al plazo ordinario hay exactamente dos excepciones para el contacto de y en esa clase.
+
+La [inducción por huellas](INDUCCION_HUELLAS.md) deja 52 627 parejas pendientes de las 108 404 en h=20. Cada uno de los 52 674 lados que aún requieren apoyo alcanza un inicio menor en a lo sumo 268 pasos en esta franja. En 379 casos el destino vuelve a estar pendiente. Las cuatro cadenas de tres enlaces y los 47 dobles tienen [testigos certificados](DoblesHuella.lean). Falta asegurar una primera visita para todas las alturas.
+
+En los lados sin apoyo, [cuatro fórmulas para H+4 y H+5](BORDE_HUELLAS.md) cubren 2 832 parejas más y dejan 49 795 en h=20. Dentro de una franja desde h=20, el [peso de un enlace](PESO_INTERIOR.md) queda fijado por la duración y los dos tipos de extremo hasta 400 pasos. Con duración mínima 28, el máximo es diez enlaces en 400 pasos. Se alcanza en altura 398 con seis tramos de 35 y cuatro de 46. Los lados del ejemplo ya tienen apoyo. En las franjas 20 y 21 a plazo 24 se observan a lo sumo dos enlaces interiores seguidos desde los lados pendientes.
+
+Con H=⌊6h/5⌋ y mínimo H+4 por enlace, [nueve tramos interiores](NUEVE_ENLACES.md) en 400 pasos exigirían h entre 20 y 26 y sólo diecisiete duraciones. Dos programas excluyen ese caso en 266 338 304 lados. Desde h=27 basta la reducción en Lean. En h=26 hay una cadena certificada de siete enlaces y 400 pasos exactos, sin exigir falta de apoyo. El caso de ocho requiere otras duraciones.
+
+[Siete es el máximo global](OCHO_ENLACES.md) con ese mínimo H+4 y hasta 400 pasos. Ocho exigiría al menos dos tramos entre los de 35 y 46 pasos. Para h≥36 es imposible por el plazo. En h=20…35 la cota inferior de índice y los planes por peso dejan 110 104 796 372 lados. Dos programas concuerdan en las 263 partes y excluyen ocho. El núcleo de Lean certifica la reducción. Falta determinar el máximo bajo falta de apoyo.
+
+[Cuatro pasos tras la racha](ENTRADA_CUARTO.md) de y, los mínimos de j son 5, 13 y 25 según G módulo 16. Hasta j=24, una entrada en una pareja pendiente al plazo adaptativo ya da apoyo a y. En h=20, de 23 654 primeras coincidencias en s+4 sólo 838 quedan fuera de 12 módulo 16.
+
+[Sincronía entre dos lados sin apoyo](SINCRONIA_DOBLE.md). Desde k=2²⁰, dentro de los prefijos y hasta 400 pasos por reloj, una reunión directa debe darse en la misma fecha y consumir dos impares más desde x. Una entrada en s+4 en una pareja pendiente con j≤min(H,400) fuerza apoyo en y. En h=21 con H=25 quedan 97 859 parejas por huellas y 93 767 tras añadir visitas hasta H+5.
+
+[Mínimo de quince](QUINCE_DOBLE.md). Al plazo adaptativo, para k≥2²⁰ con los dos lados sin apoyo, la primera fecha posible de reunión directa es 15. Se exige k≡30 805 módulo 32 768 y se alcanza por primera vez en k=12 253 269. Lean certifica la cota y la progresión necesaria. El cálculo de las huellas y la comprobación de los 341 testigos anteriores son externos.
+
+[Los 42 bits del primer encuentro en quince](LEVANTAMIENTO_QUINCE.md). Para K=12 253 269, todos los K+2ᵈv con v positivo quedan cubiertos al plazo adaptativo exactamente para d≥42. El propio K obtiene apoyo en ambos lados desde H=40. La pareja K+275·2⁴¹ queda sin apoyo en H=58 y tiene salida en el paso 135. Dos programas comprueban la ausencia de apoyo por inversión de las huellas.
+
+[Dos continuaciones](PESO_UNIFORME.md). En la progresión 30 805 módulo 32 768, para 20≤d≤399 se decide en d+1 pasos si todos los desplazamientos positivos por múltiplos de 2ᵈ tienen visita o corte al plazo propio. Si no, existen fallos arbitrariamente grandes. Las clases sin garantía tienen exponente H₂(log₃ 2) por cotas de peso y rotaciones. En esta progresión ya hay reunión en 15.
+
+[Residuo 50](CINCUENTA_PESO.md). Las huellas cubren todos los 98 236 501+2⁶³t para t positivo. En infinitos de ellos falla la regla de visita o corte, cuyo exponente mínimo en esa base es 71. Entre 20 y 26, en la progresión de quince, quedan seis de 4064 parejas sin apoyo. Todas obtienen apoyo al ampliar el plazo hasta 53.
+
+[Mínimos por huellas](VENTANAS_HUELLA.md). Para las seis bases pendientes, en orden creciente, los exponentes mínimos de desplazamiento son 42, 48, 60, 63, 54 y 47. La quinta admite un visitante con dos pasos para el parámetro par y un extremo directo para el impar. Dos controles externos excluyen el bit anterior de cada base mediante ventanas para el mínimo del prefijo.
+
+[Dos ventanas](RETORNO_VENTANAS.md). El mínimo del prefijo acota tanto el sufijo como el origen del visitante. El apoyo por huellas al plazo adaptativo se decide por índice en tiempo polinómico en su longitud binaria. La estimación es escrita. Lean verifica el criterio con dos relojes y las reglas para puntos pequeños.
+
+[La frontera de 129 bits](PLAZOS_RETORNO.md). En B=604 731 407 530 069, la igualdad de dos finales impares da garantía uniforme para todos los desplazamientos positivos por 2¹²⁹. Los multiplicadores 603 y 851 a 128 bits descartan todos los exponentes menores por dos cálculos externos. El segundo testigo precisa 21 pasos adicionales para el primer apoyo.
+
+[Orígenes por T](ORIGENES_RESIDUOS.md). Para llegar a un punto m coprimo con 3 desde algún lado de un índice l, se garantiza xₗ≤8m con nueve pasos. Se fijan los seis costes por residuo. La prueba usa dos órbitas de referencia y el presupuesto de pasos impares.
+
+[Orígenes por huellas](ORIGENES_HUELLA.md). Con bajadas después del prefijo bastan siete pasos para el mismo factor 8. El 88 exige ese factor incluso con plazo ilimitado. Un cierre de 623 filas fija las fronteras de los plazos cortos. La concatenación desde m sólo admite bajadas y una salida opcional en esta segunda regla.
+
+[Familia de 88](FAMILIA_OCHO.md). A cada plazo J se obtiene una progresión infinita que exige coste ocho. En J=24 y 25 el exponente ternario mínimo con el factor binario cuatro es 23 por dos recorridos externos.
+
+[Terminales](TERMINALES_HUELLA.md). Los cruces de huellas se conservan al reducir los dos lados a sus terminales. La criba recursiva de fechas es necesaria sin premisas externas. El número de novedades en entradas uniformes es 3X/28+O(X^(2/3)) por prueba escrita. La recíproca universal de la criba usa la premisa de Rhin.
+
+[Dos relojes de los pendientes](FECHAS_TERMINALES.md). Al ampliar ambos en cinco pasos quedan 36 992 y 69 104 en h=20 y 21. Las ampliaciones unilaterales por separado dejan sin cubrir 14 y 13 casos que sí cubre la ampliación conjunta.
+
+[Inducción por caminos](RED_HUELLAS.md). Las etiquetas comunes permiten usar intermediarios mayores. Sin cota de índices se recupera la reunión de órbitas incluso a plazo cero.
+
+[Distancias](DISTANCIAS_HUELLA.md). Con L=2ʰ⁺¹ quedan 41 719 y 77 960 parejas a plazo propio en h=20 y 21. A cinco pasos más quedan 29 273 y 54 642. Un descenso desde el índice 1 259 897 usa cuatro intermediarios mayores.
+
+[Primera salida](VENTANA_RED.md). Para un lado que sobrevive y baja después del corte, una novedad exige una ventana de H−8 valores altos y ausencia de visita ordinaria en la fecha final. La condición admite 1589 y 2714 falsos positivos en las dos franjas a plazo propio.
+
+[Una flecha por terminal](GRAFO_TERMINALES.md) conserva las componentes. La [primera salida](SALIDA_TERMINAL.md) identifica un sumidero común a todos los lados que salen de una misma componente. La recíproca usa llegada a 1 acreditada. El [control](CONTROL_SUMIDEROS.md) compara 268 458 consultas y separa los falsos positivos de la ventana alta.
+
+Al estudiar [los aislados](AISLAMIENTO_RED.md) se obtiene un índice distinguido por terminal. La [inducción sobre códigos elegidos](INDUCCION_IMPARES.md) sólo exige índices impares además de la base, con 33 336 y 62 522 lados pendientes a plazo propio en h=20 y 21.
+
+El [reloj propio](RELOJ_FUENTE.md) da la primera fecha de la bifurcación desde un origen distinguido. La [activación completa a seis quintos](PLAZO_FUENTE.md) falla en seis alturas y vale siempre desde h=13. El [primer regreso](BIYECCION_RETORNO.md) desde l≢2 módulo 4 enumera una sola vez cada 9j+2. Su inversa restringe los [apoyos perdidos](APOYO_OMITIDO.md).
+
+La [identidad de etiquetas](ETIQUETAS_REGRESO.md) reinicia en el destino desde h=13. El [regreso total](REGRESO_TOTAL.md) tiene 3+2ν₃(4j+1) antecedentes por xⱼ. Comparten una [hoja en fecha cero](ORDEN_REGRESO.md). Los dos menores se caracterizan por residuos. Se comparan [cinco pasos adicionales](PLAZOS_EXTERIORES.md) por código en los regresos exteriores.
+
+Las [entradas derechas](ANTECEDENTES_Y.md) se reconocen por seis ecuaciones inversas y los regresos entre lados derechos por [seis clases de origen](SEIS_CLASES_Y.md). Entre [apoyos perdidos](INTERNOS_Y.md) hay a lo sumo un sucesor y un predecesor. El [corte por tamaño](CADENAS_Y.md) admite 71 pares de tipos y permite longitudes arbitrarias. El [censo de caminos](CONTROL_DERECHAS.md) alcanza dos enlaces en los 18 escenarios comparados.
+
+Los [giros de la rama interior](GIRO_Y.md) tienen una sola hoja y [relevo adelantado](RELEVO_Y.md). La [sustitución simultánea](RED_GIRO_Y.md) conserva componentes y permite [recortar posiciones alternas](PLAZO_PAR_Y.md) a seis quintos desde h=13. Fuera de ciclos, [dos etiquetas](CORTE_LOCAL_Y.md) deciden si basta un lado conservado. El [control de cortes](CONTROL_GIRO_Y.md) distingue suprimir un lado y suprimir un enlace tras la compresión.
+
+La [escala por destino](ESCALA_TOTAL.md) y los [tres umbrales de seis quintos](PLAZO_TOTAL.md) permiten conservar un único prefijo por destino exterior en la [red de regresos](RED_INTERIOR.md). El [paso entre alturas](SALIDA_INTERIOR.md) exige encontrar un elegido menor. El [recorte por rutas](RECORTE_TOTAL_Y.md) explica los 159 casos pendientes de visita en el [control de los 18 escenarios](CONTROL_FIBRA_TOTAL.md).
+
 ## Balance del 15 de diciembre
 
-Se mantienen los **76 animales** del inventario. Las 47 fichas nuevas del Zorro añaden 127 afirmaciones a las ya registradas. Se cuentan una sola vez bajo la ficha que las documenta, aunque intervengan dos animales. El [balance de cada mejora](TANDAS.md#balance-de-cada-mejora) explica cómo comparar la fórmula y las conexiones de la copa.
+Se mantienen los **76 animales** del inventario. Las 68 fichas nuevas del Zorro añaden 175 afirmaciones a las ya registradas. Se cuentan una sola vez bajo la ficha que las documenta, aunque intervengan dos animales. El [balance de cada mejora](TANDAS.md#balance-de-cada-mejora) explica cómo comparar la fórmula y las conexiones de la copa.
 
 | Frente | Qué mejoró | Qué conecta y qué queda pendiente |
 |---|---|---|
 | Gatas y Ratón · 1 ficha, 3 demostradas y 3 medidas | [Terna terminal](TERMINAL.md). En el tramo de 39 753 longitudes de la escala 2372 bastan tres sitios por palabra. | Se simplifica el certificado sobre longitudes. Falta excluir la aproximación de exponente 1907/593. La cuenta de longitudes no acredita familias nuevas de orígenes. |
-| Ratón y Leonas · 46 fichas, 85 demostradas y 36 medidas | [Tras una racha larga](SALIDA_UNIVERSAL.md) se decide la visita con una lista finita de sitios. [Después del paso 25](ENLACES_POSTERIORES.md) se añaden 5 099 512 subclases en pie al corte 30. | Se conoce una reducción a un menor en 76 836 094 subclases al incluir los descensos. Quedan 34 575 106 sin ella al corte. [La garantía conjunta](COCIENTE_VIVAS.md) deja abierta la existencia individual. |
+| Ratón y Leonas con Cigarras · 67 fichas, 125 demostradas y 44 medidas | Con [tres sitios](TRES_SITIOS.md) y la [base de 30](ENLACES_POSTERIORES.md), 72,62625 % de reducción y 17,72 % garantizado en pie desde 30. Tras [s impares](SALIDAS_LARGAS.md) quedan Θ(1/√h) pendientes para 256≤h≤s/2 pasos extra. | La [clase estable](TRES_DESDE_ONCE.md) admite elegir la distancia de reunión. [Una ley común](LEY_COMUN.md) da una barrera de exponente 0,918 con un plazo de 7,9 % extra. |
 
 Dos vías de cierre siguen abiertas. Una [fecha por origen](CIERRE_FECHAS.md) en los 6800 restos pendientes bastaría para la inducción. También bastaría [reunir 2q−1 con 4q−1](UNA_CLASE.md) para cada q positivo en una sola de las cuatro progresiones indicadas. Las equivalencias explican qué se ganaría al probar esas reuniones.
 
@@ -176,7 +264,31 @@ Se clasificaron las 78 entradas de partida del [inventario versionado](../cohere
 90. [Una sola clase](UNA_CLASE.md). Cada una de cuatro clases de q bastaría si se demuestra 2q−1∼4q−1.
 91. [Enlaces después de 25](ENLACES_POSTERIORES.md). Entre quienes siguen arriba en 30 se ganan 5099512 clases. Incluidos los descensos se alcanza el 68,96622 % de las subclases de los 6800 padres.
 92. [Cociente de continuaciones](COCIENTE_VIVAS.md). En cada horizonte desde 30 los cinco pasos adicionales garantizan al menos un 25 % más de enlaces.
+93. [Coste de las consultas](CONSULTAS_NUEVE.md). Para unir el índice a con la raíz bastan las preguntas en 11 módulo 12 hasta 9a exclusivo.
+94. [Banda de la clase 11](BANDA_ONCE.md). Las reuniones entre Y y 18874368Y de esa clase implican la llegada a 1 hasta 288Y.
+95. [Paso ternario](PASO_TERNARIO.md). El salto de 9 a 81 reduce 13 859 102 extensiones nuevas en el corte 30.
+96. [Dos destinos](DOS_DESTINOS.md). Un menor en n o 3n+2 basta para reducir al origen. Con todos los relojes se acota la cobertura de esta regla.
+97. [Extremos de los colores](ARCOS.md). Si los dos colores ocupan bastante longitud, el giro debe volver cerca del origen o cambiar una cantidad mínima de color.
+98. [Multiplicidad de fallos](MULTIPLICIDAD_BANDA.md). Con un contraejemplo habría muchos fallos por banda, incluso descontando las consultas repetidas.
+99. [Las dos hijas](DOS_HIJAS.md). Al duplicar la escala, cada fallo de la clase 11 explica a lo sumo 27 cambios de identidad.
+100. [Cierre por escalas](ESCALAS.md). Para 0<s<1, O(Nˢ) fallos equivalen a O(Nˢ) excepciones a una identidad dominante.
+101. [Un quinto más de plazo](PLAZO_QUINTO.md). El objetivo para los pares sigue fuera del alcance de ese reloj, aun permitiendo fechas distintas.
+102. [Tres sitios](TRES_SITIOS.md). Se gana en todos los padres. La unión con la base tiene techo 73,642367 % incluso con visitantes de tiempo libre en 16.
+103. [Rachas sin tope de visitante](RACHAS_SIN_TOPE.md). Las primeras llegadas a −1 acotan los desvíos de todas las longitudes.
+104. [Una salida de longitud creciente](CUARTO_SALIDA.md). El hueco de los términos formales impide que el izquierdo aproveche un nivel anterior.
+105. [Niveles a la derecha](NIVELES_SIN_TOPE.md). La suma de todos los niveles de 0 a K queda por debajo de 0,495, uniformemente en K finito.
+106. [Salidas largas](SALIDAS_LARGAS.md). Incluso al fijar la racha exacta y dar tiempo libre a todos los visitantes, la fracción pendiente tiene orden inverso a la raíz del plazo de salida en el intervalo probado.
+107. [Términos de las salidas](TERMINOS_SALIDAS.md). Se obtiene exactamente un representante sin fusión equilibrada con ningún nivel inferior por cada término distinto.
+108. [Ventanas de escalas](VENTANA_ESCALAS.md). Para cerrar basta una cota en grupos separados de bandas.
+109. [Dos relojes](DOS_RELOJES_CUARTO.md). La separación se aplica simultáneamente a todos los saltos.
+110. [Elegir cualquier salto](SALTOS_SIMULTANEOS.md). Los términos desde −1/4 cuentan los pesos mínimos que quedan sin encuentro.
+111. [Suma de esperas](ESPERA_RAMA.md). Dos identidades iniciales distintas obligan a gastar la longitud completa del bloque.
+112. [La clase estable](TRES_DESDE_ONCE.md). Los catorce caminos y la cota de carga tres permiten elegir la distancia en cada origen.
+113. [Una ley común](LEY_COMUN.md). Se mantiene un margen de peso contra todos los saltos en Ω(2^(0,918h)) orígenes.
+114. [Conos uniformes](CONOS_UNIFORMES.md). Cada petición tiene menos visitantes, incluso al pasar a una antepasada menor.
+115. [Tablas de visitantes](TABLAS_CONOS.md). Se comprueban 1 162 261 467 filas de nivel 20 con margen positivo.
+116. [Nuevo umbral](UMBRAL_CONOS.md). El crecimiento mínimo de cada posible identidad permite dejar más casos sin decidir.
 
 ## Siguiente prueba
 
-Aplicar las [tres preguntas](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda) en [cada tanda](TANDAS.md). En Ratón, distinguir las clases en pie sin enlace al paso 30 y la condición de reunión de los dos visitantes de una fila. En Gatas y Ratón, cambiar el recuento o la cota de tamaño antes de extender la búsqueda de g=2371. Separar la libertad de variar el origen al fijar un patrón de las restricciones físicas sobre la palabra de un único origen. Estudiar si los bloques admiten inversas de ganancia suficiente cuando crece J y si el techo individual se extiende al prefijo completo. En Tritonas, la [primera salida fuera de S sin fusión corta](FUERA_MARCAS.md) no admite un plazo uniforme de fusión o vuelta a la forma afín, ni con relojes libres. El [descenso desde el origen](DESCENSO_MARCAS.md) permite eliminar preguntas fuera de la imagen. La [inducción simultánea](DOS_DESCENSOS.md) admite descenso de ambos lados en el interior de la inducción. Con [plazo individual](PLAZO_LOGARITMICO.md) se puede admitir la llegada a 1 en el corte. En [las potencias de dos](POTENCIAS.md) el corte tras un impar lleva a [tres progresiones](PROGRESION.md) que agotan d≤34. El [análisis por peso](PESO_POTENCIAS.md) excluye las mejoras hasta H=255 y clasifica todas las de g≤36 en 2396 progresiones. El [término intermedio](PREFIJO_PESO.md) completa la [reducción al orden cruzado](ORDEN_DIRECTO.md) hasta peso directo 38 y amplía la exclusión a H=269. El [cruce inverso](CRUCE_INVERSO.md) acota la cobertura incluso con d libre y plazo o peso logarítmicos. Estudiar los testigos que superan ambos ritmos.
+Aplicar las [tres preguntas](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda) en [cada tanda](TANDAS.md). En Ratón, revisar el límite de los plazos con el nuevo objetivo y estudiar conexiones que sobrevivan a esa obstrucción. En Gatas y Ratón, cambiar el recuento o la cota de tamaño antes de extender la búsqueda de g=2371. Separar la libertad de variar el origen al fijar un patrón de las restricciones físicas sobre la palabra de un único origen. Estudiar si los bloques admiten inversas de ganancia suficiente cuando crece J y si el techo individual se extiende al prefijo completo. En Tritonas, la [primera salida fuera de S sin fusión corta](FUERA_MARCAS.md) no admite un plazo uniforme de fusión o vuelta a la forma afín, ni con relojes libres. El [descenso desde el origen](DESCENSO_MARCAS.md) permite eliminar preguntas fuera de la imagen. La [inducción simultánea](DOS_DESCENSOS.md) admite descenso de ambos lados en el interior de la inducción. Con [plazo individual](PLAZO_LOGARITMICO.md) se puede admitir la llegada a 1 en el corte. En [las potencias de dos](POTENCIAS.md) el corte tras un impar lleva a [tres progresiones](PROGRESION.md) que agotan d≤34. El [análisis por peso](PESO_POTENCIAS.md) excluye las mejoras hasta H=255 y clasifica todas las de g≤36 en 2396 progresiones. El [término intermedio](PREFIJO_PESO.md) completa la [reducción al orden cruzado](ORDEN_DIRECTO.md) hasta peso directo 38 y amplía la exclusión a H=269. El [cruce inverso](CRUCE_INVERSO.md) acota la cobertura incluso con d libre y plazo o peso logarítmicos. Estudiar los testigos que superan ambos ritmos.

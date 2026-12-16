@@ -4,7 +4,65 @@
 
 **[Abrir la tabla dentro del mapa](../mapa20261011/MapaDependenciasComplex.html#base)**. En «Base de datos» se abre `fase3variaciones`. Elige `tres_cimas`, selecciona el campo `plazo` y escribe 9. En el índice 22 se cubren los ocho casos. En el 23 queda un hueco aunque F+C=5/4. En `fase3clases` se puede buscar el resto 324.
 
-Las 165 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 1109 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
+Las 257 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 2207 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
+
+El [cruce del grafo](cruce_grafo_20261216.jsonl) conserva en fase3conteos dos poblaciones del [mismo cálculo](GRAFO_ANTERIORES.md). En grafo_anteriores se cruzan conexión y doble corte de las componentes sobre la franja completa. En contactos_grafo se cruzan la falta de contacto de x y la de y sobre los pendientes. En ambas series el índice es h y el plazo es H por extremo.
+
+En el [cruce por fechas](cruce_fechas_grafo_20261216.jsonl) se fijan los 107 524 pendientes con contacto previo sólo en x para h=20 y H=24. Para cada plazo hasta 34 las series fecha_contacto_y y fecha_opuesto_y cruzan la [decisión del grafo](FECHAS_GRAFO.md) con la presencia de contacto de y y con la exigencia adicional de corte del lado opuesto, respectivamente.
+
+El [cruce de las inducciones](cruce_aisladas_20261216.jsonl) guarda en induccion_aisladas los dos éxitos y su intersección en las franjas h=12,16,20 a plazos 12,16,24 respectivamente. La columna formula usa la reunión de las parejas anteriores y copa usa la [llegada de ambos extremos](INDUCCION_AISLADAS.md). El cambio de hipótesis importa al interpretar el balance.
+
+En el [cruce de visitas desde x](cruce_izquierda_20261216.jsonl), filtro_izquierda conserva fija la franja h=20. La columna formula cuenta los que evitan todos los extremos menores hasta H, para H de 0 a 20. La columna copa cuenta los 880 pendientes de [la regla simultánea](CRIBA_IZQUIERDA.md#las-siete-clases) a 24 sin apoyo en x. Las dos columnas describen condiciones de falta de enlace.
+
+En el [cruce de los visitantes](cruce_visitante_tres_20261216.jsonl), visitante_tres parte de los 4789 índices que evitan la visita directa de x hasta 20 en h=20. Se varía la fecha J del visitante de 0 a 24. Las columnas formula y copa cuentan las [ausencias de contacto](VISITANTE_TRES.md#control-por-índice) con primer reloj fijo en 20 y 24 respectivamente. La segunda condición implica la primera.
+
+En el [cruce de fechas de la racha](cruce_racha_interior_20261216.jsonl), racha_interior conserva los 107 524 pendientes con apoyo sólo en x y sin reunión en h=20 a plazo 24. La columna plazo indica la fecha i del sitio de y. La columna formula exige que el sitio sea 2 módulo 3. La columna copa añade las [restricciones de la racha](CORTE_DERECHA.md#fechas-que-conservan-una-primera-reunión). Las sumas sobre i cuentan fechas de consulta, con posibles repeticiones de k.
+
+En el [cruce de salida de la racha](cruce_salida_racha_20261216.jsonl), salida_racha retoma en formula la columna copa de racha_interior. Para el mismo k y la misma fecha la nueva copa impone en s+2 los [plazos y el resto de k en el borde](SALIDA_RACHA.md#las-tres-familias). La población permanece fija. Se eliminan 13 191 pares (k,fecha) antes de evaluar las metas.
+
+En el [cruce del tercer paso](cruce_tercero_20261216.jsonl), tercer_paso mantiene la misma población de 107 524 índices a plazo 24. La columna formula parte de las fechas restantes tras decidir s+2 y copa añade la condición de las [tres ramas](UMBRAL_TERCERO.md#las-92-filas) en s+3. Se descartan 50 555 fechas antes de consultar las clases.
+
+En el [cruce de huellas](cruce_huellas_20261216.jsonl), huellas_anteriores compara la cobertura anterior con la de [huellas](INDUCCION_HUELLAS.md) sobre todos los índices de cada franja. En destinos_huellas cada voto corresponde a un lado sin apoyo de una pareja pendiente. La columna formula cuenta primeras visitas que eligen un extremo y. La columna copa cuenta destinos que también son lados sin apoyo de parejas pendientes de la misma franja. Los plazos son 12, 16, 24 y 24 para h=12, 16, 20 y 21.
+
+El [cruce de los enlaces](cruce_enlaces_20261216.jsonl) usa los pendientes de la regla de huellas. En borde_huellas se cruzan las parejas con visita en [H+4 o H+5](BORDE_HUELLAS.md) y aquellas que quedan cubiertas al añadir esas visitas. En peso_interior, por lado sin apoyo, se cruza el [peso admisible](PESO_INTERIOR.md) con la llegada a un inicio de la misma franja. Se conserva el destino de menor índice en caso de empate.
+
+El [cruce de diecisiete duraciones](cruce_nueve_20261216.jsonl) considera ambos lados de cada índice de h=20 a 26 con H=⌊6h/5⌋. En duraciones_enlace se exige al menos un enlace en la [lista de fechas](NUEVE_ENLACES.md). En dos_duraciones_enlace se exigen dos seguidos. La columna formula exige primeras visitas, la columna copa permite todas las visitas. Ambas mantienen la franja y el mínimo H+4 por tramo.
+
+Los [planes de ocho](cruce_ocho_20261216.jsonl) cuentan listas ordenadas admisibles por peso y tiempo. Se cruza la presencia de 35 y de 46 y, por separado, el uso de 46 al principio y al final. El [recuento de prefijos reales](OCHO_ENLACES.md#recuento-de-prefijos) tiene otra unidad.
+
+El [cuarto paso tras la racha](cruce_cuarto_20261216.jsonl) compara índices con entrada y con primera fecha en s+4. El segundo cruce condiciona a una entrada y compara 12 módulo 16 con la primera fecha. En ambas franjas se usa j≤24.
+
+El [cruce de sincronía](cruce_sincronia_doble_20261216.jsonl) usa tres poblaciones. Compara las dos clases de reunión entre los dobles, los pendientes antes y después de añadir cinco fechas en toda la franja y las dos primeras prolongaciones entre los lados pendientes finales. H=24 y H=25 en h=21 vuelven a medir los mismos índices.
+
+El [cruce de las fechas 14 y 15](cruce_quince_doble_20261216.jsonl) cuenta primero residuos en las tres clases de x e igualdades en la fecha indicada. La última fila cuenta índices menores que 12 253 269 cuyas huellas tocan la izquierda o la derecha de ese testigo con H=27. Los [341 certificados de apoyo](testigos_quince_20261216.txt) usan el plazo propio de cada candidato.
+
+El [cruce de los levantamientos](cruce_levantamiento_20261216.jsonl) cuenta una vez cada valor de la unión de las dos huellas. Las columnas indican pertenencia a la izquierda y a la derecha. Las filas de K=12 253 269 en H=39 y H=40 están anidadas. La tercera corresponde a K+275·2⁴¹ con su H=58. La [ausencia de apoyo](LEVANTAMIENTO_QUINCE.md#dos-comprobaciones-finitas) se comprueba aparte.
+
+El [cruce de peso](cruce_peso_20261216.jsonl) reúne tres poblaciones. `dos_ramas_peso` cuenta clases binarias según las señales hasta d+1 en las dos paridades posibles. La intersección da la garantía uniforme. Los [380 niveles completos](ramas_peso_20261216.txt) incluyen enteros mayores que los de la base. `plazo_clase_peso` compara los plazos h y H en índices reales de la progresión. `huellas_clase_peso` compara la salida por visita o corte con el apoyo por huellas en la misma pareja al mismo plazo.
+
+En [mínimos de prefijo](cruce_ventanas_20261216.jsonl), `minimos_ventanas` cuenta cada m retenido una vez por frontera de la [tabla de seis bases](VENTANAS_HUELLA.md#dos-controles-de-las-fronteras). El índice es la base y el plazo es el del desplazado. Se cruza la pertenencia directa de m al objetivo con alcanzarlo mediante la huella de plazo cero. Los orígenes anteriores se buscan después de este recuento.
+
+En [bandas del origen](cruce_retorno_20261216.jsonl), `banda_retorno` toma como índice el multiplicador u de B+2¹²⁸u y como plazo el máximo común A del [contraste de visitantes](PLAZOS_RETORNO.md#contraste-externo). Se cuenta cada tupla (mínimo, fecha, peso, lado, índice anterior) en la banda amplia. Se compara el ajuste de la banda por el peso con la llegada efectiva al mínimo declarado.
+
+En [orígenes de coste a lo sumo 8m](cruce_origenes_20261216.jsonl), `ocho_origenes` usa el máximo M=3280 como índice. Cada m positivo coprimo con 3 hasta M vota una vez por plazo J de 0 a 10. Se compara la llegada [por T](ORIGENES_RESIDUOS.md) con la [huella del visitante](ORIGENES_HUELLA.md) desde cualquiera de los dos lados del índice l con xₗ≤8m.
+
+En [exponentes de 88](cruce_exponente_ocho_20261216.jsonl), `exponente_ocho` usa el mínimo e como índice. Para cada plazo J vota una vez cada estado activo (j,r,b,k) de la [proyección](FAMILIA_OCHO.md#exponentes-mínimos-hasta-31). Se compara k=e−1 con la condición de razón menor que 72 y k+min(3,ν₃(r−20))=e−1, tomando ν₃(0)=∞.
+
+En las [dos ampliaciones](cruce_terminales_20261216.jsonl), cada pendiente a H de la franja h vota una vez por plazo J de H+1 a H+5. En `relojes_terminales` se comparan las dos ampliaciones unilaterales. En `conjunto_terminales` se compara la unión de esas coberturas con la [ampliación de ambos relojes](FECHAS_TERMINALES.md).
+
+En los [caminos](cruce_red_20261216.jsonl), cada voto de intermedios_red es una pareja pendiente directa a plazo J. Se compara permitir dos enlaces con permitir cualquier longitud. En ampliaciones_red se parte de los pendientes de H y se cruzan la red de H y la cobertura directa de H+5. Las otras cuatro series cuentan lados sin descenso directo. [longitudes_red y aislados_red](DISTANCIAS_HUELLA.md) comparan distancia dos con descenso, y aislamiento con ausencia de descenso. [novedades_red y ventanas_red](VENTANA_RED.md) cruzan altura con novedad, y ausencia de visita en una novedad autorizada con supervivencia en la red.
+
+En el [cruce de sumideros](cruce_sumideros_20261216.jsonl), grupos_sumideros da un voto por componente y salida_sumideros por lado pendiente directo. Fecha, valor y uno cuentan cada [falso positivo de la ventana](CONTROL_SUMIDEROS.md#qué-explica-los-falsos-positivos). Aislados_sumideros cuenta cada lado pendiente de la red. En la [inducción por códigos](INDUCCION_IMPARES.md#comparación-por-lado), induccion_impares cruza cada lado de la mitad superior y aislados_impares sólo los códigos elegidos pendientes.
+
+En el [cruce del reloj propio](cruce_reloj_fuente_20261216.jsonl), exterior_fuente y rama_fuente cuentan códigos elegidos pendientes. Salto e interior restringen a los derechos de [índice tres módulo ocho](BIYECCION_RETORNO.md#la-clase-derecha-tres-módulo-ocho). Borde, origen y orden cuentan un [apoyo mínimo](APOYO_OMITIDO.md#conteo-por-código) por código con pérdida.
+
+En el [cruce del regreso total](cruce_regreso_total_20261216.jsonl), conserva_regreso y las dos series de etiquetas cuentan los códigos pendientes de H, incluso en etiquetas_largas donde se registra H+5. Fibra y segundo restringen a los casos con apoyo perdido. Plazo y rama exterior cuentan los [regresos fuera del rango](PLAZOS_EXTERIORES.md#cambios-al-ampliar-el-plazo) de la clase derecha tres módulo ocho.
+
+En el [cruce de los apoyos](cruce_derechas_20261216.jsonl) se selecciona de nuevo la población a cada plazo. Se cuentan componentes pendientes en componente_apoyos y sólo las que tienen pérdida en minimo_interno y fragmentos_apoyo. Apoyo_antecedente y cadena_apoyo cuentan cada apoyo perdido. Arco_interno cuenta enlaces según las [seis definiciones](CONTROL_DERECHAS.md#caminos-observados).
+
+Las [ocho series de giros](cruce_giro_y_20261216.jsonl) cubren de h=13 a 21 con ambos plazos. Admisión, exponente y mínimo cuentan giros. Compartido, visita, lados y corte cuentan cada enlace añadido. Componente cuenta las componentes pendientes con algún giro. Véanse las [condiciones por serie](CONTROL_GIRO_Y.md#unidades-de-las-series).
+
+Las [ocho series de fibras](cruce_fibra_total_20261216.jsonl) cuentan códigos, apoyos inferiores, destinos de primer regreso, componentes y giros con enlace. Se distingue cada plazo en las [unidades de las series](CONTROL_FIBRA_TOTAL.md#unidades-de-las-series).
 
 ## Tabla A/B/C/D
 
@@ -336,3 +394,11 @@ En [tercera_pip](CUATRO_ENTRADAS_PIP.md) se mide la primera visita en cada palab
 [minimos_extremos](MINIMOS_EXTREMOS.md) guarda las 55 parejas candidatas y seis cruces por resto y fecha. [treinta_calendarios](TREINTA_CALENDARIOS.md) agrupa las masas por resto con un plazo variable. La suma de copa menos ambas es el aumento en unidades de 1/(6800·2⁴¹).
 
 [enlaces_posteriores](ENLACES_POSTERIORES.md) guarda seis conteos al paso H entre 25 y 30. La columna formula cuenta enlaces hasta 25 y copa hasta H, siempre entre las clases en pie al corte H. La estratificación está en [pesos_posteriores](pesos_posteriores_20261215.jsonl).
+
+[paso_ternario](PASO_TERNARIO.md) compara F₂ y Fₖ en cada horizonte h. El denominador común cuenta extensiones módulo 81·2ʰ. En [dos_destinos](DOS_DESTINOS.md), índice 30 y plazo u, se toman 6800·2¹⁴·3¹⁴ clases para cruzar las reducciones de paso nueve con las visitas a n y 3n+2 hasta el exponente efectivo u.
+
+En [plazo_quinto](PLAZO_QUINTO.md) la fórmula selecciona el margen de pesos y la copa cuenta los casos pendientes a dos relojes. En [tres_sitios](TRES_SITIOS.md) el plazo representa una etapa del cruce, con 0 para n o 3n+2, 1 para el centro de 16 y 2 para ambos lados. Son series de conteos.
+
+[terminos_salidas](TERMINOS_SALIDAS.md) añade 48 conteos por magnitud de referencia y plazo. La columna de fórmula corresponde al primer nivel inferior. La de copa incorpora cualquier distancia inferior con equilibrio de pesos.
+
+[saltos_simultaneos](SALTOS_SIMULTANEOS.md) añade 17 conteos a distancia libre y plazo h. [espera_rama](ESPERA_RAMA.md) añade cinco contrastes de la regla de coste con la reunión directa a igual plazo máximo.

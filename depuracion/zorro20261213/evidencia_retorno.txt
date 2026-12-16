@@ -1,0 +1,69 @@
+16 de diciembre de 2026 · Ratón, Leonas, Cigarras y Vicuñas
+C59, B50 y A49. C60, B51 y A50. Dos relojes y cuatro fronteras.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'ComunesVentanas.finales' depends on axioms: [propext, Quot.sound]
+'ComunesVentanas.salida' depends on axioms: [propext, Quot.sound]
+'ComunesVentanas.imagen' depends on axioms: [propext, Quot.sound]
+'ComunesVentanas.encadenar' depends on axioms: [propext, Quot.sound]
+'ComunesVentanas.dos' depends on axioms: [propext, Quot.sound]
+'ComunesVentanas.uniforme' depends on axioms: [propext, Quot.sound]
+'RetornoVentanas.retorno' depends on axioms: [propext, Quot.sound]
+'RetornoVentanas.permitido' depends on axioms: [propext, Quot.sound]
+'RetornoVentanas.ampliarVentana' depends on axioms: [propext, Quot.sound]
+'RetornoVentanas.descartar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetornoVentanas.doble' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.certifica' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.siete' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.cuarentaNueve' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.primeraSalida' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.segundaSalida' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.plazos' does not depend on any axioms
+'PlazosRetorno.cuatro' depends on axioms: [propext, Quot.sound]
+'PlazosRetorno.minimo' depends on axioms: [propext, Quot.sound]
+'TamanoRetorno.vecino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.piso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.semillas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.corto' depends on axioms: [propext, Quot.sound]
+'TamanoRetorno.inmediato' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.cerrar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.cinco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TamanoRetorno.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.3
+
+Retorno 168439771625864539414370431283456672200789 163 {'objetivo': 379, 'semillas': 379, 'bajadas': 238, 'inferior': 20031831952110, 'ventanas': 62657, 'enteros': 10259176, 'minimos': 6838697, 'sufijos': 23330411, 'raices': 163} {'amplia': 10502, 'peso': 6504} 4
+Retorno 205190267253325893468414888886087639038037 167 {'objetivo': 376, 'semillas': 376, 'bajadas': 244, 'inferior': 4820229821024, 'ventanas': 65205, 'enteros': 10944918, 'minimos': 7296035, 'sufijos': 24912923, 'raices': 192} {'amplia': 14001, 'peso': 8616} 0
+Retorno 289580294249718632407331791529166155479125 184 {'objetivo': 411, 'semillas': 411, 'bajadas': 268, 'inferior': 6904442055, 'ventanas': 78695, 'enteros': 14545730, 'minimos': 9695995, 'sufijos': 33121546, 'raices': 198} {'amplia': 18757, 'peso': 11423} 0
+Retorno 301149894725030540165086528181846274668629 164 {'objetivo': 374, 'semillas': 374, 'bajadas': 240, 'inferior': 23876324953021, 'ventanas': 63182, 'enteros': 10407190, 'minimos': 6937519, 'sufijos': 23702163, 'raices': 173} {'amplia': 12035, 'peso': 7411} 4
+
+Centro 168439771625864539414370431283456672200789 163 379 499 102871 17110870 11406442 163
+Clases 495 10502 6504 4 7
+Centro 205190267253325893468414888886087639038037 167 376 492 103563 17644471 11762257 192
+Clases 603 14001 8616 0 None
+Centro 289580294249718632407331791529166155479125 184 411 537 105932 19868786 13244661 198
+Clases 851 18757 11423 0 None
+Centro 301149894725030540165086528181846274668629 164 374 492 103673 17347380 11564068 173
+Clases 885 12035 7411 4 49
+Coinciden 726 8 4
+
+Literal {'sin': 714, 'apoyo': 2406} {'directos': 144, 'piso': 1734, 'minimos': 494540, 'retenidos': 12432, 'ensayos': 2625, 'pequenos': 4291}
+Cinco 3665 1
+Dos relojes 25 48 {'minimos': 201564, 'retenidos': 123, 'ensayos': 452}
+Dos relojes 25 49 {'minimos': 197827, 'retenidos': 28, 'ensayos': 335}
+Anteriores 604731407530069 58 134 1249 735
+Anteriores 45176733826185301 66 158 2118 1259
+Anteriores 1500527338245888702549 84 222 5489 3407
+Anteriores 7235735362912669857877 86 127 2079 1181
+Anteriores 297237575526316117 69 141 1924 1148
+Anteriores 6685030829717589 62 109 1053 657
+
+320d273ab824cd205123df9c16f723eb40c849a747d778972ef9999403bfa4f5  ComunesVentanas.lean
+f544f30d1fb767c34e9638f5b20359db0eb1221c8497f42723b94a113d80b354  RetornoVentanas.lean
+3efa3b5c475de372d528790f2ccaf30644b80bd68c496857fb6552717d07d7fb  PlazosRetorno.lean
+6d33bbfc64e9892c1ceacabe37c852c0075c6f3388e639cd086d36b63119ae03  TamanoRetorno.lean
+3cc6e780dc6d4511d8bc37cd570087b55f487c3869f7960d658273998df73db7  retorno_ventanas.py
+dfa37bf6be15cd1361ac324506f9ac4d65203c24248e4d5e8caacba603affc84  control_retorno.py
+affdbf0c17520dc230e719fe1bea4c96c6ec81108ee83d9c6f2e83e6f849e520  apoyo_ventanas.py
+275b5a5bb393aee44b8450de1f2f9a7ba0af0fd6d4b59a0dc28f39d1db79a6d2  bordes_retorno.py
+b1672133d44ef104a03eb22bdcd86709633ea95bef9e04daef0daa5f99a29f9f  minimos_retorno_20261216.txt
+f74fade09603f9773e60fe398bb4930cb68e24d784c7401f5f9ad93956db7532  origenes_retorno_20261216.txt
+0a7e8b600d2d82a7b895d4e096de2bccdd625a62ce2419377d56de0a47ddbcfc  cruce_retorno_20261216.jsonl

@@ -1,0 +1,131 @@
+16-12-2026. Desplazamientos binarios, peso y huellas de la clase 30805.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'SalidaLevantada.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.modular' depends on axioms: [propext]
+'FiltroPeso.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.separa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.directa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltroPeso.apoyo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasePeso.quince' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasePeso.conserva' depends on axioms: [propext, Quot.sound]
+'ClasePeso.tabla' does not depend on any axioms
+'ClasePeso.antes' depends on axioms: [propext, Quot.sound]
+'ClasePeso.despues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasePeso.salida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasePeso.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasePeso.comparte' depends on axioms: [propext, Quot.sound]
+'ContinuidadPeso.cambio' depends on axioms: [propext, Quot.sound]
+'ContinuidadPeso.respeta' depends on axioms: [propext, Quot.sound]
+'ContinuidadPeso.impar' depends on axioms: [propext, Quot.sound]
+'ContinuidadPeso.sucesor' depends on axioms: [propext, Quot.sound]
+'ContinuidadPeso.libre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuidadPeso.seguir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuidadPeso.primero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuidadPeso.prolongar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.eleccion' depends on axioms: [propext, Quot.sound]
+'UmbralPeso.reserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.contraejemplo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.dosRamas' depends on axioms: [propext, Quot.sound]
+'UmbralPeso.acierto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.cubre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPeso.periodo' depends on axioms: [propext]
+'MinimosPeso.equiv' depends on axioms: [propext]
+'MinimosPeso.hereda' depends on axioms: [propext]
+'MinimosPeso.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.primero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.segundo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.tercero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.cuarto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.quinto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.sexto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPeso.borde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaPeso.antes' depends on axioms: [propext, Quot.sound]
+'CotaPeso.arranque' depends on axioms: [propext, Quot.sound]
+'CotaPeso.alta' depends on axioms: [propext, Quot.sound]
+'CotaPeso.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaPeso.alto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaPeso.decideClase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CincuentaPeso.cincuenta' depends on axioms: [propext, Quot.sound]
+'CincuentaPeso.imagen' depends on axioms: [propext, Quot.sound]
+'CincuentaPeso.dos' depends on axioms: [propext, Quot.sound]
+'CincuentaPeso.uniforme' depends on axioms: [propext, Quot.sound]
+'CincuentaPeso.infinitos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CincuentaPeso.ejemplo' depends on axioms: [propext, Classical.choice, Quot.sound]
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+Ejemplo. k H lado visitante lado fecha valor.
+Testigos. Cantidad y frecuencias por fecha del visitante.
+Clases. Exponente, total, sin garantía uniforme por visita o corte.
+Franja. h H total a plazo h, al plazo H, sin salida elemental a plazo H.
+Ausencia. k F-1 tamaños izquierda, derecha, intersección.
+Corte. Exponente, bajos, raíces, llamadas, clases, altos, ramas, contacto.
+Bandas. Máximo, grupos, cierre, raíces, pruebas, contacto.
+Ejemplo de separacion 1180591620717509539925 62 0 691636079448629500297 1 0 56022522435338989524077
+Testigos 4064 [(0, 4023), (1, 3), (2, 15), (3, 5), (4, 2), (5, 2), (6, 3), (7, 1), (8, 1), (9, 1), (11, 1), (13, 1), (17, 1), (19, 2), (21, 1), (26, 1), (27, 1)]
+a0942f5571599afd83a9df100950ea4b3e08af1c1d3ee7427a3cf2eba51b18ba testigos_peso_20261216.txt
+Clases 20 32 9
+Clases 26 2048 77
+Clases 42 134217728 1169824
+Clases 67 4503599627370496 7423640598071
+Clases 135 1329227995784915872903807060280344576 71630379061154649474279750773244
+Clases 399 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816 44356379717227964950578643169795808172752168910268215148637541051161875728523066379144344738968315317422280
+6f56b14441e03e1e3e61a5a7f93728199d9a2374f84c3ea7df474c3591e7595c ramas_peso_20261216.txt
+Franja 20 24 32 20 29 3
+Franja 21 25 64 50 58 6
+Franja 22 26 128 107 121 7
+Franja 23 27 256 226 251 5
+Ausencia 12253269 39 86 84 58
+Corte 15 141647 94516 8130954 73036 24 986 0
+Bandas 86860321352432 89698 259930 173231 7581712 0
+Entrada SHA-256 95f5687ab9edb492e6d124a9d69faf155a569333df9c86c1aaa0ec76684d419a
+Franja 24 28 512 477 498 14
+Franja 25 30 1024 964 1005 19
+Ausencia 64125013 44 95 94 68
+Corte 17 378474 252255 27828777 427752 24 447 0
+Bandas 10537242734066678 48782 2005146 1336217 38453706 0
+Entrada SHA-256 52365dd934a5a90180ec25ac0cb5a64063314058d423a881a181bfd871a0c44c
+Franja 26 31 2048 1960 2008 40
+Ausencia 77363285 52 112 111 85
+Corte 20 1405961 937653 163469985 1622118 10 63 0
+Bandas 13336197835303142 1085841 2183956 1456396 145755035 0
+Entrada SHA-256 2358f79867f14ac641d16e82b380b8926438eb56393d86f302fc72f9748cbb65
+Ausencia 98236501 45 101 99 73
+Corte 18 365031 243864 24145357 423409 8 43 0
+Bandas 10537242734066678 118071 978316 652905 25890511 0
+Entrada SHA-256 a4c84848245ed64b2bc08b0e48732f4d98b54c43784ffc1d808ea7b53bc7d3ba
+Ausencia 119863381 41 91 89 63
+Corte 16 217936 145272 13182036 299817 45 4068 0
+Bandas 4162861327038686 55765 683486 455717 14727991 0
+Entrada SHA-256 21097192a0ea2b0d7c1b619d75c173df6953a59fa135866dc4508893840ca5d4
+Ausencia 132839509 43 97 95 69
+Corte 17 335245 223867 21137726 413879 16 560 0
+Bandas 7024828489377785 76839 882118 588827 22358891 0
+Entrada SHA-256 36bf96b513d0e97f1e1304ec4dcdca655ff6c3a157faf777fe63789ee04411c4
+Franja 27 32 4096 3966 4025 71
+Franja 28 33 8192 7970 8051 141
+Franja 29 34 16384 15994 16120 264
+Franja 30 36 32768 32052 32346 422
+Franja 31 37 65536 64193 64739 797
+Franja 32 38 131072 128696 129588 1484
+ac4b7b9e2a9347e5512d1395f6a3fb8798a6211e2e1bb056cbb037fd82b30dd7 cruce_peso_20261216.jsonl
+SHA-256 de las fuentes
+a0895ffa8a45ed8006a369d529e66068a23bdb3c11caddad61fdb1695db79167  SalidaLevantada.lean
+53c2d8dd36419001a621480e6be7658674d717acd7ce27ed15319664cd17136a  FiltroPeso.lean
+8b12c304aa2daeb7ba258e9d24c50f2b68ff9367daf302639864c6d924f0f0d3  ClasePeso.lean
+051ea9cf477284579f46a19c4ac61fe1a673b102319452ca4b053ac4337f87c1  ContinuidadPeso.lean
+9fac4a6c270048963f897efbfc15c4a8fb9c0808570a565d3305b88b1a5e63fc  UmbralPeso.lean
+b9e2904a17cfbb2e9750c5c00749f7f43416a304b8cb2b1bafd421fda688b02b  MinimosPeso.lean
+a279012562a380b4837797396cda7634b75121c665e50b0ba57d0f47c581a80c  CotaPeso.lean
+d4c49487e72f05e58880b60ed9b9d1112913fc3559e3b394fe1871945142457d  CincuentaPeso.lean
+8a6db7086ea44e6307f9e5a29cfe91316c2b280eceaa7712fdea5a35ebbb4858  control_peso.py
+f7aa71ba2c3359beec6e30e3440d8f391d021fa3fae472f14c83fed43e0d6f2d  ramas_peso.py
+11450cd6596841daa8d10098067503c49e145fa6e8e64de23a9fe1c4ed474cd5  control_levantamiento.py
+1a1888364045dc383a3c7775a7fdba7858b2e504e89c2000b1de44a340cec7b2  control_quince_doble.py
+96659155d41914bc66533cfac4559ca11f3c61183f69b3934521962765f12bce  contraste_huellas.py
+4ab0f72be50c9add9a5539c5ddab3325335fbc863acb173ed5b4b933dac27006  bandas_levantamiento.cpp
+985e0227916cd6773bd8f5bf0f0c6ed1b0a89abadf50692f0b0fa1ff77936e2c  corte_levantamiento.cpp

@@ -1,0 +1,49 @@
+16-12-2026. Levantamientos del primer índice doble con reunión en quince.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'CuarentaQuince.cuarentaVecino' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.todos' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.crece' does not depend on any axioms
+'CuarentaQuince.plazoBase' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.posterior' does not depend on any axioms
+'CuarentaQuince.salidaVecina' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.apoyoVecino' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.datos' does not depend on any axioms
+'CuarentaQuince.minimo' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.cuarenta' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.salida' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.apoyo' depends on axioms: [propext, Quot.sound]
+'CuarentaQuince.levantamiento' depends on axioms: [propext, Quot.sound]
+'InversaHuellas.ultimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InversaHuellas.mitad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InversaHuellas.inversa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InversaHuellas.contiene' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InversaHuellas.excluir' depends on axioms: [propext, Classical.choice, Quot.sound]
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+Huellas. k, H, tamaños x e y, intersección, unión, mínimo.
+Corte. Exponente, bajos, raíces, llamadas, clases, altos, ramas, contacto.
+Bandas. Máximo, grupos, cierre, raíces, pruebas, contacto.
+La detección de un contacto positivo detiene la búsqueda.
+66 desplazamientos y salida del borde en 135
+Bordes con apoyo, sin apoyo y entradas inválidas 361 125 23
+Huellas 12253269 39 86 84 58 112 73519615
+Corte 15 141647 94516 8130954 73036 24 986 0
+Bandas 86860321352432 89698 259930 173231 7581712 0
+Entrada SHA-256 95f5687ab9edb492e6d124a9d69faf155a569333df9c86c1aaa0ec76684d419a
+Huellas 12253269 40 91 89 63 117 73519615
+Corte 15 32 24 89132 0 0 0 1
+Bandas 86860321352432 118038 32 24 66851 1
+Entrada SHA-256 7b7470e542c3a9dfab05d06241ccf514c76db90ee4f2dbd8220f18d1cc44b257
+Huellas 604731407530069 58 134 132 106 160 3628388445180415
+Corte 25 11482634 7657193 914606866 19128804 22741 33289862 0
+Bandas 86492428338786574583938229 37886 127385889 84924653 1578978070 0
+Entrada SHA-256 632676274346347877283f99d5180f998f91199a215229a43f8a91ba6b9778c0
+8f5cca254b933620c90d6e3bb09e19da5e1e0923c64b8d17c583ae5f45e1afab cruce_levantamiento_20261216.jsonl
+SHA-256 de las fuentes
+262e85d25c31d02116efab96dd8c3673321946c076a66a7ce04f1b8a4a976aa8  CuarentaQuince.lean
+0c0333b2c95370a5d5669fd76bf82ccbdc124887a998ad19952929edffccc604  InversaHuellas.lean
+4ab0f72be50c9add9a5539c5ddab3325335fbc863acb173ed5b4b933dac27006  bandas_levantamiento.cpp
+985e0227916cd6773bd8f5bf0f0c6ed1b0a89abadf50692f0b0fa1ff77936e2c  corte_levantamiento.cpp
+11450cd6596841daa8d10098067503c49e145fa6e8e64de23a9fe1c4ed474cd5  control_levantamiento.py
+1a1888364045dc383a3c7775a7fdba7858b2e504e89c2000b1de44a340cec7b2  control_quince_doble.py
+96659155d41914bc66533cfac4559ca11f3c61183f69b3934521962765f12bce  contraste_huellas.py

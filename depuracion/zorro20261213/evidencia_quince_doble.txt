@@ -1,0 +1,36 @@
+16-12-2026. Fecha 15 entre dos lados sin apoyo por huellas.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VecinaCatorce.mismo' depends on axioms: [propext, Quot.sound]
+'VecinaCatorce.via' depends on axioms: [propext, Quot.sound]
+'VecinaCatorce.rama' depends on axioms: [propext, Quot.sound]
+'VecinaCatorce.apoyo' depends on axioms: [propext, Quot.sound]
+'CatorceDoble.tabla' does not depend on any axioms
+'CatorceDoble.criba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatorceDoble.tarde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinaQuince.rama' depends on axioms: [propext, Quot.sound]
+'VecinaQuince.apoyo' depends on axioms: [propext, Quot.sound]
+'QuinceDoble.tabla' does not depend on any axioms
+'QuinceDoble.unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestigoQuince.fecha' does not depend on any axioms
+'TestigoQuince.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestigoQuince.alcanza' does not depend on any axioms
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Residuos. Fecha, total, en las tres clases, igualdad directa, ambas.
+Huella. k H tamaños x e y, comunes, mínimo, índices previos que tocan sólo x, sólo y, ambos, ninguno.
+Residuos 14 16384 544 1533 17
+Residuos 15 32768 1088 3260 47
+Testigos menores 341 [(0, 334), (2, 2), (3, 2), (4, 1), (6, 1), (27, 1)]
+2e3ab8c64b143a2fd2816bf350eca947e8d1cdc45d929719e167e53333ff167a testigos_quince_20261216.txt
+60 bordes y seis entradas inválidas conformes
+Huella del índice testigo 12253269 27 81 79 53 73519615 0 0 0 12253269
+d720cf2e58567402e078fd243a1c263ab9e237f6c53d975e903403762d5d8a1e cruce_quince_doble_20261216.jsonl
+SHA-256 de las fuentes
+29230d41a90984722a59703d16f1853ab1b77f153d69edb1ddc6b3fdbe3fadc3  VecinaCatorce.lean
+27a7f48909ea256fcbdc9393f881eb47bab2557e4053b2e2164010f6871e59c7  CatorceDoble.lean
+3ff10b9f203071a96a9495712419f00969ac8b5ea5e7ecb5d2019dd5b969e7cb  VecinaQuince.lean
+edccc8d04ca261cfb8d017d12a85705a51ecf8bbe93f43e03451b4fc0308f1b3  QuinceDoble.lean
+84c7db8081bb2e9a38f15dcd4c63d150a221a52e7300fff500fbbd65130939af  TestigoQuince.lean
+1a1888364045dc383a3c7775a7fdba7858b2e504e89c2000b1de44a340cec7b2  control_quince_doble.py
+baac8e2cea087eed69ae5be0baa6b630978571dc635c0080072589253fc24b9b  contraste_quince.cpp
+29c6f466bbd7958353d059da5ed747e9d542c36a41dad6d8211c99bec8129b44  huellas.cpp
+96659155d41914bc66533cfac4559ca11f3c61183f69b3934521962765f12bce  contraste_huellas.py

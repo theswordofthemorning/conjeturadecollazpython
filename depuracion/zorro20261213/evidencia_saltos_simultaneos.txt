@@ -1,0 +1,33 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Sin altura, h=9, sitios y pesos de 1 y 11 2 2 5 4
+h, saltos posibles, total, primero, por fórmula, unión física, faltan, parejas extra
+1 0 2 0 0 0 2 0
+2 1 4 0 0 0 4 0
+3 1 8 0 0 0 8 0
+4 2 16 0 0 0 16 0
+5 3 32 0 0 0 32 0
+6 3 64 1 1 1 63 0
+7 4 128 4 4 4 124 0
+8 5 256 11 11 11 245 0
+9 5 512 28 28 28 484 0
+10 6 1024 66 66 66 958 0
+11 6 2048 149 149 149 1899 0
+12 7 4096 329 331 331 3765 0
+13 8 8192 714 721 721 7471 0
+14 8 16384 1533 1554 1554 14830 0
+15 9 32768 3260 3326 3326 29442 0
+16 10 65536 6882 7067 7067 58469 0
+17 10 131072 14445 14924 14924 116148 0
+'TerminoCuarto.unidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminoCuarto.tamano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminoCuarto.fisica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminoCuarto.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesCuarto.orden' depends on axioms: [propext, Quot.sound]
+'ParesCuarto.nulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesCuarto.rachas' depends on axioms: [propext, Quot.sound]
+'ParesCuarto.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesCuarto.coeficientes' does not depend on any axioms
+'AlturaTodos.techo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaTodos.fuerza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaTodos.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+5001859c39516221fb9e7667b500a77cbc9a2d686e4e362f958c1ec09dba2a88  cruce_saltos_simultaneos_20261215.jsonl

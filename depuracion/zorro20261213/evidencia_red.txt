@@ -1,0 +1,108 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+RedHuellas
+'RedHuellas.reunion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedHuellas.descenso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedHuellas.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedHuellas.directo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedHuellas.pequeno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedHuellas.avanzar' depends on axioms: [propext, Classical.choice, Quot.sound]
+VentanaRed
+'VentanaRed.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRed.barrera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRed.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRed.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+RedSinPlazo
+'RedSinPlazo.origen' depends on axioms: [propext, Quot.sound]
+'RedSinPlazo.siguiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedSinPlazo.altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedSinPlazo.equivalentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CincoEnRed
+'CincoEnRed.izquierda' depends on axioms: [propext, Quot.sound]
+'CincoEnRed.derecha' depends on axioms: [propext, Quot.sound]
+'CincoEnRed.pareja' depends on axioms: [propext, Classical.choice, Quot.sound]
+Los 40 controles de borde h=1…8 y J=0,1,2,9,40 pasaron con y sin criba y con el contraste de componentes y distancias.
+Ventanas. h, plazo, lados, valores consultados, ausentes, corte máximo
+12 12 607 2046 1232 170
+16 16 6432 23638 14787 222
+20 24 52674 207765 127859 268
+21 25 97934 386962 236778 331
+12 17 370 1299 756 170
+16 21 4284 16351 10123 222
+20 29 37014 149676 91941 268
+21 30 69143 280554 170520 331
+12 12 parejas 605 120 8 477
+12 12 distancias [(0, 477), (2, 122), (3, 7), (4, 1)] tamaños [(1, 401), (2, 67), (3, 6), (4, 2), (5, 1)]
+12 12 ventanas 607 604 599 506 477 máximo 170
+12 17 parejas 369 83 4 282
+12 17 distancias [(0, 282), (2, 84), (3, 4)] tamaños [(1, 235), (2, 39), (3, 5), (4, 2), (5, 1)]
+12 17 ventanas 370 367 364 294 282 máximo 170
+12 sólo red, sólo plazo, ambos por separado, combinación, quedan 53 161 75 34 282
+16 16 parejas 6427 1242 83 5102
+16 16 distancias [(0, 5105), (2, 1244), (3, 80), (4, 3)] tamaños [(1, 4298), (2, 649), (3, 126), (4, 27), (5, 2), (6, 3)]
+16 16 ventanas 6432 6409 6385 5318 5105 máximo 222
+16 21 parejas 4283 835 51 3397
+16 21 distancias [(0, 3397), (2, 836), (3, 51)] tamaños [(1, 2848), (2, 437), (3, 90), (4, 19), (5, 2), (6, 1)]
+16 21 ventanas 4284 4268 4255 3514 3397 máximo 222
+16 sólo red, sólo plazo, ambos por separado, combinación, quedan 637 1456 688 249 3397
+20 24 parejas 52627 10278 630 41719
+20 24 distancias [(0, 41749), (2, 10295), (3, 605), (4, 24), (5, 1)] tamaños [(1, 34826), (2, 5519), (3, 1085), (4, 232), (5, 58), (6, 22), (7, 6), (8, 1)]
+20 24 ventanas 52674 52497 52338 43338 41749 máximo 268
+20 29 parejas 36992 7315 404 29273
+20 29 distancias [(0, 29286), (2, 7324), (3, 391), (4, 13)] tamaños [(1, 24432), (2, 3868), (3, 757), (4, 158), (5, 51), (6, 15), (7, 4), (8, 1)]
+20 29 ventanas 37014 36884 36773 30281 29286 máximo 268
+20 sólo red, sólo plazo, ambos por separado, combinación, quedan 5480 10207 5428 2239 29273
+21 25 parejas 97859 18733 1166 77960
+21 25 distancias [(0, 78007), (2, 18758), (3, 1125), (4, 44)] tamaños [(1, 65113), (2, 10345), (3, 1966), (4, 411), (5, 124), (6, 34), (7, 9), (8, 4), (9, 1)]
+21 25 ventanas 97934 97675 97423 80721 78007 máximo 331
+21 30 parejas 69104 13772 690 54642
+21 30 distancias [(0, 54664), (2, 13788), (3, 678), (4, 11), (5, 2)] tamaños [(1, 45524), (2, 7327), (3, 1399), (4, 300), (5, 77), (6, 24), (7, 8), (8, 3), (9, 2)]
+21 30 ventanas 69143 68941 68772 56417 54664 máximo 331
+21 sólo red, sólo plazo, ambos por separado, combinación, quedan 10274 19130 9625 4188 54642
+Archivos locales
+c662acb659076a52d9d3f1be61a52ba68e67d9488cdbfdabd0bb9ea034ab4391  RedHuellas.lean
+244b8fc9b00658d1ce91552bdbd1a5d788a632559383ddc22e34cbe75e6dd04a  VentanaRed.lean
+4c4949cf7f40c245b985c0668d798f947ab1f1196a00bcac00f838c114a55899  RedSinPlazo.lean
+ce8cdadd78ac336d488381ec2ef83f3a9213a805b952e7df89a657181e55e04c  CincoEnRed.lean
+8875a6497ce2110df0a3df117ebe0bfb69a68ce3eccf57ff3d94837a67069d43  componentes_huella.cpp
+e0bb9ddf9e5e4902c919cbfc9b5f6a7b3a77853aa12efcfc3a63171783e0e0a9  contraste_componentes.cpp
+5a3417f469b1df7c7f02836041e456f8569579e87762ebc6d22a65a501d42028  distancias_huella.cpp
+966ffdc743b2237808a51faf1103fc22147ccbbc113fc94994fa0fee2e20a2bf  visitas_red.cpp
+1c4c27c8662f8776e6ce2ca2751c8143b5bcee40cc95bbf8bb947568c592b622  ventanas_red.py
+435f5c265d9256ffb57c296e89b3a53a6931458d1743139aaa8998a47103b1be  control_red.py
+743c28722a051c376056350be3a85a00914e4d2c3166bed027dc522aba629137  cruce_red_20261216.jsonl
+842536f3242f8d42b1bfc4870cb3712f275a5d50f354a5471bbe04c4c2fe8cd9  caminos_red_20261216.txt
+Tablas de trabajo reproducibles
+63e97b41d00db6106b531c0c98129ab9bfc683cf8dfcb45091cab132a5744c4c  c12_0
+5370092ae41481f84cede62bedcb46242762c02e96c2017f202b0ded19cf0844  c12_5
+c5ef0e819ac1e5ba9176d21771cf82a0a7a4a62b03d369744e6a21e39ba645ea  c16_0
+0fedd78e20b1d77bdd823de03a27b6102b499580208dd848d9abc5c4e0f28fcd  c16_5
+644355cf80f09b2c48abc3ec1a0b334e22564ef40f14dfd2daf922ebc1c58cb0  c20_0
+7327bb5a73db78441182f145751d3fa5aebc292612c3ea2313f3d39ee15d5e99  c20_5
+198cf7c2884580e347e815d1c66a452064a3a2a8c9ec4ad484392f4487682a44  c21_0
+1b2afaf91670a619365c0c785913d4f74f8ae98f403d36b5e326fd6c0c6c465b  c21_5
+87278a6286455bd64c40aa5a2f8c455efb2dd64b0b2d9f06cbac0bb1f56bb5de  p12_0
+360aa609027a4edfeb560021797ae641cf7fb8448aed998545e55d1dd1aecd83  p12_5
+0666b56cfba52142f056c1ce29f1991ac52cd945834a7c735f1265348cef3e48  p16_0
+01903a9d0ce2fb3590d7abefecac9d96ba5de10337a0d89af0639ec1bb38cd37  p16_5
+bff24489a5ec2f07f0e4ff257f1e8bd48fce3f7817c663702fc8359f91851967  p20_0
+f356bf3ca626535c6e9bd3da94281b8594007ff279db55f27a1f8dcae6a3d181  p20_5
+fda393816316b257858e9ec9a6c2cab6548b55421b2e30b18c0b9f4dd922ca40  p21_0
+1d1ce0eae196809e1e6d858b404c6afb99ae872d5f439cd16314c6c37da3858d  p21_5
+bd96ea02e01afd45a29f2a012cab9b8cc151743fcadc441b26602a44bb42c32c  q12_0
+74c34d7d8ea9d1aab5ebae001ea6fa31b90bfadced7093e359d48c5c7482dd7d  q12_5
+371b923af4aa81ecec528eccd71a4bfd15a476ced2ddd22323bdde13a9423962  q16_0
+0060d284b1b66788a757cf67dca1447a2bf992fd525b2657dc22c01803e52f3a  q16_5
+e3001b7e567a8034f0217733342f8460fd5e47ae08ad709e8772a3fd4172e161  q20_0
+e3d4ae6726fde1c39b1822a0fa66c45d67d9c2f30a68487e68caa886b6ec2f07  q20_5
+82ec75f9356d89795b805cc7a2a1c42dea7a2a2265f1978e4986516f58a805cc  q21_0
+d87897d00d4cc2175b77c7359c4b8e31d1013a04af7b36fcbbf65ec7b4ee6e72  q21_5
+2948c07295028dee60102b5e1ea79ff1896fbf7556e863849a93d20ff119bca1  v12_0
+58dd5892a407a675d203c8dfd9bb9c91a84ec91df275127e88bf06e3a0d6e559  v12_5
+6b09b71ff7e2e4200dab2378b87f9416a611a3697e2b1178fef8fbbe0edb8d3c  v16_0
+875d17680c04bc1c2049d7dabda7025e9eb515031e7ba9109abb85be506c1bbc  v16_5
+a84ff1da66b191e7ee2969705c7cdbace6abfd0c9b0efda24de08d7c2fbc9dba  v20_0
+2eeaaf001217d904aa2f604afd355d77e6ddaa3a441fc4eacca1b9e1f7bc2cf1  v20_5
+f0c7c83bb34c106fc52d5b2667391180f130f44d70692ef5793da1bc72a2c696  v21_0
+460dd78e36e39c3d2cd57ab5be1df17f1fbdbb5970b85826f48b6060fd8a4873  v21_5

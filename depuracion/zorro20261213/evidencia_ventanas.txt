@@ -1,0 +1,67 @@
+16 de diciembre de 2026 · Ratón, Leonas, Cigarras y Vicuñas
+C58, B49 y A48. Ventanas y seis fronteras por huellas.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VentanasHuella.excluir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanasHuella.sufijo' depends on axioms: [propext, Quot.sound]
+'VentanasHuella.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanasHuella.ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanasHuella.necesario' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParidadesVentanas.valores' depends on axioms: [propext, Quot.sound]
+'ParidadesVentanas.valoresImpar' depends on axioms: [propext, Quot.sound]
+'ParidadesVentanas.camino' depends on axioms: [propext, Quot.sound]
+'ParidadesVentanas.caminoImpar' depends on axioms: [propext, Quot.sound]
+'ParidadesVentanas.uniforme' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.hereda' depends on axioms: [propext]
+'MinimosVentanas.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.borde' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.superior1' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.primero' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.salida1' does not depend on any axioms
+'MinimosVentanas.superior2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.segundo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.salida2' does not depend on any axioms
+'MinimosVentanas.superior3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.tercero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.salida3' does not depend on any axioms
+'MinimosVentanas.superior4' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.cuarto' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.salida4' does not depend on any axioms
+'MinimosVentanas.superior5' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.quinto' depends on axioms: [propext, Quot.sound]
+'MinimosVentanas.salida5' does not depend on any axioms
+'MinimosVentanas.superior6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.sexto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosVentanas.salida6' does not depend on any axioms
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+
+Ventanas 604731407530069 58 {'objetivo': 160, 'semillas': 160, 'bajadas': 90, 'inferior': 222034, 'ventanas': 8935, 'enteros': 532412, 'minimos': 354967, 'sufijos': 1146457, 'raices': 134} 1988275 None
+Ventanas 45176733826185301 66 {'objetivo': 165, 'semillas': 165, 'bajadas': 103, 'inferior': 420812, 'ventanas': 11457, 'enteros': 776700, 'minimos': 517760, 'sufijos': 1695452, 'raices': 158} 8439951 None
+Ventanas 1500527338245888702549 84 {'objetivo': 204, 'semillas': 204, 'bajadas': 129, 'inferior': 7371986, 'ventanas': 18040, 'enteros': 1550682, 'minimos': 1033763, 'sufijos': 3425107, 'raices': 222} 183056828 None
+Ventanas 7235735362912669857877 86 {'objetivo': 210, 'semillas': 210, 'bajadas': 130, 'inferior': 31173505, 'ventanas': 18398, 'enteros': 1600445, 'minimos': 1066930, 'sufijos': 3544650, 'raices': 127} 131747729 None
+Ventanas 297237575526316117 69 {'objetivo': 185, 'semillas': 185, 'bajadas': 106, 'inferior': 1136817, 'ventanas': 12382, 'enteros': 873597, 'minimos': 582300, 'sufijos': 1919300, 'raices': 141} 11515185 None
+Ventanas 6685030829717589 62 {'objetivo': 161, 'semillas': 161, 'bajadas': 96, 'inferior': 484837, 'ventanas': 9988, 'enteros': 632802, 'minimos': 421810, 'sufijos': 1372554, 'raices': 109} 3046019 None
+
+Centro 604731407530069 58 160 211 15473 979420 653000 134
+Sin piso 1262994 3790194 0
+Centro 45176733826185301 66 165 221 18146 1285622 857100 158
+Sin piso 5251189 15753369 0
+Centro 1500527338245888702549 84 204 269 24951 2241359 1494199 222
+Sin piso 118361025 355082576 0
+Centro 7235735362912669857877 86 210 278 25989 2339777 1559745 127
+Sin piso 82274949 246835761 0
+Centro 297237575526316117 69 185 244 19325 1434311 956117 141
+Sin piso 7573179 22711217 0
+Centro 6685030829717589 62 161 213 16934 1135176 756730 109
+Sin piso 2054878 6163734 0
+Bordes 160 8 {'doble': 20, 'plazo_cero': 140, 'sin_hipotesis': 740, 'apoyo': 680}
+
+56241e546d3b79d19deb603a3bc86db8eaad4a2434caeab5fee4ae6afc2df24b  VentanasHuella.lean
+9e140fac975fe5f57a9c511c541477d1ff965555ef9e884c2883adddb737c5f8  ParidadesVentanas.lean
+043dcb140709b5cab9e5b51a47fce085a94c57ad720d8745801909ae5a2d44ae  MinimosVentanas.lean
+98bf74a9be32eda2e18a615ad1c8d78f27bb9d6ed55b0941fdb731dd90fccfcd  ventanas_huella.py
+e9d63d9697021cbe97b67fb6ffa180d5fc0ae995916b0adffb6e73f1cc3056f8  origen_ventanas.cpp
+8a55b0cf0e561c6da0b92b77083e44e5c176fe60dcfef0ed5689e0d40b180b17  control_ventanas.py
+3c7aa120d3a9a09769bf498f0f8daaca053b2ff54d0b6ea2aa72e48290af8bbd  bordes_ventanas.py
+87cd225ea9c8ccdb68aa59a659269f8007adda2f552971fa36548e092dfc3113  raices_ventanas_20261216.txt
+b8b7d6469e795f46e0366ed5fd8b2c1f56e2a30bf3b0c1970a366e1380710804  cruce_ventanas_20261216.jsonl

@@ -1,0 +1,53 @@
+16-12-2026. Sincronía de prefijos con los dos lados sin apoyo. T sobre enteros positivos.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'SeparacionDoble.cota' depends on axioms: [propext, Quot.sound]
+'SeparacionDoble.hueco' does not depend on any axioms
+'SeparacionDoble.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaDoble.levantar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaDoble.margen' depends on axioms: [propext, Quot.sound]
+'SincroniaDoble.sincronia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreceDoble.resto' depends on axioms: [propext, Quot.sound]
+'TreceDoble.tabla' does not depend on any axioms
+'TreceDoble.criba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TempranaDoble.tarde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TempranaDoble.derecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TempranaDoble.izquierda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TempranaDoble.corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TempranaDoble.cuarto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Las dos primeras entradas se conservan de la comparación de huellas. La tercera usa el plazo adaptativo de h=21.
+Visitantes para k=r+8192t. Columnas r, m, b, j, base de l y paso de l
+703 9 2 1 125 1458
+1045 9 2 0 837 6561
+1727 9 2 0 461 2187
+1727 81 20 0 51 243
+4735 9 2 0 1264 2187
+4735 9 2 3 3371 5832
+4799 9 2 1 854 1458
+Cita 20 24 1656661 18 12 10 30226745
+Cita 20 24 1923157 20 15 13 236851553
+h H pendientes dobles directas cruces quedan lados distribución máximo
+20 24 52627 47 2 6 49795 49830 [(1, 49503), (2, 323), (3, 4)] 268
+Dobles por resto módulo 64 [(21, 42), (47, 5)]
+23aacd6c8400b2d2bde60215c1190c54ee30285652965b4ff03fb3d154120941 p20
+Cita 21 24 2605141 23 17 15 360948494
+Cita 21 24 3667285 22 15 13 112913567
+h H pendientes dobles directas cruces quedan lados distribución máximo
+21 24 105437 94 2 6 99797 99880 [(1, 99227), (2, 650), (3, 3)] 325
+Dobles por resto módulo 64 [(21, 73), (47, 16), (63, 5)]
+7c137a47cb963cf1ca31e1a9148de13da3d0d2c4171513c909e189fe2a471f66 p21
+Cita 21 25 2605141 23 17 15 360948494
+Cita 21 25 3667285 22 15 13 112913567
+h H pendientes dobles directas cruces quedan lados distribución máximo
+21 25 97859 75 2 7 93767 93839 [(1, 93232), (2, 604), (3, 3)] 325
+Dobles por resto módulo 64 [(21, 60), (47, 13), (63, 2)]
+07dea7600ba2159ecfc87b26d86f2e397564f5b5a3f3ed4f00bdf110e32aa1c4 p21h25
+5aea283d347adfce1277e64d98ded6371a61ee968cfbbbf6e1b57fc01c7c9a13  cruce_sincronia_doble_20261216.jsonl
+8c8f5755ab88d6b53aab9a0c186b3ecf1991e97db4b9255f70f44b6abc111701  SeparacionDoble.lean
+6ed8902706a8018be9f2abf3035ab66463675d5177ba79a08983b3882e605eed  SincroniaDoble.lean
+e0f7939ea9b6dff25bcbf96fdafd5aaa3c864defc933331ea2a25b24dbe6e42c  TreceDoble.lean
+8af5da2c4b1c59873cea9210525333c9a70fd16e1620d2963fbdf055ce83bfb7  TempranaDoble.lean
+b2f80e74cd319cc39e74c879f2c67c42174f8493aed1116f1d08f0dfb26bed10  control_sincronia_doble.py
+29c6f466bbd7958353d059da5ed747e9d542c36a41dad6d8211c99bec8129b44  huellas.cpp
+96659155d41914bc66533cfac4559ca11f3c61183f69b3934521962765f12bce  contraste_huellas.py
+Contraste independiente de las filas de huellas de la franja 21 al plazo adaptativo.
+21 25 201017 filas coincidentes

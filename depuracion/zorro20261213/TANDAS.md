@@ -169,6 +169,296 @@ Guardar por ventana el código o su testigo reproducible, la agrupación, el est
 
 [C22](CIERRE_FECHAS.md) separa la fecha por origen del origen por fecha. [B17](UNA_CLASE.md) da una condición suficiente de dos reuniones en una sola fila. [A18](ENLACES_POSTERIORES.md) recupera la población en pie y compara los mismos índices con y sin las reuniones posteriores a 25. [C23](COCIENTE_VIVAS.md) da una garantía conjunta del 6,76 % para cada horizonte desde 30. La pregunta individual sigue abierta.
 
+## C24, B18, A19 y C25 · Coste de la inducción y dos destinos
+
+[C24](CONSULTAS_NUEVE.md) controla qué reuniones necesita cada índice para bajar. [B18](BANDA_ONCE.md) permite omitir índices pequeños si se demuestra una banda suficientemente amplia. [A19](PASO_TERNARIO.md) abre las mismas extensiones del origen y eleva la cobertura al 70,34840 %. [C25](DOS_DESTINOS.md) cambia las posiciones visitadas y alcanza el 71,89471 % en otra unión con la misma base. Su límite superior, 72,270648 %, aconseja estudiar encuentros posteriores o una regla de inducción distinta.
+
+## C26 y B19 · Si hubiera un contraejemplo
+
+[C26](ARCOS.md) relaciona la cantidad de separaciones entre dos colores con el coste de girar sus intervalos. En [B19](MULTIPLICIDAD_BANDA.md) un origen que no llegara a 1 obligaría a muchos fallos distintos de reunión en cada banda alta. Se conoce una potencia necesaria para esa cantidad. Falta acotarla por arriba.
+
+## A20 y C27 · Pasar de una escala a otra
+
+[A20](DOS_HIJAS.md) impone todas las congruencias de la misma consulta. De las 328 posiciones sólo 27 pueden usar el mismo fallo. [C27](ESCALAS.md) transfiere el recuento a una sola identidad. Con el resultado de Krasikov y Lagarias, O(N^0,84) fallos acumulados en la progresión bastarían para cerrar la copa. Una prueba de reunión que deje esa cantidad sin clasificar sería suficiente.
+
+## C28, B20 y A21 · Qué reloj impide el cierre
+
+[C28](PLAZO_QUINTO.md) deja demasiadas parejas sin comprobar para el objetivo de C27 si sólo se espera hasta 6h/5. [B20](TRES_SITIOS.md) amplía las visitas y alcanza 72,62625 % en los padres, con garantía del 17,72 % en pie. [A21](RACHAS_SIN_TOPE.md) explica por qué liberar el reloj del visitante sigue sin cerrar ninguna rama de impares a plazo fijo del origen.
+
+## C29, B21, A22 y C30 · Salidas de la rama
+
+[C29](CUARTO_SALIDA.md) mantiene más del 56,64 % sin certificado en una progresión de cada padre. [B21](NIVELES_SIN_TOPE.md) suma todos los niveles de la derecha hasta cualquier distancia finita. [A22](SALIDAS_LARGAS.md) da el mismo orden de pendientes con un solo visitante y con todos los de los tres sitios, para cada longitud exacta s y 256≤h≤s/2 pasos adicionales. [C30](TERMINOS_SALIDAS.md) convierte la multiplicidad de las fórmulas en un recuento de encuentros físicos.
+
+## B22, C31, A23, C32 y B23 · Impedimentos para la copa completa
+
+[B22](VENTANA_ESCALAS.md) permite dejar huecos arbitrariamente largos entre grupos de bandas. [C31](DOS_RELOJES_CUARTO.md) y [A23](SALTOS_SIMULTANEOS.md) cuentan las reuniones con todos los saltos a la vez. [C32](ESPERA_RAMA.md) admite distancias distintas en una misma rama. [B23](TRES_DESDE_ONCE.md) traslada el objetivo a la clase estable 2 módulo 9. Las tres preguntas se conservan en los registros de cada tanda.
+
+## C33, B24, A24 y C34 · El exponente de cierre
+
+[C33](LEY_COMUN.md) elige la misma ley de paridades para todos los saltos de un origen. [B24](CONOS_UNIFORMES.md) induce en el número de visitantes a corte fijo y [A24](TABLAS_CONOS.md) verifica las filas enteras de nivel 20. [C34](UMBRAL_CONOS.md) admite exponente 0,91 con pérdida subpolinómica en la clase estable. La barrera de C33 sigue siendo suficiente para descartar el plazo de un 7,9 % adicional.
+
+## C35, B25 y A25 · De la continuación real al fallo menor
+
+[C35](CONTINUACION_REAL.md) trata el cuarto adicional sin asignar bits libres a la continuación. [B25](FALLO_MENOR.md) aprovecha que los dos sitios pueden descender aunque sigan separados. [A25](PREFIJO_IMPAR.md) determina el exponente de los casos pendientes de ambas pruebas a tiempo h. Falta encontrar un representante suficientemente bajo para los que no descienden dentro del plazo.
+
+## C36 y B26 · Cuando el menor visitante es demasiado grande
+
+[C36](ENTRADA_EXTERNA.md) calcula el menor visitante de una familia alta con un plazo propio. [B26](CONSULTA_ANTERIOR.md) conserva esa misma obstrucción en una progresión donde las consultas anteriores resuelven el primer sitio. Falta controlar el segundo sitio cuando sigue alto y trasladar la regla a otras progresiones.
+
+## B27, B28 y A26 · Enlazar dos sitios altos
+
+[B27](CONSULTAS_CORTAS.md) añade las entradas de tres progresiones y restringe la valoración de un primer fallo. [B28](TRIANGULO.md) usa dos reuniones menores sin exigir descensos y cuenta los solapes de las dos orientaciones. [A26](ENTRADA_MENOR.md) excluye el acceso corto desde cualquier consulta menor en una familia de exponente 0,949955… con relojes propios sublineales. Falta enlazar esa familia cuando termina la racha.
+
+## C37 y A27 · Cuánto cuesta tocar la primera meta
+
+[C37](COSTE_ACCESO.md#una-obstrucción-en-cada-franja) construye un testigo por franja para caminos que alternan los dos sentidos. [A27](COSTE_ACCESO.md#cuántos-orígenes-escapan-a-un-reloj-lineal) compara la cuenta a h/61 pasos inversos con la cota suficiente de 0,91. En k=1156437 se conoce el acceso en veinte pasos. B29 extiende el testigo a una progresión por cada b≥2.
+
+## B29, B30 y A28 · Cómo recuperar una primera entrada
+
+[B29](ENTRADA_OCHENTA.md) explica el acceso de veinte pasos y alcanza el corte del extremo opuesto, con una consulta auxiliar en el borde par. [B30](PLAZO_OCHO.md#separar-los-dos-plazos) combina barrera y acceso para un mismo origen. [A28](PLAZO_OCHO.md#cuántos-índices-se-recuperan) recupera al menos 2^(0,915h) índices con el acceso impedido hasta h directos y ⌊h/100⌋ inversos. Falta cubrir el complemento.
+
+## C38, B31 y A29 · Del mínimo de una entrada al grafo
+
+[C38](MINIMO_ENTRADA.md) minimiza sobre los múltiplos de 3ʳ y separa esa pregunta del acceso a un índice dado. [B31](GRAFO_ANTERIORES.md#regla-y-orden-de-las-operaciones) permite todas las cadenas de consultas anteriores a plazo fijo por extremo. [A29](GRAFO_ANTERIORES.md#qué-queda-sin-contacto) separa los 108 514 pendientes con h=20 y H=24. Falta explicar la ausencia del primer contacto de y.
+
+## C39, A30 y B32 · Cuánto tarda el segundo lado en acceder al grafo
+
+[C39](RACHA_DERECHA.md#criterio-exacto) determina los plazos posibles durante la racha inicial de y al variar k múltiplo de 3ʳ para r≥2. [A30](RACHA_DERECHA.md#cuánto-ayuda-avanzar-desde-y) compara los mínimos hasta r=100 y certifica una obstrucción por franja. [B32](PLAZO_TREINTA_CUATRO.md) fija el primer plazo del grafo para k=1048579 y una progresión infinita. El paso de inducción usa la reunión del índice 567512 en el primer término.
+
+## C40 y A31 · Del contacto a la primera decisión
+
+[C40](FECHAS_GRAFO.md#el-índice-mínimo-de-una-componente) exige un par anterior cuyos dos prefijos carecen de contacto previo si la componente sigue sin corte pese a tener contacto. [A31](FECHAS_GRAFO.md#los-cinco-casos) compara los mismos índices en once plazos y reconstruye los cinco retrasos. En k=1505305 y k=1629095 falta explicar el enlace de la componente pequeña después de 34.
+
+## B33, C41, C42 y A32 · Qué se gana al exigir la llegada de ambos extremos
+
+[B33](CINCO_CONTACTOS.md) certifica los cinco plazos mínimos mediante dos cortes y la exclusión de todos los plazos menores. Sólo la última fila requiere la arista que une la pareja auxiliar. [C41](INDUCCION_AISLADAS.md#una-raíz-distinta-por-ganancia) asigna raíces distintas a las ganancias cuando el plazo no disminuye. [C42](INDUCCION_AISLADAS.md#qué-hace-falta-probar) reduce la inducción a las parejas con algún lado sin apoyo y exige una salida adicional si faltan ambos apoyos.
+
+[A32](INDUCCION_AISLADAS.md#comparación-por-índice) conserva la franja de h=20 y el plazo 24. Se ganan 120 y se pierden diez. Las diez reuniones aisladas tienen salida en 53 pasos o menos. Faltan la reunión de las otras 238 parejas sin apoyo y la de los 108 156 casos con un solo lado pendiente, salvo que se consigan apoyos adicionales.
+
+## B34, C43 y A33 · Visitas desde x
+
+[B34](CRIBA_IZQUIERDA.md#las-siete-clases) deja siete clases necesarias. En seis se supera y antes del paso 20. En la restante se llega a los primeros extremos de n y 3n con n mayor que k. [C43](CRIBA_IZQUIERDA.md#criterio-exacto) caracteriza los índices positivos sin visita de x a extremos anteriores en los pasos cero a veinte. Son 43 080 restos por período de 9 437 184. [A33](CRIBA_IZQUIERDA.md#aplicación-a-las-raíces) localiza las 248 parejas sin apoyo de A32 en tres clases, con 199, 39 y 10 índices respectivamente. Queda explicar qué impide el contacto cuando se admite una fecha positiva del visitante.
+
+## C44, B35 y A34 · Dos relojes y tres progresiones
+
+[C44](VISITANTE_TRES.md#criterio-exacto) fija tres pasos del visitante. Para cada resto binario, la llegada y la desigualdad de índices se contrastan en la misma fila. Se obtienen 99 238 clases módulo 28 311 552 y una [regla de intervalo](VISITANTE_TRES.md#intervalos). [B35](TRES_CLASES_IZQUIERDA.md#los-dos-vecinos-de-una-racha) usa el final de la racha para elegir un visitante menor en dos de las clases. A plazo ⌊6h/5⌋ quedan tres progresiones y una única excepción resuelta hasta 1. [A34](VISITANTE_TRES.md#control-por-índice) compara los 4789 de A33. A 24 quedan 883 sin contacto izquierdo y las tres reuniones con apoyo derecho explican los 880 pendientes de ese lado. Falta estudiar los casos con apoyo sólo en x.
+
+## C45, B36 y A35 · Primeras entradas y corte de y
+
+[C45](RACHA_INTERIOR.md#las-cuatro-familias) conserva el mismo visitante y desfase hasta la primera coincidencia. Las entradas en los pasos uno y dos de la racha requieren desfases de al menos 22 y 28. [B36](CORTE_DERECHA.md#primer-cruce-por-peso) prueba que para k≥43 en los primeros 31 pasos el primer cruce de peso coincide con el corte de y. [A35](CORTE_DERECHA.md#alcance-medido-a-24-pasos) contrasta las franjas h=20 y 21 a 24 pasos. El primer desfase nuevo aparece en k=3 835 215. Entre los pendientes de h=20 con apoyo sólo en x se ahorran 236 837 consultas adicionales tras el filtro módulo 3. Queda estudiar las visitas a partir de dos pasos después de la racha impar.
+
+## C46, B37 y A36 · Dos pasos tras la racha de y
+
+[C46](SALIDA_RACHA.md#las-tres-familias) fija el otro predecesor y encuentra los desfases mínimos 11 y 17. [B37](CONSULTA_SALIDA.md#árbol-inverso) sustituye la llegada en s+2 hasta j=24 por dos metas por rama. [A36](CONSULTA_SALIDA.md#conteos-con-plazo-fijo) coteja cada visitante en h=20 y 21 y mide el ahorro de consultas sobre los 107 524 pendientes derechos. Los plazos mayores conservan los umbrales. Queda abierta la reunión eventual de los pendientes.
+
+## C47, B38 y A37 · Tercer paso tras la racha de y
+
+[C47](UMBRAL_TERCERO.md#los-cuatro-pares) recupera cuatro pasos pares antes de la reunión. El término constante 2 da una cota de j creciente con s. [B38](PRIMERA_TERCERO.md#cuatro-anticipaciones) proyecta las parejas a índices y prueba que 86 clases son primeras a plazo 24. [A37](PRIMERA_TERCERO.md#conteos-a-plazo-fijo) mide las dos franjas y las consultas que permanecen tras el filtro. Falta controlar las visitas que se incorporan al ampliar el plazo.
+
+## C48, B39 y A38 · Huellas y enlaces entre pendientes
+
+[C48](HUELLAS_PREFIJO.md) relaciona cada valor del prefijo con sus vecinos y certifica la reunión con relojes efectivos acotados. En 12 módulo 16 se ganan dos excepciones al plazo ordinario. [B39](INDUCCION_HUELLAS.md#dos-reducciones-exactas) permite llegar a un inicio de índice menor, aunque su lado también requiera justificación. [A38](INDUCCION_HUELLAS.md#enlaces-entre-pendientes) cuenta por separado parejas y lados. En h=20 quedan 52 627 parejas y se observan 379 enlaces entre lados pendientes. El límite abierto es garantizar una salida de cada lado en todas las franjas.
+
+## C49, B40 y A39 · Primeras visitas y peso de los enlaces interiores
+
+[C49](BORDE_HUELLAS.md) reduce las dos primeras fechas posibles a cuatro progresiones. [B40](PESO_INTERIOR.md#diez-enlaces-como-máximo) acota las cadenas por el número de impares. Dentro de una franja desde h=20 se alcanzan diez enlaces de duración mínima 28 en un total de 394 pasos. Es el máximo hasta 400. [A39](PESO_INTERIOR.md#sobre-las-franjas-medidas) distingue las visitas a un inicio de la misma franja de las que terminan en otro lado pendiente. En h=20 se cubren 2 832 parejas más mediante las dos fechas. Falta determinar si los lados sin apoyo permiten las cadenas extremas.
+
+## C50, B41 y A40 · Exclusión de nueve al plazo de la franja
+
+[C50](NUEVE_ENLACES.md#las-diecisiete-duraciones) reduce nueve enlaces de duración mínima H+4 y suma hasta 400 a diecisiete fechas en siete franjas. [B41](NUEVE_ENLACES.md#resultado-y-alcance) da una cota de ocho con un ejemplo de siete. [A40](NUEVE_ENLACES.md#el-recuento-que-falta-en-lean) comprueba la hipótesis finita con dos enumeraciones independientes. Se permiten todas las visitas y se comparan con las primeras. Faltan la certificación del recuento en Lean y la cuestión de ocho enlaces.
+
+## C51, B42 y A41 · Máximo de siete
+
+[C51](OCHO_ENLACES.md#dos-duraciones-forzadas) limita la altura y el índice de salida de cada sufijo. [B42](OCHO_ENLACES.md#plan-de-ocho-enlaces) prueba que los filtros conservan cualquier cadena de ocho. [A41](OCHO_ENLACES.md#recuento-de-prefijos) excluye ocho por cálculo entero. Se mantiene el testigo de siete de B41. La falta de apoyo en todas las salidas sigue siendo una condición adicional.
+
+## C52, B43 y A42 · Entrada en s+4
+
+[C52](ENTRADA_CUARTO.md#seis-metas) obtiene las metas de la inversión y el límite 2s+3≤j. [B43](ENTRADA_CUARTO.md#consecuencia-para-los-pendientes) exige j≥25 para una entrada desde una derecha todavía sin apoyo de una pareja pendiente al plazo adaptativo. [A42](ENTRADA_CUARTO.md#dos-franjas-al-reloj-fijo) distingue las entradas de las primeras fechas de y alcanzadas por cualquier visitante en dos franjas.
+
+## C53, B44 y A43 · Sincronía en parejas dobles
+
+[C53](SINCRONIA_DOBLE.md#separación-de-potencias) obliga a relojes iguales hasta 400 en los dos prefijos sin apoyo. [B44](SINCRONIA_DOBLE.md#visitantes-y-cuarto-paso) excluye encuentros hasta la fecha 13 y aplica el resultado a s+4. [A43](SINCRONIA_DOBLE.md#plazo-propio-de-la-franja-21) compara H=24 y 25 en la franja 21. La longitud observada de una cadena incluye su última visita a un índice anterior.
+
+## C54, B45 y A44 · Primera reunión de dos lados sin apoyo
+
+[C54](QUINCE_DOBLE.md#dos-caminos-hacia-índices-menores) obtiene apoyo derecho en dos clases. [B45](QUINCE_DOBLE.md#la-progresión-restante) establece el mínimo de quince y el primer índice al plazo adaptativo. [A44](QUINCE_DOBLE.md#ausencia-de-apoyo-para-a373) compara dos recorridos completos sobre los índices anteriores y comprueba un certificado de apoyo para cada candidato menor.
+
+## C55, B46 y A45 · Desplazamientos del primer índice con fecha quince
+
+[C55](LEVANTAMIENTO_QUINCE.md#dos-salidas-desde-la-fecha-40) enlaza los desplazamientos de período 2⁴² con índices menores e invierte las operaciones de la huella. [B46](LEVANTAMIENTO_QUINCE.md#un-solo-índice-descarta-los-exponentes-menores) descarta los exponentes menores mediante K+275·2⁴¹. [A45](LEVANTAMIENTO_QUINCE.md#dos-comprobaciones-finitas) contrasta el cierre completo por bandas con una partición por tamaño y controla el umbral 40 en K.
+
+## C56, B47 y A46 · Una decisión mediante dos continuaciones
+
+[C56](PESO_UNIFORME.md#salida-en-un-mismo-índice) convierte la visita a un extremo menor o el corte en una señal de peso y residuo hasta 400 pasos. [B47](PESO_UNIFORME.md#por-qué-un-fallo-produce-infinitos-índices) construye desplazamientos arbitrariamente grandes si falla una de las dos prolongaciones en la clase 30 805 módulo 32 768. [A46](PESO_UNIFORME.md#cuántas-clases-quedan-sin-garantía) acota las clases sin garantía por ambos lados y las cuenta de 20 a 399. La salida de cualquiera de los dos lados basta porque se reúnen en quince.
+
+## C57, B48 y A47 · La diferencia que aportan los vecinos
+
+[C57](CINCUENTA_PESO.md#el-residuo-50) justifica el apoyo en un valor par de residuo 50 cuando 2z+1<y. [B48](CINCUENTA_PESO.md#plazos-y-exponentes) mide la diferencia entre la garantía de visita o corte y la cobertura por huellas. [A47](CINCUENTA_PESO.md#las-seis-parejas-pendientes) enlaza los seis supervivientes de la clase en 20≤h≤26 con un índice menor ampliando el plazo hasta 53. Queda abierta una cota para las demás franjas.
+
+## C58, B49 y A48 · Seis mínimos por huellas
+
+[C58](VENTANAS_HUELLA.md#ventanas-para-el-mínimo) reduce la búsqueda a intervalos para el mínimo de un prefijo anterior. [B49](VENTANAS_HUELLA.md#dos-paridades-para-la-quinta-base) separa las dos paridades en la quinta base y certifica las garantías superiores. [A48](VENTANAS_HUELLA.md#dos-controles-de-las-fronteras) excluye un bit menos en cada una de las seis bases con dos cálculos independientes.
+
+## C59, B50 y A49 · Una segunda ventana
+
+[C59](RETORNO_VENTANAS.md#la-ventana-del-origen) acota el extremo anterior con el peso del prefijo que llega al mínimo. [B50](RETORNO_VENTANAS.md#dos-límites-de-tamaño) da apoyo desde valores pequeños del objetivo y mínimos pequeños del visitante. [A49](RETORNO_VENTANAS.md#coste-por-índice) obtiene un algoritmo polinómico para una consulta al plazo adaptativo.
+
+## C60, B51 y A50 · El siguiente levantamiento
+
+[C60](PLAZOS_RETORNO.md#el-mismo-final-impar) resuelve las dos alternativas de una misma parte impar. [B51](PLAZOS_RETORNO.md#cuatro-plazos-mínimos) certifica cuatro encuentros y reduce la minimalidad a hipótesis finitas. [A50](PLAZOS_RETORNO.md#contraste-externo) verifica las ausencias y deja 129 como exponente mínimo de B.
+
+## C61, B52 y A51 · Llegar a un punto prescrito
+
+[C61](ORIGENES_RESIDUOS.md#una-familia-para-los-plazos-cortos) invierte T sobre familias afines. [B52](ORIGENES_RESIDUOS.md#dos-órbitas-de-referencia) traslada exclusiones por el número de pasos impares. [A51](ORIGENES_RESIDUOS.md#los-seis-residuos) fija el coste según el residuo y el plazo. El mejor factor universal es 8 y requiere nueve pasos.
+
+## C62, B53 y A52 · El efecto de las bajadas
+
+[C62](ORIGENES_HUELLA.md#el-88-para-cualquier-plazo) conserva el límite 8 en el 88. [B53](ORIGENES_HUELLA.md#la-familia-de-3280) comprueba todas las bajadas anteriores a una familia de objetivos. [A52](ORIGENES_HUELLA.md#contraste-y-reproducción) mide los dos criterios con el mismo coste. El plazo óptimo por huellas es siete.
+
+## C63, B54 y A53 · La familia de coste ocho
+
+[C63](FAMILIA_OCHO.md#desplazar-una-cadena-de-bajadas) conserva el permiso de V. [B54](FAMILIA_OCHO.md#proyección-del-origen) proyecta los dos tramos de una visita. [A53](FAMILIA_OCHO.md#exponentes-mínimos-hasta-31) determina los exponentes mínimos de las 32 primeras fechas por dos recorridos.
+
+## C64, B55 y A54 · Las novedades
+
+[C64](TERMINALES_HUELLA.md#qué-se-conserva) sustituye la intersección de huellas por una comparación de terminales. [B55](TERMINALES_HUELLA.md#densidad-sin-premisa-externa) obtiene una criba necesaria y la densidad 3/28 para entradas uniformes. [A54](TERMINALES_HUELLA.md#hasta-dónde-vale-la-recíproca) separa el alcance finito de la afirmación condicional.
+
+## C65, B56 y A55 · Dos ampliaciones
+
+[C65](FECHAS_TERMINALES.md#cómo-se-calculó) conserva la primera fecha de cada terminal. [B56](FECHAS_TERMINALES.md#dos-relojes) mide el efecto de ampliar uno de los dos plazos. [A55](FECHAS_TERMINALES.md#partición-a-cinco-pasos) detecta los índices que requieren ampliar ambos.
+
+## C66, B57 y A56 · Intermediarios de índice mayor
+
+[C66](RED_HUELLAS.md#qué-se-permite) admite enlaces demostrados entre lados. [B57](RED_HUELLAS.md#dónde-se-usa-la-inducción) identifica el límite que recupera la regla directa. [A56](RED_HUELLAS.md#el-efecto-de-quitar-el-límite-de-índices) permite índices arbitrarios y obtiene exactamente la relación de reunión.
+
+## C67, B58 y A57 · Longitud de los caminos
+
+[C67](DISTANCIAS_HUELLA.md#una-vez-por-índice) compara aumentar el índice y el plazo. [B58](DISTANCIAS_HUELLA.md#una-vez-por-lado-sin-descenso-directo) mide distancias y componentes aisladas. [A57](DISTANCIAS_HUELLA.md#el-caso-de-cinco-enlaces-en-h20) certifica en Lean una ruta con cuatro intermediarios mayores.
+
+## C68, B59 y A58 · Ventana alta
+
+[C68](VENTANA_RED.md#una-condición-para-los-supervivientes) detecta la primera salida de la componente. [B59](VENTANA_RED.md#prueba) exige H−8 valores altos consecutivos. [A58](VENTANA_RED.md#cuánto-descartan-las-condiciones) comprueba la implicación y mide el fallo de la recíproca.
+
+## C69, B60 y A59 · Una flecha por terminal
+
+[C69](GRAFO_TERMINALES.md#las-bifurcaciones) localiza la bifurcación. [B60](GRAFO_TERMINALES.md#la-regla) conserva la conexión con una flecha. [A59](GRAFO_TERMINALES.md#unicidad-del-sumidero) prueba que hay a lo sumo un sumidero por componente.
+
+## C70, B61 y A60 · Primera salida
+
+[C70](SALIDA_TERMINAL.md#lo-que-vale-sin-hipótesis-de-llegada) identifica una fuente común. [B61](SALIDA_TERMINAL.md#pasos-pares) usa los pasos pares hasta 1. [A60](SALIDA_TERMINAL.md#prueba-de-la-recíproca-condicionada) reconoce la salida bajo esa hipótesis.
+
+## C71, B62 y A61 · Controles de la salida
+
+[C71](CONTROL_SUMIDEROS.md#la-red-completa) contrasta las componentes. [B62](CONTROL_SUMIDEROS.md#qué-explica-los-falsos-positivos) compara las fechas. [A61](CONTROL_SUMIDEROS.md#qué-explica-los-falsos-positivos) separa el sumidero 1.
+
+## C72, B63 y A62 · Aislamiento
+
+[C72](AISLAMIENTO_RED.md#lado-izquierdo) acota los aislados izquierdos. [B63](AISLAMIENTO_RED.md#un-índice-distinguido-por-terminal) obtiene una biyección. [A62](AISLAMIENTO_RED.md#lado-derecho-y-componentes-sin-descenso) restringe el lado derecho.
+
+## C73, B64 y A63 · Obligaciones impares
+
+[C73](INDUCCION_IMPARES.md#códigos-elegidos) elige un origen por terminal. [B64](INDUCCION_IMPARES.md#por-qué-el-coste-adicional-viene-del-lado-derecho) localiza el coste de exigir un destino elegido. [A63](INDUCCION_IMPARES.md#comparación-por-lado) cruza ambos criterios.
+
+## C74, B65 y A64 · Fecha de la bifurcación propia
+
+[C74](RELOJ_FUENTE.md#reloj-restante) construye el reloj. [B65](RELOJ_FUENTE.md#la-fecha-exacta) da la primera fecha permitida. [A64](RELOJ_FUENTE.md#todas-las-etiquetas-hasta-esa-fecha) determina la unión de hojas.
+
+## C75, B66 y A65 · Plazo de seis quintos
+
+[C75](PLAZO_FUENTE.md#el-máximo-propio) maximiza la fecha. [B66](PLAZO_FUENTE.md#consecuencia-para-los-sumideros) sitúa los sumideros exteriores. [A65](PLAZO_FUENTE.md#activación-global-al-plazo-de-seis-quintos) decide todas las alturas.
+
+## C76, B67 y A66 · Primer regreso
+
+[C76](BIYECCION_RETORNO.md#las-tres-ramas) enumera los destinos. [B67](BIYECCION_RETORNO.md#regreso-a-un-lado-derecho) identifica el antecedente de y. [A66](BIYECCION_RETORNO.md#la-clase-derecha-tres-módulo-ocho) separa los saltos por tamaño.
+
+## C77, B68 y A67 · Apoyos omitidos
+
+[C77](APOYO_OMITIDO.md#cota-desde-la-fecha-cero) acota el índice de los apoyos. [B68](APOYO_OMITIDO.md#la-restricción-ternaria) acota la valoración de 4m+1. [A67](APOYO_OMITIDO.md#conteo-por-código) contrasta las dos cotas.
+
+## C78, B69 y A68 · Etiquetas al regresar
+
+[C78](ETIQUETAS_REGRESO.md#antes-y-después-del-regreso) trata las dos presentaciones. [B69](ETIQUETAS_REGRESO.md#fórmula-al-plazo-de-seis-quintos) permite reiniciar en el destino. [A68](ETIQUETAS_REGRESO.md#el-margen-y-su-límite) separa h=12 de h=13.
+
+## C79, B70 y A69 · Regreso desde todos los índices
+
+[C79](REGRESO_TOTAL.md#construcción-directa) obtiene el regreso. [B70](REGRESO_TOTAL.md#lista-inversa-exacta) invierte los parámetros. [A69](REGRESO_TOTAL.md#retorno-sin-restricción-de-índice) cuenta todos los antecedentes.
+
+## C80, B71 y A70 · Los dos primeros y el tiempo máximo
+
+[C80](ORDEN_REGRESO.md#una-etiqueta-común-en-fecha-cero) localiza una hoja común. [B71](ORDEN_REGRESO.md#los-dos-menores) da las dos biyecciones. [A70](ORDEN_REGRESO.md#máximo-de-las-fechas-de-regreso) calcula el reloj máximo.
+
+## C81, B72 y A71 · Plazos exteriores
+
+[C81](PLAZOS_EXTERIORES.md#un-solo-antecedente-izquierdo-posible) restringe el antecedente admitido. [B72](PLAZOS_EXTERIORES.md#cambios-al-ampliar-el-plazo) compara los mismos códigos. [A71](PLAZOS_EXTERIORES.md#apoyos-mínimos-y-etiquetas) controla los dos menores y los exponentes altos.
+
+## C82, B73 y A72 · Antecedentes derechos
+
+[C82](ANTECEDENTES_Y.md#seis-ecuaciones) invierte el regreso. [B73](ANTECEDENTES_Y.md#la-única-pareja) clasifica la única pareja. [A72](ANTECEDENTES_Y.md#aplicación-a-un-apoyo-perdido) la excluye de los apoyos perdidos.
+
+## C83, B74 y A73 · Dos poblaciones
+
+[C83](SEIS_CLASES_Y.md#un-voto-por-origen) separa el factor de cuatro. [B74](SEIS_CLASES_Y.md) da los 33 residuos. [A73](SEIS_CLASES_Y.md#un-voto-por-destino) calcula las densidades por destino.
+
+## C84, B75 y A74 · Regresos entre apoyos
+
+[C84](INTERNOS_Y.md#caminos-y-ciclos) acota los grados. [B75](INTERNOS_Y.md#las-dos-filas-interiores) fija la fecha. [A74](INTERNOS_Y.md#las-doce-progresiones) obtiene las progresiones.
+
+## C85, B76 y A75 · Longitud de las cadenas
+
+[C85](CADENAS_Y.md#composición-sin-selección) compone las progresiones. [B76](CADENAS_Y.md#corte-por-el-mismo-mínimo) recorta los pares. [A75](CADENAS_Y.md#por-qué-no-basta-el-tamaño) construye cadenas de cualquier longitud antes de imponer el mínimo real.
+
+## C86, B77 y A76 · Conteo de enlaces
+
+[C86](CONTROL_DERECHAS.md#población-y-plazos) compara dos motores. [B77](CONTROL_DERECHAS.md) mide las subidas de índice. [A76](CONTROL_DERECHAS.md#caminos-observados) recorre los caminos y comprueba la cobertura.
+
+## C87, B78 y A77 · Giros sin techo
+
+[C87](GIRO_Y.md#caracterización-sin-techo) quita la cota de E. [B78](GIRO_Y.md#una-sola-hoja) identifica la fuente. [A77](GIRO_Y.md#etiquetas-después-de-regresar) reinicia en el destino.
+
+## C88, B79 y A78 · Relevo por la izquierda
+
+[C88](RELEVO_Y.md#adelanto-exacto) calcula uno o tres pasos de ventaja. [B79](RELEVO_Y.md#contacto-antes-del-regreso) localiza la fecha de contacto. [A78](RELEVO_Y.md#inclusión-para-todo-plazo) cubre todo H.
+
+## C89, B80 y A79 · Red comprimida
+
+[C89](RED_GIRO_Y.md#red-comprimida) conserva la conectividad. [B80](RED_GIRO_Y.md#cuándo-se-puede-omitir-el-enlace) caracteriza el recorte. [A79](RED_GIRO_Y.md#una-visita-que-permite-el-recorte) usa una visita desde otro lado.
+
+## C90, B81 y A80 · Dos regresos
+
+[C90](PLAZO_PAR_Y.md#primer-par-de-cada-tipo) minimiza las ternas. [B81](PLAZO_PAR_Y.md#seis-quintos-y-su-frontera) fija la frontera aritmética. [A80](PLAZO_PAR_Y.md#aplicación-a-los-pendientes) permite recortar intermedios alternos.
+
+## C91, B82 y A81 · Decisión local
+
+[C91](CORTE_LOCAL_Y.md#por-qué-no-sirve-un-rodeo) restringe la constancia a un lado. [B82](CORTE_LOCAL_Y.md#enunciado-local) reduce la prueba a dos etiquetas. [A81](CORTE_LOCAL_Y.md#relación-con-la-llegada-a-uno) excluye ciclos si la marca llega a uno.
+
+## C92, B83 y A82 · Ensayos de borrado
+
+[C92](CONTROL_GIRO_Y.md#dos-operaciones-diferentes) compara los dos grafos. [B83](CONTROL_GIRO_Y.md#dos-etiquetas-frente-a-un-recorrido) prueba los cortes. [A82](CONTROL_GIRO_Y.md#ejemplos-de-cuatro-lados) explica la discrepancia observada.
+
+## C93, B84 y A83 · Prefijos de una fibra
+
+[La escala](ESCALA_TOTAL.md) separa las divisiones iniciales, el reinicio en el primer regreso y la comparación entre plazos.
+
+## C94, B85 y A84 · Seis quintos
+
+[Los umbrales](PLAZO_TOTAL.md) distinguen el reloj, los residuos excepcionales y el regreso de elegidos y admitidos.
+
+## C95, B86 y A85 · Destinos exteriores
+
+[La red interior](RED_INTERIOR.md) usa máximos por fibra, enlaces directos y una inducción sobre la fecha testigo.
+
+## C96, B87 y A86 · Cambio de altura
+
+[Las salidas](SALIDA_INTERIOR.md) permiten separar la repetición interior, trasladar la llegada y descender cuando se encuentra un elegido menor.
+
+## C97, B88 y A87 · Recorte simultáneo
+
+[Las rutas](RECORTE_TOTAL_Y.md) dan el criterio bajo separación, dos visitas suficientes y un desvío certificado.
+
+## C98, B89 y A88 · Controles de la red
+
+[El control](CONTROL_FIBRA_TOTAL.md) coteja los prefijos, mide las salidas y resuelve los dos conflictos de recorte.
+
 ## Consultas y conservación
 
 En [tandas.json](tandas.json) hay una ficha por tanda. La fecha corresponde a la revisión. Los contrastes opcionales citan la fecha original de la serie. Añadir una ficha con identificador nuevo y conservar las anteriores. Cada caso enlaza una afirmación de referencia mediante su clave. Si se cambia de unidad, abrir una ficha distinta y anotar cómo se relaciona con la anterior.

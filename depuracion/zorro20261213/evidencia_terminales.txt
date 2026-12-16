@@ -1,0 +1,154 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+DesplazarHuella
+'DesplazarHuella.permiso' depends on axioms: [propext, Quot.sound]
+'DesplazarHuella.mover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesplazarHuella.mantener' depends on axioms: [propext, Quot.sound]
+'DesplazarHuella.camino' depends on axioms: [propext, Classical.choice, Quot.sound]
+SaltoOcho
+'SaltoOcho.correcto' depends on axioms: [propext, Quot.sound]
+'SaltoOcho.ocho' depends on axioms: [propext, Quot.sound]
+ProyeccionOcho
+'ProyeccionOcho.corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProyeccionOcho.crecimiento' depends on axioms: [propext, Quot.sound]
+'ProyeccionOcho.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProyeccionOcho.necesario' depends on axioms: [propext, Classical.choice, Quot.sound]
+FamiliaOcho
+'FamiliaOcho.largo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaOcho.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaOcho.exacto' depends on axioms: [propext, Quot.sound]
+'FamiliaOcho.suficiente' depends on axioms: [propext, Quot.sound]
+'FamiliaOcho.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalesHuella
+'TerminalesHuella.clase' depends on axioms: [propext, Quot.sound]
+'TerminalesHuella.mixto' depends on axioms: [propext, Quot.sound]
+'TerminalesHuella.encuentro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalesHuella.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+FechasTerminales
+'FechasTerminales.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechasTerminales.siete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechasTerminales.tercera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechasTerminales.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechasTerminales.ocho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.3
+J e bajadas prefijos
+0 7 63 41
+1 9 85 128
+2 11 110 250
+3 13 145 420
+4 13 184 642
+5 13 241 941
+6 13 310 1337
+7 13 391 1831
+8 13 495 2481
+9 14 631 3320
+10 14 798 4361
+11 14 1031 5722
+12 16 1326 7480
+13 16 1707 9771
+14 17 2196 12752
+15 17 2796 16511
+16 17 3531 21269
+17 20 4455 27306
+18 20 5605 34852
+19 20 7133 44572
+20 21 9128 57018
+21 21 11758 73088
+22 21 15072 94051
+23 21 19411 120876
+24 23 24857 155436
+25 23 31707 199595
+26 23 40255 255572
+27 23 50997 327034
+28 24 64810 418081
+29 25 82628 534268
+30 25 105915 683474
+31 29 136133 875503
+J e total límite_ternario límite_derecho ambos
+0 7 41 0 1 0
+1 9 99 0 1 0
+2 11 180 0 1 0
+3 13 292 0 1 0
+4 13 440 0 2 0
+5 13 638 0 3 0
+6 13 898 1 5 1
+7 13 1221 2 7 2
+8 13 1650 4 9 3
+9 14 2201 1 0 0
+10 14 2890 2 0 0
+11 14 3791 4 0 0
+12 16 4957 1 0 0
+13 16 6477 2 0 0
+14 17 8459 1 0 0
+15 17 10959 3 0 0
+16 17 14156 5 0 0
+17 20 18229 1 1 1
+18 20 23316 2 2 2
+19 20 29870 3 3 3
+20 21 38254 1 0 0
+21 21 49028 2 0 0
+22 21 63071 5 0 0
+23 21 80998 10 0 0
+24 23 104134 1 0 0
+25 23 133768 2 0 0
+26 23 171371 3 0 0
+27 23 219481 8 0 0
+28 24 280796 2 0 0
+29 25 358929 2 0 0
+30 25 459171 6 0 0
+31 29 588069 1 0 0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+h=12 H=12
+Inicios 16384 puntos 294912 evaluados 46231 terminales 60249
+Coincide 12
+3bb7856d5dab712ce9c9571b70d0b3d601db9f278bce45d3947c7de17ab1980d  p12
+h=16 H=16
+Inicios 262144 puntos 5767168 evaluados 851565 terminales 1109440
+Coincide 16
+2337c400d5d36c121ff5adbabd62fa6bf09d09a31c490aefe1ad4ac01ec0e72a  p16
+h=20 H=24
+Inicios 4194304 puntos 125829120 evaluados 17226146 terminales 22217857
+Coincide 20
+e0639781683d6fc3ac654272a2834c9a1ae7e02bb0f814457d963d0fb5d5b002  p20
+h=21 H=25
+Inicios 8388608 puntos 260046848 evaluados 35348500 terminales 45563564
+Coincide 21
+08802c2d339a039cf83a982697d28ee12d7e921d4a7f9c2df76c827be3eedea7  p21
+h plazo inicial solo_actual solo_anterior indistinto conjunta quedan
+Separación p=0..383 [(11, 1, 7, 13), (27, 0, 27, 31), (41, 1, 27, 47), (107, 3, 31, 121)]
+Cambios 1048576 112347 [(11, 32768), (19, 14043), (23, 32768), (27, 32768)]
+Cotejo literal h=12 605
+12 13 605 60 2 0 0 543
+12 14 605 110 4 2 0 489
+12 15 605 158 5 3 0 439
+12 16 605 185 8 3 0 409
+12 17 605 224 9 3 0 369
+16 17 6427 529 14 0 2 5882
+16 18 6427 981 22 3 2 5419
+16 19 6427 1361 32 7 3 5024
+16 20 6427 1750 33 12 3 4629
+16 21 6427 2083 35 22 4 4283
+20 25 52627 3714 51 6 0 48856
+20 26 52627 7163 104 19 2 45339
+20 27 52627 9911 149 44 6 42517
+20 28 52627 12739 170 73 12 39633
+20 29 52627 15329 195 97 14 36992
+21 26 97859 6896 108 5 0 90850
+21 27 97859 12525 230 35 3 85066
+21 28 97859 18405 275 62 5 79112
+21 29 97859 23556 297 106 6 73894
+21 30 97859 28229 348 165 13 69104
+fee9eadc71e88848bb6043b3342fbb4f52a94441463e1a27060b23f8b99a56b0  DesplazarHuella.lean
+b44207591ac3179b7291460b0d6ae58a2fcc356cf32412131624b41081906289  SaltoOcho.lean
+9b32689f7d83c35ebf9b8b998141dba55c9b3b8995e4b78194f8fbaec8e81af4  ProyeccionOcho.lean
+6b38ce240061635deb47bc12d43d5d810018efc728adc773a37cdef314457c8a  FamiliaOcho.lean
+57e243d8af8cceb631c84db183191cc8c29d6a15f71d2fc56656f1d3be7262dc  TerminalesHuella.lean
+f92ce5de8ebd1f67af2491bb44056f13e893fefcd144942e658762001e1cc161  FechasTerminales.lean
+f4ef116a7eaab58fa0903781332a07f800cb1c82046bddc504e81cf0387e00c1  exponente_ocho.py
+41218a4b7c0c9a9321959532fa833ebe4f1a761b0b5618d4c7023627b895c8cf  control_exponente_ocho.py
+e36d18832d1a3b0052aaa09c34e15e10a01118008f0f8cb262d253ab48f564d3  control_terminales.py
+442fcb3f879728a9ba2fd92287c4d98f90762d54e3514facbdecf20b121410b3  fechas_terminales.cpp
+311e0e84b6b123f800ce544bce4e06467f18268dca9f3b9eb215e1bb61c5a148  contraste_terminales.cpp
+6c853e42011fa2c5c70a6165aae20514dc8a102c2f86b0a7fd850da37e55d328  exponentes_ocho_20261216.jsonl
+839b0302268605d572f6e82e01fa1b3f7bd23a4e7ac12a0096ed13ece2ac06fb  cruce_exponente_ocho_20261216.jsonl
+8791148ab99d99b94cfb28881ef359c2afb3b0bb17757b7036abef1f72ff4d88  cruce_terminales_20261216.jsonl
+0c5033ca5d10c4b512d9a14559237c86128503ee8152c517a14ed8ffa1ff66ec  conjuntos_terminales_20261216.txt

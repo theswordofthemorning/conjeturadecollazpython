@@ -1,0 +1,102 @@
+Huellas de prefijos y destinos anteriores, 16 de diciembre de 2026
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'VecinasPrefijo.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasPrefijo.superior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasPrefijo.junta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasPrefijo.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasPrefijo.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasPrefijo.fin_comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuellaPrefijo.encuentro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuellaPrefijo.anterior' depends on axioms: [propext, Quot.sound]
+'HuellaPrefijo.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuellaPrefijo.incluye' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojVecinas.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojVecinas.pegar' depends on axioms: [propext, Quot.sound]
+'RelojVecinas.arista' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojVecinas.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojVecinas.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojVecinas.comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionVecinas.conserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionVecinas.cubierta' does not depend on any axioms
+'InduccionVecinas.usar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionVecinas.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionVecinas.necesaria' depends on axioms: [propext, Quot.sound]
+'InduccionVecinas.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoVecinas.cuatro' depends on axioms: [propext, Quot.sound]
+'PlazoVecinas.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoVecinas.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimiteVecinas.buscar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimiteVecinas.excluir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimiteVecinas.uno' does not depend on any axioms
+'LimiteVecinas.dos' does not depend on any axioms
+'DoceVecinas.contacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoceVecinas.tabla' does not depend on any axioms
+'DoceVecinas.borde' depends on axioms: [propext, Quot.sound]
+'DoceVecinas.ausente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoceVecinas.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoceVecinas.plazos' does not depend on any axioms
+'DoceVecinas.fin' does not depend on any axioms
+'PuertosHuella.equivale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuertosHuella.cumple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuertosHuella.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoblesHuella.visitas' does not depend on any axioms
+'DoblesHuella.quedan' does not depend on any axioms
+'DoblesHuella.cadenas' does not depend on any axioms
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+C++17 -O3 -Wall -Wextra -Wpedantic -Wconversion
+Primeras cuatro columnas comparadas con la salida de aisladas.cpp
+h=12 coincide
+h=16 coincide
+h=20 coincide
+42 bordes y cinco entradas inválidas conformes
+12 12 pendientes [1526, 1464, 677, 624, 606, 605]
+tipos [((False, True, 0), 602), ((True, False, 0), 1), ((True, True, 0), 2)]
+lados 607 enlaces [((0, 0), 1), ((0, 1), 2), ((1, 0), 229), ((1, 1), 375)] longitudes [(1, 595), (2, 12)]
+máximo de primer enlace (124, 5853, 1, 4520, 1) máximo acumulado 124
+cadena 124290 1 (3, 95) 89691 1
+16 16 pendientes [14225, 13555, 7174, 6586, 6428, 6427]
+tipos [((False, True, 0), 6384), ((True, False, 0), 38), ((True, True, 0), 4), ((True, True, 1), 1)]
+lados 6432 enlaces [((0, 0), 18), ((0, 1), 25), ((1, 0), 2478), ((1, 1), 3911)] longitudes [(1, 6337), (2, 94), (3, 1)]
+máximo de primer enlace (189, 123899, 1, 3503, 1) máximo acumulado 189
+cadena 1851131 1 (3, 135) 1267991 1
+cadena 1959331 1 (3, 155) 1472570 1
+cadena 1986037 1 (3, 139) 1452731 1
+cadena 2041723 1 (3, 150) 1398543 1
+20 24 pendientes [108404, 105177, 57993, 53282, 52629, 52627]
+tipos [((False, True, 0), 52241), ((True, False, 0), 339), ((True, True, 0), 41), ((True, True, 1), 6)]
+lados 52674 enlaces [((0, 0), 139), ((0, 1), 247), ((1, 0), 20840), ((1, 1), 31448)] longitudes [(1, 52295), (2, 375), (3, 4)]
+máximo de primer enlace (268, 1454696, 1, 439647, 0) máximo acumulado 268
+cadena 4079965 1 (3, 136) 3726269 1
+cadena 4090714 1 (3, 125) 3546363 1
+cadena 4172965 1 (3, 177) 2289306 1
+21 24 pendientes [216321, 209815, 116104, 106722, 105444, 105437]
+tipos [((False, True, 0), 104627), ((True, False, 0), 716), ((True, True, 0), 88), ((True, True, 1), 6)]
+lados 105531 enlaces [((0, 0), 327), ((0, 1), 483), ((1, 0), 41397), ((1, 1), 63324)] longitudes [(1, 104746), (2, 782), (3, 3)]
+máximo de primer enlace (325, 3948663, 1, 414301, 1) máximo acumulado 325
+SHA-256 de los programas, el cruce y las salidas del recuento
+e520f3558496b6d40796d4aa9f0f24f86101e35c42c7ec7e4dbb139d3f97e284  VecinasPrefijo.lean
+13a4c89c99f80f3f0b5f889c8fed26d60e99b3bc44ac62046e3a19c0f2d15a81  HuellaPrefijo.lean
+93e83a8935f615d44206b5d4be0fd04f9376fcdb9aa6681cd2b795135ed5042f  RelojVecinas.lean
+24194b44949a84f560d27eea4858225b08ac660dca11f0e1a0f7fb6031b4674b  InduccionVecinas.lean
+e64c3090d88a944957a756d1ed9aeef14d9f926828c49d6ef06fbec9fd0dcb0b  PlazoVecinas.lean
+02302e0204b6e47fe75216af4bfeb774cc8c74c7885caef7f5a1dc670ac71921  LimiteVecinas.lean
+5ee2c2a00458ece85061f4f8793e965a52b996b62f567cc504a4f5cae7a8fea6  DoceVecinas.lean
+016286a7d485c4c1301617936609082bb9daeff0d6c98fa38937d8a36567953e  PuertosHuella.lean
+2215ccf6723717169fdf126595fec1c3d15d4a9d24a5f638e7c942b7a4efff25  DoblesHuella.lean
+29c6f466bbd7958353d059da5ed747e9d542c36a41dad6d8211c99bec8129b44  huellas.cpp
+96659155d41914bc66533cfac4559ca11f3c61183f69b3934521962765f12bce  contraste_huellas.py
+e2d385a58c429172484886d681d6bddb4296eeecb7f2f079cecee9afafbc56a0  analizar_huellas.py
+5f155a3b8b30c568b313643f57087e189314b40372f53dd99ccde1cc23bc4301  cruce_huellas_20261216.jsonl
+9cd7f2683817e2f99bab7e5ff9e49566aa726ad8ff18c9e9c59468a159054dde  p12
+8b09905d5d307a5770ad94a229ba3e950583305cd61c78419ab1d65c072e048c  p16
+23aacd6c8400b2d2bde60215c1190c54ee30285652965b4ff03fb3d154120941  p20
+7c137a47cb963cf1ca31e1a9148de13da3d0d2c4171513c909e189fe2a471f66  p21
+4f1267445bed23726e8468a988d599622eeaf4ce2933aca2cd0a45b53dfc9e4e  a12.txt
+9ab595827fbc91ebf1af7c6a21ebce1cac679b78d2a739fef69985911114640f  a16.txt
+ddf09c466708fbe63d31187744fd3ab2e129e5a3930654bb093bfa69c8ec4a55  a20.txt
+Contraste entero fila por fila entre C++ y Python
+12 12 1526 filas coincidentes
+16 16 14225 filas coincidentes
+20 24 108404 filas coincidentes
+21 24 216321 filas coincidentes

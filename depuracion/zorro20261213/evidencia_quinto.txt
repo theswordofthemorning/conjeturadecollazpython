@@ -1,0 +1,28 @@
+espera, reserva límite, exponente tras el coste
+139/32 5549/2520000 1694129/2000000
+h H total sin_reunión margen atípicos reunión_con_margen_y_pesos_típicos reunión_con_margen_y_pesos_atípicos
+1 1 2 2 2 1 0 0
+2 2 4 4 4 2 0 0
+4 4 16 16 13 1 0 0
+5 6 32 31 18 6 0 0
+6 7 64 61 37 7 0 0
+9 10 512 478 274 45 0 0
+10 12 1024 948 378 55 0 0
+11 13 2048 1865 753 66 0 0
+14 16 16384 14669 6014 454 0 0
+15 18 32768 28990 8554 551 0 0
+16 19 65536 57702 17259 673 0 0
+19 22 524288 454730 141161 4811 0 0
+20 24 1048576 901377 208305 5903 0 0
+
+Lean 4.32.2
+'PlazoQuinto.vecinos' depends on axioms: [propext, Quot.sound]
+'PlazoQuinto.salePar' depends on axioms: [propext, Quot.sound]
+'PlazoQuinto.saleImpar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoQuinto.ahorro' depends on axioms: [propext, Quot.sound]
+'PlazoQuinto.margen' does not depend on any axioms
+'PlazoQuinto.rapidez' does not depend on any axioms
+'PlazoQuinto.precio' does not depend on any axioms
+'PlazoQuinto.coste' depends on axioms: [propext, Quot.sound]
+'PlazoQuinto.descarte' does not depend on any axioms
+'PlazoQuinto.conserva' depends on axioms: [propext, Classical.choice, Quot.sound]

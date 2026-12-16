@@ -1,0 +1,50 @@
+16-12-2026. Entradas en s+4. El visitante lleva a lo sumo 24 pasos de T en ambos controles.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'CuartoRacha.positivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuartoRacha.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetasCuarto.necesarias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VueltaCuarto.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TablaCuarto.dos' does not depend on any axioms
+'TablaCuarto.tres' does not depend on any axioms
+'TablaCuarto.nueve' does not depend on any axioms
+'TablaCuarto.otra' does not depend on any axioms
+'ConstanteCuarto.inversa' depends on axioms: [propext, Quot.sound]
+'ConstanteCuarto.factor' depends on axioms: [propext, Quot.sound]
+'ConstanteCuarto.adelanto' depends on axioms: [propext, Quot.sound]
+'ConstanteCuarto.lineal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralCuarto.acotar' depends on axioms: [propext, Quot.sound]
+'UmbralCuarto.otra' depends on axioms: [propext, Quot.sound]
+'UmbralCuarto.casos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordeCuarto.limites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordeCuarto.cinco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordeCuarto.seis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestigosCuarto.valida' does not depend on any axioms
+'TestigosCuarto.bordes' does not depend on any axioms
+'HuellaCuarto.dos' does not depend on any axioms
+'HuellaCuarto.sesenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuellaCuarto.apoyo' depends on axioms: [propext, Classical.choice, Quot.sound]
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Tres entradas inválidas rechazadas por cuarto_paso.
+h, entradas, índices, primeras, índices en 12 módulo 16, primeras en 12 módulo 16
+Índices 79617
+20 45635 26547 23654 25696 22816
+Por s y F módulo 16 [((0, 1), 44672), ((0, 3), 3), ((0, 9), 950), ((1, 9), 10)]
+Primeras fuera de 12 838
+1660b00ff9b0191229615bc49bc8ce82f46868520f819ee88dc43d832bb9f284 p20
+21 91331 53070 47326 51376 45663
+Por s y F módulo 16 [((0, 1), 89407), ((0, 3), 2), ((0, 9), 1907), ((1, 9), 15)]
+Primeras fuera de 12 1663
+7aa0ac1c1df6715ac8fc6f91bdc689821ddeb61345c3a79fc9012282154d3516 p21
+SHA-256 del cruce y de las fuentes
+a1e5add0335d3f714f828cde08d1de6761949083361a8f6841620837113f1521  cruce_cuarto_20261216.jsonl
+76e268147b9ea54439081a62a0ec2b58d2cb61c5d6f08b25d585cb2ee0a57b1d  CuartoRacha.lean
+cd813ac7c630a0739be70d324ff70b98790fd20dcaace648af43fac1a37c059f  MetasCuarto.lean
+dc01c4414e0839618e1fef6b1871a163742ecc079f145a7a765175495048aa38  VueltaCuarto.lean
+022160f62a6fbb665a9037f013d23cbcadfc88ed7b30602aa7543239a94414ee  TablaCuarto.lean
+f06eb0f1c718f7942222aab73134cff60172ce9bf84dfbe875e36821f5f296da  ConstanteCuarto.lean
+2e6338332dd876366bdd38622cedaf72ca6bb40ea1686caf0e86de82ea26c998  UmbralCuarto.lean
+9383d9a14c015e4e436e1c844db91726cf52fd1ab236ebc7512f387ad6d5b5c2  BordeCuarto.lean
+7fab4717af7ac3a7f6fd974805cbbc7ceecc6fd361ecc6387fd4726b020b0cb3  TestigosCuarto.lean
+dbe2936519a9856cbe47bccde2d2eaeaa6438ab56593082a77ce9dfbd869a3d5  HuellaCuarto.lean
+f5bf074e2e9c669390b1b12819d1f1e7042a9ba5f9d5828e48636c881578539d  cuarto_paso.cpp
+80c1e07afa794da236a3e817dc339f6a7734de926d55c48e97153192e8316a43  control_entrada_cuarto.py

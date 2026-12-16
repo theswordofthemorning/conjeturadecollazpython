@@ -1,0 +1,71 @@
+Salida de la racha de y, 16 de diciembre de 2026
+Pruebas por archivo y axiomas de los resultados principales
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'DosTrasRacha.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosTrasRacha.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosTrasRacha.directo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredecesorSalida.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredecesorSalida.devolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseSalida.tiempo' depends on axioms: [propext, Quot.sound]
+'BaseSalida.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseSalida.ocho' depends on axioms: [propext, Quot.sound]
+'ArbolSalida.cubre' depends on axioms: [propext, Quot.sound]
+'TablasSalida.tabla' does not depend on any axioms
+'TablasSalida.bordes' does not depend on any axioms
+'TablasSalida.bajos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TablasSalida.altos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamasSalida.directo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamasSalida.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetasSalida.vuelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetasSalida.equivale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliasSalida.umbrales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliasSalida.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliasSalida.diecisiete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsultaSalida.exacta' depends on axioms: [propext, Quot.sound]
+'ConsultaSalida.evaluar' depends on axioms: [propext]
+'ConsultaSalida.cotejo' depends on axioms: [propext, Quot.sound]
+'ConsultaSalida.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsultaSalida.mayor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionSalida.buscar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionSalida.sin_consulta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionSalida.conservar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionSalida.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cotejo de los archivos de salida_racha.cpp con las progresiones de control_salida_racha.py
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+borde f s k A i j llegada 1 1 849 64415 3 14 25796
+borde f s k A i j llegada 1 2 22719 1723295 4 15 1035146
+borde f s k A i j llegada 3 0 153786 9216767 2 19 9342515
+borde f s k A i j llegada 3 1 330933 19833599 3 20 30156293
+borde f s k A i j llegada 3 2 1393815 83534591 4 21 190517123
+bordes comprobados en ambas ramas hasta s=100
+h 20 huella 1ffc1665c1954dfe6dffa88834a5312e11d62a86b35eb7c3b362b5d1d027cf2d
+filas 33317 índices 33277 primera en s+2 27382
+índices por (j positivo, primera en s+2) [((False, False), 5544), ((False, True), 27224), ((True, False), 351), ((True, True), 158)]
+mínimos positivos por (rama, j−s−2) [((1, 11), 104), ((1, 12), 36), ((1, 13), 10), ((1, 14), 93), ((1, 15), 29), ((1, 16), 11), ((1, 17), 58), ((1, 18), 16), ((1, 19), 88), ((1, 20), 31), ((1, 21), 9), ((3, 17), 3), ((3, 19), 11), ((3, 20), 6), ((3, 22), 4)]
+primera en s+2, j positivo, por (s, rama) [((0, 3), 13), ((1, 1), 73), ((1, 3), 5), ((2, 1), 51), ((2, 3), 4), ((3, 3), 2), ((4, 1), 5), ((5, 1), 3), ((6, 1), 1), ((7, 1), 1)]
+h 21 huella e9eacbec5076ad5db19eaf3c81b867008a89d3d868d5317cdadb5b4d47151384
+filas 66651 índices 66573 primera en s+2 54859
+índices por (j positivo, primera en s+2) [((False, False), 11028), ((False, True), 54508), ((True, False), 686), ((True, True), 351)]
+mínimos positivos por (rama, j−s−2) [((1, 11), 209), ((1, 12), 69), ((1, 13), 24), ((1, 14), 176), ((1, 15), 55), ((1, 16), 18), ((1, 17), 126), ((1, 18), 41), ((1, 19), 179), ((1, 20), 82), ((1, 21), 16), ((3, 17), 5), ((3, 18), 2), ((3, 19), 24), ((3, 20), 5), ((3, 21), 1), ((3, 22), 5)]
+primera en s+2, j positivo, por (s, rama) [((0, 3), 22), ((1, 1), 185), ((1, 3), 10), ((2, 1), 105), ((2, 3), 5), ((3, 3), 2), ((4, 1), 14), ((5, 1), 6), ((6, 1), 2)]
+a20 ddf09c466708fbe63d31187744fd3ab2e129e5a3930654bb093bfa69c8ec4a55
+pendientes por rama y posibilidad por plazo [(1, [(False, 3829), (True, 19051)]), (3, [(False, 9362), (True, 75282)])]
+consultas tras racha, tras umbrales, tras resolver s+2 1733490 1720299 1625966
+cruce b565a224f70766357874fb73bd8aa74ee424f5c1757d340926371fb7ad74bb6c
+
+Huellas SHA-256 de las fuentes y del cruce
+3f02436b32874db32f21aab4ad270d569331b0b7db9a4f215bd4fb99951d1e26  DosTrasRacha.lean
+8c1daf1194ed1125cf1437e9bef04f2d5e9f7f5bbd9aef58efe2f849bce1186e  PredecesorSalida.lean
+43517324e7e2c33eb78e5b992b4da77083cd27452bbc9d680631ff636a31538d  BaseSalida.lean
+ad6f9dc5c35f69207f74ffa180fd118d073f8364db53e6a8a2bfe8caf8e16b7c  ArbolSalida.lean
+27cd6d79372d92e5ff91c3616509c1a765876b39325255b70f2ac7e245d948e6  TablasSalida.lean
+ae376e1162034b37c7ec1e2bc117f89802e6b4c899477feed5fc5f6799476a52  RamasSalida.lean
+6d3e7c91a974098ca5285a0f26b5864877005eb464e6c55e35c75157ccc92617  MetasSalida.lean
+9d2f48d0b2b2f11442fcf2c78a7b28e02abb0adc532bff59a6e747cf5d43e41c  FamiliasSalida.lean
+ae982b3b7c19164740a43d07dfdf06bed9141e56c1ae250414bd06beb31e549a  ConsultaSalida.lean
+1f0b428e3becfeb17d3275f8b294268d6e830dcb962b0e71423d1078c33187bd  InduccionSalida.lean
+291a16eacea1884c6d6c12b9266817a4029e23a04cd27421d426d7549f08e458  control_salida_racha.py
+cdb17dfdbf347ea618fb380fed5e72b9c9c1737f21fe7cb291a6eb7937bd1bd4  salida_racha.cpp
+b565a224f70766357874fb73bd8aa74ee424f5c1757d340926371fb7ad74bb6c  cruce_salida_racha_20261216.jsonl

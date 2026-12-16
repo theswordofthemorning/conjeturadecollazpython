@@ -1,0 +1,69 @@
+Tercer paso tras la racha de y, 16 de diciembre de 2026
+Pruebas por archivo y axiomas de los resultados principales
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'CuatroPares.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstanteDos.mitad' depends on axioms: [propext, Quot.sound]
+'ConstanteDos.dividir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstanteDos.lineal' depends on axioms: [propext, Quot.sound]
+'UmbralTercero.tabla' does not depend on any axioms
+'UmbralTercero.cotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilaTercero.pareja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilaTercero.alcance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TablaTercero.cert_cinco' does not depend on any axioms
+'TablaTercero.cert_siete' does not depend on any axioms
+'TablaTercero.cert_dos' does not depend on any axioms
+'TablaTercero.cantidades' does not depend on any axioms
+'FamiliasTercero.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasesTercero.proyectar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasesTercero.medidas' depends on axioms: [propext]
+'AusenciaTercero.datos' depends on axioms: [propext, Quot.sound]
+'AusenciaTercero.vacias' depends on axioms: [propext, Quot.sound]
+'OrdenTercero.ejemplo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdenTercero.sin_antes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdenTercero.anteriores' depends on axioms: [propext, Quot.sound]
+'OrdenTercero.caracterizacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionTercero.cubiertas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionTercero.revisar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionTercero.conservar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InduccionTercero.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cotejo de las trayectorias afines, clases y preimágenes enteras
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+tabla 531d4e516d6ed4a7806711ecea50259e5a6e9ec51d400b36235796a98a1ec7d6
+familias por (s,f,j) [((0, 5, 20), 1), ((0, 5, 21), 1), ((0, 5, 22), 12), ((0, 5, 23), 13), ((0, 5, 24), 14), ((0, 7, 20), 1), ((0, 7, 21), 1), ((0, 7, 22), 11), ((0, 7, 23), 12), ((0, 7, 24), 13), ((2, 5, 22), 1), ((2, 5, 23), 1), ((2, 5, 24), 11)]
+contenida (5822144, 38263752) en (153440, 1417176)
+contenida (18293362, 38263752) en (1287250, 1417176)
+anticipada k m l p 18087488 38263752 17844037 37748736
+anticipada k m l p 28759400 38263752 28372309 37748736
+anticipada k m l p 29848880 38263752 29447125 37748736
+anticipada k m l p 31883408 38263752 31454269 37748736
+clases 90 período 459165024 residuos 4727 fracción 4727/459165024
+clases 86 período 459165024 residuos 4679 fracción 4679/459165024
+h 20 huella 7901c047a9bfd734127556c2fef543d09a02922852c884d98eaab55263801322
+filas 16 índices 16 primera en s+3 16
+relojes (s, j) [((0, 20), 2), ((0, 22), 7), ((0, 23), 4), ((2, 23), 1), ((2, 24), 2)]
+h 21 huella ea16d516b3d563429d7a8b8de17b67e0eb7b2d7cd2512d3c662ca1856ea87034
+filas 26 índices 26 primera en s+3 26
+relojes (s, j) [((0, 20), 3), ((0, 21), 2), ((0, 22), 12), ((0, 23), 4), ((0, 24), 3), ((2, 22), 1), ((2, 24), 1)]
+a20 ddf09c466708fbe63d31187744fd3ab2e129e5a3930654bb093bfa69c8ec4a55
+consultas en s+3 por (s,f) [((0, 5), 2916), ((0, 7), 18510), ((1, 5), 3435), ((1, 7), 13849), ((2, 5), 3524), ((2, 7), 10394), ((3, 7), 6735), ((4, 5), 2579), ((4, 7), 4096), ((5, 5), 1729), ((5, 7), 2380), ((6, 5), 1090), ((6, 7), 1320), ((7, 5), 630), ((7, 7), 749), ((8, 5), 356), ((8, 7), 400), ((9, 5), 192), ((9, 7), 205), ((10, 5), 104), ((10, 7), 104), ((11, 5), 49), ((11, 7), 57), ((12, 5), 23), ((12, 7), 26), ((13, 5), 14), ((13, 7), 13), ((14, 5), 6), ((14, 7), 7), ((15, 5), 4), ((15, 7), 3), ((16, 5), 2), ((16, 7), 1), ((17, 5), 1), ((17, 7), 1), ((19, 7), 1)]
+antes, tras las tres ramas, tras las clases 1625966 1575411 1550461
+cruce 550b56a6a26d04f9c58c869807718f90efd0f2856edc85a335c2353f065ef1e9
+
+Huellas SHA-256 de las fuentes y del cruce
+0fbe035ceae5ac7acb81b63d8ccefe39ea6a11b3e2145363bdfaa8a5675bfab5  CuatroPares.lean
+c9a6e49e3192cd51830b1bf774c76bd918c58c0aac590ca2c94216c2f3cfff96  ConstanteDos.lean
+f95470b3d8fd1d6ef4256462af1aa9927e90c5038aa95540c490ade4bc2d48fd  UmbralTercero.lean
+e022e8e7e78b10fbefb3d4f2f96036a7bb947b63e41611dc4f69d11d9576ea81  FilaTercero.lean
+a4ce3c2f5f20ee700945a5f10f612e37bb3f31b21ad087804a6987d65f2a5e77  TablaTercero.lean
+9a97f81c8978e357c8c60eb0e874a67d5352b1f812c1990f0fe2c8f7ec08522d  FamiliasTercero.lean
+2325bea01801110e0074b53f6f647b6c9d85f5182f6354a196e96964e0da7430  ClasesTercero.lean
+a28a1b8b2bc8d0b2692fa848220d0eaa34727f5199c223ab9f20ba9ceb2528b4  AusenciaTercero.lean
+5adcfbe908309f25689eef3503f9798f318c9e421a8ba7e3a1f6f75dfee076ad  OrdenTercero.lean
+e99d7b3bf5d82ba1ddfd88e6cdb7100449ecfb1e9a977b0791e5d592e05cb469  InduccionTercero.lean
+6a0e032508947a971628d02ec7f2a66f60225a74c566b34afa65b7dd42cceeba  control_tercero.py
+70d735503847e2d3dfe7e2b896a5920e310bc6adc8e84311b9c9b0ef95644d6d  tabla_tercero.py
+df86babdc0bec3322e640b44ed8cbf4e032ca8fd327afdb172ea2577f23bea4f  tercer_paso.cpp
+531d4e516d6ed4a7806711ecea50259e5a6e9ec51d400b36235796a98a1ec7d6  familias_tercero.csv
+550b56a6a26d04f9c58c869807718f90efd0f2856edc85a335c2353f065ef1e9  cruce_tercero_20261216.jsonl

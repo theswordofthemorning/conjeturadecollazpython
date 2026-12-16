@@ -18,6 +18,8 @@ En los 6800 restos pendientes, [una fecha de visita afín por cada origen](../zo
 
 [Una sola progresión](../zorro20261213/UNA_CLASE.md) da otra condición suficiente. Elegir una de las clases 7 u 11 módulo 12, 3 o 15 módulo 36. Bastaría probar 2q−1∼4q−1 para cada q positivo de la clase elegida. Los caminos de descenso están certificados bajo esa hipótesis. Queda demostrar la reunión.
 
+Los [índices de consulta](../zorro20261213/CONSULTAS_NUEVE.md) quedan acotados y bastarían [bandas completas](../zorro20261213/BANDA_ONCE.md) en la clase 11 módulo 12. Al [abrir más cifras](../zorro20261213/PASO_TERNARIO.md) se gana un 4,45378 % de las extensiones pendientes del paso 30. Las reuniones con [dos destinos](../zorro20261213/DOS_DESTINOS.md) tienen un techo incluso dejando libre el reloj.
+
 ## Tres caminos a partir de la misma pregunta
 
 | Frente | Qué se pide | Qué falta |
@@ -39,3 +41,15 @@ En [Camaleonas y la separación de dos órbitas](cadenas/SUBESPACIOS_CAMALEONAS.
 Con las premisas de Bařina y Rhin, Camaleonas exige [102 diferencias por giro propio](ciclos/AJUSTE_CAMALEONAS.md) en la palabra de paridades de período mínimo de cualquier ciclo positivo no trivial. Para [períodos grandes](ciclos/RAIZ_CAMALEONAS.md) se gana un término de raíz. Las [cadenas de los tres fantasmas](cadenas/CADENAS_CAMALEONAS.md) admiten ahora una cota explícita para cualquier número de tramos. Con Evertse el [mínimo de tramos](cadenas/GRUPOS_CAMALEONAS.md) crece más deprisa que ln j desde cada origen fijo. Con Evertse y Rhin, los [giros con O(ln n) diferencias](cadenas/ORDEN_EXACTO_CAMALEONAS.md) tienen orden acotado. La [comparación de tres tramos](cadenas/DOBLES_CAMALEONAS.md) cubre la media vuelta y exige al menos 2 ln n/ln(7/5)−O(ln ln n) diferencias para todo giro propio. El caso divergente sigue exigiendo controlar los cortes de perfiles.
 
 En el mapa, «Ratón» abre la familia y «Rama actual» lleva al Zorro. [Visitas y picos](../zorro20261213/FINAL_VECINAS.md) contrasta los dos relojes hasta H=107. Las claves históricas que empiezan por `raton_` conservan su identidad en el [registro](../coherencia20260913/registro.json).
+
+Si un solo origen no llega a 1 serían necesarias [muchas separaciones a la vez](../zorro20261213/MULTIPLICIDAD_BANDA.md) en la clase 11. La prueba cuenta cada consulta fallida una sola vez.
+
+El [criterio por escalas](../zorro20261213/ESCALAS.md) transfiere los fallos hasta N en esa progresión al recuento de todos los enteros fuera de una sola identidad.
+
+Con [tres sitios a 16](../zorro20261213/TRES_SITIOS.md) y la base a 30 se alcanza un 72,62625 % de reducción. El argumento de [rachas con visitantes de tiempo libre](../zorro20261213/RACHAS_SIN_TOPE.md) se aplica a los 6800 padres por separado.
+
+En [salidas largas](../zorro20261213/SALIDAS_LARGAS.md), Cigarras da la cota superior para la fracción que queda sin certificar. La cota inferior del mismo orden usa [los niveles de la derecha](../zorro20261213/NIVELES_SIN_TOPE.md) y la elección de [un peso máximo por término](../zorro20261213/TERMINOS_SALIDAS.md).
+
+En [una rama](../zorro20261213/ESPERA_RAMA.md) se puede sumar el coste de saltos indirectos. La [clase estable](../zorro20261213/TRES_DESDE_ONCE.md) permite un criterio de cierre con una distancia elegida en cada origen.
+
+La [inducción por cantidad de visitantes](../zorro20261213/CONOS_UNIFORMES.md) con la [tabla de nivel 20](../zorro20261213/TABLAS_CONOS.md) permite [exponente 0,91](../zorro20261213/UMBRAL_CONOS.md) en vez de 0,84. La [continuación real](../zorro20261213/CONTINUACION_REAL.md) da el obstáculo hasta 5h/4. La [inducción en 9k+2](../zorro20261213/FALLO_MENOR.md) admite dos descensos aunque no haya reunión directa en ese plazo.

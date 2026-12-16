@@ -193,3 +193,11 @@ Los veinte grupos de [tercera_pip](CUATRO_ENTRADAS_PIP.md) distinguen las palabr
 En [minimos_extremos](MINIMOS_EXTREMOS.md) las dos condiciones se prueban en los dos sitios del paso anterior a la reunión. En [treinta_calendarios](TREINTA_CALENDARIOS.md) la unidad cambia a densidad en los padres. Sólo los aumentos de la segunda serie se suman a la unión previa.
 
 En [enlaces_posteriores](ENLACES_POSTERIORES.md) el corte H de altura se mantiene fijo al comparar las reuniones hasta 25 y hasta H. En H=30 hay 4990742 y 10090254 entre los mismos 44665360 restos. El [cociente de continuaciones](COCIENTE_VIVAS.md) conserva el peso al variar la longitud restante.
+
+[paso_ternario](PASO_TERNARIO.md) pondera por igual las nueve extensiones de cada clase en pie en 16, 19 o 30. [dos_destinos](DOS_DESTINOS.md) compara sobre los 6800 padres la base hasta 30 con su unión con las visitas de menores a n y a 3n+2, abriendo ambos tipos de cifras. Las dos tablas se solapan.
+
+[plazo_quinto](PLAZO_QUINTO.md) cruza el margen de pesos con la ausencia de encuentro en el plazo. [tres_sitios](TRES_SITIOS.md) registra las etapas de incorporación de visitas, con la misma extensión de las cifras del origen en las tres etapas.
+
+[terminos_salidas](TERMINOS_SALIDAS.md) compara a igual plazo la distancia uno con el conjunto de todas las distancias inferiores disponibles. Los huecos de la unión cuentan términos distintos.
+
+[saltos_simultaneos](SALTOS_SIMULTANEOS.md) compara equilibrio y reunión física a distancia libre. [espera_rama](ESPERA_RAMA.md) mide la ganancia de saltos indirectos frente a dar el máximo de pasos al primer par.

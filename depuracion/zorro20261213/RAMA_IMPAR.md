@@ -73,3 +73,5 @@ python3 -B control_rama_impar.py --salida "$LEAN_PATH"
 cmp ramas_impares_20261215.jsonl "$LEAN_PATH/ramas_impares_20261215.jsonl"
 python3 -B verificar_rama_impar.py --datos ramas_impares_20261215.jsonl --pendientes "$LEAN_PATH/pendientes.txt"
 ```
+
+La [extensión a todo reloj del visitante](RACHAS_SIN_TOPE.md) cuantifica la fracción que queda abierta en esa rama aun sin exigir fórmulas afines.
