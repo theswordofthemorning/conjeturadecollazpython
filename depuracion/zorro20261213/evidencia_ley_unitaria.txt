@@ -1,0 +1,34 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_flechas_unitarias.txt y sus dependencias
+AritmeticaUnitaria ClasesUnitarias NodoUnitario PalabraUnitaria PeriodoUnitario
+'AritmeticaUnitaria.cancelar' depends on axioms: [propext, Quot.sound]
+'AritmeticaUnitaria.binaria' depends on axioms: [propext, Quot.sound]
+'AritmeticaUnitaria.ternaria' depends on axioms: [propext, Quot.sound]
+'ClasesUnitarias.una' depends on axioms: [propext, Quot.sound]
+'ClasesUnitarias.rama' depends on axioms: [propext, Quot.sound]
+'ClasesUnitarias.disjuntas' depends on axioms: [propext, Quot.sound]
+'NodoUnitario.fin' depends on axioms: [propext, Quot.sound]
+'NodoUnitario.marcaFinal' depends on axioms: [propext, Quot.sound]
+'NodoUnitario.destino' depends on axioms: [propext, Quot.sound]
+'NodoUnitario.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodoUnitario.ecuacion' depends on axioms: [propext, Quot.sound]
+'PalabraUnitaria.patron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalabraUnitaria.dosClases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoUnitario.combinar' depends on axioms: [propext, Quot.sound]
+'PeriodoUnitario.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_ley_unitaria.py --racha 5 --radio 2 --periodo 131072 --hasta 1048576
+b 0 j 0 masa truncada 15/16 límite 1
+b 0 j 1 masa truncada 225/1024 límite 1/4
+b 0 j 2 masa truncada 3375/65536 límite 1/16
+b 1 j 0 masa truncada 25/162 límite 1/6
+b 1 j 1 masa truncada 125/3456 límite 1/24
+b 1 j 2 masa truncada 625/73728 límite 1/96
+b 2 j 0 masa truncada 500/19683 límite 1/36
+b 2 j 1 masa truncada 625/104976 límite 1/144
+b 2 j 2 masa truncada 3125/2239488 límite 1/576
+palabras 1764 períodos completos 153 suma de períodos 6941808
+2 ≤ s ≤ 1048576 terminales 87381 máximo hacia atrás 6
+filas B≥b, columnas J≥j, ambos de 0 a 2
+87381 21850 5454
+14564 3637 897
+2429 602 148

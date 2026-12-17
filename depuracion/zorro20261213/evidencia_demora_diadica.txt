@@ -1,0 +1,36 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_suma_periodos.txt y sus dependencias
+BarreraInferior DemoraDiadica AisladosDiadicos
+'BarreraInferior.criterio' depends on axioms: [propext, Quot.sound]
+'BarreraInferior.total' depends on axioms: [propext, Quot.sound]
+'BarreraInferior.extraer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemoraDiadica.basta' depends on axioms: [propext, Quot.sound]
+'DemoraDiadica.exige' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemoraDiadica.muchos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemoraDiadica.tardan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AisladosDiadicos.aislar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AisladosDiadicos.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AisladosDiadicos.demora' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AisladosDiadicos.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_demora_diadica.py --techos 1 2 7 16 17 1024 32767 32768 65535 65536 262144 --anchos 0 1 4 8 16 32 64 128 256 --exhaustivo-hasta 16
+Capas diádicas completas de 0 a 16
+h 0 estricta, holgada, acumulada, estricta al peso mínimo 1 1 1 1
+h 1 estricta, holgada, acumulada, estricta al peso mínimo 1 1 2 1
+h 4 estricta, holgada, acumulada, estricta al peso mínimo 3 6 13 2
+h 8 estricta, holgada, acumulada, estricta al peso mínimo 19 51 119 12
+h 16 estricta, holgada, acumulada, estricta al peso mínimo 2114 5810 12845 961
+h 32 estricta, holgada, acumulada, estricta al peso mínimo 41347483 114552958 243296905 13472296
+h 64 estricta, holgada, acumulada, estricta al peso mínimo 27542195013871668 74937930791714982 156674227459310344 6113392816333320
+h 128 estricta, holgada, acumulada, estricta al peso mínimo 23744222584883638495407855640356220 61726135004770659681573274104393162 132680061397348520145676083214092970 2743802136233200494910736532266785
+h 256 estricta, holgada, acumulada, estricta al peso mínimo 37933744616918826336506027646167154052909131283110018145640477926649259 105103706273172351669696542752231747477213556937137281139281640888658766 216301936296784312139951464509334145373346276435673635560195680177198991 6096221634780004880437934226530185396319762655658196996953822265574618
+M 1 h 0 mínimos >1 0 bajan 0 pendientes 0 aislados pendientes 0 familia 0 todos pendientes con 1 1 cota 1
+M 2 h 1 mínimos >1 0 bajan 0 pendientes 0 aislados pendientes 0 familia 0 todos pendientes con 1 1 cota 2
+M 7 h 2 mínimos >1 1 bajan 0 pendientes 1 aislados pendientes 1 familia 0 todos pendientes con 1 3 cota 4
+M 16 h 4 mínimos >1 1 bajan 0 pendientes 1 aislados pendientes 0 familia 0 todos pendientes con 1 4 cota 13
+M 17 h 4 mínimos >1 0 bajan 0 pendientes 0 aislados pendientes 0 familia 0 todos pendientes con 1 4 cota 13
+M 1024 h 10 mínimos >1 43 bajan 22 pendientes 21 aislados pendientes 6 familia 0 todos pendientes con 1 65 cota 356
+M 32767 h 14 mínimos >1 1366 bajan 831 pendientes 535 aislados pendientes 228 familia 0 todos pendientes con 1 1469 cota 3781
+M 32768 h 15 mínimos >1 1366 bajan 882 pendientes 484 aislados pendientes 206 familia 1 todos pendientes con 1 1296 cota 7035
+M 65535 h 15 mínimos >1 2731 bajan 1773 pendientes 958 aislados pendientes 409 familia 1 todos pendientes con 1 2591 cota 7035
+M 65536 h 16 mínimos >1 2731 bajan 1930 pendientes 801 aislados pendientes 335 familia 1 todos pendientes con 1 2115 cota 12845
+M 262144 h 18 mínimos >1 10923 bajan 8028 pendientes 2895 aislados pendientes 1201 familia 2 todos pendientes con 1 7496 cota 41807

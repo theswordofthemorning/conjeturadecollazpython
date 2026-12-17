@@ -31,13 +31,15 @@ Por separado [control_regla.py](control_regla.py) abre todas las rutas para 1≤
 
 ## Reproducción
 
+La [evidencia del 16](evidencia_extremos.txt) conserva los nombres y huellas del commit `874f373`. Sus módulos `PrioridadR` y `UltimaHoja` se llaman [PrioridadVisita](PrioridadVisita.lean) y [UltimaHojaAntigua](UltimaHojaAntigua.lean) desde la integración del 17. El segundo también cambia de espacio de nombres. Los módulos [PrioridadR](PrioridadR.lean) y [UltimaHoja](UltimaHoja.lean) actuales corresponden a la [lista de terminales](LISTA_TERMINALES.md). La [comprobación conjunta](evidencia_integracion_20261217.txt) recoge las huellas actualizadas y los axiomas de doce resultados al importar ambas líneas.
+
 En esta carpeta, G contiene grupos de [sincronía](CONTROL_SINCRONIA.md) y B los inventarios y raíces de [transición](CONTROL_TRANSICION.md). Añadir un directorio temporal al LEAN_PATH con los módulos previos. El primer programa comparte con el censo anterior el cálculo de la red inicial.
 
     set -eu
     R=$(mktemp -d)
     export LEAN_PATH="$R:$LEAN_PATH"
     lean --version
-    for n in RetornoFuente VisitaFuente DiccionarioFuente PrimeraPrevia PrimeraVertical PrioridadR SelectorPrimera UltimaHoja IntervaloVisitas SelectorFinal ExtremoMonotono EntreExtremos AnticipoVisitas LecturaCorte
+    for n in RetornoFuente VisitaFuente DiccionarioFuente PrimeraPrevia PrimeraVertical PrioridadVisita SelectorPrimera UltimaHojaAntigua IntervaloVisitas SelectorFinal ExtremoMonotono EntreExtremos AnticipoVisitas LecturaCorte
     do
         lean -j1 -o "$R/$n.olean" "$n.lean"
     done

@@ -1,0 +1,44 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Integración del 17 de diciembre de 2026
+Corte del 16  874f373ee627141329348c2004516f316b31bef8
+Corte del 17  56ab5500bf71c42eb886545298d603e808f082e7
+
+SHA-256 de las fuentes tras separar los módulos homónimos
+42bd4d72dce49a63a90c0f8f850740191097919c4e459ec181d2fb59498d22a8  PrioridadVisita.lean
+cf65dc6b2afc1e584a608f6c49f0fa0d3b6f4e235e6ff8d8f8d1702d20bcd8d6  SelectorPrimera.lean
+12f1e2d8ac27db30fbd3eedcd22edaef3b3b57fd02c6dc4f34c78c3fa255628a  UltimaHojaAntigua.lean
+5eb52586a0797a6d7949c520662e4e198ffc2065087329094252805eb0a4109a  IntervaloVisitas.lean
+c68b416b75200f6a6ad782d965968ad692cca4a43e4af2d0d8509c13bf3fbe85  PrioridadR.lean
+e9b948dbf401f3aed8693a27f77cd09de5efc396ac217b19615ca96afa22d722  UltimaHoja.lean
+0a48bc83b9ba3d071b5f15c310aaf65eea8a40107525c41f9a76cf1dd40b337e  ExtremosPrefijo.lean
+
+Consulta conjunta con las dependencias compiladas desde las fuentes
+import IntervaloVisitas
+import ExtremosPrefijo
+
+#print axioms VisitaFuente.existe
+#print axioms VisitaFuente.ajuste
+#print axioms VisitaFuente.cuenta
+#print axioms VisitaFuente.identifica
+#print axioms UltimaHojaAntigua.ultima
+#print axioms UltimaHojaAntigua.ciclo
+#print axioms IntervaloVisitas.intervalo
+#print axioms PrioridadR.selector
+#print axioms PrioridadR.ramas
+#print axioms UltimaHoja.selector
+#print axioms UltimaHoja.final
+#print axioms ExtremosPrefijo.exacto
+
+Salida de Lean
+'VisitaFuente.existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.ajuste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.cuenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.identifica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHojaAntigua.ultima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHojaAntigua.ciclo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervaloVisitas.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremosPrefijo.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]

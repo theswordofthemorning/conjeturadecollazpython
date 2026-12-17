@@ -1,0 +1,43 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_primer_codigo.txt y sus dependencias
+BloquesCodigo EntrarBloques SalidaBloques ParametrosCodigo FechaElegida RetrasoCodigo
+'BloquesCodigo.alta' depends on axioms: [propext, Quot.sound]
+'BloquesCodigo.bloque' depends on axioms: [propext, Quot.sound]
+'BloquesCodigo.recorrer' depends on axioms: [propext, Quot.sound]
+'EntrarBloques.elegido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrarBloques.antes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntrarBloques.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SalidaBloques.cadena' depends on axioms: [propext, Quot.sound]
+'SalidaBloques.pequeno' depends on axioms: [propext, Quot.sound]
+'SalidaBloques.conseguir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParametrosCodigo.tres' depends on axioms: [propext, Quot.sound]
+'ParametrosCodigo.dos' depends on axioms: [propext, Quot.sound]
+'ParametrosCodigo.parametros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaElegida.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaElegida.superior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaElegida.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaElegida.sinConstante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetrasoCodigo.residuo' depends on axioms: [propext]
+'RetrasoCodigo.franja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetrasoCodigo.demora' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_fecha_elegida.py --hasta 300 --cantidad 3 --retrasos 12
+fecha 0 primer índice probado 4666137309
+fecha 1 primer índice probado 31955970663
+fecha 2 primer índice probado 50149192899
+fecha 3 primer índice probado 75412320149
+fecha 4 primer índice probado 674688890935
+fecha 5 primer índice probado 1807214356643
+fecha 300 primer índice probado 30528796180754670461572873613695776789627706096605682706030448002280335434443460297936821053840380087229417378435465635100302052425374593793451162990150686168405
+pares comprobados 903
+m 0 altura 39 hojas hasta h+3 15
+m 1 altura 93 hojas hasta h+3 33
+m 2 altura 147 hojas hasta h+3 51
+m 3 altura 201 hojas hasta h+3 69
+m 4 altura 255 hojas hasta h+3 87
+m 5 altura 309 hojas hasta h+3 105
+m 6 altura 363 hojas hasta h+3 123
+m 7 altura 417 hojas hasta h+3 141
+m 8 altura 471 hojas hasta h+3 159
+m 9 altura 525 hojas hasta h+3 177
+m 10 altura 579 hojas hasta h+3 195
+m 11 altura 633 hojas hasta h+3 213

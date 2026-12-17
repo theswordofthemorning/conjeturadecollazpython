@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_flecha_local.txt y sus dependencias
+CorteCircuito
+'CorteCircuito.quitar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorteCircuito.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorteCircuito.circuito' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_corte_circuito.py --techos 1 16 17 18 25697 65536 262144 1048576 4194304 --plazo 512
+M circuitos nodos máximo temprana alto común demora_máxima
+1 0 0 0 0 0 0 0
+Longitud y cantidad []
+16 0 0 0 0 0 0 0
+Longitud y cantidad []
+17 1 1 1 0 1 0 3
+Longitud y cantidad [(1, 1)]
+18 1 1 1 0 1 0 3
+Longitud y cantidad [(1, 1)]
+25697 773 943 9 910 33 0 45
+Longitud y cantidad [(1, 641), (2, 105), (3, 21), (4, 5), (9, 1)]
+65536 1978 2410 9 2345 64 1 45
+Longitud y cantidad [(1, 1641), (2, 271), (3, 49), (4, 12), (5, 2), (6, 1), (7, 1), (9, 1)]
+262144 7898 9601 9 9440 160 1 46
+Longitud y cantidad [(1, 6560), (2, 1077), (3, 192), (4, 48), (5, 12), (6, 6), (7, 2), (9, 1)]
+1048576 31606 38454 10 38009 444 1 56
+Longitud y cantidad [(1, 26221), (2, 4344), (3, 760), (4, 192), (5, 56), (6, 22), (7, 7), (8, 1), (9, 2), (10, 1)]
+4194304 126452 153875 14 152613 1261 1 64
+Longitud y cantidad [(1, 104886), (2, 17388), (3, 3076), (4, 748), (5, 217), (6, 92), (7, 27), (8, 10), (9, 3), (10, 2), (13, 2), (14, 1)]

@@ -1,128 +1,136 @@
-/- Elegir R siempre que esté disponible. En su ausencia cualquier
-   bajada conserva el primer índice, con el coste de su propia letra. -/
-import PrimeraVertical
-namespace VisitaFuente
-open Salidas VecinasPrefijo TerminalesHuella InversaHuellas FuenteTerminal
-variable {a b c x s n m i j d r u v : Nat}
+/- Al tomar primero R, el selector de cada rama se alcanza desde el
+   del padre siguiendo flechas activadas por esa misma bajada. -/
+import EncuentroFlechas
+namespace PrioridadR
+open Salidas VecinasPrefijo TerminalesHuella FechasTerminales InversaHuellas
+open FuenteTerminal ComponenteTerminal BifurcacionTerminal
+open Classical in
+noncomputable def inicial (a : Nat) : Nat :=
+  if a≤1 then a
+  else if a%3=2 then inicial ((2*a-1)/3)
+  else if a%4=1 then inicial ((3*a+1)/4)
+  else if Baja a (a/2) then inicial (a/2)
+  else a
+termination_by a
+decreasing_by all_goals omega
 
-inductive Regla : Nat → Nat → Nat → Nat → Prop where
-  | R {a b : Nat} : a%3=2 → 3*b+1=2*a → Regla a b 0 1
-  | P {a b : Nat} : a%3≠2 → a%2=0 → b=a/2 → Regla a b 1 0
-  | D {a b : Nat} : a%3≠2 → a>1 → a%4=1 → 4*b=3*a+1 → Regla a b 2 0
-  | V {a b : Nat} : a%3≠2 → a>1 → a%2=1 → b=a/2 →
-      (∃ F, FinImpar a F ∧ F%4=1) → Regla a b 1 0
+variable {a b c s : Nat} {P : Nat → Prop}
 
-theorem baja (p : Regla a b d r) : Baja a b := by
-  cases p with
-  | R g h => exact .inr (.inr (.inl ⟨g,h⟩))
-  | P _ g h => exact .inl ⟨g,h⟩
-  | D _ g h q => exact .inr (.inl ⟨g,h,q⟩)
-  | V _ g h q w => exact .inr (.inr (.inr ⟨g,h,q,w⟩))
+theorem selector : Selector inicial := by
+  intro a g
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    have hijo : ∀ {b}, Baja a b → Hoja a (inicial b) := by
+      intro b h
+      exact FechasTerminales.paso h (ih b (menor g h).2.1 (menor g h).1)
+    rw [inicial]
+    split
+    · exact ⟨mismo _,fun y h => by unfold Baja at h; omega⟩
+    split
+    · exact hijo (Or.inr (Or.inr (Or.inl ⟨by omega,by omega⟩)))
+    split
+    · exact hijo (Or.inr (Or.inl ⟨by omega,by omega,by omega⟩))
+    split
+    · exact hijo (by assumption)
+    refine ⟨mismo _,?_⟩
+    intro y h
+    rcases h with h|h|h|h
+    · exact (by assumption : ¬Baja a (a/2)) (Or.inl ⟨h.1,rfl⟩)
+    · omega
+    · omega
+    rw [h.2.2.1] at h
+    exact (by assumption : ¬Baja a (a/2)) (Or.inr (Or.inr (Or.inr h)))
 
-theorem libre (g : a%3≠2) : Libre a := by
-  intro m p
-  unfold Previa at p
-  omega
+theorem inversa (h : a%3=2) (d : 3*b+1=2*a) : inicial a=inicial b := by
+  rw [inicial,if_neg (by omega : ¬a≤1),if_pos h,show (2*a-1)/3=b by omega]
 
-theorem ajuste (p : Regla a b d r) :
-    Primera a n i ↔ ∃ j, Primera b n j ∧ i+r=j+d := by
-  cases p with
-  | R g h =>
-    have y : T b=a := Salidas.paso _ (by omega)
-    have q := impar (x:=b) (i:=i) (n:=n) (by omega)
-    rw [y] at q
-    refine ⟨fun u => ⟨i+1,q.mpr u,by omega⟩,?_⟩
-    rintro ⟨j,u,e⟩
-    rw [show j=i+1 by omega] at u
-    exact q.mp u
-  | P h g u =>
-    have y : T a=b := Salidas.paso _ (by omega)
-    cases i with
-    | zero =>
-      exact ⟨fun p => False.elim (libre h _ p.1),fun ⟨_,_,e⟩ => by omega⟩
-    | succ i =>
-      rw [adelanta,and_iff_right (libre h),y]
-      exact ⟨fun p => ⟨i,p,by omega⟩,fun ⟨j,p,e⟩ => by rwa [show i=j by omega]⟩
-  | D h g u w =>
-    have y : T a=2*b := Salidas.paso _ (by omega)
-    have z : T (2*b)=b := Salidas.paso _ (by omega)
-    have t : Libre (2*b) := by
-      intro m p
-      unfold Previa at p
-      omega
-    match i with
-    | 0 => exact ⟨fun p => False.elim (libre h _ p.1),fun ⟨_,_,e⟩ => by omega⟩
-    | 1 =>
-      rw [adelanta,y,cero]
-      exact ⟨fun p => False.elim (t _ p.2),fun ⟨_,_,e⟩ => by omega⟩
-    | i+2 =>
-      rw [adelanta,and_iff_right (libre h),y,adelanta,and_iff_right t,z]
-      exact ⟨fun p => ⟨i,p,by omega⟩,fun ⟨j,p,e⟩ => by rwa [show i=j by omega]⟩
-  | V h g u w f =>
-    cases i with
-    | zero => exact ⟨fun p => False.elim (libre h _ p.1),fun ⟨_,_,e⟩ => by omega⟩
-    | succ i =>
-      have e : a=2*b+1 := by omega
-      subst a
-      obtain ⟨F,l,t⟩ := mitad.mp f
-      rw [verticalExacta l t]
-      exact ⟨fun p => ⟨i,p,by omega⟩,fun ⟨j,p,e⟩ => by rwa [show i=j by omega]⟩
+theorem par (g : 0<a) (h : a%2=0) (r : a%3≠2) : inicial a=inicial (a/2) := by
+  have p : Baja a (a/2) := Or.inl ⟨h,rfl⟩
+  rw [inicial,if_neg (by omega : ¬a≤1),if_neg r,if_neg (by omega : a%4≠1),if_pos p]
 
-inductive Hasta : Nat → Nat → Nat → Nat → Prop where
-  | fin {s : Nat} : Terminal s → Hasta s s 0 0
-  | paso {x a s d r u v : Nat} : Regla x a d r → Hasta a s u v → Hasta x s (d+u) (r+v)
+theorem doble (g : a>1) (h : a%4=1) (r : a%3≠2) :
+    inicial a=inicial ((3*a+1)/4) := by
+  rw [inicial,if_neg (by omega : ¬a≤1),if_neg r,if_pos h]
 
-theorem existe (g : 0<x) : ∃ s d r, Hasta x s d r := by
-  induction x using Nat.strongRecOn with
-  | ind x ih =>
-    by_cases p : Terminal x
-    · exact ⟨x,0,0,.fin p⟩
-    have h : ∃ b d r, Regla x b d r := by
-      by_cases u : x%3=2
-      · exact ⟨(2*x-1)/3,0,1,.R u (by omega)⟩
-      obtain ⟨b,w⟩ := Classical.byContradiction (fun c : ¬∃ b, Baja x b =>
-        p fun b t => c ⟨b,t⟩)
-      rcases w with ⟨e,f⟩|⟨e,f,q⟩|⟨e,_⟩|⟨e,f,q,t⟩
-      · exact ⟨b,_,_,.P u e f⟩
-      · exact ⟨b,_,_,.D u e f q⟩
-      · omega
-      exact ⟨b,_,_,.V u e f q t⟩
-    obtain ⟨a,d,r,o⟩ := h
-    obtain ⟨t,l,_⟩ := menor g (baja o)
-    obtain ⟨s,_,_,q⟩ := ih a l t
-    exact ⟨s,_,_,.paso o q⟩
+def Transmite (P : Nat → Prop) (a : Nat) :=
+  ∀ n t, Ruta a (24*n+17) → Fuente n t → P t → P (inicial (18*n+13))
 
-theorem regresa (p : Hasta x s d r) (q : Primera s n j) :
-    ∃ i, Primera x n i ∧ i+r=j+d := by
-  induction p with
-  | fin => exact ⟨_,q,rfl⟩
-  | @paso x a s d r u v w _ ih =>
-    obtain ⟨k,h,l⟩ := ih q
-    have g : r≤k+d := by
-      cases w with
-      | R m t =>
-        cases k with
-        | zero => exact False.elim (imparLibre (by omega : a%2=1) _ h.1)
-        | succ => omega
-      | _ => omega
-    exact ⟨k+d-r,(ajuste w).mpr ⟨k,h,by omega⟩,by omega⟩
+theorem bajoR (r : a%3=2 ∧ 3*b+1=2*a) (u : Transmite P a)
+    (p : P (inicial b)) (q : ∀ t, Hoja b t → P t) (h : Baja a c) :
+    P (inicial c) := by
+  have hasta : ∀ {t}, Ruta b t → P (inicial t) := by
+    intro t z
+    have g := (cota (by omega : 0<b) (Classical.choose_spec z)).1
+    have f := selector t g
+    exact q _ ⟨unir z f.1,f.2⟩
+  rcases h with h|h|h|⟨_,_,eq,v⟩
+  · by_cases k : b=1
+    · rwa [show c=b by omega]
+    exact hasta (uno (Or.inr (Or.inl ⟨by omega,by omega,by omega⟩)))
+  · let n := a/24
+    rcases (show a=24*n+5 ∨ a=24*n+17 by unfold n; omega) with d|d
+    · rw [par (a:=c) (by omega) (by omega) (by omega),
+          inversa (a:=c/2) (b:=6*n+1) (by omega) (by omega)]
+      have f : Ruta b (8*n+1) := by rw [show b=16*n+3 by omega]; exact uno (deTres n)
+      apply hasta
+      refine unir f ?_
+      by_cases z : n=0
+      · rw [z]; exact mismo _
+      exact uno (Or.inr (Or.inl ⟨by omega,by omega,by omega⟩))
+    rw [show c=18*n+13 by omega]
+    apply u n (inicial b) (by rw [d]; exact mismo _) _ p
+    unfold Fuente
+    rw [show b=16*n+11 by omega]
+    exact selector _ (by omega)
+  · rwa [show c=b by omega]
+  rw [show a=2*c+1 by omega] at v
+  obtain ⟨F,f,m⟩ := mitad.mp v
+  have y := (mixto (a:=b) (by omega) f m).1
+  rw [inversa (a:=c) (b:=b/2) (by omega) (by omega)]
+  exact hasta (uno y)
 
-theorem cuenta (p : Hasta x s d r) :
-    Primera x n i ↔ ∃ j, Primera s n j ∧ i+r=j+d := by
-  induction p generalizing i with
-  | fin =>
-    exact ⟨fun w => ⟨_,w,rfl⟩,fun ⟨j,p,e⟩ => by rwa [show i=j by omega]⟩
-  | @paso x a s d r u v w q ih =>
-    rw [ajuste w]
-    constructor
-    · rintro ⟨j,t,e⟩
-      obtain ⟨k,g,h⟩ := (ih (i:=j)).mp t
-      exact ⟨k,g,by omega⟩
-    rintro ⟨k,g,h⟩
-    obtain ⟨j,t,e⟩ := regresa q g
-    exact ⟨j,t,by omega⟩
+theorem bajoD (d : a>1 ∧ a%4=1 ∧ 4*b=3*a+1) (r : a%3≠2)
+    (p : P (inicial b)) (q : ∀ t, Hoja b t → P t) (h : Baja a c) :
+    P (inicial c) := by
+  rcases h with h|h|h|⟨_,_,e,F,f,m⟩
+  · omega
+  · rwa [show c=b by omega]
+  · omega
+  have v : FinImpar a (3*(a/2+1)) := ⟨1,a/2+1,by omega,by omega,rfl⟩
+  have := TerminalesHuella.unico v f
+  rw [par (a:=c) (by omega) (by omega) (by omega)]
+  have y : Baja b (b/2) := Or.inl ⟨by omega,rfl⟩
+  have z : Baja (b/2) (c/2) := Or.inr (Or.inr (Or.inl ⟨by omega,by omega⟩))
+  exact q _ (FechasTerminales.paso y (FechasTerminales.paso z (selector _ (by omega))))
 
-end VisitaFuente
-#print axioms VisitaFuente.existe
-#print axioms VisitaFuente.ajuste
-#print axioms VisitaFuente.cuenta
+theorem ramas (g : 0<a) (u : Transmite P a) (p : P (inicial a)) (w : Hoja a s) : P s := by
+  induction a using Nat.strongRecOn generalizing s with
+  | ind a ih =>
+    have aux : ∀ b, Baja a b → P (inicial b) → ∀ t, Hoja b t → P t := by
+      intro b h v t z
+      have k := menor g h
+      exact ih b k.2.1 k.1 (fun n l j => u n l (unir (uno h) j)) v z
+    obtain ⟨⟨_,c⟩,t⟩ := w
+    cases c with
+    | fin =>
+      rwa [fija selector g t] at p
+    | @paso _ b _ _ f y =>
+      refine aux b f ?_ _ ⟨⟨_,y⟩,t⟩
+      by_cases r : a%3=2
+      · have d : 3*((2*a-1)/3)+1=2*a := by omega
+        rw [inversa r d] at p
+        exact bajoR ⟨r,d⟩ u p (aux _ (Or.inr (Or.inr (Or.inl ⟨r,d⟩))) p) f
+      have k : 1<a := by have := menor g f; omega
+      by_cases d : a%4=1
+      · have h : a>1 ∧ a%4=1 ∧ 4*((3*a+1)/4)=3*a+1 := ⟨k,d,by omega⟩
+        rw [doble k d r] at p
+        exact bajoD h r p (aux _ (Or.inr (Or.inl h)) p) f
+      have l : b=a/2 := by unfold Baja at f; omega
+      subst b
+      rwa [inicial,if_neg (by omega : ¬a≤1),if_neg r,if_neg d,if_pos f] at p
+
+end PrioridadR
+#print axioms PrioridadR.selector
+#print axioms PrioridadR.bajoR
+#print axioms PrioridadR.bajoD
+#print axioms PrioridadR.ramas

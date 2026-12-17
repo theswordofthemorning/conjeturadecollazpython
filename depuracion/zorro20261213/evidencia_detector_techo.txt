@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_maximo_ciclo.txt y sus dependencias
+PrimeraMarca DetectorTecho ConexionMarca
+'PrimeraMarca.formas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraMarca.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraMarca.conserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetectorTecho.unicoEvento' depends on axioms: [propext, Quot.sound]
+'DetectorTecho.directa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetectorTecho.ninguna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetectorTecho.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConexionMarca.ausencia' depends on axioms: [propext]
+'ConexionMarca.uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConexionMarca.conexion' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_detector_techo.py --techos 1 7 13 16 17 128 1024 4096 16384 --plazo 1024
+M 1 con marca exterior 0 primera más tardía 0
+M 7 con marca exterior 1 primera más tardía 5
+M 13 con marca exterior 3 primera más tardía 7
+M 16 con marca exterior 5 primera más tardía 7
+M 17 con marca exterior 0 primera más tardía 0
+M 128 con marca exterior 28 primera más tardía 15
+M 1024 con marca exterior 477 primera más tardía 63
+M 4096 con marca exterior 688 primera más tardía 40
+M 16384 con marca exterior 2959 primera más tardía 54
+Hasta 16384 techos mínimos verificados 16384 superiores al origen 5612 máximo techo 3012713
+Primer ejemplo (7, 17, 26, [(17, 5)])
+Mayor razón (pico+1)/(techo+1), origen, techo, pico (15, 17, 80)

@@ -1,67 +1,140 @@
-/- La fecha K-2 es la última que aporta una hoja antigua, salvo
-   que el valor común sea periódico y pertenezca a un ciclo no trivial. -/
-import SelectorPrimera
+/- Extremo final. P y D tienen prioridad, luego V y por último R.
+   Se conservan las flechas trazadas con el selector inicial. -/
+import PrioridadR
 namespace UltimaHoja
-open Salidas Copa VecinasPrefijo TerminalesHuella RedHuellas ComponenteTerminal
-open SumideroTerminal FuenteTerminal TrasladoBajadas VisitaFuente RetornoFuente
-variable {L H x y z s t n m i j k : Nat}
+open Salidas VecinasPrefijo TerminalesHuella FechasTerminales InversaHuellas
+open FuenteTerminal ComponenteTerminal PrioridadR
+open Classical in
+noncomputable def ultima (a : Nat) : Nat :=
+  if a≤1 then a
+  else if a%4=1 then ultima ((3*a+1)/4)
+  else if Baja a (a/2) then ultima (a/2)
+  else if a%3=2 then ultima ((2*a-1)/3)
+  else a
+termination_by a
+decreasing_by all_goals omega
 
-theorem vuelve (p : Fuente n s) (q : Red L H x s)
-    (h : ¬Usado L H (24*n+17)) (r : Red L H x t)
-    (g : 0<t) (u : Terminal t) (a : Alcanza (18*n+13) t) :
-    Periodico (Z n) := by
-  have f := orientada selector (by have := (valor p).2; omega) p.2
-    ((SumideroTerminal.ausencia elegir p).mpr h) (r.vuelta.unir q)
-  rw [fija selector g u] at f
-  exact (periodo p).mp (ProlongacionTotal.sigue (by omega) selector f a)
+variable {a b c s : Nat} {P : Nat → Prop}
 
-theorem antes (e : T y=Z n) (w : Hoja y t) : Alcanza (18*n+13) t := by
-  have v : T (18*n+13)=Z n := Salidas.paso _ (by unfold Z; omega)
-  have b : y=18*n+13 ∨ y=2*Z n := by unfold Z T at *; split at e <;> omega
-  rcases b with rfl|rfl
-  · exact ⟨0,w.1⟩
-  have b : Baja (2*Z n) (Z n) := Or.inl ⟨by omega,by omega⟩
-  obtain ⟨a,h,u⟩ := FechasTerminales.abrir b w
-  have eq : a=Z n := by unfold Baja Z at h; unfold Z; omega
-  exact ⟨1,by rw [show iterar 1 (18*n+13)=Z n from v,← eq]; exact u.1⟩
+theorem selector : Selector ultima := by
+  intro a g
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    have hijo : ∀ {b}, Baja a b → Hoja a (ultima b) := by
+      intro b h
+      exact FechasTerminales.paso h (ih b (menor g h).2.1 (menor g h).1)
+    rw [ultima]
+    split
+    · exact ⟨mismo _,fun y h => by unfold Baja at h; omega⟩
+    split
+    · exact hijo (Or.inr (Or.inl ⟨by omega,by omega,by omega⟩))
+    split
+    · exact hijo (by assumption)
+    split
+    · exact hijo (Or.inr (Or.inr (Or.inl ⟨by omega,by omega⟩)))
+    refine ⟨mismo _,?_⟩
+    intro y h
+    rcases h with h|h|h|h
+    · exact (by assumption : ¬Baja a (a/2)) (Or.inl ⟨h.1,rfl⟩)
+    · omega
+    · omega
+    rw [h.2.2.1] at h
+    exact (by assumption : ¬Baja a (a/2)) (Or.inr (Or.inr (Or.inr h)))
 
-theorem despues (e : iterar (k+2) x=Z n) (g : k<i) (w : Hoja (iterar i x) t) :
-    Alcanza (18*n+13) t := by
-  by_cases b : i=k+1
-  · rw [b] at w
-    rw [sumar (k+1) 1] at e
-    exact antes e w
-  obtain ⟨l,rfl⟩ := Nat.exists_eq_add_of_le (show k+2≤i by omega)
-  rw [sumar,e] at w
-  exact ⟨l+1,by rw [abrir,Salidas.paso (x:=18*n+13) (Z n) (by unfold Z; omega)]; exact w.1⟩
+theorem media (g : 1<a) (h : a%4≠1) (p : Baja a (a/2)) : ultima a=ultima (a/2) := by
+  rw [ultima,if_neg (by omega : ¬a≤1),if_neg h,if_pos p]
 
-theorem ultima (u : 0<x) (p : Fuente n s) (q : Red L H x s)
-    (h : ¬Usado L H (24*n+17)) (e : iterar (k+2) x=Z n) :
-    Hoja (iterar k x) s ∧
-    ((∃ i t, k<i ∧ Hoja (iterar i x) t ∧ Red L H x t) ↔ Periodico (Z n)) := by
-  have o : Hoja (iterar k x) s := by
-    rw [sumar k 2] at e
-    exact recupera p (dos.mpr e)
-  refine ⟨o,?_,?_⟩
-  · rintro ⟨i,t,g,w,r⟩
-    exact vuelve p q h r (cota (positivo u i) (Classical.choose_spec w.1)).1 w.2
-      (despues e g w)
-  rintro ⟨j,r⟩
-  have a : iterar (k+1+j+2) x=Z n := by
-    rw [show k+1+j+2=k+2+(j+1) by omega,sumar,e,r]
-  rw [sumar (k+1+j) 2] at a
-  exact ⟨k+1+j,s,by omega,recupera p (dos.mpr a),q⟩
+theorem par (g : 0<a) (h : a%2=0) : ultima a=ultima (a/2) :=
+  media (by omega) (by omega) (Or.inl ⟨h,rfl⟩)
 
-theorem ciclo (p : Fuente n s) (q : Red L H x s) (w : Periodico (Z n)) :
-    Ciclica x := by
-  have c := suficiente p ((periodo p).mpr w)
-  have j := reunion q
-  refine ⟨?_,fun h => c.2 ((mismo_fin j).mp h)⟩
-  obtain ⟨a,b,r⟩ := j
-  obtain ⟨i,k,h,e⟩ := c.1
-  refine ⟨a+i,a+k,by omega,?_⟩
-  rw [sumar,sumar,r,← sumar,← sumar,Nat.add_comm b i,Nat.add_comm b k,sumar,sumar,e]
+theorem doble (g : a%4=1) (h : 4*b=3*a+1) : ultima a=ultima b := by
+  by_cases z : a=1
+  · rw [show b=a by omega]
+  rw [ultima,if_neg (by omega : ¬a≤1),if_pos g,show (3*a+1)/4=b by omega]
+
+theorem hereda (u : Transmite P a) (z : Ruta a b) : Transmite P b :=
+  fun n t f => u n t (unir z f)
+
+def Resto (P : Nat → Prop) (a : Nat) :=
+  ∀ {b c}, Ruta a b → b<a → Baja b c → P (ultima c) → P (ultima b)
+
+theorem desdeR (r : a%3=2 ∧ 3*b+1=2*a) (u : Transmite P a)
+    (ih : Resto P a) (p : P (ultima b)) : P (ultima a) := by
+  by_cases e : a%2=0
+  · rw [par (by omega : 0<a) e,← doble (a:=b) (b:=a/2) (by omega) (by omega)]
+    exact p
+  by_cases d : a%4=1
+  · let n := a/24
+    rcases (show a=24*n+5 ∨ a=24*n+17 by unfold n; omega) with l|l
+    · rw [doble d (b:=18*n+4) (by omega),par (a:=18*n+4) (by omega) (by omega),
+          show (18*n+4)/2=9*n+2 by omega]
+      have x : Ruta a (9*n+2) := by
+        refine unir (uno (b:=18*n+4) (Or.inr (Or.inl ⟨by omega,d,by omega⟩))) ?_
+        exact uno (Or.inl ⟨by omega,by omega⟩)
+      rw [show b=16*n+3 by omega,
+          media (a:=16*n+3) (by omega) (by omega) (by
+            rw [show (16*n+3)/2=8*n+1 by omega]; exact deTres n),
+          show (16*n+3)/2=8*n+1 by omega,
+          doble (a:=8*n+1) (b:=6*n+1) (by omega) (by omega)] at p
+      exact ih x (by omega) (Or.inr (Or.inr (Or.inl ⟨by omega,by omega⟩))) p
+    rw [doble d (b:=18*n+13) (by omega)]
+    have z : Ruta a (24*n+17) := by rw [l]; exact mismo _
+    have v : Fuente n (ultima b) := by
+      unfold Fuente
+      rw [show b=16*n+11 by omega]
+      exact selector _ (by omega)
+    have w := hereda u (unir z (uno (ramaD n)))
+    exact ramas (by omega) w (u n _ z v p) (selector _ (by omega))
+  by_cases k : Baja a (a/2)
+  · have v : ∃ F, FinImpar (2*(a/2)+1) F ∧ F%4=1 := by
+      rw [show 2*(a/2)+1=a by omega]
+      rcases k with m|m|m|m
+      · omega
+      · omega
+      · omega
+      exact m.2.2.2
+    obtain ⟨F,f,m⟩ := mitad.mp v
+    obtain ⟨x,y⟩ := mixto (a:=b) (by omega) f m
+    rw [media (by omega : 1<b) (by omega) x] at p
+    rw [media (by omega : 1<a) d k]
+    exact ih (uno k) (by omega) y p
+  rw [ultima,if_neg (by omega : ¬a≤1),if_neg d,if_neg k,if_pos r.1,
+      show (2*a-1)/3=b by omega]
+  exact p
+
+theorem subir (g : 0<a) (u : Transmite P a) (l : Baja a b) (p : P (ultima b)) :
+    P (ultima a) := by
+  induction a using Nat.strongRecOn generalizing b with
+  | ind a ih =>
+    have j : Resto P a := by
+      intro m n w y h
+      exact ih m y (cota g (Classical.choose_spec w)).1 (hereda u w) h
+    rcases l with e|d|r|⟨k,h,rfl,F,f,m⟩
+    · rwa [par g e.1,← e.2]
+    · rwa [doble d.2.1 d.2.2]
+    · exact desdeR r u j p
+    by_cases d : a%4=1
+    · have v : FinImpar a (3*(a/2+1)) := ⟨1,a/2+1,by omega,by omega,rfl⟩
+      have := TerminalesHuella.unico v f
+      let c := (3*a+1)/4
+      have ec : 4*c=3*a+1 := by unfold c; omega
+      have x : Ruta a (c/2) :=
+        unir (uno (b:=c) (Or.inr (Or.inl ⟨k,d,ec⟩))) (uno (Or.inl ⟨by omega,rfl⟩))
+      rw [doble d ec,par (a:=c) (by omega) (by omega)]
+      rw [par (a:=a/2) (by omega) (by omega)] at p
+      exact j x (by omega) (Or.inr (Or.inr (Or.inl ⟨by omega,by omega⟩))) p
+    rwa [media k d (Or.inr (Or.inr (Or.inr ⟨k,h,rfl,F,f,m⟩)))]
+
+theorem final (g : 0<a) (u : Transmite P a) (w : Hoja a s) (p : P s) :
+    P (ultima a) := by
+  obtain ⟨⟨_,t⟩,h⟩ := w
+  induction t with
+  | fin => rwa [fija selector g h]
+  | paso l _ ih =>
+    exact subir g u l (ih (menor g l).1 (hereda u (uno l)) p h)
 
 end UltimaHoja
-#print axioms UltimaHoja.ultima
-#print axioms UltimaHoja.ciclo
+#print axioms UltimaHoja.selector
+#print axioms UltimaHoja.desdeR
+#print axioms UltimaHoja.subir
+#print axioms UltimaHoja.final

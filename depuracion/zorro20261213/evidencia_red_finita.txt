@@ -1,0 +1,24 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_longitud_acotada.txt y sus dependencias
+PlazoMarca RedFinita
+'PicoOrdinario.parHasta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoMarca.localmente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoMarca.repite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoMarca.detectar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoMarca.finito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedFinita.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedFinita.comprimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedFinita.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedFinita.aUno' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_red_finita.py --techos 1 7 13 16 17 55 56 1024 16384 65536 --escalas 128
+Bordes del cambio de escala 384
+M 1 componentes 1 pares ordenados 1 máxima fecha de visita o repetición 2
+M 7 componentes 2 pares ordenados 49 máxima fecha de visita o repetición 7
+M 13 componentes 2 pares ordenados 169 máxima fecha de visita o repetición 8
+M 16 componentes 2 pares ordenados 256 máxima fecha de visita o repetición 8
+M 17 componentes 1 pares ordenados 289 máxima fecha de visita o repetición 14
+M 55 componentes 4 pares ordenados 3025 máxima fecha de visita o repetición 19
+M 56 componentes 4 pares ordenados 3136 máxima fecha de visita o repetición 19
+M 1024 componentes 44 pares ordenados 1048576 máxima fecha de visita o repetición 63
+M 16384 componentes 684 pares ordenados 268435456 máxima fecha de visita o repetición 126
+M 65536 componentes 2732 pares ordenados 4294967296 máxima fecha de visita o repetición 164

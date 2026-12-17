@@ -1,0 +1,40 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_excursion_finita.txt y sus dependencias
+TramoTecho EtiquetasTecho TiempoTecho PlazoTecho EscalaPlazo TodoPlazo
+'TramoTecho.padre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoTecho.lista' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoTecho.visita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EtiquetasTecho.igual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EtiquetasTecho.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EtiquetasTecho.separa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiempoTecho.sinVuelta' depends on axioms: [propext, Quot.sound]
+'TiempoTecho.ocupa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiempoTecho.presupuesto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiempoTecho.pocos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoTecho.repartir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoTecho.plazo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoTecho.promesas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscalaPlazo.margen' depends on axioms: [propext, Quot.sound]
+'EscalaPlazo.producto' depends on axioms: [propext, Quot.sound]
+'EscalaPlazo.tiempo' depends on axioms: [propext, Quot.sound]
+'EscalaPlazo.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TodoPlazo.todo' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_tiempo_techo.py --techos 1 7 16 17 1024 65536 262144 --escalas 100 120 2048 2049
+M 1 componentes cerradas 0 órbitas 0 etiquetas 3 tope 5
+suma desde mínimos 0 suma de máximos 0 máxima fecha 0
+M 7 componentes cerradas 1 órbitas 1 etiquetas 21 tope 23
+suma desde mínimos 5 suma de máximos 5 máxima fecha 5
+M 16 componentes cerradas 1 órbitas 5 etiquetas 47 tope 50
+suma desde mínimos 5 suma de máximos 7 máxima fecha 7
+M 17 componentes cerradas 0 órbitas 0 etiquetas 50 tope 53
+suma desde mínimos 0 suma de máximos 0 máxima fecha 0
+M 1024 componentes cerradas 43 órbitas 477 etiquetas 3071 tope 3074
+suma desde mínimos 294 suma de máximos 346 máxima fecha 63
+M 65536 componentes cerradas 2731 órbitas 11443 etiquetas 196607 tope 196610
+suma desde mínimos 16248 suma de máximos 19349 máxima fecha 59
+M 262144 componentes cerradas 10923 órbitas 46609 etiquetas 786431 tope 786434
+suma desde mínimos 65286 suma de máximos 77598 máxima fecha 86
+k 100 bits D, H y J 8092 6040 6040 margen temporal en bits 301
+k 120 bits D, H y J 9708 7248 7248 margen temporal en bits 353
+k 2048 bits D, H y J 165555 123652 123652 margen temporal en bits 5369
+k 2049 bits D, H y J 165635 123713 123713 margen temporal en bits 5371

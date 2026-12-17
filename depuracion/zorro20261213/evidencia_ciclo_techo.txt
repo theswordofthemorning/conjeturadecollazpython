@@ -1,0 +1,45 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_tiempo_techo.txt y sus dependencias
+FronteraTecho InvarianteTecho CicloTecho PersistenciaTecho
+'FronteraTecho.frontera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FronteraTecho.permanente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FronteraTecho.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvarianteTecho.siguienteQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvarianteTecho.estable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvarianteTecho.todos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CicloTecho.repite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CicloTecho.ciclo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CicloTecho.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CicloTecho.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistenciaTecho.separa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistenciaTecho.sinFuente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistenciaTecho.continua' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PersistenciaTecho.distintas' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_ciclo_techo.py --hasta 4194304
+M 1 terminales >1 0 fusiones 0 componentes 1
+M 2 terminales >1 0 fusiones 0 componentes 1
+M 4 terminales >1 0 fusiones 0 componentes 1
+M 7 terminales >1 1 fusiones 0 componentes 2
+M 8 terminales >1 1 fusiones 0 componentes 2
+M 16 terminales >1 1 fusiones 0 componentes 2
+M 17 terminales >1 1 fusiones 1 componentes 1
+M 18 terminales >1 1 fusiones 1 componentes 1
+M 32 terminales >1 3 fusiones 1 componentes 3
+M 64 terminales >1 5 fusiones 2 componentes 4
+M 128 terminales >1 11 fusiones 5 componentes 7
+M 256 terminales >1 21 fusiones 10 componentes 12
+M 512 terminales >1 43 fusiones 21 componentes 23
+M 1024 terminales >1 85 fusiones 42 componentes 44
+M 2048 terminales >1 171 fusiones 85 componentes 87
+M 4096 terminales >1 341 fusiones 170 componentes 172
+M 8192 terminales >1 683 fusiones 341 componentes 343
+M 16384 terminales >1 1365 fusiones 682 componentes 684
+M 32768 terminales >1 2731 fusiones 1365 componentes 1367
+M 65536 terminales >1 5461 fusiones 2730 componentes 2732
+M 131072 terminales >1 10923 fusiones 5461 componentes 5463
+M 262144 terminales >1 21845 fusiones 10922 componentes 10924
+M 524288 terminales >1 43691 fusiones 21845 componentes 21847
+M 1048576 terminales >1 87381 fusiones 43690 componentes 43692
+M 2097152 terminales >1 174763 fusiones 87381 componentes 87383
+M 4194304 terminales >1 349525 fusiones 174762 componentes 174764
+Techos con igualdad 4194304

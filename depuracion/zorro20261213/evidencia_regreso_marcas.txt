@@ -1,0 +1,44 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_altura_marcas.txt y sus dependencias
+RegresoMarcas
+'RegresoMarcas.necesario' depends on axioms: [propext, Quot.sound]
+'RegresoMarcas.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegresoMarcas.acortar' depends on axioms: [propext, Quot.sound]
+'RegresoMarcas.periodo' depends on axioms: [propext, Quot.sound]
+python3 -B control_regreso_marcas.py --techos 32 127 16384 1048576 --factores 2 4 8 --divisores 1 2 4
+X 16 M 32 Y 4 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 16 M 32 Y 8 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 16 M 32 Y 16 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 8 M 32 Y 2 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 8 M 32 Y 4 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 8 M 32 Y 8 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 4 M 32 Y 1 visibles 0 regresos hasta 2 0 hasta h-1 0 con mínimo mayor que Y 0
+X 4 M 32 Y 2 visibles 0 regresos hasta 2 0 hasta h-1 0 con mínimo mayor que Y 0
+X 4 M 32 Y 4 visibles 0 regresos hasta 2 0 hasta h-1 0 con mínimo mayor que Y 0
+X 63 M 127 Y 15 visibles 0 regresos hasta 5 0 hasta h-1 0 con mínimo mayor que Y 0
+X 63 M 127 Y 31 visibles 0 regresos hasta 5 0 hasta h-1 0 con mínimo mayor que Y 0
+X 63 M 127 Y 63 visibles 0 regresos hasta 5 0 hasta h-1 0 con mínimo mayor que Y 0
+X 31 M 127 Y 7 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 31 M 127 Y 15 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 31 M 127 Y 31 visibles 0 regresos hasta 4 0 hasta h-1 0 con mínimo mayor que Y 0
+X 15 M 127 Y 3 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 15 M 127 Y 7 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 15 M 127 Y 15 visibles 0 regresos hasta 3 0 hasta h-1 0 con mínimo mayor que Y 0
+X 8192 M 16384 Y 2048 visibles 132 regresos hasta 13 23 hasta h-1 15 con mínimo mayor que Y 23
+X 8192 M 16384 Y 4096 visibles 132 regresos hasta 13 37 hasta h-1 35 con mínimo mayor que Y 34
+X 8192 M 16384 Y 8192 visibles 132 regresos hasta 13 66 hasta h-1 52 con mínimo mayor que Y 0
+X 4096 M 16384 Y 1024 visibles 22 regresos hasta 12 1 hasta h-1 0 con mínimo mayor que Y 1
+X 4096 M 16384 Y 2048 visibles 22 regresos hasta 12 1 hasta h-1 1 con mínimo mayor que Y 1
+X 4096 M 16384 Y 4096 visibles 22 regresos hasta 12 1 hasta h-1 1 con mínimo mayor que Y 0
+X 2048 M 16384 Y 512 visibles 2 regresos hasta 11 0 hasta h-1 0 con mínimo mayor que Y 0
+X 2048 M 16384 Y 1024 visibles 2 regresos hasta 11 0 hasta h-1 0 con mínimo mayor que Y 0
+X 2048 M 16384 Y 2048 visibles 2 regresos hasta 11 0 hasta h-1 0 con mínimo mayor que Y 0
+X 524288 M 1048576 Y 131072 visibles 8585 regresos hasta 19 3243 hasta h-1 3145 con mínimo mayor que Y 3078
+X 524288 M 1048576 Y 262144 visibles 8585 regresos hasta 19 4561 hasta h-1 4255 con mínimo mayor que Y 3588
+X 524288 M 1048576 Y 524288 visibles 8585 regresos hasta 19 6088 hasta h-1 5653 con mínimo mayor que Y 0
+X 262144 M 1048576 Y 65536 visibles 1820 regresos hasta 18 262 hasta h-1 165 con mínimo mayor que Y 246
+X 262144 M 1048576 Y 131072 visibles 1820 regresos hasta 18 423 hasta h-1 392 con mínimo mayor que Y 315
+X 262144 M 1048576 Y 262144 visibles 1820 regresos hasta 18 675 hasta h-1 591 con mínimo mayor que Y 0
+X 131072 M 1048576 Y 32768 visibles 354 regresos hasta 17 5 hasta h-1 4 con mínimo mayor que Y 5
+X 131072 M 1048576 Y 65536 visibles 354 regresos hasta 17 19 hasta h-1 9 con mínimo mayor que Y 16
+X 131072 M 1048576 Y 131072 visibles 354 regresos hasta 17 28 hasta h-1 27 con mínimo mayor que Y 0

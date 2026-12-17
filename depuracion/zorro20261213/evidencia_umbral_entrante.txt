@@ -1,0 +1,22 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_flechas_unitarias.txt y sus dependencias
+FlechaDoble CapasEntrantes UmbralEntrante SeisEntrante
+'FlechaDoble.cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaDoble.media' depends on axioms: [propext, Quot.sound]
+'FlechaDoble.reloj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaDoble.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapasEntrantes.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapasEntrantes.segunda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapasEntrantes.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralEntrante.realiza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralEntrante.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralEntrante.disjuntas' depends on axioms: [propext, Quot.sound]
+'UmbralEntrante.unicoAnterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeisEntrante.dosR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeisEntrante.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeisEntrante.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeisEntrante.colision' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_umbral_entrante.py --hasta 131072
+2 ≤ t ≤ 131072 terminales 10923 con entrada hasta coste tres 7481
+rutas [('D', 607), ('DD', 200), ('DPR', 1820), ('DV', 607), ('U', 1821), ('V', 1820), ('VD', 606)] construcción universal [(5, 5461), (6, 5462)]
+colisión (139, 39, 3) (187, 39, 4)

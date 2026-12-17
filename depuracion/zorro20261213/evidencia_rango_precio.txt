@@ -1,0 +1,14 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_tercer_precio.txt y sus dependencias
+RangoPrecio
+'RangoPrecio.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangoPrecio.ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangoPrecio.orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_rango_precio.py --hasta 16384 --triangulo 384 --exponentes 4 6 9 15 40
+X 16384 terminales 1365 puestos 706 cierres 0
+pares X,M en el triángulo hasta X 384 58048
+10^ 4 puesto 417 m 4731 error escalado -22195/529872
+10^ 6 puesto 41667 m 467323 error escalado -226435/52340176
+10^ 9 puesto 41666667 m 466667643 error escalado -336835/52266776016
+10^ 15 puesto 41666666666668 m 466666666666491 error escalado 60605/52266666666646992
+10^ 40 puesto 416666666666666666666666666666666666667 m 4666666666666666666666666666666666666491 error escalado 60605/522666666666666666666666666666666666646992

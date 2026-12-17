@@ -1,6 +1,6 @@
 /- Si se salta una visita y se conserva una más tardía en una misma
    huella o componente, se obtiene un ciclo no trivial. -/
-import UltimaHoja
+import UltimaHojaAntigua
 namespace IntervaloVisitas
 open Salidas VecinasPrefijo TerminalesHuella FuenteTerminal TrasladoBajadas
 open RedHuellas ComponenteTerminal VisitaFuente RetornoFuente HojasComunes

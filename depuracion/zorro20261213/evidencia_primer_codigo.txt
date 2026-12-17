@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_periodo.txt y sus dependencias
+PrimerCodigo BordePrimerCodigo
+'PrimerCodigo.asociado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimerCodigo.tiempo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimerCodigo.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimerCodigo.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimerCodigo.sinEmpate' depends on axioms: [propext, Quot.sound]
+'BordePrimerCodigo.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordePrimerCodigo.tabla' does not depend on any axioms
+'BordePrimerCodigo.superior' depends on axioms: [propext, Quot.sound]
+'BordePrimerCodigo.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_primer_codigo.py "$d" . --desde 13 --hasta 18 --plazo 320
+h total pendientes plazo máximo, plazo máximo pendiente, saltos máximos, hora máxima
+13 528 262 143 143 23 65
+14 959 429 179 179 29 69
+15 1719 884 170 170 26 66
+16 3137 1566 164 164 28 72
+17 5760 2936 198 198 36 92
+18 10573 5430 292 292 36 122
+codigo_antes {'total': 11507, 'formula': 2013, 'copa': 0, 'ambas': 0}
+codigo_doble {'total': 22676, 'formula': 11169, 'copa': 14077, 'ambas': 9155}
+codigo_largo {'total': 11507, 'formula': 11065, 'copa': 11503, 'ambas': 11065}
+codigo_triple {'total': 11507, 'formula': 9494, 'copa': 8799, 'ambas': 7040}
+2a69010160dfb0561927600949fec2ffe5937bfe68312ab9336e57bbda2bbd8a  primer_codigo_20261217.jsonl
+84eaefeed5cb646b7bf9a22007eb1f24428bc35190c39437c428713c2c0b5480  cruce_primer_codigo_20261217.jsonl

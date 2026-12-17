@@ -1,0 +1,18 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_regreso_marcas.txt y sus dependencias
+RegresoRapido
+'RegresoRapido.dosPesos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegresoRapido.sufijo' depends on axioms: [propext, Quot.sound]
+'RegresoRapido.banda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegresoRapido.separa' depends on axioms: [propext, Quot.sound]
+'RegresoRapido.inyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_regreso_rapido.py --cortas 1 4 9 12 16 18 --anchos 1024 2048 4096 --milesimas 120 899 390 --centros 8
+h 1 log₂ M 1 log₂ Y 0 marcas 0 orígenes 0 cota de palabras 0
+h 4 log₂ M 4 log₂ Y 3 marcas 0 orígenes 0 cota de palabras 13
+h 9 log₂ M 10 log₂ Y 8 marcas 1 orígenes 1 cota de palabras 833
+h 12 log₂ M 13 log₂ Y 10 marcas 9 orígenes 11 cota de palabras 7658
+h 16 log₂ M 17 log₂ Y 14 marcas 285 orígenes 566 cota de palabras 334466
+h 18 log₂ M 20 log₂ Y 16 marcas 262 orígenes 424 cota de palabras 537919
+h 1024 log₂ M 1146 log₂ Y 920 cortes 9 marcas distintas 72 R-k observados -5 -4 -3 -2 bits de cota inferior 825
+h 2048 log₂ M 2293 log₂ Y 1841 cortes 12 marcas distintas 96 R-k observados -5 -4 -3 bits de cota inferior 1701
+h 4096 log₂ M 4587 log₂ Y 3682 cortes 17 marcas distintas 136 R-k observados -4 -3 -2 bits de cota inferior 3449

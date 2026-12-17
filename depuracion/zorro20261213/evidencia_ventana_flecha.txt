@@ -1,0 +1,27 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_testigo_intermedio.txt y sus dependencias
+VentanaFlecha RachaOculta BloqueOculto FlechaOmitida
+'VentanaFlecha.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaFlecha.unica' depends on axioms: [propext, Quot.sound]
+'VentanaFlecha.posicion' depends on axioms: [propext, Quot.sound]
+'VentanaFlecha.localiza' depends on axioms: [propext, Quot.sound]
+'VentanaFlecha.entre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RachaOculta.final' depends on axioms: [propext, Quot.sound]
+'RachaOculta.resto' depends on axioms: [propext, Quot.sound]
+'RachaOculta.acotar' depends on axioms: [propext, Quot.sound]
+'RachaOculta.fuente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueOculto.cuatro' depends on axioms: [propext, Quot.sound]
+'BloqueOculto.ultimo' depends on axioms: [propext, Quot.sound]
+'BloqueOculto.salto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueOculto.separada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaOmitida.siguiente' depends on axioms: [propext, Quot.sound]
+'FlechaOmitida.segundo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaOmitida.omitir' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_ventana_flecha.py --minimo 176799 --techo 6451649 --plazo 100 --racha 128
+Dos orígenes por longitud desde 8 hasta 128
+Masa de la familia infinita 19683/67108864 ritmo mínimo por 10^12 213032194
+Mínimo 176799 techo 6451649
+Nodos [176799, 335643, 377599, 403227, 453631]
+Índices incluida la fuente cerrada [37293, 20977, 268818, 25201, 726630]
+Fechas físicas e índices [(7, 37293), (11, 20977), (20, 268818), (36, 726630)]
+Índices de flechas sin visita antes de salir [25201]

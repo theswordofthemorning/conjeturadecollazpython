@@ -1,0 +1,25 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_rango_precio.txt y sus dependencias
+AristasMitad CaminoMitad PrecioMitad
+'AristasMitad.red' depends on axioms: [propext, Quot.sound]
+'AristasMitad.entrada' depends on axioms: [propext, Quot.sound]
+'AristasMitad.salida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AristasMitad.sano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AristasMitad.vecina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AristasMitad.inicio' depends on axioms: [propext, Quot.sound]
+'AristasMitad.fin' depends on axioms: [propext, Quot.sound]
+'CaminoMitad.lista' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoMitad.cerrado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoMitad.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMitad.recorte' depends on axioms: [propext, Quot.sound]
+'PrecioMitad.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_precio_mitad.py --hasta 199999 --cotejo 16384 --plazo 1024
+200000 activaciones, cotejo hasta 16384 plazo de marcas 1024
+visitas 646572 máximo conjunto 15
+pérdidas con H(m)<2m 146322
+4/3 49998
+3/2 83334
+27/16 9260
+16/9 2769
+4096/2187 12
+243/128 949

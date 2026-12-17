@@ -6,7 +6,7 @@
 
 ## Por dónde retomar
 
-El último corte registrado es C148, B139 y A138. Los siguientes identificadores libres son C149, B140 y A139. Consultar primero el [contraste con la literatura](CONTRASTE_FASE_TRES.md), la [deducción sobre masa](MASA_LIMITE.md) y el [control por lado](CONTROL_LITERATURA.md).
+El corte del 16 terminó en C148, B139 y A138. La [integración del 17](TANDAS.md#correspondencia-de-las-tandas-del-17-de-diciembre) llega a C230, B221 y A220. Consultar primero el [contraste con la literatura](CONTRASTE_FASE_TRES.md), la [deducción sobre masa](MASA_LIMITE.md) y el [control por lado](CONTROL_LITERATURA.md).
 
 En positivos se usa T, mitad en pares y (3x+1)/2 en impares, prolongado después de 1. En [Red(L,H)](RED_HUELLAS.md), L=2^(h+1), H=⌊6h/5⌋, los códigos 2k y 2k+1 representan 9k+2 y 81k+20 con k<L. V es el menor [código elegido](INDUCCION_IMPARES.md) en la componente. La base tiene V=0.
 
@@ -23,14 +23,15 @@ En positivos se usa T, mitad en pares y (3x+1)/2 en impares, prolongado después
 
 ## Arranque desde un clon actualizado de main
 
-Desde la raíz, con Git LFS disponible, comprobar que se descargó la base del corte. La huella corresponde sólo a esta versión. Se conservan el registro, el generador y las tablas de fase 3. No hace falta regenerar SQLite para comenzar.
+Desde la raíz, con Git LFS disponible, comprobar que se descargó la base del corte. El corte integrado del 17 reúne 2 625 afirmaciones. Comparar la huella del archivo con la indicada por `git show HEAD:afirmaciones.db`. Se conservan el registro, el generador y las tablas de fase 3. No hace falta regenerar SQLite para comenzar.
 
     git lfs pull --include="afirmaciones.db"
+    git lfs fsck --objects HEAD
     sha256sum afirmaciones.db
     sqlite3 -readonly afirmaciones.db 'SELECT count(*) FROM afirmaciones;'
     sqlite3 -readonly afirmaciones.db "SELECT serie,sum(total),sum(copa) FROM fase3conteos WHERE serie LIKE 'literatura_%' GROUP BY serie;"
 
-Se esperan 2 218 afirmaciones y SHA-256 `465a4bd4fc8e6e658a5db33159090a69bff3bf4c7d1c499aac4d56abc3e5bc90`. El [mapa](../mapa20261011/MapaDependenciasComplex.html#base) funciona sin conexión.
+En el corte del 16 (commit `874f373`) había 2 218 afirmaciones y la huella SHA-256 era `465a4bd4fc8e6e658a5db33159090a69bff3bf4c7d1c499aac4d56abc3e5bc90`. El [mapa](../mapa20261011/MapaDependenciasComplex.html#base) funciona sin conexión.
 
 ### Datos individuales sin repetir los censos
 

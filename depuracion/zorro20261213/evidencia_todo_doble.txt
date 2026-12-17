@@ -1,0 +1,35 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_peso_descartes.txt y sus dependencias
+OctavaDoble ElegirPesoDoble FamiliaDoble TodoDoble
+'OctavaDoble.techo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctavaDoble.inferior' depends on axioms: [propext, Quot.sound]
+'OctavaDoble.superior' depends on axioms: [propext, Quot.sound]
+'OctavaDoble.dos_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctavaDoble.tres_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElegirPesoDoble.elegir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElegirPesoDoble.suelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElegirPesoDoble.cima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElegirPesoDoble.vuelve' depends on axioms: [propext, Quot.sound]
+'FamiliaDoble.tiempo' depends on axioms: [propext, Quot.sound]
+'FamiliaDoble.completo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaDoble.octava' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TodoDoble.cantidad' depends on axioms: [propext, Quot.sound]
+'TodoDoble.tiempo' depends on axioms: [propext, Quot.sound]
+'TodoDoble.pasar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TodoDoble.todo' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_todo_doble.py --octavas 64 255 512 1024 --potencias 4194275 4194325 8388625
+h 64 inferior r 22 l 15 margen de regreso -8 exponentes de cantidad y plazo 56 13
+h 64 medio r 22 l 15 margen de regreso -9 exponentes de cantidad y plazo 56 13
+h 64 superior r 22 l 15 margen de regreso -9 exponentes de cantidad y plazo 56 13
+h 255 inferior r 84 l 62 margen de regreso -8 exponentes de cantidad y plazo 219 53
+h 255 medio r 84 l 62 margen de regreso -9 exponentes de cantidad y plazo 219 53
+h 255 superior r 84 l 62 margen de regreso -9 exponentes de cantidad y plazo 219 53
+h 512 inferior r 167 l 125 margen de regreso -8 exponentes de cantidad y plazo 439 107
+h 512 medio r 167 l 125 margen de regreso -9 exponentes de cantidad y plazo 439 107
+h 512 superior r 167 l 125 margen de regreso -9 exponentes de cantidad y plazo 439 107
+h 1024 inferior r 332 l 251 margen de regreso -9 exponentes de cantidad y plazo 876 215
+h 1024 medio r 332 l 251 margen de regreso -10 exponentes de cantidad y plazo 876 215
+h 1024 superior r 332 l 251 margen de regreso -10 exponentes de cantidad y plazo 876 215
+h 4194275 potencia r 1349612 l 1029044 margen de regreso 21 exponentes de cantidad y plazo 3581493 881217
+h 4194325 potencia r 1349627 l 1029056 margen de regreso 22 exponentes de cantidad y plazo 3581536 881227
+h 8388625 potencia r 2699245 l 2058107 margen de regreso 53 exponentes de cantidad y plazo 7163048 1762450

@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_rayo_fuente.txt y sus dependencias
+EmparejarTecho CadenaTecho PrecioCircuito
+'EmparejarTecho.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarTecho.sale' does not depend on any axioms
+'EmparejarTecho.pasos' does not depend on any axioms
+'EmparejarTecho.cortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarTecho.sinSalida' depends on axioms: [propext, Quot.sound]
+'CadenaTecho.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaTecho.uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaTecho.cerrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaTecho.separados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioCircuito.volver' depends on axioms: [propext, Quot.sound]
+'PrecioCircuito.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioCircuito.mayor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioCircuito.precio' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_cadena_techo.py --inicio 10000 --hasta 8619065 --pasos 512 --cortes 20000 50000 100000 200000 1000000 4000000
+cadenas iniciales 920 mayor cota de índice 8619065
+hasta 20000 incorporadas 507 circuitos distintos 504
+hasta 50000 incorporadas 763 circuitos distintos 750
+hasta 100000 incorporadas 844 circuitos distintos 831
+hasta 200000 incorporadas 882 circuitos distintos 868
+hasta 1000000 incorporadas 911 circuitos distintos 897
+hasta 4000000 incorporadas 918 circuitos distintos 904
+último índice necesario 8619065 altura 206857577 orígenes finales 77671
+circuitos distintos 906 longitud máxima 13 antes de la cota 63

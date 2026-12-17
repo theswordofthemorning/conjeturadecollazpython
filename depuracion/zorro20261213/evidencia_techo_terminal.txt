@@ -1,0 +1,54 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_flechas_unitarias.txt y sus dependencias, más Franjas AlturaVecinas Encierro PrefijoVecinas VisitaDatos RetornoBajo VisitaVecinas VentanasVisita
+TechoTerminal MinimosTecho FamiliaTecho ExcursionTecho VisitaTerminal
+'TechoTerminal.pasoT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoTerminal.transporte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoTerminal.distinta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoTerminal.sinUno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosTecho.minimoDe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosTecho.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosTecho.inyeccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosTecho.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosTecho.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaTecho.separa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaTecho.distintos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franjas.palomar' depends on axioms: [propext, Quot.sound]
+'ExcursionTecho.cuadrado' depends on axioms: [propext, Quot.sound]
+'ExcursionTecho.cota' depends on axioms: [propext, Quot.sound]
+'ExcursionTecho.grande' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExcursionTecho.ilimitada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaTerminal.padre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaTerminal.flecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaTerminal.lista' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaTerminal.comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_techo_terminal.py --techos 1024 65536 1048576 4782969 --visitas-hasta 65536
+M 1024 terminales >1 85 cerradas 43 componentes 44 sin cerrada ni 1 0
+visitas a 27n+20 477 máxima fecha 63
+C 1 N 1024 fuentes 43 mínimos en esas componentes bajo N 43
+C 2 N 512 fuentes 8 mínimos en esas componentes bajo N 9
+C 4 N 256 fuentes 1 mínimos en esas componentes bajo N 2
+C 8 N 128 fuentes 1 mínimos en esas componentes bajo N 2
+C 16 N 64 fuentes 0 mínimos en esas componentes bajo N 1
+C 32 N 32 fuentes 0 mínimos en esas componentes bajo N 1
+M 65536 terminales >1 5461 cerradas 2731 componentes 2732 sin cerrada ni 1 0
+visitas a 27n+20 11443 máxima fecha 59
+C 1 N 65536 fuentes 2731 mínimos en esas componentes bajo N 2731
+C 2 N 32768 fuentes 456 mínimos en esas componentes bajo N 536
+C 4 N 16384 fuentes 70 mínimos en esas componentes bajo N 117
+C 8 N 8192 fuentes 11 mínimos en esas componentes bajo N 27
+C 16 N 4096 fuentes 2 mínimos en esas componentes bajo N 6
+C 32 N 2048 fuentes 1 mínimos en esas componentes bajo N 1
+M 1048576 terminales >1 87381 cerradas 43691 componentes 43692 sin cerrada ni 1 0
+C 1 N 1048576 fuentes 43691 mínimos en esas componentes bajo N 43691
+C 2 N 524288 fuentes 7282 mínimos en esas componentes bajo N 8586
+C 4 N 262144 fuentes 1113 mínimos en esas componentes bajo N 1865
+C 8 N 131072 fuentes 162 mínimos en esas componentes bajo N 441
+C 16 N 65536 fuentes 25 mínimos en esas componentes bajo N 99
+C 32 N 32768 fuentes 5 mínimos en esas componentes bajo N 26
+M 4782969 terminales >1 398581 cerradas 199291 componentes 199292 sin cerrada ni 1 0
+C 1 N 4782969 fuentes 199291 mínimos en esas componentes bajo N 199291
+C 2 N 2391484 fuentes 33215 mínimos en esas componentes bajo N 39160
+C 4 N 1195742 fuentes 5075 mínimos en esas componentes bajo N 8537
+C 8 N 597871 fuentes 738 mínimos en esas componentes bajo N 2000
+C 16 N 298935 fuentes 115 mínimos en esas componentes bajo N 496
+C 32 N 149467 fuentes 19 mínimos en esas componentes bajo N 117

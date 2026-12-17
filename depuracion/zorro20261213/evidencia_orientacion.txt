@@ -1,0 +1,109 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Después de las dependencias de evidencia_cambio_altura.txt
+TramosAltura GiroFlechas EncuentroFlechas PrioridadR UltimaHoja ExtremosPrefijo PesoFlechas PesoCruces PesoRamas PesoPrefijo ListaTerminales
+'TramosAltura.creciente' depends on axioms: [propext, Quot.sound]
+'TramosAltura.alcanza' does not depend on any axioms
+'TramosAltura.maximo' depends on axioms: [propext, Quot.sound]
+'TramosAltura.exacto' depends on axioms: [propext, Quot.sound]
+'GiroFlechas.abrir' does not depend on any axioms
+'GiroFlechas.unir' does not depend on any axioms
+'GiroFlechas.normal' does not depend on any axioms
+'GiroFlechas.exacta' does not depend on any axioms
+'EncuentroFlechas.comparar' depends on axioms: [propext, Quot.sound]
+'EncuentroFlechas.componente' depends on axioms: [propext, Quot.sound]
+'EncuentroFlechas.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncuentroFlechas.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.bajoR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.bajoD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioridadR.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.desdeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.subir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremosPrefijo.extremos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremosPrefijo.puntas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremosPrefijo.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremosPrefijo.comparables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoFlechas.fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoFlechas.soloR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoCruces.rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoCruces.rp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoCruces.rv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoCruces.dv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoRamas.erre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoRamas.media' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoRamas.reloj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoRamas.ruta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoPrefijo.una' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoPrefijo.completo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoPrefijo.presupuesto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoPrefijo.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListaTerminales.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListaTerminales.recortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListaTerminales.hojas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListaTerminales.fuentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ambos selectores, h mínimos piezas filas no triviales
+13 528 22873 14840
+14 959 45925 29556
+15 1719 91984 58358
+16 3137 184076 116313
+17 5760 368628 231311
+18 10573 737741 460491
+13.caminos e30903ce998d13aa4c67dad6985b567686dd017d69726f4978c93c7ce8779314
+13.costes a8435630d9dce3052a4f682f6217e5058e3fb4477b173be1cc7bdba83235f174
+r/13.caminos e3bfd847b77d53eedd8211a0737b83fbb2ca6b0b1abd71a9ea4ba9c1c8d68ed7
+r/13.costes a8435630d9dce3052a4f682f6217e5058e3fb4477b173be1cc7bdba83235f174
+13 {'0': 291, '1': 212, '2': 24, '4': 1}
+14.caminos 3d192fe0bdf2eb555ebff7c619d5efb6d82547a5c99bb9595e451c88c90f94d0
+14.costes 7a7632ff87a0f29034fef59995c4836bc5a8bf4d4080bc4c18678a4eed9823c7
+r/14.caminos 13e9f95033be87a121288567e9bb6ad6fddd98ac97f74d8f68895728a550875f
+r/14.costes 7a7632ff87a0f29034fef59995c4836bc5a8bf4d4080bc4c18678a4eed9823c7
+14 {'2': 36, '0': 532, '1': 386, '3': 4, '4': 1}
+15.caminos 0bf4db4a31b94fffce575b90bc41695153548bb272dcab27f9b207467bd62ac5
+15.costes d5dab18c3efd48e1e6816a6a92818f8765589f5263034a57d6a353149ae8f415
+r/15.caminos 2ea705b71d06127700a4139bde2c6375e3171dc74eb8a40b980d927c11a37cac
+r/15.costes d5dab18c3efd48e1e6816a6a92818f8765589f5263034a57d6a353149ae8f415
+15 {'1': 664, '0': 965, '2': 83, '3': 7}
+16.caminos 01831aa190034a0bfdc1ba089a32765e5c6d7a433bbfcd69362290cf4d32fb1d
+16.costes cb495d0cd50c2c8d81896bf19c0be9a28b36c8e5900e9bf38c01fded4c73beab
+r/16.caminos bf65cf18bcdf5fa4f10ad09d2b49ab54f3113a856209fa6724ff0e844f82b3dd
+r/16.costes cb495d0cd50c2c8d81896bf19c0be9a28b36c8e5900e9bf38c01fded4c73beab
+16 {'0': 1716, '1': 1263, '2': 148, '3': 9, '4': 1}
+17.caminos dfcf6f4e872535c4522943bc0ac69909da020575bcc5ebcbce637a1d3268c47a
+17.costes 88d2a76bf5c7a6aed28c04b5afc76b579f3aaeabf915604f9a542700ec6c8359
+r/17.caminos 99c13a35447e304756bd5ec65d245fc360ac7d2875e5c779283736336cc5afbe
+r/17.costes a048ccc69d908030e3ffa289dcc68079f7b4b5ef5108cfbf833d29748c713efb
+17 {'1': 2338, '0': 3173, '2': 231, '3': 16, '4': 2}
+18.caminos b42d6a7be584bc3a89291613f025df626a72bf6278accdd260e46dbff4062a95
+18.costes 676028f1cf692111594eb0649fe65ff5bd8b4fad1f6bfd6899cf6d7998def53e
+r/18.caminos b4f07e00fd92017c113d13023ef1279d4dc839031c603c4240bcdf252b9db4ee
+r/18.costes ef94198639ce84c3661a9b24ea07c8a624626a237c00364a577b4d1677012e3a
+18 {'2': 461, '0': 5874, '1': 4210, '3': 27, '4': 1}
+sentido_coste {'total': 10125, 'formula': 10061, 'copa': 10055, 'ambas': 10055}
+sentido_encuentro {'total': 10125, 'formula': 120, 'copa': 10124, 'ambas': 120}
+sentido_longitud {'total': 10125, 'formula': 1052, 'copa': 10055, 'ambas': 1044}
+sentido_prioridad {'total': 10125, 'formula': 10055, 'copa': 125, 'ambas': 55}
+sentido_raiz {'total': 10125, 'formula': 50, 'copa': 64, 'ambas': 50}
+Plazo, orígenes, longitud máxima sin esperas, orígenes con esperas
+0 65536 5 1438
+1 65536 6 1558
+2 65536 6 1681
+8 65536 7 2644
+20 65536 9 6900
+35 65536 11 18766
+1 0 [1] [] 0
+2 0 [1] [] 1
+5 0 [1] [] 2
+17 0 [7, 1] [0] 2
+3201023 20 [1067007, 34610095, 3650283, 1539963] [2563710, 4867044, 228142] 0
+1329227995784915872903807060280344575 120 [664613997892457936451903530140172287, 39041653532910953533387425414100351153738669528814955, 12353023188147606391423365072430189232237625905601607] [16638984258466955651973887310274120738254403958683806540, 2440103345806934595836714088381271947108666845550934] 0
+49eba1b0dccddf18232cb98a06968cd3e4cf0cc3a96ae07f946599331e3376a0  cruce_orientacion_20261217.jsonl
+ef6eaa476d6af3448502d266d357a510f636b131940715218695dbdaecc339f0  ejemplos_orientacion_20261217.txt
+Contraste con listas, h H códigos hojas antiguas hojas ampliadas mínimos descensos
+13 15 65536 21931 43874 528 237
+14 16 131072 44064 88304 959 427
+15 18 262144 89077 178170 1719 754
+16 19 524288 178795 357493 3137 1421
+17 20 1048576 358799 717627 5760 2587
+18 21 2097152 719938 1439571 10573 4699

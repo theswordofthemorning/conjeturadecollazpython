@@ -1,6 +1,6 @@
 # Ratón, Leonas, Cigarras y Vicuñas · Una bajada para la primera visita
 
-16 de diciembre de 2026 · C123, B114 y A113 · [PrimeraPrevia](PrimeraPrevia.lean) · [PrimeraVertical](PrimeraVertical.lean) · [PrioridadR](PrioridadR.lean) · [SelectorPrimera](SelectorPrimera.lean) · [Evidencia](evidencia_extremos.txt)
+16 de diciembre de 2026 · C123, B114 y A113 · [PrimeraPrevia](PrimeraPrevia.lean) · [PrimeraVertical](PrimeraVertical.lean) · [PrioridadVisita](PrioridadVisita.lean) · [SelectorPrimera](SelectorPrimera.lean) · [Evidencia](evidencia_extremos.txt)
 
 ## Regla de elección
 
@@ -25,6 +25,6 @@ Trabajar dos fechas antes de la visita, es decir, con la primera previa de cualq
 - Una D sin R antepone dos entradas. La primera es impar. Si la segunda fuese previa, la primera sería 24n+17 o 72n+53, ambas 2 módulo 3.
 - En V de 2b+1 a b se antepone una fecha. Para b impar se usa T(2b+1)=2T(b)+1 hasta llegar a b≡2 módulo 4. En ese caso 3b+2 es previa de n exactamente cuando lo es b. Ni T(b) ni T(3b+2) son previas. Al paso siguiente se reúnen ambas órbitas.
 
-La racha final de sₙ hasta la primera previa consume k pasos impares. [PrioridadR](PrioridadR.lean) suma los costes con dos naturales para permitir el signo negativo y [SelectorPrimera](SelectorPrimera.lean) prueba la equivalencia, la fecha y la unicidad. Al alcanzar 1 la propia ruta da llegada, aunque se esté buscando una visita a otra clase.
+La racha final de sₙ hasta la primera previa consume k pasos impares. [PrioridadVisita](PrioridadVisita.lean) suma los costes con dos naturales para permitir el signo negativo y [SelectorPrimera](SelectorPrimera.lean) prueba la equivalencia, la fecha y la unicidad. Al alcanzar 1 la propia ruta da llegada, aunque se esté buscando una visita a otra clase.
 
 El [control exhaustivo](CONTROL_EXTREMOS.md) incluye todos los desempates hasta 65 536. En el otro extremo se necesita [otra prioridad](SELECTOR_FINAL.md).

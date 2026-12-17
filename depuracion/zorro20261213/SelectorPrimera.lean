@@ -1,6 +1,6 @@
 /- La prioridad de R elige exactamente el primer índice de la clase
    20 módulo 27 desde la segunda fecha, o el terminal 1 si no lo hay. -/
-import PrioridadR
+import PrioridadVisita
 namespace VisitaFuente
 open Salidas VecinasPrefijo TerminalesHuella FuenteTerminal RaicesGrafo
 variable {x y s t n m u v d r i j : Nat}

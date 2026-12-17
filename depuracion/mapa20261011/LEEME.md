@@ -1,4 +1,4 @@
-# El arca del laboratorio — actualización del 16-12-2026
+# El arca del laboratorio — actualización del 17-12-2026
 
 [Abrir el mapa completo](MapaDependenciasComplex.html) · [Ver las tablas](MapaDependenciasComplex.html#base) · [Reconstrucción histórica](RECONSTRUCCION.md) · [Auditoría](auditoria_mapa.json) · [Navegación](navegacion.json)
 
@@ -14,7 +14,9 @@ Los datos se descomprimen por pestaña en el navegador con `DecompressionStream`
 
 ## Cobertura
 
-79 entradas, 399 piezas en nueve ramas, 859 relaciones, 2218 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
+79 entradas, 481 piezas en nueve ramas, 1082 relaciones, 2625 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
+
+- [Balance del 17 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-17-de-diciembre). Los reinicios, el control entre alturas, la orientación, la lista, el peso de una vuelta, los primeros plazos, los retrasos, la fuente entrante, las cadenas unitarias, el coste mínimo, las excursiones finitas, el recuento de ciclos, el techo mínimo, la conexión finita, las cotas de longitud, la suma de períodos, la caída diádica, los picos de potencia, las excursiones por marcas, la ley de los mínimos, la visibilidad, los regresos rápidos, los precios, el emparejamiento, la densidad de circuitos, el ritmo de récords, las omisiones de visitas, las longitudes de cadenas, las búsquedas inversas, la concentración en circuitos, las leyes de tamaños, las estimaciones ternarias y la mediana del precio relativo aportan 323 afirmaciones demostradas y 84 medidas.
 
 - [Balance del 16 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-16-de-diciembre). 133 fichas, 546 afirmaciones demostradas, incluidas implicaciones condicionales, y 191 medidas. El [contraste con la literatura](../zorro20261213/CONTRASTE_FASE_TRES.md) separa la cantidad de mínimos nuevos de la masa que adquieren los anteriores.
 - [Balance del 15 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-15-de-diciembre). Se añadieron 68 fichas del Zorro, una de Gatas y Ratón y 67 de Ratón y Leonas con aportes de Cigarras. Las 175 afirmaciones nuevas se reparten entre 128 demostradas y 47 medidas. Se conservan los nombres del inventario.
@@ -59,5 +61,7 @@ Todo se escribe mediante el mismo reemplazo atómico que el resto del catálogo.
 Las claves nuevas se enlazan por nombre estable. Los ID históricos 1–208
 quedan anclados a la fuente congelada que verifica el generador. Si se añade
 una afirmación sin ubicación, la regeneración falla antes de reemplazar SQLite.
+
+Al reunir los cortes `874f373` y `56ab550`, las 1 917 afirmaciones comunes y las 301 altas del 16 conservan sus números. Las 407 altas del 17 pasan de 1 918–2 324 a 2 219–2 625. Para cruzar ambos cortes se usa `claves_actuales.clave`. Las [tandas](../zorro20261213/TANDAS.md#correspondencia-de-las-tandas-del-17-de-diciembre) tienen su propia numeración.
 
 La [plantilla](plantilla_flujo.html) y las bibliotecas de `vendor/` se integran en el HTML. La auditoría compara las columnas y todas las filas de cada pestaña con SQLite, incluidas las repeticiones. Las versiones anteriores del mapa quedan en Git.

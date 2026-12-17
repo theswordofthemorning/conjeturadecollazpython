@@ -1,0 +1,22 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_ventana_marcas.txt y sus dependencias
+AlturaMarcas
+'AlturaMarcas.geometrica' depends on axioms: [propext]
+'AlturaMarcas.paso' depends on axioms: [propext, Quot.sound]
+'AlturaMarcas.resto' depends on axioms: [propext, Quot.sound]
+'AlturaMarcas.correccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaMarcas.cerca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaMarcas.inyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaMarcas.techo' depends on axioms: [propext, Quot.sound]
+python3 -B control_altura_marcas.py --cortas 0 1 5 12 16 --anchos 1024 4096 --porcentajes 25 40 55 --centros 16
+h 0 prefijos densos distintos con su residuo 1
+h 1 prefijos densos distintos con su residuo 3
+h 5 prefijos densos distintos con su residuo 74
+h 12 prefijos densos distintos con su residuo 11656
+h 16 prefijos densos distintos con su residuo 195291
+h 1024 K=2^ 256 peso 808 bits de la cota combinatoria 719 trayectorias y marcas distintas 16
+h 1024 K=2^ 409 peso 905 bits de la cota combinatoria 501 trayectorias y marcas distintas 16
+h 1024 K=2^ 563 peso 1002 bits de la cota combinatoria 130 trayectorias y marcas distintas 16
+h 4096 K=2^ 1024 peso 3231 bits de la cota combinatoria 3004 trayectorias y marcas distintas 16
+h 4096 K=2^ 1638 peso 3618 bits de la cota combinatoria 2098 trayectorias y marcas distintas 16
+h 4096 K=2^ 2252 peso 4006 bits de la cota combinatoria 600 trayectorias y marcas distintas 16

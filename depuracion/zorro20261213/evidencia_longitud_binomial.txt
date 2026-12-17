@@ -1,0 +1,31 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_red_finita.txt y sus dependencias
+ProductoOrbita BalanceImpares SumaBinomial LongitudBinomial PlazoBinomial
+'ProductoOrbita.telescopio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalanceImpares.razon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalanceImpares.peso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalanceImpares.ventanas' depends on axioms: [propext, Quot.sound]
+'SumaBinomial.pascal' depends on axioms: [propext, Quot.sound]
+'SumaBinomial.periodo' depends on axioms: [propext, Quot.sound]
+'SumaBinomial.naturales' depends on axioms: [propext, Quot.sound]
+'LongitudBinomial.cobrar' depends on axioms: [propext, Quot.sound]
+'LongitudBinomial.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoMarca.localGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoBinomial.repite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoBinomial.detectar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoBinomial.ausencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoBinomial.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_longitud_binomial.py --anchos 0 1 2 4 8 12 16 --bordes 256 --techos 16 128 65536 1000000 1125899906842624
+h 0 q 0 cola 1 cota 1 longitud máxima 0 primer origen 0
+h 1 q 0 cola 3 cota 6 longitud máxima 1 primer origen 1
+h 2 q 1 cola 4 cota 16 longitud máxima 2 primer origen 1
+h 4 q 2 cola 17 cota 65 longitud máxima 8 primer origen 12
+h 8 q 5 cola 140 cota 332 longitud máxima 26 primer origen 156
+h 12 q 7 cola 2772 cota 3204 longitud máxima 77 primer origen 2754
+h 16 q 10 cola 25147 cota 25915 longitud máxima 142 primer origen 47958
+Bordes binomiales 756
+M 16 plazo por bloques 288627 plazo binomial 256
+M 128 plazo por bloques 5587187 plazo binomial 940
+M 65536 plazo por bloques 1007091444 plazo binomial 331920
+M 1000000 plazo por bloques 1007091444 plazo binomial 3174700
+M 1125899906842624 plazo por bloques 1573086993708020283 plazo binomial 902236553068696

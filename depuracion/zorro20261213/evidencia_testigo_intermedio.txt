@@ -1,0 +1,13 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_bloque_intermedio.txt y sus dependencias
+TestigoIntermedio
+'TestigoIntermedio.anterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestigoIntermedio.obliga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestigoIntermedio.evento' depends on axioms: [propext]
+python3 -B control_testigo_intermedio.py --directa 23 --inversa 19
+Profundidades directa e inversa 23 19
+Familias por longitud [(9, 3), (10, 3), (11, 19), (12, 19), (13, 19), (14, 84), (15, 84), (16, 84), (17, 433), (18, 433), (19, 2452), (20, 2452), (21, 2452), (22, 11339), (23, 11183)]
+Pesos enteros [('orbita', 580751087796), ('rama', 7292643640497), ('visitas', 65267309443923)] sobre 70368744177664
+Probabilidad certificada 7873394728293/70368744177664
+Cota inferior de ritmo por 10^12 truncada hacia abajo 807597099148
+SHA256 de los certificados en orden de recorrido 9e61ee50edc2b7832dffd517b296163c6259b59590e4163e4d23e9c3cd84aeda

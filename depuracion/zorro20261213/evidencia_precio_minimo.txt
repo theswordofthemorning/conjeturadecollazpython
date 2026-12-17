@@ -1,0 +1,24 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_todo_doble.txt y sus dependencias
+SaltoMinimo PrecioMinimo CoberturaPrecio
+'SaltoMinimo.indice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaltoMinimo.igual' depends on axioms: [propext, Quot.sound]
+'SaltoMinimo.otra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaltoMinimo.misma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SaltoMinimo.juntos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMinimo.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMinimo.precio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMinimo.existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMinimo.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioMinimo.distinto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoberturaPrecio.hallar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoberturaPrecio.libre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoberturaPrecio.cubre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoberturaPrecio.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_precio_minimo.py --hasta 240017 --caminos 1024
+techo 240017 búsqueda por caminos hasta 1024
+precios 10001 cierres 0 mínimos >1 que permanecen 9999
+respecto a la altura propia 2707 6005 1289
+igual m, precio y altura propia 7 17 17
+antes m, precio y altura propia 31 41 161
+después m, precio y altura propia 91 161 137

@@ -1,0 +1,21 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_ciclo_techo.txt y sus dependencias
+ProyeccionTecho NacimientoTecho CierreTecho
+'ProyeccionTecho.flechas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProyeccionTecho.conservar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NacimientoTecho.determina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NacimientoTecho.unicaNueva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NacimientoTecho.nace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NacimientoTecho.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CierreTecho.retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CierreTecho.indiceDe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CierreTecho.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_cierre_techo.py --hasta 200000
+Hasta n 0 a 1 1 a índice mayor 0 cierres 0 máximo de consultas 1 en 0
+Hasta n 1 a 1 1 a índice mayor 1 cierres 0 máximo de consultas 1 en 0
+Hasta n 2 a 1 2 a índice mayor 1 cierres 0 máximo de consultas 2 en 2
+Hasta n 10 a 1 5 a índice mayor 6 cierres 0 máximo de consultas 4 en 10
+Hasta n 100 a 1 55 a índice mayor 46 cierres 0 máximo de consultas 7 en 64
+Hasta n 1000 a 1 578 a índice mayor 423 cierres 0 máximo de consultas 7 en 64
+Hasta n 10000 a 1 5750 a índice mayor 4251 cierres 0 máximo de consultas 8 en 2306
+Hasta n 200000 a 1 114742 a índice mayor 85259 cierres 0 máximo de consultas 9 en 89395

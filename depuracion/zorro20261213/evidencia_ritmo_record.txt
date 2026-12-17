@@ -1,0 +1,13 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_ensayos_record.txt y sus dependencias
+VentanaRecord
+'VentanaRecord.crece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRecord.decrece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRecord.ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaRecord.criterio' depends on axioms: [propext, Quot.sound]
+python3 -B control_ritmo_record.py --profundidad 1024 --directo 11 --terminos 42 --cifras 14
+Ventanas directas hasta 11 recurrencia hasta 1024
+A por 100000000000000 entre 9501267416062 y 9501267416064
+deriva por 100000000000000 entre 13081203594113 y 13081203594114
+récords por logaritmo natural por 100000000000000 entre 72632975610420 y 72632975610430
+cota por dos bits por 100000000000000 entre 46243189919558 y 46243189919559

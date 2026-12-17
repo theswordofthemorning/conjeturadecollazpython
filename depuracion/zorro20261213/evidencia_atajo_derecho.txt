@@ -1,0 +1,39 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_demora_logaritmica.txt y sus dependencias
+AtajoDerecho AislamientoCero FechaConAtajo AlturaConAtajo
+'AtajoDerecho.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtajoDerecho.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtajoDerecho.comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtajoDerecho.atajo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtajoDerecho.doce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AislamientoCero.alto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AislamientoCero.unicoOrigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AislamientoCero.aislado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AislamientoCero.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParametrosCodigo.progresion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaConAtajo.clases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaConAtajo.base' depends on axioms: [propext, Quot.sound]
+'FechaConAtajo.desplazar' depends on axioms: [propext, Quot.sound]
+'FechaConAtajo.fechas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FechaConAtajo.unPaso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaConAtajo.residuo' depends on axioms: [propext, Quot.sound]
+'AlturaConAtajo.elegir' depends on axioms: [propext, Quot.sound]
+'AlturaConAtajo.escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlturaConAtajo.separacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_atajo_derecho.py --fecha 120 --exponente 8 --escala 10 --listas 2
+ejemplo 39 23 hoja compartida 2119 fecha de red 1 fecha propia 21 hoja menor 303 código 23
+pares fecha y exponente 1089
+escala 0 altura 10864 plazo sin bajada propia 10872
+lista comprobada 3623 hojas y contacto en un paso
+escala 1 altura 10864 plazo sin bajada propia 10873
+lista comprobada 3623 hojas y contacto en un paso
+escala 2 altura 10864 plazo sin bajada propia 10874
+lista comprobada 3623 hojas y contacto en un paso
+escala 3 altura 197488 plazo sin bajada propia 197499
+escala 4 altura 197488 plazo sin bajada propia 197500
+escala 5 altura 197488 plazo sin bajada propia 197501
+escala 6 altura 197488 plazo sin bajada propia 197502
+escala 7 altura 197488 plazo sin bajada propia 197503
+escala 8 altura 3183472 plazo sin bajada propia 3183488
+escala 9 altura 9155440 plazo sin bajada propia 9155457
+escala 10 altura 9155440 plazo sin bajada propia 9155458

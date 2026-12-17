@@ -1,6 +1,6 @@
 # Ratón, Leonas, Cigarras y Vicuñas · El último contacto con la componente antigua
 
-16 de diciembre de 2026 · C124, B115 y A114 · [UltimaHoja](UltimaHoja.lean) · [Evidencia](evidencia_extremos.txt)
+16 de diciembre de 2026 · C124, B115 y A114 · [UltimaHojaAntigua](UltimaHojaAntigua.lean) · [Evidencia](evidencia_extremos.txt)
 
 ## Una frontera temporal exacta
 

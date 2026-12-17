@@ -659,6 +659,346 @@ Guardar por ventana el código o su testigo reproducible, la agrupación, el est
 
 [De 33 780 izquierdos de la mitad nueva fuera de la base, 27 570 tienen mínimo anterior.](CONTROL_LITERATURA.md)
 
+## Correspondencia de las tandas del 17 de diciembre
+
+Las dos series partían de C98, B89 y A88. El [balance del 16](RECORRIDO.md#balance-del-16-de-diciembre) mantiene sus identificadores. Para consultar las fichas del [17 de diciembre](RECORRIDO.md#balance-del-17-de-diciembre) a partir de la versión `56ab550`, se suma 50 al número de cada identificador y se conserva la letra. Las claves de las afirmaciones se mantienen.
+
+| Serie | En `56ab550` | En el registro conjunto |
+|---|---|---|
+| C | C99–C180 | C149–C230 |
+| B | B90–B171 | B140–B221 |
+| A | A89–A170 | A139–A220 |
+
+El mismo desplazamiento se aplica a las tres notas pendientes de registro, desde [C231, B222 y A221](PRECIO_MITAD.md) hasta [C233, B224 y A223](MARGEN_GIRO.md), pasando por [C232, B223 y A222](GIROS_MITAD.md). Todavía no forman parte de las 674 fichas de `tandas.json`.
+
+## C149, B140 y A139 · Reiniciar en las visitas
+
+El [cambio de altura](CAMBIO_ALTURA.md) absorbe dos pasos de plazo al reiniciar en todas las primeras salidas y exige un primer destino nuevo para mejorar esa red. La visita en ocho pasos da un enlace a un elegido menor en una progresión infinita.
+
+## C150, B141 y A140 · Alcance de la altura siguiente
+
+El [control de dos alturas](CONTROL_CAMBIO_ALTURA.md) sigue los mismos mínimos con cada regla. De 10125 descensos a plazo fijo, 1052 requieren varios lados nuevos.
+
+## C151, B142 y A141 · Dos recorridos
+
+El [encuentro dirigido](ORIENTACION_ALTURA.md) caracteriza la conexión incluso en presencia de ciclos. Con prioridad R se suman sin sobreprecio los costes hasta el punto común.
+
+## C152, B143 y A142 · Una lista de terminales
+
+El [reloj de las hojas](LISTA_TERMINALES.md) da la lista de un prefijo sin enumerar las ramas. A la última hora se incluye la hoja, pero se deja de activar flechas.
+
+## C153, B144 y A143 · El peso de una vuelta
+
+La [comparación de las horas](PERIODO_TERMINAL.md) traslada los periodos de T, determina la primera llegada a 1 y exige una cantidad mínima de prefijos para cubrir un ciclo de flechas.
+
+## C154, B145 y A144 · Primer código menor
+
+[Prolongando sólo el origen](PRIMER_CODIGO.md) los 11507 pendientes tienen descenso a más tardar en 292. Para 838855 ese plazo es necesario y suficiente bajo el criterio de la hoja distinguida.
+
+## C155, B146 y A145 · Prescribir la primera fecha
+
+[Los bloques de tres](FECHA_ELEGIDA.md) permiten escoger cualquier primera fecha y realizarla en infinitos elegidos derechos. Con multiplicador uno se excluye el plazo h+3 en alturas 39+54m.
+
+## C156, B147 y A146 · Un margen creciente
+
+[La cola impar](DEMORA_LOGARITMICA.md) prolonga la exclusión a h+⌊log₂ h⌋−1 en alturas arbitrariamente grandes. Queda por saber si la red completa permite evitar este retraso.
+
+## C157, B148 y A147 · Dos primeras fechas distintas
+
+[Con límite p+1](ATAJO_DERECHO.md), la primera fecha de descenso en la red puede ser 1 mientras el criterio propio necesita cualquier fecha positiva prescrita. La separación persiste para alturas ilimitadas con un retraso creciente sobre h.
+
+## C158, B149 y A148 · Una fuente entrante
+
+El [origen distinguido de la fuente 3p](FUENTE_ENTRANTE.md) da descenso en 502 de las 6561 clases ternarias del índice p. Se comprueban los dos lados y el plazo h desde la altura seis.
+
+## C159, B150 y A149 · Los dos primeros pasos
+
+[Diez ecuaciones](RED_DOS_FECHAS.md) permiten clasificar el descenso a plazo dos cuando todas las hojas de yₚ son al menos 54p+13. Para 1≤E≤3 y N≥E se prescribe primera fecha de red E y primera fecha propia N.
+
+## C160, B151 y A150 · Cota uniforme del visitante
+
+Al [cambiar de visitante](TOPE_ENTRANTE.md) cuando 3¹⁹ divide a 4p+1, en las 502 clases bastan 27 pasos para el contacto en la red y 30 para la visita ordinaria a yₚ.
+
+## C161, B152 y A151 · Flechas de coste uno
+
+[Cada flecha de coste uno](FLECHAS_UNITARIAS.md) crece y tiene inversa única en su imagen. Se realizan todas las longitudes finitas exactas. Desde un origen fijo la continuidad infinita equivale a la separación de pares que fuerza divergencia.
+
+## C162, B153 y A152 · Conteo a ambos lados
+
+La [ley de longitudes](LEY_UNITARIA.md) se obtiene al levantar hacia delante una condición ternaria y hacia atrás otra binaria. Entre terminales por tamaño, la densidad condicional de al menos b flechas anteriores y j posteriores de coste uno es 6^(−b)·4^(−j).
+
+## C163, B154 y A153 · Antecesores
+
+El [umbral de unicidad](UMBRAL_ENTRANTE.md) es tres. Al admitir coste cuatro ya se juntan dos fuentes en 39. Con seis se cubren todos los terminales mayores que 1.
+
+## C164, B155 y A154 · Coste mínimo
+
+El [mínimo de entrada](PRECIO_ENTRANTE.md) depende del residuo módulo 243. Las clases 61 y 142 necesitan seis unidades. El primer ejemplo es 871.
+
+## C165, B156 y A155 · Techo de valores
+
+Bajo un [techo M](TECHO_TERMINAL.md) las fuentes cerradas dan mínimos distintos sin descenso bajo M. En cada componente de ese tipo se visita necesariamente 27n+20.
+
+## C166, B157 y A156 · Excursiones finitas
+
+Para todo X≥192·2^258048, [más de X^(16/25) orígenes hasta X](EXCURSION_FINITA.md) tienen caída por T y deben superar X^(28/25) antes de bajar. Se permite también buscar un menor por las cuatro bajadas y sus inversas.
+
+## C167, B158 y A157 · Tiempo de visita
+
+La [suma de máximos por componente](TIEMPO_TECHO.md) no supera 3M+2. Para los mismos exponentes de cantidad y altura se garantiza la primera caída antes de X^(12/25) pasos de T.
+
+## C168, B159 y A158 · Componentes y ciclos
+
+El [exceso de componentes](CICLO_TECHO.md) sobre la de 1 y las de las fuentes cerradas es no decreciente. Su supremo cuenta las órbitas periódicas ajenas al 1.
+
+## C169, B160 y A159 · Cierre bajo el techo anterior
+
+La [conexión de sₙ con 18n+13 bajo 24n+16](CIERRE_TECHO.md) determina si aumenta el exceso. Cada cierre obliga a un retorno de 27n+20.
+
+## C170, B161 y A160 · Máximo del ciclo
+
+En cada ciclo ajeno al 1, el [máximo en 20 módulo 27](MAXIMO_CICLO.md) determina el índice de cierre.
+
+## C171, B162 y A161 · Detector por la órbita
+
+La [primera marca exterior](DETECTOR_TECHO.md) desde la fecha 2 identifica la fuente cerrada. Las marcas dan el menor techo de conexión con 1 para los orígenes que llegan a 1.
+
+## C172, B163 y A162 · Pico ordinario
+
+El [pico ordinario más uno](PICO_ORDINARIO.md) está acotado por 9/2 veces el techo mínimo más uno. Hay igualdad para orígenes arbitrariamente grandes.
+
+## C173, B164 y A163 · Longitud sin repeticiones
+
+Un [tramo de valores distintos bajo X](LONGITUD_ACOTADA.md) tiene longitud O(X^α) con α≈0,954434003. Se ponderan los bloques por separado en cada desplazamiento.
+
+## C174, B165 y A164 · Dos prefijos finitos
+
+La [conexión bajo M](RED_FINITA.md) se decide con O(M^α) pasos ordinarios por origen. Se comparan las primeras marcas o los ciclos alcanzados.
+
+## C175, B166 y A165 · Longitud binomial
+
+El [producto de las correcciones aditivas](LONGITUD_BINOMIAL.md) y el número de impares por ventana dan una cota de longitud con exponente β=H₂(log₃ 2) y divisor √log X.
+
+## C176, B167 y A166 · Barrera por prefijos
+
+El [árbol de paridades por longitud binaria](LONGITUD_PREFIJOS.md) permite ganar otro factor log X. La cota finita está en Lean y la estimación asintótica se da por escrito.
+
+## C177, B168 y A167 · Suma de períodos
+
+El recuento de [todos los puntos periódicos](SUMA_PERIODOS.md) limita el exceso de componentes. Se obtiene C(M)=M/24+O(M^β/(log M)^(5/2)).
+
+## C178, B169 y A168 · Demora diádica
+
+Las [barreras inferiores](DEMORA_DIADICA.md) y una familia de terminales aislados dan el orden exacto de los pendientes tras h=⌊log₂ M⌋ fechas.
+
+## C179, B170 y A169 · Dos fechas para la caída
+
+Los [intercambios del sufijo](CAIDA_DIADICA.md) imponen una caída en h+1 o h+2 y permiten conservar un pico alto en una cantidad del mismo orden que todos los pendientes.
+
+## C180, B171 y A170 · Picos de potencia
+
+El [corte en dos bloques](PICO_POTENCIA.md) determina el orden de los picos ordinarios de potencia antes de una caída en h+1 o h+2.
+
+## C181, B172 y A171 · Demora y tamaño de los mínimos
+
+[Las primeras marcas distintas](ESPERA_MARCAS.md) permiten acotar la espera por tramos disjuntos. Los mínimos pequeños se cuentan mediante el máximo del multiplicador de los prefijos.
+
+## C182, B173 y A172 · Excursiones por marcas
+
+La [selección de ascensos](EXCURSION_MARCAS.md) da más de X^(17/20) mínimos con caída antes de X^(43/200) pasos y coste mayor que X^(28/25) para todo camino a un menor, desde X=2^131072. Prueba escrita y formalización parcial.
+
+## C183, B174 y A173 · Mínimos bajo un techo creciente
+
+La [ley de escala](MINIMOS_ESCALA.md) da N(X,M)∼cκX²/M para K=M/X→∞ con K X^β/(log X)^(3/2)=o(X). El filtro de primera marca enlaza la red con la ley de ganancia ternaria de Vicuñas.
+
+## C184, B175 y A174 · Factor de primera marca
+
+La [factorización de κ](FACTOR_MARCAS.md) separa dos probabilidades de regreso. Las tablas racionales dan 0,048361940404752≤κ≤0,048361940404760.
+
+## C185, B176 y A175 · Dos tiempos hasta la caída
+
+En ese régimen, al elegir uniformemente un mínimo mayor que 1 hasta X, los [tiempos de visita y bajada](RELOJ_MINIMOS.md) convergen conjuntamente a normales independientes tras centrarlos y normalizarlos.
+
+## C186, B177 y A176 · Primera y última longitud de cruce
+
+El [intervalo entre los cruces](RELOJ_CRUCE.md) tiene anchura o en probabilidad de √ln D bajo Haar condicionada a G>D. Se verifica en Lean la recurrencia para contar residuos con algún cruce en un intervalo.
+
+## C187, B178 y A177 · Ventana de primera marca
+
+La [ventana normal](VENTANA_MARCAS.md) cuenta índices distintos visibles hasta una fecha n≤⌊log₂ X⌋. Al exponente crítico η=(3/4)log₂ 3−1, la constante se reduce a la mitad.
+
+## C188, B179 y A178 · Por encima de la ventana
+
+La [cuenta de marcas altas](ALTURA_MARCAS.md) tiene orden X^H₂(u)/√log X para u=(1+λ)log₃ 2 entre 3/4 y 1. A partir de u=1 desaparecen en el plazo.
+
+## C189, B180 y A179 · Llegada y regreso
+
+La [ley del plazo conjunto](REGRESO_MARCAS.md) da el perfil normal de las visitas y regresos. La garantía de caída con exponente de cantidad 1−λ alcanza λ₀≈0,08254326, con la mitad de la constante en el extremo.
+
+## C190, B181 y A180 · Regresos rápidos
+
+La [cuenta de regresos rápidos](REGRESO_RAPIDO.md) usa dos bloques de paridades y franjas de ocho fechas. El nivel bajo admite un factor logarítmico que se conserva en las estimaciones.
+
+## C191, B182 y A181 · Dos exponentes de caída
+
+Para X suficientemente grande, [más de X^0,85394455 mínimos](CAIDA_MARCAS.md) bajan antes de X^0,21000564 pasos y exigen superar X^1,12 para llegar a un menor. La transferencia finita está en Lean.
+
+## C192, B183 y A182 · Inicio explícito con un corte
+
+La [prueba de márgenes](MARGENES_CAIDA.md) da cantidad mayor que X^0,8539 y plazo inferior a X^0,2101 desde X≥2^8388608. Se fija la fecha de ascenso en ⌊39h/100⌋.
+
+## C193, B184 y A183 · Palabras con dos barreras
+
+La [fórmula de balotaje](DOBLE_BALOTA.md) cuenta cada lado y conserva un octavo de las palabras al exigir las dos condiciones cuando 32n≤39w+7. El producto de bloques y su realización están en Lean.
+
+## C194, B185 y A184 · Del centro libre a la caída
+
+El [ensamblaje finito](CAIDA_DOBLE.md) va desde los pesos y presupuestos de descarte hasta las caídas. Se obtiene la garantía con exponentes 0,8539 y 0,2101 desde X≥2^4194304. Los márgenes se verifican en Lean y las estimaciones que los unen se prueban por escrito.
+
+## C195, B186 y A185 · Producto entero
+
+La [cota por la moda](BINOMIALES_CAIDA.md) comprueba el volumen de las dos familias de palabras. Los exponentes y los redondeos se verifican íntegramente en Lean.
+
+## C196, B187 y A186 · Pérdidas por dos causas
+
+El [peso de las hojas](PESO_DESCARTES.md) acota la cantidad de mínimos pequeños y el tiempo de espera hasta la primera marca. Desde h=4194304 bastan dos presupuestos de 2^⌈8539h/10000⌉.
+
+## C197, B188 y A187 · Teorema completo con inicio explícito
+
+[TodoDoble.todo](TODO_DOBLE.md) certifica que desde X≥2^4194304 más de X^0,8539 enteros 1<m≤X bajan antes de X^0,2101 pasos y que toda ruta a un menor supera X^1,12. Se reconstruyeron 258 módulos de Lean desde cero.
+
+## C198, B189 y A188 · Techo óptimo
+
+Cada altura 24n+17 sin cierre es el [precio para alcanzar un menor](PRECIO_MINIMO.md) de un único terminal mayor que 1. El mayor de los dos mínimos que se unen da ese terminal. La cobertura de todos ellos equivale a Collatz.
+
+## C199, B190 y A189 · Barrera de regreso
+
+La [barrera de un medio en los prefijos](MARCA_ACOTADA.md) conserva un cuarto de las palabras en el rango utilizado y mantiene la trayectoria por debajo de la marca durante el regreso.
+
+## C200, B191 y A190 · Techos distintos y picos acotados
+
+[TodoBanda.todo](TODO_BANDA.md) conserva la cantidad y el plazo y encierra los precios óptimos en (M,16M) y los picos en (2M,72M). Los precios son todos distintos.
+
+## C201, B192 y A191 · Emparejamiento por precio
+
+El [emparejamiento de terminales](EMPAREJAR_FUENTE.md) conserva cada clase de encuentro. Fuera de los circuitos sólo quedan los nodos alcanzables desde el mínimo de la clase si es mayor que 1. La cobertura por circuitos equivale a Collatz.
+
+## C202, B193 y A192 · Caminos finitos y rayos
+
+La [cadena desde el mínimo](RAYO_FUENTE.md) termina en la fuente del cierre si hay un ciclo ajeno al 1. La divergencia equivale a un rayo desde el mínimo de la clase.
+
+## C203, B194 y A193 · Circuitos bajo techo
+
+La [comparación de mínimos](CADENA_TECHO.md) decide en qué activación se completa un circuito. Se siguen las 920 cadenas pendientes a n=10000 hasta que todas quedan incorporadas en 906 circuitos.
+
+## C204, B195 y A194 · Primer exceso
+
+La [primera fuente exterior](RECORD_FUENTE.md) de una cadena da la primera marca de T. Una caída sin circuito ni exceso comparte su marca máxima con un mínimo bajo el valor de llegada.
+
+## C205, B196 y A195 · Dos umbrales en una fecha
+
+El [cruce conjunto](CRUCE_ADITIVO.md) se controla por cambio de pesos sin sumar sobre las fechas. La estimación vale en cualquier progresión completa de paso impar.
+
+## C206, B197 y A196 · Densidad relativa de los circuitos
+
+La [unión de las órbitas y la cota de multiplicidad](DENSIDAD_CIRCUITOS.md) dejan O(X²/M+X^α/(log X)^(1/4)) terminales sin circuito activo hasta X bajo M≥X. Aquí α=(1+H₂(log₃ 2))/2.
+
+## C207, B198 y A197 · Terminales adicionales
+
+Cada [récord de precio activo](RECORD_GANANCIA.md) de un mínimo con marca exterior añade otro terminal de su misma cadena. Un test suficiente lee dos paridades tras un récord de ganancia.
+
+## C208, B199 y A198 · Longitud bajo dos cortes
+
+La [desigualdad binomial](ENSAYOS_RECORD.md) separa la cuenta de mínimos N y la de terminales sin circuito A. En el régimen de la ley de escala se tiene liminf A/N>1.
+
+## C209, B200 y A199 · Ritmo de los récords
+
+Los [récords activos](RITMO_RECORD.md) en la cadena del mínimo uniforme tienen ritmo 0,726329756104… por unidad de logaritmo natural. El límite vale uniformemente para techos relativos crecientes.
+
+## C210, B201 y A200 · Una flecha entre récords
+
+Un [bloque de nueve pasos](BLOQUE_INTERMEDIO.md) fuerza una separación. La probabilidad auxiliar de bloques disjuntos multiplica el ritmo de récords para dar un nuevo límite inferior de longitud.
+
+## C211, B202 y A201 · Testigos por clases completas
+
+Los [certificados afines](TESTIGO_INTERMEDIO.md) de hasta 23 bits dan una masa superior a 0,11188 de separaciones. Se revisa en sentido directo cada testigo de la búsqueda inversa.
+
+## C212, B203 y A202 · Una visita que falta
+
+La [ventana obligatoria](VENTANA_FLECHA.md) demuestra que la cadena activa puede incluir flechas cuyas marcas no aparecen en el recorrido ordinario antes de salir. La familia de rachas desde ocho unos fuerza omisiones y mejora la cota de longitud.
+
+## C213, B204 y A203 · Cuándo se cruzan los dos umbrales
+
+El [momento centrado](RELOJ_ADITIVO.md) suma todas las fechas mediante dos cambios de ley alternativos y el cuadrado de la contribución truncada.
+
+## C214, B205 y A204 · Un peso por llegada
+
+Las [llegadas a valores altos](PESO_LLEGADA.md) se acotan por fecha y valor. Una desigualdad cúbica incorpora la dispersión de las fechas.
+
+## C215, B206 y A205 · Longitudes en varias componentes
+
+La [suma de longitudes](LIMITE_CADENAS.md) tiene una cota uniforme para cualquier selección de cadenas. Se obtiene un momento de orden mayor que uno y mejora la densidad de circuitos.
+
+## C216, B207 y A206 · Último tramo de una primera marca
+
+El [corte inverso](CORTE_INVERSO.md) certifica el agotamiento del árbol. Se acota por una cola binomial cuántos índices pueden mantener ramas hasta el plazo.
+
+## C217, B208 y A207 · Decisiones locales de flecha
+
+Una [flecha local](FLECHA_LOCAL.md) se decide por caída o mediante dos árboles. La proporción pendiente al crecer el rango tiene límite superior exponencial en el plazo.
+
+## C218, B209 y A208 · Concentración en circuitos
+
+Retirar la [flecha más cara](CORTE_CIRCUITO.md) permite contar los nodos de circuitos distintos con techos diferentes, incluso viendo sólo su parte hasta X.
+
+## C219, B210 y A209 · Conexiones anteriores
+
+Una [componente recuperada](COMPONENTE_LOCAL.md) por su primera marca permite leer todas sus conexiones bajo techos menores. Se reconstruyen las flechas y el orden de cada cadena.
+
+## C220, B211 y A210 · Histogramas límite
+
+Las [leyes de longitud](LEY_LONGITUD.md) tienen medias computables. Una partición común por residuos e intervalos controla el error de todos los tamaños a la vez.
+
+## C221, B212 y A211 · Circuitos largos
+
+La [incorporación de cadenas](INCORPORAR_CADENA.md) da más de R^0,951 circuitos de tamaño al menos 0,01969 ln R para todo R suficientemente grande. Las dos leyes tienen soporte no acotado.
+
+## C222, B213 y A212 · Numeradores en una misma clase
+
+El [espaciado ternario](SEPARACION_TERNARIA.md) al terminar en impar da una separación de 2·3ʳ y una cota cuadrática de suma.
+
+## C223, B214 y A213 · Parada en la clase ganadora
+
+Una [esperanza conservada](COMPENSA_TERNARIA.md) da K²π(G>K)≥(28/135)(1+1/(3K)) para K≥1, con una versión de plazo finito.
+
+## C224, B215 y A214 · Continuaciones de la palabra mínima
+
+La [segunda compensación](MOMENTO_TERNARIO.md) y dos continuaciones de clases disjuntas dan c>0,3382188 usando la existencia del límite por renovación.
+
+## C225, B216 y A215 · Continuaciones ternarias
+
+El [promedio de las continuaciones](CONTINUACION_TERNARIA.md) de hasta dieciséis pasos se invierte con una suma alternada finita. Se obtiene c>0,3524032414.
+
+## C226, B217 y A216 · Ganancias no dominadas
+
+El [máximo ternario](MAXIMO_TERNARIO.md) hasta treinta pasos se calcula por diferencias en clases anidadas. El incremento de energía da c<0,5403433441.
+
+## C227, B218 y A217 · Precio relativo
+
+La [ley del precio dividido por el terminal](RAZON_PRECIO.md) se obtiene ponderando la de una activación. La cola del terminal es de orden 1/t y la de la activación de orden 1/t².
+
+## C228, B219 y A218 · Primeros precios
+
+Los [dos primeros átomos](DOS_PRECIOS.md) del precio relativo son 4/3 y 3/2. Entre terminales sus masas suman 23/48.
+
+## C229, B220 y A219 · Tercera familia
+
+El [tercer precio](TERCER_PRECIO.md) cumple 16H=27m+23. Las tres familias cubren en el límite 199/384 de los terminales.
+
+## C230, B221 y A220 · Posición central
+
+La [mediana](RANGO_PRECIO.md) se acerca a 27/16 con término 345/(112X). Una suma por congruencias cuenta los mínimos descontando los cierres.
+
 ## Consultas y conservación
 
 En [tandas.json](tandas.json) hay una ficha por tanda. La fecha corresponde a la revisión. Los contrastes opcionales citan la fecha original de la serie. Añadir una ficha con identificador nuevo y conservar las anteriores. Cada caso enlaza una afirmación de referencia mediante su clave. Si se cambia de unidad, abrir una ficha distinta y anotar cómo se relaciona con la anterior.

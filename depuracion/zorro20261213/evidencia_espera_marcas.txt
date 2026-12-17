@@ -1,0 +1,24 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_pico_potencia.txt y sus dependencias
+TramosDisjuntos EsperaMarcas MaximoPrefijos MinimosPequenos
+'TramosDisjuntos.tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramosDisjuntos.sumarTodo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EsperaMarcas.queda' depends on axioms: [propext, Quot.sound]
+'EsperaMarcas.distintas' depends on axioms: [propext, Quot.sound]
+'EsperaMarcas.demora' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximoPrefijos.tope' depends on axioms: [propext, Quot.sound]
+'MaximoPrefijos.reparto' depends on axioms: [propext, Quot.sound]
+'MaximoPrefijos.cantidad' depends on axioms: [propext, Quot.sound]
+'MaximoPrefijos.evento' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPequenos.aporta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimosPequenos.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_espera_marcas.py --techos 1 7 16 17 41 128 1024 65536 262144 --anchos 0 4 8 12 15
+M 1 marcas 0 valores previos 0 fecha máxima 0 por ancho (mínimos, pendientes, cruces) [(0, 0, 1), (0, 0, 16), (0, 0, 256), (0, 0, 4096), (0, 0, 32768)]
+M 7 marcas 1 valores previos 3 fecha máxima 3 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (1, 1, 16), (1, 0, 256), (1, 0, 4096), (1, 0, 32768)]
+M 16 marcas 1 valores previos 3 fecha máxima 3 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (1, 1, 16), (1, 0, 256), (1, 0, 4096), (1, 0, 32768)]
+M 17 marcas 0 valores previos 0 fecha máxima 0 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 16), (0, 0, 256), (0, 0, 4096), (0, 0, 32768)]
+M 41 marcas 2 valores previos 11 fecha máxima 8 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 9), (2, 1, 256), (2, 1, 4096), (2, 1, 32768)]
+M 128 marcas 6 valores previos 26 fecha máxima 8 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 1), (6, 5, 256), (6, 5, 4096), (6, 4, 32768)]
+M 1024 marcas 43 valores previos 208 fecha máxima 45 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 0), (2, 2, 87), (43, 19, 4096), (43, 16, 32768)]
+M 65536 marcas 2731 valores previos 10786 fecha máxima 30 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (6, 6, 214), (536, 327, 32768)]
+M 262144 marcas 10923 valores previos 43440 fecha máxima 56 por ancho (mínimos, pendientes, cruces) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 17), (107, 107, 5115)]

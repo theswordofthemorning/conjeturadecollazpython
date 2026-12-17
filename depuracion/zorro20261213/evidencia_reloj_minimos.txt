@@ -1,0 +1,28 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_minimos_escala.txt y sus dependencias
+RelojMinimos
+'RelojMinimos.peso' depends on axioms: [propext, Quot.sound]
+'RelojMinimos.separacion' depends on axioms: [propext, Quot.sound]
+'RelojMinimos.maximo' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_reloj_minimos.py --techos 1024 16384 262144 1048576 --factores 2 4 8 16 --plazo 1024 --largos 1 2 4 8 12 --origenes 4096
+L 1 orígenes 4096 comparaciones de ganancias 3409
+L 2 orígenes 4096 comparaciones de ganancias 7131
+L 4 orígenes 4096 comparaciones de ganancias 13257
+L 8 orígenes 4096 comparaciones de ganancias 8560
+L 12 orígenes 4096 comparaciones de ganancias 18139
+M 1024 K 2 mínimos 9 con caída hasta el plazo 9 hasta h 0 suma de fechas de marca 113 suma de plazos posteriores 107
+M 1024 K 4 mínimos 2 con caída hasta el plazo 2 hasta h 0 suma de fechas de marca 56 suma de plazos posteriores 18
+M 1024 K 8 mínimos 2 con caída hasta el plazo 2 hasta h 0 suma de fechas de marca 56 suma de plazos posteriores 18
+M 1024 K 16 mínimos 1 con caída hasta el plazo 1 hasta h 0 suma de fechas de marca 47 suma de plazos posteriores 12
+M 16384 K 2 mínimos 134 con caída hasta el plazo 134 hasta h 47 suma de fechas de marca 1185 suma de plazos posteriores 1962
+M 16384 K 4 mínimos 28 con caída hasta el plazo 28 hasta h 1 suma de fechas de marca 348 suma de plazos posteriores 566
+M 16384 K 8 mínimos 6 con caída hasta el plazo 6 hasta h 0 suma de fechas de marca 99 suma de plazos posteriores 161
+M 16384 K 16 mínimos 2 con caída hasta el plazo 2 hasta h 0 suma de fechas de marca 36 suma de plazos posteriores 80
+M 262144 K 2 mínimos 2146 con caída hasta el plazo 2146 hasta h 983 suma de fechas de marca 18825 suma de plazos posteriores 32085
+M 262144 K 4 mínimos 465 con caída hasta el plazo 465 hasta h 90 suma de fechas de marca 5842 suma de plazos posteriores 8959
+M 262144 K 8 mínimos 107 con caída hasta el plazo 107 hasta h 0 suma de fechas de marca 1764 suma de plazos posteriores 2580
+M 262144 K 16 mínimos 27 con caída hasta el plazo 27 hasta h 0 suma de fechas de marca 521 suma de plazos posteriores 683
+M 1048576 K 2 mínimos 8586 con caída hasta el plazo 8586 hasta h 4380 suma de fechas de marca 75036 suma de plazos posteriores 128260
+M 1048576 K 4 mínimos 1865 con caída hasta el plazo 1865 hasta h 437 suma de fechas de marca 23204 suma de plazos posteriores 37037
+M 1048576 K 8 mínimos 441 con caída hasta el plazo 441 hasta h 15 suma de fechas de marca 7378 suma de plazos posteriores 10877
+M 1048576 K 16 mínimos 99 con caída hasta el plazo 99 hasta h 0 suma de fechas de marca 2042 suma de plazos posteriores 2821

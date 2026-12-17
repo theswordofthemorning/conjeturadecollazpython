@@ -1,0 +1,59 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_cruce_aditivo.txt y sus dependencias
+UnirTramos UnionOrbitas BosqueEventos FibraEvento
+'UnirTramos.primero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnirTramos.extender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnirTramos.coste' depends on axioms: [propext, Quot.sound]
+'UnionOrbitas.construir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionOrbitas.incluir' depends on axioms: [propext, Quot.sound]
+'UnionOrbitas.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BosqueEventos.acotar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BosqueEventos.indice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BosqueEventos.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibraEvento.cerca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibraEvento.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibraEvento.banda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibraEvento.pesos' depends on axioms: [propext, Quot.sound]
+python3 -B control_densidad_circuitos.py --anchos 1 2 3 4 8 12 15 17 18 --factores 1 2 4 8 --cortes 25696 25697 25698
+0.63092 < p < 0.63093, 0.94990 < beta < 0.95, H2(189p/200) < 0.974
+h M Y terminales pendientes final>Y exterior resto marcas_distintas
+1 4 1 0 0 0 0 0 0
+1 8 1 0 0 0 0 0 0
+1 16 1 0 0 0 0 0 0
+1 32 1 0 0 0 0 0 0
+2 8 3 1 1 1 0 0 0
+2 16 3 1 1 1 0 0 0
+2 32 3 1 0 0 0 0 0
+2 64 3 1 0 0 0 0 0
+3 16 7 0 0 0 0 0 0
+3 32 7 0 0 0 0 0 0
+3 64 7 0 0 0 0 0 0
+3 128 7 0 0 0 0 0 0
+4 32 13 2 2 2 0 0 0
+4 64 13 2 2 2 0 0 0
+4 128 13 2 2 2 0 0 0
+4 256 13 2 2 2 0 0 0
+8 512 188 22 19 17 2 0 0
+8 1024 188 22 10 10 0 0 0
+8 2048 188 22 5 5 0 0 0
+8 4096 188 22 3 3 0 0 0
+12 8192 2592 342 295 217 78 0 0
+12 16384 2592 342 134 122 12 0 0
+12 32768 2592 342 58 57 1 0 0
+12 65536 2592 342 31 31 0 0 0
+15 65536 18496 2730 2366 1524 842 0 0
+15 131072 18496 2730 1074 898 176 0 0
+15 262144 18496 2730 489 473 16 0 0
+15 524288 18496 2730 223 223 0 0 0
+17 262144 68556 10922 9473 5777 3696 0 0
+17 524288 68556 10922 4258 3390 868 0 0
+17 1048576 68556 10922 1922 1820 102 0 0
+17 2097152 68556 10922 933 927 6 0 0
+18 524288 131983 21846 18938 9992 8946 0 0
+18 1048576 131983 21846 8520 6101 2419 0 0
+18 2097152 131983 21846 3846 3449 397 0 0
+18 4194304 131983 21846 1799 1773 26 0 0
+14 25696 9607 774 751 397 354 0 0
+14 25697 9607 774 751 397 353 1 1
+17131 en cadena, T^14 e información del máximo (2287, (25697, 2, 9, 38546))
+14 25698 9607 774 751 397 353 1 1
