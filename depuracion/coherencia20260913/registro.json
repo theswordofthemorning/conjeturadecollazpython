@@ -15977,6 +15977,2715 @@
       "enunciado": "Dentro de los 2825 enlaces se pueden retirar como máximo 766 simultáneamente conservando las incidencias iniciales y dejando intactos los demás lados.",
       "fuente": "control_fibra_total.py, recortes.",
       "notas": "Dos pares incompatibles en escenarios distintos."
+    },
+    {
+      "clave": "zorro_persistencia_contra",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si falla Collatz, existe un elegido positivo sin elegido menor conectado en ninguna red L,H.",
+      "fuente": "UmbralPersistencia.lean, existeMinimo.",
+      "notas": "No excluye ciclos."
+    },
+    {
+      "clave": "zorro_persistencia_criterio",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Basta acotar la masa de cada posible mínimo v en algún corte por debajo de la cota necesaria de su tabla de pesos.",
+      "fuente": "UmbralPersistencia.lean, suficiente.",
+      "notas": "El corte puede depender de v."
+    },
+    {
+      "clave": "zorro_persistencia_raiz",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para z de resto 2 módulo 9, con 64z<9L+2, se obtiene una raíz aperiódica a con 3a≤8z que transmite sus hojas a la componente de z.",
+      "fuente": "TrasladoCono.lean, raiz.",
+      "notas": "A cualquier plazo."
+    },
+    {
+      "clave": "zorro_persistencia_inyeccion",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las ramas activas suman índices distintos y en el borde N/4<a≤N hay al menos un índice izquierdo de la franja conectado a z.",
+      "fuente": "FranjaCono.lean, suma y extremo.",
+      "notas": "Con enlace de la raíz y 16N<9L+2."
+    },
+    {
+      "clave": "zorro_persistencia_potencia",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para z≡2 módulo 9, 4z≤N y 16N<9L+2 la masa M cumple (3N)^3<(9335M)^5(8z)^3.",
+      "fuente": "UmbralPersistencia.lean, incondicional.",
+      "notas": "Tabla de nueve entradas."
+    },
+    {
+      "clave": "zorro_persistencia_noventa",
+      "fichero": "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con las filas admisibles para s=91/100 se cumple (3N)^91<(5KM)^100(8z)^91 en los mismos cortes.",
+      "fuente": "UmbralPersistencia.lean, conFilas.",
+      "notas": "Verificación de las filas grandes externa a Lean."
+    },
+    {
+      "clave": "zorro_persistencia_encuentro",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos lados admitidos están conectados si y sólo si sus hojas elegidas tienen un futuro común por flechas activas.",
+      "fuente": "EncuentroMarcas.lean, exacto.",
+      "notas": "Se admiten prefijos vacíos."
+    },
+    {
+      "clave": "zorro_persistencia_descenso",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El descenso desde v<2L equivale al encuentro orientado con algún elegido u<v.",
+      "fuente": "EncuentroMarcas.lean, descenso.",
+      "notas": "Se permiten ciclos."
+    },
+    {
+      "clave": "zorro_persistencia_lista",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada trayecto orientado equivale a un tramo de la sucesión sin límites con todas sus marcas usadas.",
+      "fuente": "EncuentroMarcas.lean, prefijo.",
+      "notas": "Selector fijo."
+    },
+    {
+      "clave": "zorro_persistencia_coste",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En una cadena terminada, la conexión con uno exige y basta que todas las marcas estén activas.",
+      "fuente": "CadenaMarcas.lean, enlaceUno y umbral.",
+      "notas": "El lado ha de estar admitido."
+    },
+    {
+      "clave": "zorro_persistencia_ultimo",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si todos los elegidos menores están conectados a uno y el origen no, el origen no desciende.",
+      "fuente": "EncuentroMarcas.lean, ultimo.",
+      "notas": "Una red fija."
+    },
+    {
+      "clave": "zorro_persistencia_testigos",
+      "fichero": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las marcas 444241385 y 249463951176689 están activas a alturas 23 y 40 con plazos 26 y 46. Los códigos 18039 y 5849775 llegan a uno en 240 y 380 pasos.",
+      "fuente": "TestigosPersistencia.lean, primera, ultima y llegan.",
+      "notas": "La minimalidad de alturas es externa."
+    },
+    {
+      "clave": "zorro_persistencia_veinte",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo coprimo con tres que no llega a uno tiene una visita positiva a veinte módulo veintisiete.",
+      "fuente": "VisitaVeintisiete.lean, visita.",
+      "notas": "Teorema de Monks y coautores con prueba alternativa."
+    },
+    {
+      "clave": "zorro_persistencia_suficiente",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La conjetura equivale a la llegada de todo positivo de resto 20 módulo 27.",
+      "fuente": "VisitaVeintisiete.lean, suficiente.",
+      "notas": "No prueba la llegada de esta clase."
+    },
+    {
+      "clave": "zorro_persistencia_racha",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si a≡26 módulo 27 y r=ν₂(a+1), las fechas 0…r conservan 26 y las dos siguientes dan 13 y 20.",
+      "fuente": "MarcaPendiente.lean, bloque.",
+      "notas": "Incluye r=0."
+    },
+    {
+      "clave": "zorro_persistencia_peso",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde un coprimo a>1 fuera del resto 26, si el paso evita 20 y 26, el producto del peso y el valor se contrae por un factor a lo sumo 9/10.",
+      "fuente": "PesoVeintisiete.lean, tabla y baja.",
+      "notas": "Residuos módulo 27."
+    },
+    {
+      "clave": "zorro_persistencia_decima",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cuarenta pasos sin uno ni restos 20,26, un coprimo inicial mayor que uno fuera de 26 baja de su décima parte. Para los lados baja de su vigésima parte.",
+      "fuente": "PesoVeintisiete.lean, general y cae.",
+      "notas": "Se cuentan visitas positivas."
+    },
+    {
+      "clave": "zorro_persistencia_suelo",
+      "fichero": "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si un elegido positivo admitido no desciende y H≥40, hay visita a 20 o 26 módulo 27 en las primeras cuarenta fechas positivas.",
+      "fuente": "MarcaPendiente.lean, suelo y cuarenta.",
+      "notas": "La biyección previa ya implica una visita en tres pasos para elegidos."
+    },
+    {
+      "clave": "zorro_control_persistencia_plazo",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 138194 mínimos a seis quintos, 41429 descienden al añadir cinco fechas y 41011 bajan de franja.",
+      "fuente": "control_persistencia.py, persistencia_plazo.",
+      "notas": "h=13…21 y L fijo."
+    },
+    {
+      "clave": "zorro_control_persistencia_base",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "40445 se unen a uno, 566 bajan a un mínimo positivo inferior a L y 418 a otro de la misma franja.",
+      "fuente": "control_persistencia.py, persistencia_base.",
+      "notas": "Misma población."
+    },
+    {
+      "clave": "zorro_control_persistencia_marcas",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al añadir cinco pasos alcanzan la componente de uno 36601 de 55163 con una marca inactiva, 3646 de 27379 con dos y 198 de 55652 con más.",
+      "fuente": "seguimiento_20261216.txt, plazo.",
+      "notas": "Se verificó la terminación individual."
+    },
+    {
+      "clave": "zorro_control_persistencia_exterior",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Enlazan con uno 33788 de 116341 con una sola salida exterior y 6657 de 21853 con varias.",
+      "fuente": "control_persistencia.py, persistencia_salida.",
+      "notas": "Se cuentan destinos distintos."
+    },
+    {
+      "clave": "zorro_control_persistencia_ejes",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al pasar a la altura siguiente descienden 37629 de 75672 mínimos. En 1977 son necesarias las dos ampliaciones juntas.",
+      "fuente": "control_persistencia.py, persistencia_ejes y persistencia_junta.",
+      "notas": "h=13…20."
+    },
+    {
+      "clave": "zorro_control_persistencia_admision",
+      "fichero": "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al duplicar L y aumentar el plazo descienden 15734 de 25545 que admiten alguna salida inicial y 21895 de 50127 que no.",
+      "fuente": "control_persistencia.py, persistencia_admision.",
+      "notas": "Sólo la primera ampliación."
+    },
+    {
+      "clave": "zorro_control_alturas_umbral",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La primera conexión conjunta de los 8388608 lados de altura 21 a uno ocurre a altura 40. A 39 sólo faltan los códigos 5849775 y 7504631.",
+      "fuente": "umbral_marcas.cpp y contraste_marcas.cpp, extremos de altura.",
+      "notas": "A plazo de seis quintos en cada red."
+    },
+    {
+      "clave": "zorro_control_alturas_critica",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La marca 249463951176689 falta a altura 39 incluso con plazo 48 y toda la cadena de 5849775 se activa a altura 40 con plazo 46.",
+      "fuente": "control_extremos.py, extremos.",
+      "notas": "Inversión de T y bajadas."
+    },
+    {
+      "clave": "zorro_control_alturas_grupos",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "A altura 21 hay 85870 componentes con mínimo positivo y 20350 sin elegido. Estas últimas se conectan todas a uno en altura 35.",
+      "fuente": "seguimiento_20261216.txt, red.",
+      "notas": "Componentes originales."
+    },
+    {
+      "clave": "zorro_control_alturas_seguir",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De los 528 mínimos iniciales de h=13 sólo 18039 persiste a altura 21, con 369 lados y 184 izquierdos en la franja. Enlaza con uno por primera vez a 23.",
+      "fuente": "seguimiento_20261216.txt, seguimiento, ejemplo y ultimo.",
+      "notas": "Ocho ampliaciones conservando el mínimo."
+    },
+    {
+      "clave": "zorro_control_alturas_visita",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 138194 mínimos, 105126 alcanzan 26 antes de la visita positiva a veinte módulo veintisiete. La fecha máxima de veinte es 24.",
+      "fuente": "control_extremos.py, primera.",
+      "notas": "Cohortes de alturas 13…21."
+    },
+    {
+      "clave": "zorro_control_alturas_inyeccion",
+      "fichero": "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La inyección de borde y su pertenencia a la componente se comprobaron en 248588 hojas de 29 árboles.",
+      "fuente": "control_extremos.py, censar.",
+      "notas": "La inyectividad se exige por árbol."
+    },
+    {
+      "clave": "zorro_mitad_umbral",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si para cada elegido positivo se cumple la cota superior entera de MasaMitad.suficiente en un corte admisible sin descenso o hay un descenso allí, todos los positivos llegan a uno.",
+      "fuente": "MasaMitad.lean, suficiente.",
+      "notas": "El límite superior requerido sigue abierto."
+    },
+    {
+      "clave": "zorro_mitad_exponente",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para z de resto 2 módulo 9, L=2^19 d y 4z≤27d, la mitad nueva contiene más de m(81d/(8z))^s/(5K) índices izquierdos conectados a z con cualquier tabla válida y H≥0.",
+      "fuente": "MITAD_NUEVA.md, inducción con pesos.",
+      "notas": "Para 0,91 se usan filas externas."
+    },
+    {
+      "clave": "zorro_mitad_colocar",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada b de resto 2 módulo 3 hasta 27d existe un x de índice entre 2^18 d incluido y 2^19 d excluido que visita b y hereda sus hojas.",
+      "fuente": "MitadNueva.lean, colocar.",
+      "notas": "Un impar intermedio y pasos pares."
+    },
+    {
+      "clave": "zorro_mitad_disjunta",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La inducción de masa sirve para cualquier predicado de índices izquierdos que cubra todos los extremos por visitas en su componente.",
+      "fuente": "UmbralPersistencia.lean, cotaCubierta.",
+      "notas": "Se mantienen las hipótesis sobre z, N, L y los pesos."
+    },
+    {
+      "clave": "zorro_mitad_potencia",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los cortes indicados y U la masa de la mitad nueva se cumple (81d)^3 < (9335U)^5 (8z)^3.",
+      "fuente": "MasaMitad.lean, incondicional.",
+      "notas": "Pesos de tres quintos íntegramente certificados."
+    },
+    {
+      "clave": "zorro_control_mitad_pares",
+      "fichero": "depuracion/zorro20261213/MITAD_NUEVA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se comprobaron las 74304 colocaciones con d de 1 a 128 y b de resto 2 módulo 3 hasta 27d, observando las 18 posiciones impares.",
+      "fuente": "control_mitad.py, control_simple.",
+      "notas": "Se itera T directamente."
+    },
+    {
+      "clave": "zorro_progresiones_ventana",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para M y λ>1 fijos, 3 no divisor de z y X suficientemente grande respecto de z, en cada clase módulo M y en (X,λX) hay al menos c(X/z)^s visitantes de z para cada exponente de tabla válido.",
+      "fuente": "PROGRESIONES_CONOS.md, cuenta.",
+      "notas": "Cota escrita uniforme en z y en la clase."
+    },
+    {
+      "clave": "zorro_progresiones_techo",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los visitantes construidos pueden llegar hasta z sin rebasar C X para una constante de M y λ.",
+      "fuente": "PROGRESIONES_CONOS.md, plantilla y techo.",
+      "notas": "No da una cota general después de llegar a z."
+    },
+    {
+      "clave": "zorro_progresiones_plantilla",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para d coprimo con 6 y cada b coprimo con 3 hay un antepasado múltiplo de d y coprimo con 3 a distancia en pasos de T acotada en función de d.",
+      "fuente": "Monks y coautores, lema 4.3 y transporte de plantillas.",
+      "notas": "La longitud del lema cuenta impares. Se acota el total por clases."
+    },
+    {
+      "clave": "zorro_progresiones_ajuste",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada M y λ fijos, toda hoja coprima con 3 de (N/4,N] admite un visitante en la ventana y clase prescritas a distancia acotada cuando N es la parte entera de X/R y R es fijo suficientemente grande.",
+      "fuente": "PROGRESIONES_CONOS.md, escala y ajuste exacto.",
+      "notas": "R depende del módulo y la ventana."
+    },
+    {
+      "clave": "zorro_progresiones_fecha",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con z de resto 2 módulo 9 se conserva la cota de orden (L/z)^s en cada progresión de índices y subintervalo proporcional interior de un lado con plazo al menos la valoración binaria del módulo de índices.",
+      "fuente": "PROGRESIONES_CONOS.md, alcance en la red.",
+      "notas": "Para L suficientemente grande respecto de z."
+    },
+    {
+      "clave": "zorro_control_progresiones_ensayo",
+      "fichero": "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 1953 ensayos se verificó el ajuste modular y en 1008 con q≤8192 además se comprobó la trayectoria completa.",
+      "fuente": "control_progresiones.py, ensayo.",
+      "notas": "Cinco configuraciones, siete objetivos por clase."
+    },
+    {
+      "clave": "zorro_entrada_sola",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el corte L de plazo cero, para 3L/4≤k<L de resto 5 módulo 8, el terminal 54k+13 carece de flechas entrantes para cualquier selector de hojas.",
+      "fuente": "EntradaNueva.lean, sinEntrada.",
+      "notas": "Se usa que todas las bajadas decrecen."
+    },
+    {
+      "clave": "zorro_entrada_activa",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el mismo dominio 54k+13 activa la flecha hacia la hoja seleccionada de D(81k+20) y estaba ausente a límite entero L/2.",
+      "fuente": "EntradaNueva.lean, activa y nuevo.",
+      "notas": "La fuente es (27k+1)/8."
+    },
+    {
+      "clave": "zorro_entrada_cuarto",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el corte L=2^65 d, N=B por 3^8 d, B=9 u 81 y 4z≤N para z de resto 2 módulo 9, el último cuarto contiene más de m(3N/(8z))^s/(5K) elegidos del lado B conectados a z.",
+      "fuente": "ENTRADA_NUEVA.md, construcción.",
+      "notas": "Prueba con cobertura finita externa."
+    },
+    {
+      "clave": "zorro_entrada_antigua",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para el lado derecho construido, el selector P,D,R,V dirige las flechas de grado uno a terminales de la componente de z en el corte anterior de plazo cero.",
+      "fuente": "ENTRADA_NUEVA.md, transporte de hojas.",
+      "notas": "No implica descenso del mínimo."
+    },
+    {
+      "clave": "zorro_control_entrada_residuos",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las 6096454 combinaciones de ocho posiciones separadas con las dos primeras en 0 y 2 y última hasta 51 cubren las 354294 unidades módulo 3^12. Hasta 50 falta una.",
+      "fuente": "control_mitad.py, construir y directo.",
+      "notas": "La sumatoria pondera cada posición por las potencias restantes de tres."
+    },
+    {
+      "clave": "zorro_control_entrada_cuarto",
+      "fichero": "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para d=1 se comprobaron 19683 hojas posibles a la izquierda y 177147 a la derecha, incluyendo las tres cantidades de impares.",
+      "fuente": "control_mitad.py, colocar.",
+      "notas": "Iteración directa, selector y condición de elegido."
+    },
+    {
+      "clave": "zorro_coste_exacto",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Existe un camino de coste a lo sumo k entre dos terminales si y sólo si existen dos prefijos dirigidos con final común y suma de costes a lo sumo k.",
+      "fuente": "CosteEncuentro.lean, exacto.",
+      "notas": "Precio natural por fuente, también al recorrer en sentido inverso."
+    },
+    {
+      "clave": "zorro_coste_red",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con selector fijo la conexión entre lados admitidos equivale a la existencia de algún camino de coste finito entre sus hojas seleccionadas.",
+      "fuente": "CosteEncuentro.lean, red.",
+      "notas": "No hay hipótesis de terminación."
+    },
+    {
+      "clave": "zorro_coste_reducir",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo camino mixto admite un encuentro de dos brazos orientados sin aumentar el coste.",
+      "fuente": "CosteEncuentro.lean, reducir.",
+      "notas": "Usa unicidad del sucesor."
+    },
+    {
+      "clave": "zorro_coste_contraer",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con precio cero para flechas antiguas y uno para nuevas, la distancia se conserva al contraer cada componente antigua.",
+      "fuente": "COSTE_ENCUENTRO.md, proyección y levantamiento.",
+      "notas": "Se incluyen vértices nuevos como individuales."
+    },
+    {
+      "clave": "zorro_coste_sin_salida",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si un terminal no tiene flecha, todo camino hacia otro de coste a lo sumo k admite una traza dirigida de vuelta hasta el primero con ese presupuesto.",
+      "fuente": "CosteEncuentro.lean, sinSalida.",
+      "notas": "No obliga a que el otro extremo tenga elegido."
+    },
+    {
+      "clave": "zorro_coste_bloqueado",
+      "fichero": "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Un terminal distinto de uno sin flecha carece de camino a uno cualquiera que sea el coste.",
+      "fuente": "CosteEncuentro.lean, bloqueado.",
+      "notas": "Afirmación para el mismo corte."
+    },
+    {
+      "clave": "zorro_control_transicion_franja",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al sumar cinco fechas, de 41011 bajadas de franja 37326 usan como mínimo una sola flecha nueva, 3523 dos, 159 tres y 3 cuatro.",
+      "fuente": "distancias_20261216.txt, p franja.",
+      "notas": "Un voto por mínimo inicial en la franja de h=13…21."
+    },
+    {
+      "clave": "zorro_control_transicion_coste",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las ocho ampliaciones de altura, 23709 de 37629 descensos tienen coste uno y 23409 de 37373 bajadas de franja tienen coste uno.",
+      "fuente": "cruce_transicion_20261216.jsonl, a_coste y a_franja.",
+      "notas": "Alturas iniciales 13…20."
+    },
+    {
+      "clave": "zorro_control_transicion_apertura",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con cinco fechas más hay 54937 aperturas sin descenso y 162 descensos con salida todavía bloqueada.",
+      "fuente": "distancias_20261216.txt, p estado.",
+      "notas": "Se conserva el mínimo inicial como unidad."
+    },
+    {
+      "clave": "zorro_control_transicion_entrada",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 37809 descensos de coste uno hay 37469 salidas directas hacia un mínimo menor y 480 entradas desde uno menor, con 140 de ambos tipos.",
+      "fuente": "cruce_transicion_20261216.jsonl, p_entrada.",
+      "notas": "Mismos cortes de cinco fechas más."
+    },
+    {
+      "clave": "zorro_control_transicion_cerca",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las dos primeras ausencias distinguen 55163 mínimos a una activación de la base, 27379 a dos y 55652 en el resto.",
+      "fuente": "distancias_20261216.txt, p prefijo.",
+      "notas": "El tercer caso no requiere resolver la cola."
+    },
+    {
+      "clave": "zorro_control_transicion_masa",
+      "fichero": "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En altura 21 los máximos de mitad nueva de componentes con mínimo elegido positivo son 88 izquierdos, 22 elegidos izquierdos y 31 elegidos derechos, los tres en 18039.",
+      "fuente": "distancias_20261216.txt, masa 21.",
+      "notas": "Se excluyen la base y los grupos sin elegido."
+    },
+    {
+      "clave": "zorro_orden_huellas_comparar",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para dos lados de la misma componente, unir los terminales iniciales de ella a las hojas de los dos prefijos respectivos da conjuntos comparables por inclusión, a plazos arbitrarios.",
+      "fuente": "OrdenHuellas.lean, comparar.",
+      "notas": "Se conservan los terminales individuales."
+    },
+    {
+      "clave": "zorro_orden_huellas_maximo",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda lista finita no vacía de prolongaciones individuales de una componente tiene un miembro que cubre todas sus huellas acumuladas.",
+      "fuente": "OrdenHuellas.lean, maximo.",
+      "notas": "Puede haber empate."
+    },
+    {
+      "clave": "zorro_orden_huellas_frontera",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Al salir por primera vez de un conjunto que cubría todas las hojas anteriores se añade una rama de 18n+13 desde una fuente sin arco permitido.",
+      "fuente": "OrdenHuellas.lean, sale.",
+      "notas": "Los arcos se permiten cuando cabe toda la rama."
+    },
+    {
+      "clave": "zorro_orden_huellas_invariante",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Un predicado constante por los arcos permitidos se conserva entre hojas de los prefijos que caben en el conjunto.",
+      "fuente": "HojasComunes.lean, ramas y prefijo.",
+      "notas": "El selector es fijo."
+    },
+    {
+      "clave": "zorro_orden_huellas_base",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todas las hojas de todas las fechas de un lado ya conectado a 1 pertenecen a la componente inicial de 1.",
+      "fuente": "OrdenHuellas.lean, base.",
+      "notas": "La componente puede recibir lados de fuera."
+    },
+    {
+      "clave": "zorro_orden_huellas_reemplazo",
+      "fichero": "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para una ampliación finita sólo de plazos basta prolongar un representante máximo por componente para conservar la conectividad de los lados iniciales.",
+      "fuente": "ORDEN_HUELLAS.md, sustitución.",
+      "notas": "No se exige que sea el código mínimo."
+    },
+    {
+      "clave": "zorro_ritmo_huellas_cota",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con d fechas adicionales a plazo inicial H en una componente se obtienen a lo sumo la parte entera de (d+4)/3 huellas distintas estrictamente mayores que la inicial entre todos sus lados y plazos.",
+      "fuente": "RITMO_HUELLAS.md, argumento por el representante máximo.",
+      "notas": "Se cuentan conjuntos de terminales, no el número de terminales."
+    },
+    {
+      "clave": "zorro_ritmo_huellas_suma",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La suma de indicadores de novedad posible en d pasos consecutivos multiplicada por tres no supera d+4.",
+      "fuente": "RitmoHuellas.lean, limite.",
+      "notas": "La condición de novedad es necesaria."
+    },
+    {
+      "clave": "zorro_ritmo_huellas_sin_saltos",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda huella incluida en la de otro prefijo de la misma componente aparece entera en alguna fecha de ese otro prefijo.",
+      "fuente": "SinSaltosHuellas.lean, sinSaltos.",
+      "notas": "La huella incorpora la componente inicial."
+    },
+    {
+      "clave": "zorro_ritmo_huellas_cambio",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada crecimiento de huella exige 11 módulo 16, 23 módulo 32 o 51,115,147,243 módulo 256 en el paso anterior.",
+      "fuente": "RitmoHuellas.lean, cambio.",
+      "notas": "Mapa T sobre positivos."
+    },
+    {
+      "clave": "zorro_ritmo_huellas_tabla",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El potencial de 256 residuos entre 0 y 4 satisface la desigualdad de un paso para todo inicio natural.",
+      "fuente": "RitmoHuellas.lean, tabla y paso.",
+      "notas": "El núcleo verifica 512 entradas."
+    },
+    {
+      "clave": "zorro_control_ritmo_potencial",
+      "fichero": "depuracion/zorro20261213/RITMO_HUELLAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La undécima aplicación del operador de máximos deja fija la tabla iniciada en cero.",
+      "fuente": "control_ritmo.py, potencial.",
+      "notas": "Cálculo entero de los 256 valores."
+    },
+    {
+      "clave": "zorro_traslado_bajadas_trans",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Alcanzar un valor por un prefijo de T seguido de bajadas es una relación transitiva sobre los positivos.",
+      "fuente": "TrasladoBajadas.lean, trans.",
+      "notas": "Se permite un prefijo o una ruta vacíos."
+    },
+    {
+      "clave": "zorro_traslado_bajadas_coste",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si a baja a b en n pasos, para cada i existe j≤i+2n tal que T^j(a) baja a T^i(b).",
+      "fuente": "TrasladoBajadas.lean, camino.",
+      "notas": "Sin asumir terminación."
+    },
+    {
+      "clave": "zorro_traslado_bajadas_vertical",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para una bajada V de a a b basta j≤i+1 para recuperar por bajadas la fecha i de b desde la fecha j de a.",
+      "fuente": "TrasladoBajadas.lean, vertical.",
+      "notas": "Se usa la racha impar de b."
+    },
+    {
+      "clave": "zorro_traslado_bajadas_marca",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si T^i(x) baja en r pasos al terminal s de fuente n y la valoración binaria de s+1 es d+2, x alcanza la marca 24n+17 por bajadas a una fecha a lo sumo i+2r+d+1.",
+      "fuente": "TrasladoBajadas.lean, fecha y camino.",
+      "notas": "Se cuenta desde cero."
+    },
+    {
+      "clave": "zorro_traslado_bajadas_ansari",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El conjunto de terminales es recursivamente suficiente en el sentido de Ansari, pues todo no terminal baja a un entero menor que se reúne con él.",
+      "fuente": "TRASLADO_BAJADAS.md, cruce con la definición 1.3 de Ansari.",
+      "notas": "El orden natural difiere del orden de códigos."
+    },
+    {
+      "clave": "zorro_control_traslado_coste",
+      "fichero": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se verificaron 480590 recuperaciones con cotas individuales para P, D, R y V.",
+      "fuente": "control_ritmo.py, probar.",
+      "notas": "a=1…32768 e i=0…10."
+    },
+    {
+      "clave": "zorro_prolongacion_marca",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si un lado x está conectado con el terminal de fuente n cuya marca no está usada, desde una fecha posterior a H de la propia órbita de x se baja a 24n+17.",
+      "fuente": "ProlongacionTotal.lean, marcaPropia.",
+      "notas": "No hay cota uniforme del plazo."
+    },
+    {
+      "clave": "zorro_prolongacion_relevo",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Al crecer el plazo sin límite, ningún sumidero fijo distinto de uno puede permanecer como tal en la componente de un origen ya admitido.",
+      "fuente": "PROLONGACION_TOTAL.md, renovación.",
+      "notas": "Puede surgir otro sumidero."
+    },
+    {
+      "clave": "zorro_prolongacion_sigue",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Alcanzar un terminal por T y bajadas permite alcanzar desde el mismo origen cualquier terminal al final de un prefijo dirigido activo desde aquél.",
+      "fuente": "ProlongacionTotal.lean, sigue.",
+      "notas": "Se requiere un prefijo finito."
+    },
+    {
+      "clave": "zorro_prolongacion_cierre",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El conjunto de terminales iniciales y futuros de un lado es el menor que contiene la componente inicial de terminales y añade las hojas de 18n+13 al contener la fuente correspondiente.",
+      "fuente": "PROLONGACION_TOTAL.md, cierre por ramas.",
+      "notas": "Prueba escrita apoyada en avanzar e iteraciones."
+    },
+    {
+      "clave": "zorro_prolongacion_cualquiera",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La unión de todas las huellas con la componente inicial coincide para cualesquiera dos lados de ella.",
+      "fuente": "ProlongacionTotal.lean, cualquiera.",
+      "notas": "Igualdad sobre los terminales."
+    },
+    {
+      "clave": "zorro_prolongacion_etapa",
+      "fichero": "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda etapa finita de cualquier lado aparece exactamente en algún plazo de cualquier otro de su componente inicial.",
+      "fuente": "PROLONGACION_TOTAL.md, finitud de las etapas y ausencia de saltos.",
+      "notas": "Los plazos pueden diferir."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_uno",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 41429 descensos a cinco fechas más, 41265 requieren un lado y 164 dos.",
+      "fuente": "prolongaciones_20261216.txt, lados.",
+      "notas": "Un voto por mínimo de la franja inicial de h=13…21."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_franja",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 41011 bajadas de franja, 40762 requieren un lado, 248 dos y una tres.",
+      "fuente": "testigos_prolongaciones_20261216.txt, total.",
+      "notas": "Lados concretos de toda la red inicial."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_propio",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El propio mínimo basta en 36822 casos y algún lado de su componente en 40910.",
+      "fuente": "cruce_prolongaciones_20261216.jsonl, propio.",
+      "notas": "Mismos mínimos y cinco fechas más."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_direcciones",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 519 mínimos basta prolongar un lado de otra componente con elegido menor y en 164 sirven ambas direcciones por separado.",
+      "fuente": "cruce_prolongaciones_20261216.jsonl, direcciones.",
+      "notas": "Se permiten otros mecanismos simultáneos."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_orden",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 164279 componentes que aportan terminales exteriores hay 141911 con una etapa, 22008 con dos y 360 con tres.",
+      "fuente": "prolongaciones_20261216.txt, orden.",
+      "notas": "Se incluyen los grupos antiguos y sin elegido."
+    },
+    {
+      "clave": "zorro_control_prolongaciones_apertura",
+      "fichero": "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 96204 aperturas del sumidero de un mínimo de franja hay 96193 con alguna aportación exterior propia.",
+      "fuente": "cruce_prolongaciones_20261216.jsonl, apertura.",
+      "notas": "Cinco fechas más a límite fijo."
+    },
+    {
+      "clave": "zorro_tercero_exterior_enlace",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los orígenes 7283691 y 5913121 están conectados en L=4194304 y H=26 pasando por 3836677.",
+      "fuente": "TerceroExterior.lean, unirLados.",
+      "notas": "Códigos de los lados derechos."
+    },
+    {
+      "clave": "zorro_tercero_exterior_marca",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde la fecha 26 del código 3836677 se baja a la marca 212872337 que el código 7283691 visita a fecha 29.",
+      "fuente": "TerceroExterior.lean, adelantada y pasoPropio.",
+      "notas": "La marca corresponde al terminal 94609927."
+    },
+    {
+      "clave": "zorro_control_tercero_aislado",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=21 y H=25 los códigos 7283691 y 3836677 forman componentes individuales, la segunda sin elegido, y 5913121 pertenece a la componente de uno.",
+      "fuente": "control_terceros.py, inspeccionar y cortes iniciales.",
+      "notas": "Identificación por dos motores."
+    },
+    {
+      "clave": "zorro_control_tercero_necesario",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Sin prolongar 3836677, hasta tres fechas más de cualquier otro lado dejan aislado 7283691.",
+      "fuente": "evidencia_prolongaciones.txt, incidencias 21.",
+      "notas": "No se añaden índices."
+    },
+    {
+      "clave": "zorro_control_tercero_exclusivo",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hay cinco pares de mínimo y plazo adicional con solución de un tercero y sin solución unilateral de ninguno de los extremos, correspondientes a tres mínimos.",
+      "fuente": "testigos_prolongaciones_20261216.txt, exclusivo.",
+      "notas": "Plazos de una a cinco fechas más."
+    },
+    {
+      "clave": "zorro_control_tercero_cinco",
+      "fichero": "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "A cinco fechas más, los 17 mínimos con solución por un tercero tienen también solución unilateral de alguno de los extremos.",
+      "fuente": "cruce_prolongaciones_20261216.jsonl, tercero.",
+      "notas": "Cohortes de h=13…21."
+    },
+    {
+      "clave": "zorro_pares_componer",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las ventajas certificadas por encuentros de prefijos de T se componen sumando sus cotas inferiores.",
+      "fuente": "ParesRelativos.componer",
+      "notas": "Se prolongan los dos encuentros sobre la órbita intermedia."
+    },
+    {
+      "clave": "zorro_pares_propia",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una ventaja positiva de un entero sobre sí mismo fuerza repetición en su órbita.",
+      "fuente": "ParesRelativos.propia",
+      "notas": "Se continúa después de uno."
+    },
+    {
+      "clave": "zorro_pares_vertical",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda bajada vertical de 2b+1 a b tiene ventaja no negativa.",
+      "fuente": "ParesRelativos.vertical",
+      "notas": "Se consume una racha finita."
+    },
+    {
+      "clave": "zorro_pares_ruta",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda ruta finita de bajadas P,D,R,V proporciona una ventaja no negativa de la entrada sobre la salida.",
+      "fuente": "ParesRelativos.ruta",
+      "notas": "Puede haber igualdad."
+    },
+    {
+      "clave": "zorro_pares_marca",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde el terminal de fuente n se pasa por 24n+17 y se alcanza 18n+13 con al menos una entrada par.",
+      "fuente": "ParesRelativos.flecha, tramo inicial",
+      "notas": "Cuenta pares del prefijo ordinario."
+    },
+    {
+      "clave": "zorro_pares_flecha",
+      "fichero": "depuracion/zorro20261213/PARES_RELATIVOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una flecha de terminal a cualquier hoja de la rama D certifica ventaja de al menos un par.",
+      "fuente": "ParesRelativos.flecha",
+      "notas": "No exige selector fijo."
+    },
+    {
+      "clave": "zorro_traza_repite",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si una traza de terminales repite algún valor, la órbita ordinaria de partida acaba repitiendo.",
+      "fuente": "CaminoTerminal.repite",
+      "notas": "La traza puede cambiar su elección después de repetir."
+    },
+    {
+      "clave": "zorro_traza_vuelta",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo origen positivo y cualquiera de sus trazas, repetir en la órbita equivale a repetir en la traza.",
+      "fuente": "CaminoTerminal.coincide",
+      "notas": "Se fija uno en la traza y se continúa T tras uno."
+    },
+    {
+      "clave": "zorro_traza_desde",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada término de una traza se realiza desde la entrada por un prefijo ordinario seguido de bajadas.",
+      "fuente": "CaminoTerminal.desde",
+      "notas": "El plazo puede depender del término."
+    },
+    {
+      "clave": "zorro_traza_diferencia",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos términos de una traza separados por d saltos certifican ventaja de al menos d pares del primero sobre el segundo.",
+      "fuente": "CaminoTerminal.diferencia",
+      "notas": "Incluye el lazo artificial de uno."
+    },
+    {
+      "clave": "zorro_traza_llegada",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una órbita positiva alcanza uno si y sólo si lo alcanza cualquier traza dada desde ella.",
+      "fuente": "CaminoTerminal.llegada",
+      "notas": "La cuenta hasta uno se usa sólo bajo hipótesis de llegada."
+    },
+    {
+      "clave": "zorro_traza_escapa",
+      "fichero": "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La ausencia de repetición en la órbita equivale a que una traza arbitraria dada escape de toda cota.",
+      "fuente": "CaminoTerminal.infinita",
+      "notas": "No da una cota efectiva."
+    },
+    {
+      "clave": "zorro_rango_cierre",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "A límite de índices fijo y con el lado admitido, la órbita repite si y sólo si para algún plazo todas sus hojas futuras están en la componente de partida.",
+      "fuente": "SincroniaHuellas.cerrada",
+      "notas": "Existencia sin fecha explícita."
+    },
+    {
+      "clave": "zorro_rango_misma",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En una componente cerrada respecto de un lado, las hojas de todas las fechas de cada lado están en la misma componente.",
+      "fuente": "SincroniaHuellas.misma",
+      "notas": "Se conserva la red de partida."
+    },
+    {
+      "clave": "zorro_rango_unico",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin repetición en x, todos sus encuentros con y dan las mismas diferencias de pasos y de entradas pares.",
+      "fuente": "ParesRelativos.unico",
+      "notas": "No garantiza encuentro con y."
+    },
+    {
+      "clave": "zorro_rango_todas",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin repetición, para cada N hay un mismo índice tras el cual todas las trazas desde x superan N.",
+      "fuente": "ParesRelativos.escapanTodas",
+      "notas": "El índice puede depender de x y N."
+    },
+    {
+      "clave": "zorro_rango_rutas",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin repetición, a partir de cierto plazo todos los destinos de bajadas desde cualquier fecha posterior superan una cota fija dada.",
+      "fuente": "ParesRelativos.permanencia",
+      "notas": "Incluye la ruta vacía."
+    },
+    {
+      "clave": "zorro_rango_retorno",
+      "fichero": "depuracion/zorro20261213/RANGO_RELATIVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La repetición equivale a tener hojas de valor acotado en fechas arbitrariamente tardías.",
+      "fuente": "ParesRelativos.retorno",
+      "notas": "La cota puede depender del origen."
+    },
+    {
+      "clave": "zorro_sincronia_comun",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si algún lado sale de la componente, todos pasan ordinariamente por el mismo 27n+20 después del corte.",
+      "fuente": "SincroniaHuellas.comun",
+      "notas": "Las fechas pueden variar con el lado."
+    },
+    {
+      "clave": "zorro_sincronia_grande",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin repetición se pueden pedir simultáneamente un plazo y un índice de encuentro común superiores a cualquier cota dada.",
+      "fuente": "SincroniaHuellas.grande",
+      "notas": "La componente depende del plazo."
+    },
+    {
+      "clave": "zorro_sincronia_tramo",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada paso recursivo de la reducción introduce tres pasos de T sin adiciones y dos entradas pares entre la salida y el caso final.",
+      "fuente": "TramoComun.tramo",
+      "notas": "La entrada no es múltiplo de tres."
+    },
+    {
+      "clave": "zorro_sincronia_fechas",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con d reducciones y tipo u, el valor común se visita 3d+u+3 fechas después de la salida y en ese tramo hay 2d+u+1 entradas pares.",
+      "fuente": "TramoComun.reloj",
+      "notas": "El tipo vale cero o uno."
+    },
+    {
+      "clave": "zorro_sincronia_puente",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las hojas de 72n+53 son la unión de las hojas de 48n+35 y 27n+20.",
+      "fuente": "TramoComun.puente",
+      "notas": "Se conservan todas las ramas."
+    },
+    {
+      "clave": "zorro_sincronia_perfil",
+      "fichero": "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La huella completa para todos los plazos es la unión inicial con las hojas de 18n+13 desde I, de Z desde J y de la órbita de Z desde K.",
+      "fuente": "SincroniaHuellas.perfil",
+      "notas": "Z=27n+20. Se requiere primera salida."
+    },
+    {
+      "clave": "zorro_representantes_dos",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada componente inicial con un lado existen dos lados posiblemente iguales que cubren la unión de las huellas de todos los lados en cada plazo común.",
+      "fuente": "SincroniaHuellas.dos",
+      "notas": "No cubre la entrada de lados nuevos."
+    },
+    {
+      "clave": "zorro_representantes_primero",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si hay salida, se puede incluir en una pareja suficiente un lado con la fecha mínima de salida.",
+      "fuente": "SincroniaHuellas.dos, elección del primer testigo",
+      "notas": "La selección usa los perfiles."
+    },
+    {
+      "clave": "zorro_representantes_clase",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n múltiplo de tres, toda reducción a n desde una entrada coprima con tres tiene profundidad cero.",
+      "fuente": "TramoComun.tramo, primera fila",
+      "notas": "Se consideran las reducciones de salida."
+    },
+    {
+      "clave": "zorro_representantes_tipo",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si n es uno o dos módulo tres, el tipo de salida es respectivamente uno o cero para todos los lados que salen hacia n.",
+      "fuente": "TramoComun.Clase y TramoComun.tramo",
+      "notas": "El lado es coprimo con tres."
+    },
+    {
+      "clave": "zorro_representantes_pareja",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "De tres perfiles admisibles que minimizan respectivamente I,J,K, se pueden escoger dos que cubren los tres mínimos.",
+      "fuente": "SincroniaHuellas.pareja",
+      "notas": "Se permite empate."
+    },
+    {
+      "clave": "zorro_representantes_red",
+      "fichero": "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda red de partida tiene cotas finitas para los valores de los dos extremos de sus conexiones.",
+      "fuente": "SincroniaHuellas.acotada",
+      "notas": "El límite depende de L y H."
+    },
+    {
+      "clave": "zorro_control_sincronia_real",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 14 de 235166 componentes fuera de uno hace falta una pareja para conservar las huellas en todos los plazos.",
+      "fuente": "contraste_sincronia_20261216.txt, coste",
+      "notas": "Alturas 13 a 21."
+    },
+    {
+      "clave": "zorro_control_sincronia_terna",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 45 componentes ningún código minimiza simultáneamente las tres fechas. En 31 de ellas basta un código por ausencia de adiciones efectivas.",
+      "fuente": "cruce_sincronia_20261216.jsonl, fechas",
+      "notas": "Los tres mínimos permiten una prueba suficiente."
+    },
+    {
+      "clave": "zorro_control_sincronia_minimo",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 124123 de 138194 componentes con mínimo en la franja nueva, el propio mínimo cubre todas las prolongaciones a plazo común.",
+      "fuente": "sincronia_20261216.txt, gana_todo",
+      "notas": "Se admite el caso de un solo lado."
+    },
+    {
+      "clave": "zorro_control_sincronia_varios",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre las 30713 componentes de mínimos con más de un lado, el propio mínimo cubre todos los plazos en 16642.",
+      "fuente": "cruce_sincronia_20261216.jsonl, relevo",
+      "notas": "Se condiciona en la multiplicidad inicial."
+    },
+    {
+      "clave": "zorro_control_sincronia_primero",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En la población de mínimos, el mínimo inicial alcanza la mejor primera salida en 124124 casos y la mejor visita al punto común en 124127.",
+      "fuente": "cruce_sincronia_20261216.jsonl, primero",
+      "notas": "Se incluyen empates."
+    },
+    {
+      "clave": "zorro_control_sincronia_lados",
+      "fichero": "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 419655 lados fuera de uno, salen 167964 hasta cinco fechas adicionales. El máximo retraso de la salida desde H fue de 203 pasos.",
+      "fuente": "sincronia_20261216.txt, plazo y salida_max",
+      "notas": "Alturas 13 a 21 y plazo inicial de seis quintos."
+    },
+    {
+      "clave": "zorro_retorno_fuente_1",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una órbita positiva repite y evita uno para algún origen si y sólo si hay una fuente n cuyo terminal es accesible desde 18n+13.",
+      "fuente": "RetornoFuente.criterio",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_retorno_fuente_2",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Un retorno a la fuente desde 18n+13 fuerza repetición sin llegada a uno desde su terminal.",
+      "fuente": "RetornoFuente.suficiente",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_retorno_fuente_3",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si una traza repite sin tocar uno, el tramo entre apariciones realiza un regreso al terminal desde la rama D de su fuente.",
+      "fuente": "RetornoFuente.regreso",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_retorno_fuente_4",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda órbita que repite sin visitar uno accede a una fuente con retorno.",
+      "fuente": "RetornoFuente.necesaria",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_retorno_fuente_5",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El acceso desde una entrada a un terminal por prefijo y bajadas equivale a un camino de cero o más arcos desde una hoja inicial.",
+      "fuente": "RetornoFuente.exacto",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_retorno_fuente_6",
+      "fichero": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada destino alcanzable por arcos desde las hojas de 18n+13 tiene ventaja a favor de la fuente y menor cuenta de pares si hay llegada.",
+      "fuente": "RetornoFuente.estricto",
+      "notas": "La existencia de un ciclo sigue abierta."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_1",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Un terminal de fuente n es accesible exactamente cuando hay una visita a 27n+20 desde la segunda fecha.",
+      "fuente": "VisitaFuente.preciso",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_2",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El regreso al terminal de fuente n desde la rama D equivale a periodicidad del propio 27n+20.",
+      "fuente": "VisitaFuente.periodo",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_3",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Un camino no vacío entre terminales no triviales equivale a una visita entre los valores correspondientes de la progresión en tiempo positivo.",
+      "fuente": "VisitaFuente.orden",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_4",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Existe una órbita que repite sin visitar uno si y sólo si algún valor 27n+20 es periódico.",
+      "fuente": "VisitaFuente.criterioZ",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_5",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las dos preimágenes a dos pasos de 27n+20 son 36n+26 y 108n+80 y ambas contienen la hoja de la fuente n.",
+      "fuente": "VisitaFuente.dos y recupera",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_diccionario_fuente_6",
+      "fichero": "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si una bajada llega a un valor que visita alguna de las dos preimágenes de la fuente, el valor de partida también visita alguna de ellas.",
+      "fuente": "VisitaFuente.paso",
+      "notas": "Se excluyen las dos primeras fechas."
+    },
+    {
+      "clave": "zorro_prioridad_r_1",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera visita a 20 módulo 27 contando desde la fecha dos tiene su terminal en la fecha cero.",
+      "fuente": "VisitaFuente.primera",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_prioridad_r_2",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La elección que da prioridad a R termina en uno precisamente si no existe visita a esa clase desde la segunda fecha.",
+      "fuente": "VisitaFuente.ausencia",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_prioridad_r_3",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cualquier elección con prioridad de R selecciona la fuente de la primera visita cuando existe.",
+      "fuente": "VisitaFuente.identifica",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_prioridad_r_4",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Al dar prioridad a R, todos los desempates acaban en el mismo terminal.",
+      "fuente": "VisitaFuente.mismoFinal",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_prioridad_r_5",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Hasta un terminal s mayor que uno, la primera fecha es dos más la valoración binaria de s+1 más el número de P, el doble de D y el número de V menos el de R.",
+      "fuente": "VisitaFuente.fecha",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_prioridad_r_6",
+      "fichero": "depuracion/zorro20261213/PRIORIDAD_R.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Remontar V desplaza en uno la primera fecha de previa y conserva su índice.",
+      "fuente": "VisitaFuente.verticalExacta",
+      "notas": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir."
+    },
+    {
+      "clave": "zorro_ultima_hoja_1",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una hoja antigua reaparece después de K menos dos exactamente si el valor visitado en K es periódico.",
+      "fuente": "UltimaHoja.ultima",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_ultima_hoja_2",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el punto de encuentro de la fuente es periódico, el origen conectado al terminal acaba en un ciclo ajeno a uno.",
+      "fuente": "UltimaHoja.ciclo",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_ultima_hoja_3",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos fechas antes de la visita se encuentra la propia hoja del sumidero.",
+      "fuente": "VisitaFuente.recupera aplicada en K menos dos",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_ultima_hoja_4",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda hoja alcanzada desde K menos uno es accesible desde 18n+13.",
+      "fuente": "UltimaHoja.despues",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_ultima_hoja_5",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una hoja antigua accesible desde la rama D del sumidero fuerza periodicidad del punto común.",
+      "fuente": "UltimaHoja.vuelve",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_ultima_hoja_6",
+      "fichero": "depuracion/zorro20261213/ULTIMA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las hojas de cualquier antecedente a un paso de 27n+20 son accesibles desde 18n+13.",
+      "fuente": "UltimaHoja.antes",
+      "notas": "Se exige que la marca no estuviera activa."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_1",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si una huella o componente contiene la etiqueta de una visita posterior y falta la de una visita anterior, hay una fuente accesible con punto común periódico.",
+      "fuente": "IntervaloVisitas.intervalo",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_2",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para una familia enlazada, que un terminal exterior accesible alcance otro interior fuerza periodicidad en una fuente accesible.",
+      "fuente": "IntervaloVisitas.sinHueco",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_3",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo terminal exterior accesible se alcanza desde la rama D de una primera fuente interior que no tiene toda esa rama dentro.",
+      "fuente": "IntervaloVisitas.frontera",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_4",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una cadena de arcos permitidos entre hojas se traslada al acceso desde una entrada fija.",
+      "fuente": "IntervaloVisitas.cadena",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_5",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La unión de las hojas de un prefijo finito es una familia enlazada.",
+      "fuente": "IntervaloVisitas.prefijo",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_intervalo_visitas_6",
+      "fichero": "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las etiquetas de una componente de la red inicial forman una familia enlazada para cada lado admitido de ella.",
+      "fuente": "IntervaloVisitas.componente",
+      "notas": "Una laguna implica un ciclo no trivial."
+    },
+    {
+      "clave": "zorro_selector_final_1",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si la órbita no acaba en un ciclo no trivial, sus hojas hasta H son exactamente los terminales entre la primera elección del origen y la última del valor en H, por accesibilidad.",
+      "fuente": "EntreExtremos.intervalo",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_selector_final_2",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La elección inicial con prioridad de R alcanza exactamente los mismos terminales que el origen por prefijo y bajadas.",
+      "fuente": "EntreExtremos.principio",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_selector_final_3",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El extremo obtenido con P,D,V,R alcanza el extremo del siguiente valor de T.",
+      "fuente": "SelectorFinal.avanza",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_selector_final_4",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Al remontar una bajada cualquiera, el extremo del hijo alcanza el del padre.",
+      "fuente": "SelectorFinal.sube",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_selector_final_5",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada hoja de un prefijo alcanza el extremo elegido por P,D,V,R en la última fecha.",
+      "fuente": "SelectorFinal.extremo",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_selector_final_6",
+      "fichero": "depuracion/zorro20261213/SELECTOR_FINAL.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La prioridad final selecciona una hoja del valor de partida para todo positivo.",
+      "fuente": "SelectorFinal.hoja",
+      "notas": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno."
+    },
+    {
+      "clave": "zorro_lectura_corte_1",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si la hoja uno no aparece hasta H, existe una visita a 20 módulo 27 desde H más cuatro cuya etiqueta ya está en la huella.",
+      "fuente": "AnticipoVisitas.anticipo",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_lectura_corte_2",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera visita desde la cuarta fecha, cuando existe, tiene una hoja inicial del mismo índice.",
+      "fuente": "AnticipoVisitas.cuatro",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_lectura_corte_3",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin ciclo ajeno a uno, las hojas de la fecha H son las hojas acumuladas aún accesibles desde el valor en H.",
+      "fuente": "LecturaCorte.corte",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_lectura_corte_4",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una etiqueta visitada en H más dos o después figura en el acumulado exactamente si está en la fecha final, salvo ciclo ajeno a uno.",
+      "fuente": "LecturaCorte.futura",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_lectura_corte_5",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Fuera de ciclos no triviales, las etiquetas propias con visita posterior a H más dos se leen en la fecha final descartando su posible previa.",
+      "fuente": "LecturaCorte.siguiente",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_lectura_corte_6",
+      "fichero": "depuracion/zorro20261213/LECTURA_CORTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si la hoja uno no está al comienzo, existe una primera previa desde la fecha dos y su terminal está ya al comienzo.",
+      "fuente": "AnticipoVisitas.futuro",
+      "notas": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial."
+    },
+    {
+      "clave": "zorro_control_extremos_1",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los 419655 lados consultados tienen su última hoja antigua dos pasos antes de la visita al valor del sumidero.",
+      "fuente": "extremos_visitas.cpp, control de fin y K",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_extremos_2",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se suman 1524395 visitas ordinarias hasta H más dos, 2059242 etiquetas propias y 2630634 visitas hasta el sumidero.",
+      "fuente": "extremos_20261216.txt, total",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_extremos_3",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los dos selectores y sus fechas coinciden con los extremos observados en los 419655 lados.",
+      "fuente": "control_extremos.py, comprobar",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_extremos_4",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 161324 lados la componente amplía el último extremo propio con un retraso de hasta 201 fechas.",
+      "fuente": "cruce_extremos_20261216.jsonl, extremos_lados",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_extremos_5",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 60871 lados se descuenta una previa al contar desde el corte. El número de visitas anticipadas varía de una a cinco.",
+      "fuente": "lectura_corte_20261216.txt",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_extremos_6",
+      "fichero": "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para los positivos hasta 65536 se examinan 1663931 rutas, de las que 105941 con prioridad de R coinciden con la primera visita o su ausencia.",
+      "fuente": "control_regla.py y evidencia_extremos.txt",
+      "notas": "Enumeración finita fuera de la componente de uno."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_1",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre aislados, con una visita anticipada descienden 27938 de 80328 y con varias 3974 de 27153.",
+      "fuente": "extremos_20261216.txt, tipo cero",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_2",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre aislados la primera proporción excede la segunda en cada una de las nueve alturas.",
+      "fuente": "estratos_20261216.txt, visitas_aislado",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_3",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 11045 mínimos el extremo colectivo avanza respecto del propio y en 19668 con varios lados coincide.",
+      "fuente": "cruce_extremos_20261216.jsonl, extremos_masa",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_4",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con varios lados y el mismo extremo descienden 5212 de 13938 con una visita anticipada y 1255 de 5730 con varias. El orden se mantiene en nueve alturas.",
+      "fuente": "estratos_20261216.txt, visitas_iguales",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_5",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al avanzar el extremo, descienden 2385 de 8748 con una anticipación y 665 de 2297 con varias.",
+      "fuente": "extremos_20261216.txt, tipo dos",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_control_estratos_visitas_6",
+      "fichero": "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al avanzar el extremo, la tasa con una visita anticipada supera la de varias en cuatro de las nueve alturas.",
+      "fuente": "estratos_20261216.txt, visitas_extra",
+      "notas": "Los cortes no se tratan como muestras independientes."
+    },
+    {
+      "clave": "zorro_plazo_hojas_1",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El coste λ se calcula por recursión decreciente con coste uno para P, dos para D y uno para V en ese orden de prioridad.",
+      "fuente": "PlazoHojas.limite y ecuaciones",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_plazo_hojas_2",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si a es tres módulo cuatro y no admite V, λ(a) es la valoración dos de a+1.",
+      "fuente": "PlazoHojas.valor y tres",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_plazo_hojas_3",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para y dos módulo cuatro se tiene λ(2y+1)=3+λ(T²y).",
+      "fuente": "PlazoHojas.parVertical",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_plazo_hojas_4",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si se admite V de 2b+1 a b, λ(b)+1≤λ(2b+1).",
+      "fuente": "PlazoHojas.cotaV",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_plazo_hojas_5",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para a positivo, λ(a)≤1+λ(Ta).",
+      "fuente": "PlazoHojas.avanza",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_plazo_hojas_6",
+      "fichero": "depuracion/zorro20261213/PLAZO_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para origen positivo x, H+λ(Tᴴx) no decrece al aumentar H.",
+      "fuente": "PlazoHojas.tiempo",
+      "notas": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno."
+    },
+    {
+      "clave": "zorro_ventana_exacta_1",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada aparición de una previa en b equivale a la de la misma previa de fuente, una fecha después en 2b+1, cuando cabe V.",
+      "fuente": "PlazoHojas.todas",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_ventana_exacta_2",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para b dos módulo cuatro las equivalencias de previas continúan en todas las fechas a partir del encuentro en la tercera fecha del padre.",
+      "fuente": "PlazoHojas.parDos",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_ventana_exacta_3",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una previa dentro del límite del hijo da otra de la misma fuente dentro del límite del padre en cualquier bajada.",
+      "fuente": "PlazoHojas.subir",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_ventana_exacta_4",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada terminal de fuente n tiene una previa de n dentro de su ventana local.",
+      "fuente": "PlazoHojas.terminal",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_ventana_exacta_5",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda hoja de fuente n de a tiene previa de n en una fecha de cero a λ(a).",
+      "fuente": "PlazoHojas.necesaria",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_ventana_exacta_6",
+      "fichero": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda previa de n en una fecha de cero a λ(a) aporta la hoja de fuente n de a.",
+      "fuente": "PlazoHojas.suficiente",
+      "notas": "La etiqueta uno se resuelve por el valor final."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_1",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La huella hasta H contiene la hoja de fuente n si y sólo si T visita 27n+20 entre 2 y D+2.",
+      "fuente": "PlazoHojas.prefijo",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_2",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La unión de intervalos de previas para fechas cero a H es el intervalo entero de cero a D.",
+      "fuente": "Inicios consecutivos y PlazoHojas.tiempo",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_3",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La hoja uno pertenece a la huella exactamente cuando el selector final en Tᴴx da uno.",
+      "fuente": "PlazoHojas.base",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_4",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con b dos módulo cuatro las órbitas de 2b+1 y b se igualan en fechas tres y dos respectivamente.",
+      "fuente": "PlazoHojas.puente",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_5",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el selector final da uno entonces Tᴰx vale uno o cinco.",
+      "fuente": "PlazoHojas.punto, rama del fondo",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_prefijo_exacto_6",
+      "fichero": "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el selector final da el terminal de fuente n entonces Tᴰx es previa de n.",
+      "fuente": "PlazoHojas.punto, rama de fuente",
+      "notas": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_1",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El conjunto de hojas se reconstruye con las visitas a 20 módulo 27 entre 2 y D+2 y el indicador de uno.",
+      "fuente": "PlazoHojas.lectura",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_2",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si falla el indicador final de uno, la fecha D+2 da el valor de la fuente del selector final.",
+      "fuente": "PlazoHojas.destino",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_3",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El indicador de hoja uno equivale a leer uno o cinco en D.",
+      "fuente": "PlazoHojas.uno",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_4",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El indicador de uno de una huella puede coexistir con etiquetas de fuente, como para 17 con plazo cero.",
+      "fuente": "Cálculo directo por D y R para 17",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_5",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos lados tienen hoja común exactamente cuando ambos indicadores valen o comparten etiqueta de visita en sus respectivos intervalos.",
+      "fuente": "PlazoHojas.cruce",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_reconstruccion_hojas_6",
+      "fichero": "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Unir cada lado al primero que lee su etiqueta para todas las etiquetas y para el indicador de uno da la misma partición de lados.",
+      "fuente": "Estrella por etiqueta y cierre transitivo",
+      "notas": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja."
+    },
+    {
+      "clave": "zorro_longitud_ventana_1",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada a positivo existe n con λ(a)≤2n y, si n>0, 3·4ⁿ≤4·3ⁿ·(a−1).",
+      "fuente": "PlazoHojas.pasos",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_longitud_ventana_2",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n≥5k se tiene 3ⁿ·4ᵏ≤4ⁿ.",
+      "fuente": "PlazoHojas.bloques",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_longitud_ventana_3",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si a≤4ᵏ entonces λ(a)≤10k.",
+      "fuente": "PlazoHojas.bits",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_longitud_ventana_4",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La posición i de T desde x es a lo sumo 2ⁱx.",
+      "fuente": "PlazoHojas.techo",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_longitud_ventana_5",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si x≤2ᵏ se leen todas las etiquetas a más tardar en H+10⌈(k+H)/2⌉+2.",
+      "fuente": "PlazoHojas.longitud",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_longitud_ventana_6",
+      "fichero": "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La cantidad de hojas distintas es a lo sumo D+2 al leer las D+1 posiciones de visitas y el indicador de uno.",
+      "fuente": "Longitud del intervalo y PlazoHojas.lectura",
+      "notas": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_1",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada j hay un lado izquierdo elegido de valor a lo sumo 216·32ʲ con al menos j+1 hojas en fecha cero.",
+      "fuente": "MarcasAnidadas.familia y unicidad de fuente",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_2",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si 9n=32m+16 entonces cₙ llega por dos dobles y una mitad a cₘ y λ disminuye en cinco.",
+      "fuente": "MarcasAnidadas.tramos",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_3",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Se puede imponer n dos módulo nueve en el origen de cada cadena de longitud j.",
+      "fuente": "MarcasAnidadas.origen",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_4",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Estas cadenas visitan valores 27n+20 con índices decrecientes en las fechas 5i+3 para i de cero a j.",
+      "fuente": "MarcasAnidadas.familia",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_5",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el lado v del corte lee una visita de índice n con 2(16n+11)<3v, se conecta a un elegido menor.",
+      "fuente": "DescensoAnidado.criterio",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_marcas_anidadas_6",
+      "fichero": "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los lados construidos con al menos un enlace tienen descenso a elegido menor ya en fecha cero.",
+      "fuente": "DescensoAnidado.familia",
+      "notas": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes."
+    },
+    {
+      "clave": "zorro_control_ventana_1",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se reconstruyeron las 18 particiones por visitas con coincidencia por código en 33 488 896 lados contados con repetición.",
+      "fuente": "red_por_visitas.cpp, verificación por mínimo bruto",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_ventana_2",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En orígenes uno a 16 384 y plazos cero a ocho coincidieron las 287 628 incidencias de las 147 456 huellas.",
+      "fuente": "control_marcas_anidadas.py, prefijos",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_ventana_3",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Coincidieron mínimos elegidos, lados y cantidades de hojas de 398 509 componentes.",
+      "fuente": "red_por_visitas.cpp, comprobación por componente",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_ventana_4",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se verificaron 8 385 marcas de las cadenas de longitudes cero a 128 por congruencia, ramas y fechas.",
+      "fuente": "control_marcas_anidadas.py, anidadas",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_ventana_5",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=21 y H=25 tienen hoja uno 78 391 lados y pertenecen a la base 8 198 173.",
+      "fuente": "particiones_visitas_20261216.txt, h=21 delta cero",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_ventana_6",
+      "fichero": "depuracion/zorro20261213/CONTROL_VENTANA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las lecturas en los 18 cortes emplearon 1 253 664 765 pasos de T con 164 944 391 visitas a 20 módulo 27 desde la fecha dos.",
+      "fuente": "particiones_visitas_20261216.txt, sumas de pasos y visitas",
+      "notas": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado."
+    },
+    {
+      "clave": "zorro_control_entradas_base_1",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 39 986 de 40 445 entradas a la base basta prolongar un lado propio hasta una etiqueta de la base antigua. Sólo 56 mínimos añaden el propio uno por algún lado propio.",
+      "fuente": "control_ventana_exacta.py, base y uno",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_control_entradas_base_2",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Coincidieron las 234 279 ternas de lado, etiqueta exterior y primera fecha adicional en 167 964 lados.",
+      "fuente": "control_ventana_exacta.py, cotejo de incidencias",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_control_entradas_base_3",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 34 531 mínimos basta la primera etiqueta exterior para tocar la base antigua y en 35 374 para tocar una componente antigua con elegido menor.",
+      "fuente": "ventana_exacta_20261216.txt, primera etiqueta",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_control_entradas_base_4",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Un solo lado propio basta para contactar con elegido menor por componente en 40 910 casos, el propio mínimo en 36 822.",
+      "fuente": "ventana_exacta_20261216.txt, propia y solo",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_control_entradas_base_5",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 30 140 mínimos una nueva etiqueta tiene código distinguido menor y en 17 886 basta el umbral sobre n para una visita distinta de uno.",
+      "fuente": "ventana_exacta_20261216.txt, directo y umbral",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_control_entradas_base_6",
+      "fichero": "depuracion/zorro20261213/ENTRADAS_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 81 mínimos aislados con al menos cuatro visitas entre H+3 y K ninguno sale por sí mismo en cinco fechas y uno desciende.",
+      "fuente": "ventana_exacta_20261216.txt, tipo cero",
+      "notas": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes."
+    },
+    {
+      "clave": "zorro_visitas_salida_1",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos fechas distintas con valor 20 módulo 27 distan al menos tres pasos.",
+      "fuente": "VisitasSalida.separacion",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_visitas_salida_2",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El paso siguiente a una visita está en clase 10 o 17 módulo 27.",
+      "fuente": "Evaluación de las dos ramas de T",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_visitas_salida_3",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde 16n+11 hay llegada a 27n+20 en cuatro pasos sin visitas intermedias desde la segunda posición.",
+      "fuente": "VisitasSalida.corta",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_visitas_salida_4",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde 32n+23 hay llegada a 27n+20 en cinco pasos sin visitas intermedias desde la segunda posición.",
+      "fuente": "VisitasSalida.larga",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_visitas_salida_5",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde un valor a reducido a n, antes de la llegada construida a 27n+20 sólo puede haber una visita desde la segunda posición, en la cuarta.",
+      "fuente": "VisitasSalida.interior",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_visitas_salida_6",
+      "fichero": "depuracion/zorro20261213/VISITAS_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La visita intermedia exige a=16k+3 con k dos módulo tres y excluye que Ta sea visita.",
+      "fuente": "VisitasSalida.levanta",
+      "notas": "No se limita la demora hasta la primera salida."
+    },
+    {
+      "clave": "zorro_demora_visitas_1",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La antepenúltima visita hasta K ocurre a más tardar en m cuando hay al menos tres visitas.",
+      "fuente": "VisitasSalida.tercera",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_demora_visitas_2",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera visita K al valor de la fuente de salida existe y supera m.",
+      "fuente": "VisitasSalida.existe y previo",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_demora_visitas_3",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si B es al menos tres se tiene I−H≥3B−5.",
+      "fuente": "VisitasSalida.demora",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_demora_visitas_4",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con al menos cuatro visitas hasta K no se sale por el lado en las seis fechas siguientes.",
+      "fuente": "VisitasSalida.cuatro",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_demora_visitas_5",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si B≥3 e I−H≤3B−4, la penúltima visita es m+4 y la antepenúltima está en m o m−1.",
+      "fuente": "VisitasSalida.borde",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_demora_visitas_6",
+      "fichero": "depuracion/zorro20261213/DEMORA_VISITAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La misma cota de demora con B reemplazado por un límite inferior de al menos tres basta para impedir salidas antes de la fecha acotada.",
+      "fuente": "VisitasSalida.barrera",
+      "notas": "No basta el bloqueo de un solo lado para impedir la fusión de su componente."
+    },
+    {
+      "clave": "zorro_entrada_forzada_1",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo lado de la componente con sumidero de fuente n tiene primera visita a 27n+20.",
+      "fuente": "VisitasSalida.encuentro",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_entrada_forzada_2",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si existe salida desde tal lado, su fuente coincide con la del sumidero antiguo.",
+      "fuente": "Unicidad del sumidero en VisitasSalida.desdeCorte",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_entrada_forzada_3",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con b+2 visitas desde H+3 antes de K, todas las hojas del lado hasta H+3b+3 permanecen en la componente.",
+      "fuente": "VisitasSalida.desdeCorte",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_entrada_forzada_4",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Sin salidas propias ni entradas externas una incidencia ampliada conserva la pertenencia a la componente anterior.",
+      "fuente": "Caso hoja de VisitasSalida.conserva",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_entrada_forzada_5",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si todos los lados satisfacen el bloqueo, una nueva conexión exterior exige que un lado exterior toque una hoja antigua.",
+      "fuente": "VisitasSalida.entrada",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_entrada_forzada_6",
+      "fichero": "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El lado exterior que incorpora una hoja antigua lo hace en una fecha posterior al plazo inicial.",
+      "fuente": "Definición de incidencia en la red anterior",
+      "notas": "La entrada puede venir de una componente sin elegido menor."
+    },
+    {
+      "clave": "zorro_piso_minimo_1",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada hoja en el plazo de v tiene índice distinguido l con v≤2l.",
+      "fuente": "PisoMinimo.inicio",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_piso_minimo_2",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La condición sobre los índices se hereda por toda ruta de bajadas.",
+      "fuente": "PisoMinimo.hereda",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_piso_minimo_3",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo valor a alcanzado por bajadas desde una posición del plazo cumple 2a≥3v.",
+      "fuente": "PisoMinimo.piso",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_piso_minimo_4",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En clase uno módulo tres se cumple a≥3v+1.",
+      "fuente": "PisoMinimo.unoTres",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_piso_minimo_5",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con v positivo ninguna hoja de esas rutas es uno.",
+      "fuente": "PisoMinimo.distinto",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_piso_minimo_6",
+      "fichero": "depuracion/zorro20261213/PISO_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El límite inferior 2a≥3v se aplica a cada posición ordinaria del prefijo hasta H.",
+      "fuente": "PisoMinimo.inicio y piso sin bajadas",
+      "notas": "Las cotas necesarias no garantizan permanencia."
+    },
+    {
+      "clave": "zorro_ramas_minimo_1",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Una mitad par o una doble preferida conserva todas las hojas salvo a lo sumo una.",
+      "fuente": "PisoMinimo.parte",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_ramas_minimo_2",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La excepción de una mitad viene de una previa en cero y la de una doble de una previa en uno.",
+      "fuente": "PisoMinimo.hueco y paridad",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_ramas_minimo_3",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si hay varias hojas se alcanza un padre c que las conserva todas y cuyo hijo b de clase uno deja a lo sumo una aparte.",
+      "fuente": "PisoMinimo.primera",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_ramas_minimo_4",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El padre de separación c satisface c≥4v+1.",
+      "fuente": "PisoMinimo.altura",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_ramas_minimo_5",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con a distinto de dos módulo tres, el primer padre c puede tomarse con 2c≤a. Si a es impar de clase uno se tiene 8c≤3a+1.",
+      "fuente": "PisoMinimo.prolonga y Corte",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_ramas_minimo_6",
+      "fichero": "depuracion/zorro20261213/RAMAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el hijo b es par y 2b difiere de c, se tiene c≥12v+5 y c ocho módulo nueve.",
+      "fuente": "PisoMinimo.altura, caso excepcional",
+      "notas": "Se comparan hojas desde cada valor, con plazo local cero."
+    },
+    {
+      "clave": "zorro_hojas_minimo_1",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si un valor que respeta v tiene al menos tres hojas, llega sin perder hojas a una separación de altura al menos 12v+1.",
+      "fuente": "PisoMinimo.umbral y doce",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_hojas_minimo_2",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para a≤12v que respeta v hay a lo sumo dos hojas.",
+      "fuente": "PisoMinimo.izquierda",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_hojas_minimo_3",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para 2a≤81v con a distinto de ocho módulo nueve que respeta v hay a lo sumo tres hojas.",
+      "fuente": "PisoMinimo.derecha",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_hojas_minimo_4",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo código sin elegido menor tiene a lo sumo dos hojas iniciales a la izquierda y tres a la derecha.",
+      "fuente": "PisoMinimo.inicial",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_hojas_minimo_5",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En L=384 y H=0 el código elegido 766 carece de elegido menor y tiene exactamente las hojas 2299 y 2587.",
+      "fuente": "PisoMinimo.dosExactas y minimoIzq",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_hojas_minimo_6",
+      "fichero": "depuracion/zorro20261213/HOJAS_MINIMO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En L=110 y H=0 el código elegido 219 carece de elegido menor y tiene exactamente las hojas 1659, 1867 y 5899.",
+      "fuente": "PisoMinimo.tresExactas y minimoDer",
+      "notas": "La unión sobre las fechas siguientes puede superar estos límites."
+    },
+    {
+      "clave": "zorro_control_barrera_1",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 94 623 lados de 419 655 quedan cuatro visitas o más y ninguno añade hoja exterior en seis fechas.",
+      "fuente": "control_barrera.py y contraste por ramas",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_barrera_2",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La demora 3B−5 se alcanza en 152 lados con B=3 y en cinco con B=4.",
+      "fuente": "barrera_20261216.txt, igualdad",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_barrera_3",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 3 083 mínimos izquierdos de la franja hay 567 con dos hojas iniciales y entre 135 111 derechos hay 322 con tres.",
+      "fuente": "entradas_forzadas_20261216.txt, hojas iniciales",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_barrera_4",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con B de al menos cuatro sólo cinco lados añaden hoja exterior en la fecha siete adicional.",
+      "fuente": "control_entrada_forzada.py, prolongación por ramas",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_barrera_5",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 4 223 mínimos de la franja con cuatro visitas o más, en 4 136 hay un compañero con menos de cuatro y en 2 637 algún compañero sale en cinco fechas.",
+      "fuente": "barrera_20261216.txt, apoyo",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_barrera_6",
+      "fichero": "depuracion/zorro20261213/CONTROL_BARRERA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 87 mínimos se bloquean todos los lados por cuatro visitas o más. Uno desciende en cinco fechas y ninguno alcanza la base.",
+      "fuente": "barrera_20261216.txt, bloqueo colectivo",
+      "notas": "Medición del censo y de la franja, sin independencia entre alturas."
+    },
+    {
+      "clave": "zorro_control_entrada_1",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El único descenso con bloqueo colectivo es de 8134871 a 4453515 en h=21 y queda en la franja.",
+      "fuente": "barrera_20261216.txt, exterior",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_control_entrada_2",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El lado 4453515 añade en fecha 30 la hoja 219641503 y llega al origen de 8134871 en fecha 34.",
+      "fuente": "entradas_forzadas_20261216.txt, entrada",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_control_entrada_3",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hay 634 ternas de emisor, hoja y primera fecha que permiten entrada desde una componente con elegido menor a 519 mínimos.",
+      "fuente": "control_entrada_forzada.py, ternas",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_control_entrada_4",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 452 mínimos la hoja incorporada pertenece a la propia huella de w y en 332 ya pertenece en fecha cero.",
+      "fuente": "entradas_forzadas_20261216.txt, etiqueta e inicial",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_control_entrada_5",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 361 mínimos algún emisor alcanza el origen del receptor a más tardar en la visita física de la etiqueta, en 37 lo hace ya al incorporar la hoja.",
+      "fuente": "entradas_forzadas_20261216.txt, origen y en_plazo",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_control_entrada_6",
+      "fichero": "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 352 mínimos puede emitir el propio mínimo de la otra componente y en 451 algún emisor tiene código menor que el receptor.",
+      "fuente": "entradas_forzadas_20261216.txt, minimo y menor",
+      "notas": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_1",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo (S37) de Weaver 28 v3, el número de mínimos nuevos es O(2^((θ−γ)h)) para algún γ>0, con θ=H₂(log₃ 2).",
+      "fuente": "Dos fechas dentro del plazo",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_2",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada mínimo nuevo exige Jⱼ>j log₃ 2−4 impares para toda fecha j≤H, h≥1.",
+      "fuente": "Producto bajo el piso físico",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_3",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo origen de lado tiene un positivo menor que lo alcanza en un paso de T, por lo que su reloj en Weaver 178 vale cero.",
+      "fuente": "TransferenciaMasa.entradaMenor",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_4",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si v≥146 es elegido, su origen menos 648 tiene un código elegido menor. Un mínimo tal excluye la igualdad simultánea con ese visitante hasta H.",
+      "fuente": "TransferenciaMasa.anterior y sinPar",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_5",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con el teorema 13.19 de Petojević y Tamura, antes de seleccionar, los fallos equilibrados del par a distancia 648 al paso h son O(2ʰ/√h) por lado.",
+      "fuente": "Residuos completos en cada lado",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_6",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo la cuenta (10) de Weaver 178, la barrera de los primeros h pesos da O(2^(θh)/(h+1)^(3/2)) mínimos nuevos.",
+      "fuente": "Nueve unos antes de la palabra",
+      "notas": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa."
+    },
+    {
+      "clave": "zorro_masa_limite_1",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Suponiendo Leen y Mazur, si H tiende a infinito, Collatz equivale a que el máximo de masa de la mitad nueva por componente de mínimo positivo sea o(L) en una subsucesión.",
+      "fuente": "Criterio por el máximo",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_masa_limite_2",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo Leen, para todo H≥0 y cada clase completa C, la proporción con V=v(C) tiene límite inferior al menos d(C)/64.",
+      "fuente": "Cinco divisiones y martingala",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_masa_limite_3",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Dos lados se conectan si se reúnen y en ambos prefijos toda imagen que aporta novedad tras el plazo satisface 16a<9L+2.",
+      "fuente": "TransferenciaMasa.encuentro",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_masa_limite_4",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cuando 32 divide al origen, las primeras cinco entradas son pares y basta exigir el techo después de ellas para cubrir el prefijo a plazo cero.",
+      "fuente": "TransferenciaMasa.cinco",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_masa_limite_5",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo Leen, cuando H tiende a infinito la ley de V converge en variación total a las masas d(C) en los códigos mínimos permanentes v(C).",
+      "fuente": "Truncamiento del mínimo orbital y acoplamiento",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_masa_limite_6",
+      "fichero": "depuracion/zorro20261213/MASA_LIMITE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo Leen y con H tendiendo a infinito, la proporción con V≥f(h) tiende a cero para toda f que tienda a infinito.",
+      "fuente": "Cola de la ley límite",
+      "notas": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1."
+    },
+    {
+      "clave": "zorro_control_literatura_1",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 33 780 izquierdos fuera de la base, 6 210 tienen mínimo nuevo y 27 570 uno anterior.",
+      "fuente": "Partición de la masa",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_control_literatura_2",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De esos izquierdos entran en la base 1 837 con mínimo nuevo y 8 512 con mínimo anterior tras cinco fechas.",
+      "fuente": "Unión de sumideros a L fijo",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_control_literatura_3",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los 138 194 mínimos nuevos de ambos lados se cumplen los filtros de pesos y falla la igualdad simultánea con el desplazado hasta H.",
+      "fuente": "Control de los mismos mínimos",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_control_literatura_4",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los máximos de masa izquierda de la mitad nueva fuera de la base en h=20 y 21 son 135 y 88.",
+      "fuente": "Tamaño por mínimo bruto",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_control_literatura_5",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 4 186 112 izquierdos, 11 483 se reúnen equilibradamente con su desplazado en 648 hasta h y ninguno de ellos es mínimo nuevo.",
+      "fuente": "Cruce de pares",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_control_literatura_6",
+      "fichero": "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El techo posterior a H se excede o alcanza en 1 911 008 izquierdos, incluidos los 33 780 fuera de la base.",
+      "fuente": "Cruce del techo",
+      "notas": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos."
+    },
+    {
+      "clave": "zorro_contraste_fase_tres_7",
+      "fichero": "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Bajo la cota canónica de la proposición 4 de Weaver y Wren 110 con los parámetros de (30), N(h)=O(2^((θ−1/240)h)), θ=H₂(log₃ 2).",
+      "fuente": "Estimación del peso al paso h+⌊5h/48⌋",
+      "notas": "Implicación condicional escrita. Se verifica la aritmética en Lean. La concentración externa y el umbral inefectivo no se certifican localmente. N(h) cuenta componentes de mínimo nuevo."
     }
   ],
   "nodos": [

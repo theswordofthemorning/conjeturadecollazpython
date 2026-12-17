@@ -1,0 +1,46 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'TransferenciaMasa.sufijo' depends on axioms: [propext, Quot.sound]
+'TransferenciaMasa.encuentro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferenciaMasa.parInicial' depends on axioms: [propext, Quot.sound]
+'TransferenciaMasa.cinco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferenciaMasa.anterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferenciaMasa.sinPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferenciaMasa.entradaMenor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferenciaMasa.margenes' does not depend on any axioms
+'TransferenciaMasa.calendario' depends on axioms: [propext, Quot.sound]
+'TransferenciaMasa.banda' depends on axioms: [propext, Quot.sound]
+
+Control de los lados y mínimos con enteros exactos
+h H minimos izquierdos mitad reunidos exceso fuera recientes base5 recientes5 maximo
+13 15 528 11 8192 0 5294 119 25 43 3 15
+14 16 959 19 16384 0 10233 217 41 79 20 7
+15 18 1719 40 32768 5 19103 348 74 97 23 12
+16 19 3137 67 65536 22 36213 706 119 223 36 20
+17 20 5760 144 131072 86 69922 1330 280 448 98 36
+18 21 10573 237 262144 318 133877 2587 480 871 131 34
+19 22 19660 461 524288 917 253367 4859 913 1511 277 67
+20 24 33336 725 1048576 2721 472808 8383 1495 2684 421 135
+21 25 62522 1379 2097152 7414 910191 15231 2783 4393 828 88
+
+Contraste por restos y por componente, columnas 1 y 6 a 12
+13 0 5294 119 25 43 3 15
+14 0 10233 217 41 79 20 7
+15 5 19103 348 74 97 23 12
+16 22 36213 706 119 223 36 20
+17 86 69922 1330 280 448 98 36
+18 318 133877 2587 480 871 131 34
+19 917 253367 4859 913 1511 277 67
+20 2721 472808 8383 1495 2684 421 135
+21 7414 910191 15231 2783 4393 828 88
+
+Suma en las nueve alturas, columnas 3 a 11
+138194 3083 4186112 11483 1911008 33780 6210 10349 1837
+
+Copia de lectura de Leen, fuera del repositorio
+045c581e90f7efbfd6d6851b29d1340b48c60f4e152a79d70b5823699fab1990  2026-10-09_Leen_Brownian_motion_in_Collatz_orbits.pdf
+
+Fuentes de los controles
+8d5b6e5781eba3e1c0b2366a57d2bfc9c875eacac13fe88cae4b4397914db47f  TransferenciaMasa.lean
+566221be0ba500fa2f9b9765cd524da1ec91e36c9765d087d1de3b3e5efc9fcf  control_literatura.py
+a49f693766edccfff2b07d12060f4fe5d04046ed682be7fbde37db1aeba166b8  contraste_literatura.cpp
+1898cecf11d64a812f548e046d4b6778bab68343a3119f59204c13c862c9b559  cruce_literatura_20261216.jsonl

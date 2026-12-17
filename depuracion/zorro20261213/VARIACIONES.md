@@ -4,7 +4,7 @@
 
 **[Abrir la tabla dentro del mapa](../mapa20261011/MapaDependenciasComplex.html#base)**. En «Base de datos» se abre `fase3variaciones`. Elige `tres_cimas`, selecciona el campo `plazo` y escribe 9. En el índice 22 se cubren los ocho casos. En el 23 queda un hueco aunque F+C=5/4. En `fase3clases` se puede buscar el resto 324.
 
-Las 257 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 2207 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
+Las 307 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 2788 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
 
 El [cruce del grafo](cruce_grafo_20261216.jsonl) conserva en fase3conteos dos poblaciones del [mismo cálculo](GRAFO_ANTERIORES.md). En grafo_anteriores se cruzan conexión y doble corte de las componentes sobre la franja completa. En contactos_grafo se cruzan la falta de contacto de x y la de y sobre los pendientes. En ambas series el índice es h y el plazo es H por extremo.
 
@@ -63,6 +63,22 @@ En el [cruce de los apoyos](cruce_derechas_20261216.jsonl) se selecciona de nuev
 Las [ocho series de giros](cruce_giro_y_20261216.jsonl) cubren de h=13 a 21 con ambos plazos. Admisión, exponente y mínimo cuentan giros. Compartido, visita, lados y corte cuentan cada enlace añadido. Componente cuenta las componentes pendientes con algún giro. Véanse las [condiciones por serie](CONTROL_GIRO_Y.md#unidades-de-las-series).
 
 Las [ocho series de fibras](cruce_fibra_total_20261216.jsonl) cuentan códigos, apoyos inferiores, destinos de primer regreso, componentes y giros con enlace. Se distingue cada plazo en las [unidades de las series](CONTROL_FIBRA_TOTAL.md#unidades-de-las-series).
+
+Las [diez series de persistencia](cruce_persistencia_20261216.jsonl) añaden 226 filas de fase3conteos. La [definición de los cruces](CONTROL_ALTURAS.md#series) indica cuándo el plazo corresponde a la altura consultada. El índice conserva siempre la franja de origen.
+
+Las [diez series de transición](cruce_transicion_20261216.jsonl) añaden 85 filas de fase3conteos. El [control de distancias](CONTROL_TRANSICION.md#reproducción) conserva la altura y el plazo iniciales.
+
+Las [seis series de prolongaciones](cruce_prolongaciones_20261216.jsonl) añaden 54 filas de fase3conteos. Se cuentan [lados individuales](CONTROL_PROLONGACIONES.md#cómo-verificar) sobre los mismos mínimos.
+
+Las [tres series de sincronía](cruce_sincronia_20261216.jsonl) añaden 27 filas. La primera cuenta las componentes fuera de uno y las otras dos conservan la población de [mínimos de la franja](CONTROL_SINCRONIA.md).
+
+Las [seis series de extremos](cruce_extremos_20261216.jsonl) añaden 54 filas sobre [todos los lados y los mínimos](CONTROL_EXTREMOS.md), incluyendo [tres grupos de mínimos](ESTRATOS_VISITAS.md) según el apoyo de sus compañeros.
+
+Las [seis series de ventana exacta](cruce_ventana_exacta_20261216.jsonl) añaden 54 filas sobre [contactos suficientes en cinco fechas](ENTRADAS_BASE.md), con una serie restringida a los mínimos cuyo extremo colectivo adelanta el propio.
+
+Las [seis series de barrera](cruce_barrera_20261216.jsonl) añaden 54 filas de [bloqueo por lado y por componente](CONTROL_BARRERA.md). Una serie usa todos los lados exteriores, tres usan la franja de mínimos y las dos últimas se restringen a los mínimos con cuatro visitas pendientes o más.
+
+Los [tres cruces de literatura](cruce_literatura_20261216.jsonl) contienen 27 filas del [control por lado](CONTROL_LITERATURA.md). Para cada h de 13 a 21, literatura_pares compara fallo a distancia 648 y mínimo nuevo izquierdo. literatura_techo cruza exceso posterior a H y ausencia de conexión a la base. literatura_masa restringe la población a los que quedan fuera y cruza mínimo nuevo con conexión a la base al ampliar en cinco fechas.
 
 ## Tabla A/B/C/D
 

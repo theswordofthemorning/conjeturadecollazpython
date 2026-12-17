@@ -6,7 +6,7 @@
 
 ## Balance del 16 de diciembre
 
-Ratón y Leonas con Cigarras y Vicuñas añaden ochenta y tres fichas, trescientas veintisiete afirmaciones demostradas y ciento nueve medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.
+Ratón y Leonas con Cigarras y Vicuñas añaden 133 fichas, 546 afirmaciones demostradas, incluidas implicaciones condicionales, y 191 medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.
 
 En el [último cuarto](CONTINUACION_REAL.md), la reunión directa deja demasiados orígenes pendientes. El [doble descenso](FALLO_MENOR.md) resuelve el paso de inducción para 148 934 orígenes adicionales en h=20 y quedan 769 366 sobre 1 048 576. A tiempo h, el [prefijo impar](PREFIJO_IMPAR.md) da el exponente exacto de los pendientes de ambos filtros.
 
@@ -91,6 +91,22 @@ Las [entradas derechas](ANTECEDENTES_Y.md) se reconocen por seis ecuaciones inve
 Los [giros de la rama interior](GIRO_Y.md) tienen una sola hoja y [relevo adelantado](RELEVO_Y.md). La [sustitución simultánea](RED_GIRO_Y.md) conserva componentes y permite [recortar posiciones alternas](PLAZO_PAR_Y.md) a seis quintos desde h=13. Fuera de ciclos, [dos etiquetas](CORTE_LOCAL_Y.md) deciden si basta un lado conservado. El [control de cortes](CONTROL_GIRO_Y.md) distingue suprimir un lado y suprimir un enlace tras la compresión.
 
 La [escala por destino](ESCALA_TOTAL.md) y los [tres umbrales de seis quintos](PLAZO_TOTAL.md) permiten conservar un único prefijo por destino exterior en la [red de regresos](RED_INTERIOR.md). El [paso entre alturas](SALIDA_INTERIOR.md) exige encontrar un elegido menor. El [recorte por rutas](RECORTE_TOTAL_Y.md) explica los 159 casos pendientes de visita en el [control de los 18 escenarios](CONTROL_FIBRA_TOTAL.md).
+
+La [masa de una componente](MASA_PERSISTENTE.md) da una condición de cierre que admite limitarse a mínimos antiguos. Para la inducción basta el [encuentro de dos prefijos](ENCUENTRO_MARCAS.md). La [visita a veinte](VISITA_VEINTISIETE.md) tiene una prueba por contracción y rachas. De los 41 429 [descensos a cinco fechas más](CONTROL_PERSISTENCIA.md), 40 445 llegan a la componente de 1. La [primera altura conjunta](CONTROL_ALTURAS.md) de los 8 388 608 lados de h=21 es 40. El último enlace exige aumentar los índices admitidos.
+
+La cota de masa llega a [cada mitad nueva](MITAD_NUEVA.md) y a [progresiones fijas](PROGRESIONES_CONOS.md). En el último cuarto aparecen [terminales de grado uno](ENTRADA_NUEVA.md) a plazo cero. El [coste de un encuentro](COSTE_ENCUENTRO.md) distingue las fusiones. [Una sola flecha nueva](CONTROL_TRANSICION.md) basta en 37 326 de 41 011 bajadas de franja al sumar cinco fechas.
+
+Cada componente tiene un [orden de incorporación](ORDEN_HUELLAS.md) y una [secuencia sin saltos](RITMO_HUELLAS.md). El [traslado](TRASLADO_BAJADAS.md) permite a [cualquier lado](PROLONGACION_TOTAL.md) alcanzar la siguiente marca pendiente. Con plazo fijo [41 265 descensos](CONTROL_PROLONGACIONES.md) admiten prolongar un lado y 164 requieren dos. En altura 21 hay un [tercero indispensable](TERCERO_EXTERIOR.md) sin elegido.
+
+La [comparación de pares](PARES_RELATIVOS.md) clasifica [trazas con elección libre](ALTERNATIVA_TERMINAL.md). [Cerrar una componente](RANGO_RELATIVO.md) para algún plazo equivale a repetición. [Tres fechas y un punto común](SINCRONIA_HUELLAS.md) permiten conservar [dos lados para todos los plazos](DOS_REPRESENTANTES.md). [En catorce componentes](CONTROL_SINCRONIA.md) un lado solo no basta.
+
+[Una vuelta a la fuente](RETORNO_FUENTE.md) caracteriza los ciclos ajenos a 1. [Cada terminal mayor que uno](DICCIONARIO_FUENTE.md) representa una visita a 20 módulo 27 desde la segunda fecha. [Priorizar R](PRIORIDAD_R.md) encuentra la primera. [La última hoja antigua](ULTIMA_HOJA.md) aparece dos fechas antes del encuentro salvo periodicidad. Los [intervalos](INTERVALO_VISITAS.md) se delimitan por [dos extremos](SELECTOR_FINAL.md). La [anticipación](LECTURA_CORTE.md) se mide en [419 655 lados](CONTROL_EXTREMOS.md). Los [estratos](ESTRATOS_VISITAS.md) distinguen el avance del extremo colectivo.
+
+El [límite de previas](PLAZO_HOJAS.md) permite leer [una hoja](VENTANA_EXACTA.md) y [toda la huella](PREFIJO_EXACTO.md) por fechas aun con repeticiones. Los [contactos](RECONSTRUCCION_HOJAS.md) requieren [longitud lineal](LONGITUD_VENTANA.md) como cota superior. [Las marcas anidadas](MARCAS_ANIDADAS.md) alcanzan ese orden para enumerar hojas. [La partición completa](CONTROL_VENTANA.md) coincide en los 18 cortes y permite distinguir [la entrada a la base de la lectura de uno](ENTRADAS_BASE.md).
+
+La [visita intermedia](VISITAS_SALIDA.md) limita la [primera salida](DEMORA_VISITAS.md). Si todos los lados están bloqueados hace falta una [entrada exterior](ENTRADA_FORZADA.md). El [tamaño mínimo](PISO_MINIMO.md) y la [primera separación](RAMAS_MINIMO.md) dan [máximos iniciales exactos](HOJAS_MINIMO.md). Se comprobaron [las demoras](CONTROL_BARRERA.md) y [los encuentros anticipados](CONTROL_ENTRADA.md).
+
+El [contraste con la literatura](CONTRASTE_FASE_TRES.md) distingue los pares desplazados de Petojević y Tamura, que fallan en cada mínimo seleccionado, de los pesos de Weaver y Wren, que permiten acotar los mínimos nuevos con exponente H₂(log₃ 2)−1/240 bajo su estimación de concentración. [El 81,62 %](CONTROL_LITERATURA.md) de la mitad izquierda nueva fuera de la base tiene mínimo anterior. Bajo los insumos de Leen, al crecer ambos cortes la [ley de la masa](MASA_LIMITE.md) se concentra en los mínimos permanentes con el peso de su clase completa. Con Mazur cada clase tiene masa positiva. Falta excluir esa masa para una clase ajena a 1.
 
 ## Balance del 15 de diciembre
 

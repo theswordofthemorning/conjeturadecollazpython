@@ -1,0 +1,63 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+HojasComunes
+'HojasComunes.constante' depends on axioms: [propext, Quot.sound]
+'HojasComunes.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HojasComunes.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrdenHuellas
+'OrdenHuellas.orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdenHuellas.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdenHuellas.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdenHuellas.maximo' depends on axioms: [propext, Classical.choice, Quot.sound]
+SinSaltosHuellas
+'OrdenHuellas.sinSaltos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RitmoHuellas
+'RitmoHuellas.tabla' does not depend on any axioms
+'RitmoHuellas.cambio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RitmoHuellas.limite' depends on axioms: [propext, Quot.sound]
+TrasladoBajadas
+'TrasladoBajadas.camino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoBajadas.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoBajadas.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProlongacionTotal
+'ProlongacionTotal.marcaPropia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProlongacionTotal.cualquiera' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerceroExterior
+'TerceroExterior.codigos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerceroExterior.adelantada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerceroExterior.pasoPropio' does not depend on any axioms
+'TerceroExterior.unirLados' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+control_ritmo.py 32768 10
+potencial 11 4 191047577652244800365035109855049467714376398027226187265801394298373965136798108353211406934250294310335013724553779743634859179645491931866734414498852991147296250776279872829141765981974252994840941683866699366944463074099200
+traslado 32768 10 [('D', 90101), ('P', 180224), ('R', 120153), ('V', 90112)] 480590
+medir_prolongaciones.sh 13 21 5
+13 5 699
+14 5 1261
+15 5 2113
+16 5 3936
+17 5 7024
+18 5 13050
+19 5 23978
+20 5 40453
+21 5 75450
+medir_hojas_prolongadas.sh 13 21 5
+13 15 21931 21001 930 661 33 31179
+14 16 44064 42379 1685 1209 33 62733
+15 18 89077 86186 2891 2062 40 126197
+16 19 178795 173417 5378 3821 40 252829
+17 20 358799 348999 9800 6911 48 507286
+18 21 719938 701830 18108 12726 49 1016518
+19 22 1443818 1410433 33385 23355 52 2037563
+20 24 2902878 2846101 56777 39551 61 4092315
+21 25 5820404 5714183 106221 73781 66 8198173
+control_terceros.py
+incidencias 18 718983 2767131 757447 (13118251, 757447, 1) 2 3 4150697 [(718983, 3, 3), (757447, 2, 2)]
+rutas 18 52473005 (1556511, 'DPDDDPDV') (2767131, 'DPDDVP') (11660667, 'VRR') (13118251, 'VRD')
+incidencias 20 2884295 24976615 3038599 (315753759, 3038599, 1) 3 4 56197385 [(2884295, 4, 4), (3038599, 3, 3)]
+rutas 20 3197006819 (24976615, 'VDVPVPVR') (42148039, 'VDVPDPVD') (315753759, 'VRRRR')
+incidencias 21 7283691 94609927 3836677 (236258047, -1, 1) 1 4 212872337 [(3836677, 1, 1), (7283691, 4, 4)]
+rutas 21 8073380483 (39913563, 'VDDVPDPDVP') (44902759, 'VDDVPDPDDPD') (94609927, 'VDDVPVPR') (236258047, 'VRRRRRRR')
+cruce 5913121 239481380 4 44902759
+9b645c81e54e96004a24edd2ebd38aa998ef7095b6024cf3a38c76f24214a480  cruce_prolongaciones_20261216.jsonl
+b5e2201d75002d4f664d1bae56706146bc8d21da183d8cc0dd6e8a08e0653946  prolongaciones_20261216.txt
+bb988db489be590530320ad03c638ebd1242d7a6a070c58a790e58ca2f19f26a  testigos_prolongaciones_20261216.txt

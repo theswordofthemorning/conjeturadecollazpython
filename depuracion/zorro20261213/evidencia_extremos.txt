@@ -1,0 +1,159 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+RetornoFuente
+'RetornoFuente.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetornoFuente.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetornoFuente.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetornoFuente.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+VisitaFuente
+'VisitaFuente.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.hoja' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiccionarioFuente
+'VisitaFuente.recupera' depends on axioms: [propext, Quot.sound]
+'VisitaFuente.preciso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.periodo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.criterioZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeraPrevia
+'VisitaFuente.tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeraVertical
+'VisitaFuente.parDos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.verticalExacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioridadR
+'VisitaFuente.existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.ajuste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.cuenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+SelectorPrimera
+'VisitaFuente.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.identifica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.ausencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaFuente.mismoFinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimaHoja
+'UltimaHoja.ultima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimaHoja.ciclo' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervaloVisitas
+'IntervaloVisitas.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervaloVisitas.componente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervaloVisitas.sinHueco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervaloVisitas.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+SelectorFinal
+'SelectorFinal.hoja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorFinal.retrocede' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorFinal.verticalPar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExtremoMonotono
+'SelectorFinal.avanza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorFinal.sube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorFinal.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntreExtremos
+'EntreExtremos.principio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntreExtremos.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+AnticipoVisitas
+'AnticipoVisitas.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipoVisitas.futuro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnticipoVisitas.anticipo' depends on axioms: [propext, Classical.choice, Quot.sound]
+LecturaCorte
+'LecturaCorte.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LecturaCorte.futura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LecturaCorte.siguiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3.12.3
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+65536 [('con_uno', 1454), ('distintas', 94067), ('preferidas', 105941), ('rutas', 1663931), ('sin_visita', 42), ('varias', 24320)]
+13 15 21931 21001 930 661 33 31179
+14 16 44064 42379 1685 1209 33 62733
+15 18 89077 86186 2891 2062 40 126197
+16 19 178795 173417 5378 3821 40 252829
+17 20 358799 348999 9800 6911 48 507286
+18 21 719938 701830 18108 12726 49 1016518
+19 22 1443818 1410433 33385 23355 52 2037563
+20 24 2902878 2846101 56777 39551 61 4092315
+21 25 5820404 5714183 106221 73781 66 8198173
+h previas una dos tres cuatro cinco
+13 239 1245 327 15 2 0
+14 422 2181 582 40 0 0
+15 740 3651 1139 81 4 0
+16 1351 7058 2106 146 5 0
+17 2454 12710 3942 338 12 0
+18 4858 23971 7460 600 26 1
+19 8514 44541 13897 1112 39 0
+20 15083 76439 23508 1959 79 4
+21 27210 141364 45142 3803 124 2
+total 60871 313160 98103 8094 291 7
+total 419655 518161 1524395 2059242 2630634 419655 161324 39 201 138194 30713 138194 11045 41429 41011 106495 45335
+tipo dos_o_mas total baja inferior base
+0 0 80328 27938 27668 27314
+0 1 27153 3974 3904 3826
+1 0 13938 5212 5172 5108
+1 1 5730 1255 1246 1226
+2 0 8748 2385 2362 2325
+2 1 2297 665 659 646
+alturas [('visitas_aislado', 9), ('visitas_extra', 4), ('visitas_iguales', 9)]
+ceb25bd6dd528c95a3ae3118766af885401f30b1dad7dc3aece1bc2f9a1a6405  RetornoFuente.lean
+0347f7bf04b098bdeed5ef29bce1711d25e5e2eb96dad4f2ae55fe4eb86f7f9a  VisitaFuente.lean
+15b6239f34bb498b8457dac8ac69e59108e42367406492897b759ca9a49b3ddc  DiccionarioFuente.lean
+eb608fd039ee2581bcb4ec14f455bdbe595a2c20bd3df3d0d160e60cb905e7b2  PrimeraPrevia.lean
+c53dbf1ae7415dd406fd82086c5693359441ee4dd52fb6027a9c7a2af4657288  PrimeraVertical.lean
+42bd4d72dce49a63a90c0f8f850740191097919c4e459ec181d2fb59498d22a8  PrioridadR.lean
+8ab61b54ec876cf547c9370522c7395a71673c81a43f7b46e5bde67321b0cfb7  SelectorPrimera.lean
+de4958f8ba49b19c10e0f3d4a9ba206490c78907aa01119b4c42afd65ff2e081  UltimaHoja.lean
+ac38f08ad898bb6fe38de5f245eb0a307a63fcee9253cb20947dee056cb980da  IntervaloVisitas.lean
+98f77b0a2e9b2eb4dab827b4b083192b734f208f543ad23b1f82b7486f7cf4b7  SelectorFinal.lean
+66a235e898aedda9134a77e2845a1887045ff9938664a7446a410f977a219fd7  ExtremoMonotono.lean
+e58eb811d1de0fe7d709d773beea01dc6422ac4b725ca86ce7a08d352e7c0759  EntreExtremos.lean
+5bbd38ae44934c75bc48a046873cae395ae520ecf9240f0099277246fb3accb1  AnticipoVisitas.lean
+d4318497c12f9a3050e85ec1f5c83d5ce3b2c3d5e19925e122876b37c0a59f35  LecturaCorte.lean
+7c325ee53a0a83b6206aa7784c4a9c573da0f279222306d12b028d17dc6ce315  control_regla.py
+34ed63485784a3adb7825c0c550a8ab500332652174e9b45863a5aa4e39710cd  control_extremos_visitas.py
+4c6dead47841febb36f39ebbf1da0ff2077bc7e2b9f359091e17e006cefd7332  extremos_visitas.cpp
+dd4dd228eee301466ffe11bbb8fbcefd983d33842dead2745e2026db0775560b  medir_extremos.sh
+cf41c5630c7fec658392617ca60c0f06568040902d031d28fd7fff16c19d0ef2  visitas_corte.py
+eb3599771ee71587835ea252315b39fdd283dbc230cd3f40c638b59ce95306f6  estratos_visitas.py
+9e175fcc62bd4fd685ae2dabb11313cde6180ad8a1c0a4936f9914334d8d4f43  extremos_20261216.txt
+0fc038a8aaa572c30540bb43f680ea2bbe8f359c474ce64544ad7fbaa3a3dce7  lectura_corte_20261216.txt
+2834ff8ada6dbbcc0c4d1014a566f507999a2dbe82a953d656726a96a5932a68  cruce_extremos_20261216.jsonl
+068129fa3675e5e864bcd7f15cbbe4e4147dfbad24d5a5531383ac79ae395392  estratos_20261216.txt
+af1865c54881f324818b24187d315bf5f268f00fce0097361fec1ace1434c281  grupos13
+648bdb3ef8fab2959514a9c703dd70ecefbf3243c21e0d8a8564b0393eed1768  extremos13
+235b5fd7166c537025e7d63e7e348301fc1054c01ab46c70898e15c0318de0d1  p13.raices
+9e71dddc481c11396c3d98049a1dbe19db991a43cad1b84a51366c7fb6277ff7  base13
+ec4ba9470ae507376645612fb2596298b6f9c2c6648df677b35b259fc4505671  plazo13
+56fcddf978e01015d0d37ceca84537f587e37c36b5ab3bb4627a75a08e0368a4  grupos14
+b4bb156480f02a34fbaaa1634aac24eb5de97c6d03acf3b8e01d3fccca9b3e9b  extremos14
+5005f898baf587928778dbbd02ed1b9182f4809490782605e1a3fd49193f1b38  p14.raices
+7d98e648339ed50971dbfffd8ded6207c82b20d58f18a17067a2f839dd9d4097  base14
+c158fd312ae595e2cfa20d7f34c57ea6f84957261af376002270f99ae5b8a2bd  plazo14
+a2faf7ab9757beff8719e80ee26af89d1d64712133761d29d05d8a0934b93410  grupos15
+96589ec8053f2ac4bbe962c758afa7b40417b7c75879a64ab26d2d4a8933a2e1  extremos15
+23c988805d4a25d2b5a4e06d9af58c0a140ef89acbf47cdda7221dcfcd8efaaf  p15.raices
+76b0fd4b5c3d19cd36d608d529411d90a641ef5f0c2295a8b13aeee032d92adc  base15
+715817381073e22f3619653dd1138659853dde30a116621072cfd10d66d05af7  plazo15
+016ecf7360d9fcca302d98dab53ec832d1f293b7e051d331aeca0145b3f46adf  grupos16
+3e93ce847c02cca5b5d44e7bf7b5d3260fa80bc312bd413da4cff49f6339fb73  extremos16
+d9378396b00700dcb30bc123ac70b95488d6fd25095bb91b282f095dd439383d  p16.raices
+b8da48732a5833d18f717d06d89325011e8c0c53a9880bf4eaaee51f8ffe4eb1  base16
+ef06125ad2cfaee1a7efb31dcec893928902b182b60932d50bc17aaba1ce48a0  plazo16
+49a7c73df25abd1c3599f1521413880f9aa40423d61b19017691bec4ca80bf32  grupos17
+d31df842c95199eea0e93b08f0c7832021ad3a62c86cdf2d63a3ae40a5ca3d5d  extremos17
+939f36619a6677cefbe375896bd22276a4dbbad86ded196e307103ac9ffb6665  p17.raices
+2a3b62a4a86f4259d4d31f2036fc6a80885f716292d8f41ad0d1de846ee150f3  base17
+3d9f6b57c202cb5bdfdbf68f057e0fbe5978e11609bb5fef085ab830d9d6087b  plazo17
+e3f7a996124be17b48df15e4f1bce59983e24c361736041739d6be302546f76f  grupos18
+34a041d688c6280ae55488cd865c953d012302ada03030e35f64038acc81fb5e  extremos18
+f96f8752451dea3e9bf6346215ebf23eaecda571f0e0664655424f70e940fabf  p18.raices
+3f5596d67b561220ac0803078a69def79e38b3985af7a407647703b1bbda3f7e  base18
+9bc7264859ca5cc389fab90f6841259f3b010fbb885e69bd17f8a11f29ae8304  plazo18
+0cd32b3e69f2206c9b64ca5554acf94e1c4b4b002f39c4cba87ee5695f2a77bc  grupos19
+cabfa3d78c2ab26108f0190aeacde7f842ad15f60170c73076c4de80f411aa2f  extremos19
+ef04aa81dbe4ba519342786e7e30cb026cc4d89e9058d97b437d2c71456477a0  p19.raices
+5c548e444ccefdde0e482446a0b2af1df970c6f10ccd93e43a0d997756414806  base19
+a8f3a04b0aa34b2a8345cfae24002ee20c2e429cf60e07d25ddd013aa37c3bfa  plazo19
+a97d94491d20d3247663a42b9ddbeb1ca9218a9dd1dde0dcc36fd0c6e07ecf9b  grupos20
+1a19afc6e733366761d11f1084fb7d02c0f6023ebcfb7f49be0bd0feeeb2aff6  extremos20
+55b4c479759e76af428d0e7314e869f61f41985d5d436601ad7345608bc89727  p20.raices
+9236cd1703196f4a10fe6c05ec8b1e95b829dc73f74d4240972969baa08cec8d  base20
+aa57523c43d2c410ea79c089985465d4d2c51d9a355acc4af1f68f092682f12e  plazo20
+b9dcf182eeff3b68d1359cbcf6ee75e04f04ff537b35f6aec3d898b020a7f497  grupos21
+b759bd35e7d46b92b4039175a4514a1f396e46ca0714eda1efc26991533cadc5  extremos21
+e5d34c13636d957f981f9a48a26a3ccbb8baff9a815fd63ed29f9171864a3c1d  p21.raices
+e31cfedede1c327be2e8f31e91f9e98b816df63938114fd7f36f210ee4c3d5a1  base21
+0c6aba130ac755a2054bf388b7ca7c1e5371fd0197052a5afe3f3e6cde009cba  plazo21

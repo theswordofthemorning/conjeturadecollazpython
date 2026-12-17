@@ -1,0 +1,109 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+ParesRelativos
+'ParesRelativos.propia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesRelativos.componer' depends on axioms: [propext, Quot.sound]
+'ParesRelativos.flecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+CaminoTerminal
+'CaminoTerminal.desde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.diferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.repite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlternativaTerminal
+'CaminoTerminal.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.infinita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaminoTerminal.llegada' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangoRelativo
+'ParesRelativos.permanencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesRelativos.retorno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesRelativos.unico' depends on axioms: [propext, Quot.sound]
+'ParesRelativos.escapanTodas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParesRelativos.hojas' depends on axioms: [propext, Classical.choice, Quot.sound]
+TramoComun
+'TramoComun.datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoComun.tramo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoComun.puente' depends on axioms: [propext, Classical.choice, Quot.sound]
+TresFechas
+'TramoComun.reloj' depends on axioms: [propext, Classical.choice, Quot.sound]
+SincroniaHuellas
+'SincroniaHuellas.perfil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaHuellas.comun' depends on axioms: [propext, Classical.choice, Quot.sound]
+DosRepresentantes
+'SincroniaHuellas.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaHuellas.nueva' depends on axioms: [propext, Classical.choice, Quot.sound]
+CierreComponente
+'SincroniaHuellas.cerrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaHuellas.misma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SincroniaHuellas.grande' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3.12.3
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+65536 [('caminos', 1663931), ('destinos', 6643), ('fuentes', 5461), ('max_pasos', 214), ('multiples', 977), ('verticales', 1530247)]
+h H terminales flechas componentes aislados máximo lados_base
+13 15 21931 21001 930 661 33 31179
+14 16 44064 42379 1685 1209 33 62733
+15 18 89077 86186 2891 2062 40 126197
+16 19 178795 173417 5378 3821 40 252829
+17 20 358799 348999 9800 6911 48 507286
+18 21 719938 701830 18108 12726 49 1016518
+19 22 1443818 1410433 33385 23355 52 2037563
+20 24 2902878 2846101 56777 39551 61 4092315
+21 25 5820404 5714183 106221 73781 66 8198173
+h lados plazo salida_max u0 u1 profundos d_max demora_max componentes varios terna1 terna2 terna3 real1 real2 real3 minimos varios_min min1 min2 min3 gana_I gana_K gana_todo extra_max
+13 1589 699 79 1139 450 48 2 9 929 268 929 0 0 929 0 0 528 113 528 0 0 477 477 477 52
+14 2803 1261 90 1943 860 136 3 13 1684 475 1684 0 0 1684 0 0 959 200 959 0 0 877 877 877 34
+15 4875 2113 107 3416 1459 209 3 12 2890 828 2889 1 0 2889 1 0 1719 366 1719 0 0 1549 1549 1549 35
+16 9315 3936 126 6461 2854 420 3 13 5377 1556 5373 4 0 5377 0 0 3137 675 3137 0 0 2854 2854 2854 41
+17 17002 7024 134 11608 5394 753 3 13 9799 2888 9795 4 0 9797 2 0 5760 1279 5760 0 0 5174 5174 5174 66
+18 32058 13050 148 22242 9816 1370 3 13 18107 5381 18103 4 0 18107 0 0 10573 2245 10573 0 0 9574 9574 9574 57
+19 59589 23978 150 41617 17972 2507 3 13 33384 10029 33375 9 0 33381 3 0 19660 4361 19659 1 0 17643 17644 17642 57
+20 101989 40453 177 71019 30970 4777 4 16 56776 17225 56765 11 0 56771 5 0 33336 7495 33334 2 0 29903 29905 29903 70
+21 190435 75450 203 132584 57851 8525 4 16 106220 32439 106208 12 0 106217 3 0 62522 13979 62522 0 0 56073 56073 56073 76
+total 419655 167964 203 292029 127626 18745 4 16 235166 71089 235121 45 0 235152 14 0 138194 30713 138191 3 0 124124 124127 124123 76
+total [((1, 0), 21), ((1, 1), 10), ((2, 0), 11), ((2, 1), 3)]
+792e11e6759636a37ead7ffb77fa112d5c7bc68019a341f74282d8f40f81e0a0  ParesRelativos.lean
+06028177ee614509e318c631d9ad86527e33cd47695972ce3489662df35a8608  CaminoTerminal.lean
+376a61bf85e294728517ef4a4879d721416f326ffcefc5cf2fb90d7a13dfd6d9  AlternativaTerminal.lean
+fc3869801c5101d0bc0025209e7d31a7d1c98365908b61ac65d1c1546a5f7219  RangoRelativo.lean
+f075a60a6e11ee2325227be11561b60d4a388ded80bc503ea3d439a0dda961cd  TramoComun.lean
+adbf526b60f28bcc333057c205a42780c46ef8a4e68f42dc2de25c5b78b43e81  TresFechas.lean
+7c551cf4733bcfd1e9c83dec9f630b72b5b1038665df51da847fa558454bb48c  SincroniaHuellas.lean
+0ae10823b6840e06d97586e493d868295953c7a392c95180545de657cf3bdd4f  DosRepresentantes.lean
+1ad2b17ccf2c28138174473eb448d49ac442b6a63415d1f4d526541269cecda3  CierreComponente.lean
+180dda36e32904f981b90a22572f0f8b004e13c84f2eddaa641bbcf12f9d024b  control_pares_relativos.py
+aa5a0faeb39379413f1f0f9b42ff86207da32f6ea11337668d48215b95a825b9  control_sincronia.py
+b2295b7eba49b359c9b080dc7fbb9ce96b5cda59d8163536e83abfb535651b9e  contraste_sincronia.py
+f946c6eb616696944717e97829059fc63358041b13c2797e66853964a221d93e  medir_sincronia.sh
+c4686c9ee97435548b5865c008f85b87144b5fdb234b67d145ae4d7bdd701a1a  sumideros.cpp
+55a7f191333b18abfa0f9e233f27fd10b0ff6d429c3478da55efbf2ebffe9a70  hojas_prolongadas.cpp
+15e1c4f5288dc6e0bbcdfcd3520977bcd61245013be9091b3cd0f398877778f9  sincronia_20261216.txt
+0f22978703199e69b9d02ec63a483579080c0a6f249ad20310506d25c0f04ee3  relevos_20261216.txt
+aab24e0cc2eb7bd2d48606f299e9b98503a6450da30317484cc4da3fb2d9fef1  contraste_sincronia_20261216.txt
+7fea164474c2705497e77bd2347ea4c540aea49da29182d4bfa5232966540ff0  cruce_sincronia_20261216.jsonl
+9e71dddc481c11396c3d98049a1dbe19db991a43cad1b84a51366c7fb6277ff7  base13
+dab438b78be14615e0dbb2c4321907f4813f9a64d90ae761b40ddcc19a388d52  hojas13_5
+af1865c54881f324818b24187d315bf5f268f00fce0097361fec1ace1434c281  grupos13
+7d98e648339ed50971dbfffd8ded6207c82b20d58f18a17067a2f839dd9d4097  base14
+23d1934359a91b528aec6949cb1a211bf180c23c735643f050d99b67dc093695  hojas14_5
+56fcddf978e01015d0d37ceca84537f587e37c36b5ab3bb4627a75a08e0368a4  grupos14
+76b0fd4b5c3d19cd36d608d529411d90a641ef5f0c2295a8b13aeee032d92adc  base15
+df19eded1feb2d9a097b60efd809caef06ef322805684b1809af13096128d352  hojas15_5
+a2faf7ab9757beff8719e80ee26af89d1d64712133761d29d05d8a0934b93410  grupos15
+b8da48732a5833d18f717d06d89325011e8c0c53a9880bf4eaaee51f8ffe4eb1  base16
+3352ab5ba65db7b6ccd7edacdaa328cb24f21e062aa93ddceb589e0125b90c95  hojas16_5
+016ecf7360d9fcca302d98dab53ec832d1f293b7e051d331aeca0145b3f46adf  grupos16
+2a3b62a4a86f4259d4d31f2036fc6a80885f716292d8f41ad0d1de846ee150f3  base17
+b3c17a25e67ef6a36a92b6af493c6b44a9cab1a12b2fc02be44b05bc64bc83cb  hojas17_5
+49a7c73df25abd1c3599f1521413880f9aa40423d61b19017691bec4ca80bf32  grupos17
+3f5596d67b561220ac0803078a69def79e38b3985af7a407647703b1bbda3f7e  base18
+6c9426d1ada47a40ad8be95314836e7a3a9d6531ee1d8293382a4ae8e5a78b46  hojas18_5
+e3f7a996124be17b48df15e4f1bce59983e24c361736041739d6be302546f76f  grupos18
+5c548e444ccefdde0e482446a0b2af1df970c6f10ccd93e43a0d997756414806  base19
+ed36e254b84917552ae5c0eecb5314f18ae4d436017cf39324f4eb400c6871a0  hojas19_5
+0cd32b3e69f2206c9b64ca5554acf94e1c4b4b002f39c4cba87ee5695f2a77bc  grupos19
+9236cd1703196f4a10fe6c05ec8b1e95b829dc73f74d4240972969baa08cec8d  base20
+ab614c98521597119709e35715c5799f5d2c33806ef52c98cdc765ad0f99e59b  hojas20_5
+a97d94491d20d3247663a42b9ddbeb1ca9218a9dd1dde0dcc36fd0c6e07ecf9b  grupos20
+e31cfedede1c327be2e8f31e91f9e98b816df63938114fd7f36f210ee4c3d5a1  base21
+d48cd505b47fc9199ed9074044fab15e07212f38d274710a65cd9ef81286642e  hojas21_5
+b9dcf182eeff3b68d1359cbcf6ee75e04f04ff537b35f6aec3d898b020a7f497  grupos21

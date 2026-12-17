@@ -1,0 +1,58 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+VisitasSalida
+'VisitasSalida.separacion' depends on axioms: [propext, Quot.sound]
+'VisitasSalida.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DemoraVisitas
+'VisitasSalida.antes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.tercera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.demora' depends on axioms: [propext, Classical.choice, Quot.sound]
+BarreraVisitas
+'VisitasSalida.existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.previo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.borde' depends on axioms: [propext, Classical.choice, Quot.sound]
+EntradaForzada
+'VisitasSalida.encuentro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.desdeCorte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitasSalida.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+PisoMinimo
+'PisoMinimo.inicio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.piso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.unoTres' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamasMinimo
+'PisoMinimo.parte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.bajar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeraRama
+'PisoMinimo.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+HojasMinimo
+'PisoMinimo.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.doce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+AislarMinimo
+'PisoMinimo.certificado' depends on axioms: [propext, Classical.choice, Quot.sound]
+CotasAlcanzadas
+'PisoMinimo.dosExactas' depends on axioms: [propext, Quot.sound]
+'PisoMinimo.tresExactas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.minimoIzq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PisoMinimo.minimoDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.3
+e59e11d353dc867894a9342a4f28b4ccda7ec19cb9698abba387cc1643589593  VisitasSalida.lean
+115fdeca58f6b5f58dec2fb676cea2fe20a1eada60896c63aedbcbf947a72cb3  DemoraVisitas.lean
+9920071a40a8de1630ecb9ded4cad15d527f2d22792cfc1bebffe4175ec20de1  BarreraVisitas.lean
+d49703934460f55b5bf3491c277b117cdb80ec331ee3a91115bf27d0737b9d2e  EntradaForzada.lean
+e6842dc53251479adef5357d6928903b6dcc31e4389f462bacb54fc016338b0d  PisoMinimo.lean
+3c3f803574d407ba3d9d3e2968a3d25491148191a0cac5f4a1b8cf06f1096fe3  RamasMinimo.lean
+72064c9defcfb1560c85b49e89d3ea38225ef511f2c4c05b285f2ddda8fb8000  PrimeraRama.lean
+938db19a7ab6a8bf529a5ce25a0a44c094b366be522c4c1c5ef873f4b1a91e2d  HojasMinimo.lean
+ad44077afafea6038c3b8c6ddee9c0e9391b1f92b3fce4bb8ecdd68b9342e5b8  AislarMinimo.lean
+c4254b56c45f44bd967cafc13e70e24565f0495a65b4ba9d4693fe44e09a4497  CotasAlcanzadas.lean
+585090b9b2eebb34a99c5f57e4e1ec9d736d66390ce4b809efe5990288316e07  control_barrera.py
+901163d4d44115693c674adff6b4fc0907f9d076b3212ed767ef4c49324d2426  control_entrada_forzada.py
+004c19aa1533df066116cdd6ea5bc66231e036365535bc72724a5f8a3b30e360  barrera_20261216.txt
+d50164dab93e3a089b4ce4e92d5f69a908a15d64c88e9984f32a985fbe982e34  entradas_forzadas_20261216.txt
+45691717a865636a3af226bd446ddd51dcd728008051f24cfe45e7970d06f8f8  cruce_barrera_20261216.jsonl
+Compatibilidad de las dos invocaciones de control_extremos.py
+29a50124e64463cee60f90bdf903f3d175ac80514103b43cc500252519bfc54e  control_extremos.py
+c684c5792d49fa1f130678d5f1c9cc99d2951e9900ba31d015c9cc49481f338d  control_extremos_alturas.py
+34ed63485784a3adb7825c0c550a8ab500332652174e9b45863a5aa4e39710cd  control_extremos_visitas.py

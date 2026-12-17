@@ -1,0 +1,91 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+TrasladoCono
+'TrasladoCono.inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.pasoAtras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranjaCono
+'FranjaCono.positivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.incluir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.suma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+MasaCono
+'FranjaCono.potenciaDeVisitas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.porRamas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.porPotencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+UmbralPersistencia
+'UmbralPersistencia.cotaCubierta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.incondicional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.conFilas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.mismoMinimo' does not depend on any axioms
+'UmbralPersistencia.existeMinimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+MitadNueva
+'MitadNueva.colocar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitadNueva.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+MasaMitad
+'MitadNueva.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitadNueva.incondicional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitadNueva.conFilas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitadNueva.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+CosteEncuentro
+'CosteEncuentro.bloqueado' depends on axioms: [propext, Quot.sound]
+'CosteEncuentro.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosteEncuentro.exacto' depends on axioms: [propext, Quot.sound]
+'CosteEncuentro.sinSalida' depends on axioms: [propext, Quot.sound]
+EntradaNueva
+'EntradaNueva.activa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntradaNueva.nuevo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntradaNueva.sinEntrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+control_mitad.py 128 --completo
+mitad 128 74304 18
+cobertura 49 354291 3
+cobertura 50 354293 1
+cobertura 51 354294 0
+combinaciones 6096454 354294
+cuarto 0 19683 9843 7377 2463
+cuarto 1 177147 88574 66433 22140
+control_progresiones.py 8192
+3 2 1 4/3 504 315 1513 0
+2 1 5 3/2 420 108 4434 10
+1 2 7 7/4 882 522 4431 10
+0 0 13 21/10 91 31 4439 9
+3 0 1 11/10 56 32 1520 0
+medir_transicion.sh 13 21
+13 15 21931 21001 930 661 33 31179
+13 20 22400 21803 597 418 33 31767
+14 16 44064 42379 1685 1209 33 62733
+14 21 44915 43836 1079 780 38 63737
+15 18 89077 86186 2891 2062 40 126197
+15 23 90515 88630 1885 1330 40 127794
+16 19 178795 173417 5378 3821 40 252829
+16 24 181594 177991 3603 2522 44 255784
+17 20 358799 348999 9800 6911 48 507286
+17 25 363795 357139 6656 4683 48 512720
+18 21 719938 701830 18108 12726 49 1016518
+18 26 729262 716908 12354 8595 49 1026693
+19 22 1443818 1410433 33385 23355 52 2037563
+19 27 1461117 1438142 22975 15946 53 2055861
+20 24 2902878 2846101 56777 39551 61 4092315
+20 29 2932906 2893109 39797 27707 66 4123184
+21 25 5820404 5714183 106221 73781 66 8198173
+21 30 5876057 5801669 74388 51513 66 8253972
+contrastar_transicion.sh 13 21
+13
+14
+15
+16
+17
+18
+19
+20
+21
+fe221761c3a352f47d5c2793a4b6bb427b972f05fb4e5d9f148e24b7b96ea3e8  cruce_transicion_20261216.jsonl
+9a46402405631405fdb6e165bbdc853b956dd0065854de88d1783f3050c086a0  distancias_20261216.txt
+Módulos ampliados para MITAD_NUEVA.md, después del control de persistencia
+e1d09a70e126d895f53aeba5f10a6f4f750d0ff0dd09d02e88ab1c3919cb10ef  MasaCono.lean
+b3e302abe42889513f9f0afc81f5a0156cd9c3a818c7e3af413a95a4a08a7d56  UmbralPersistencia.lean

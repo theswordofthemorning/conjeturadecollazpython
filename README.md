@@ -56,6 +56,22 @@ La [red comprimida](depuracion/zorro20261213/RED_GIRO_Y.md) mantiene todas las c
 
 Desde [h=13 a seis quintos](depuracion/zorro20261213/PLAZO_TOTAL.md), la [red interior](depuracion/zorro20261213/RED_INTERIOR.md) necesita un prefijo completo por destino exterior. El [paso entre alturas](depuracion/zorro20261213/SALIDA_INTERIOR.md) explicita qué falta para el descenso. El [control](depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md) distingue la medición de la prueba.
 
+Al [seguir los mismos mínimos](depuracion/zorro20261213/CONTROL_PERSISTENCIA.md), 40 445 de 41 429 descensos a cinco fechas más enlazan con 1. Los lados de h=21 tienen [primera conexión conjunta a g=40](depuracion/zorro20261213/CONTROL_ALTURAS.md). Los [dos prefijos](depuracion/zorro20261213/ENCUENTRO_MARCAS.md) caracterizan el descenso, la [masa de una componente](depuracion/zorro20261213/MASA_PERSISTENTE.md) da una condición suficiente aún abierta y el [módulo 27](depuracion/zorro20261213/VISITA_VEINTISIETE.md) controla las visitas positivas.
+
+[Una flecha nueva](depuracion/zorro20261213/CONTROL_TRANSICION.md) basta en 37 326 de 41 011 bajadas de franja al sumar cinco fechas. La cota de masa alcanza [cada mitad nueva](depuracion/zorro20261213/MITAD_NUEVA.md) y [progresiones fijas](depuracion/zorro20261213/PROGRESIONES_CONOS.md). A plazo cero hay [entradas de grado uno](depuracion/zorro20261213/ENTRADA_NUEVA.md). El [coste del encuentro](depuracion/zorro20261213/COSTE_ENCUENTRO.md) permite distinguirlas de las fusiones entre componentes antiguas.
+
+[Las prolongaciones de una componente](depuracion/zorro20261213/ORDEN_HUELLAS.md) tienen una [secuencia común sin saltos](depuracion/zorro20261213/RITMO_HUELLAS.md). Por [traslado](depuracion/zorro20261213/TRASLADO_BAJADAS.md), [cualquier lado](depuracion/zorro20261213/PROLONGACION_TOTAL.md) acaba alcanzando la marca pendiente. [Un lado basta](depuracion/zorro20261213/CONTROL_PROLONGACIONES.md) en 41 265 descensos a cinco fechas más. A plazo corto puede hacer falta un [tercero sin elegido](depuracion/zorro20261213/TERCERO_EXTERIOR.md).
+
+[Comparar pares](depuracion/zorro20261213/PARES_RELATIVOS.md) permite detectar la repetición en [todas las trazas](depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md). Esto equivale al [cierre](depuracion/zorro20261213/RANGO_RELATIVO.md) para algún plazo. Si hay salida, los lados coinciden en [un valor común](depuracion/zorro20261213/SINCRONIA_HUELLAS.md). [Dos lados fijos](depuracion/zorro20261213/DOS_REPRESENTANTES.md) bastan para todos los plazos y [a veces hacen falta ambos](depuracion/zorro20261213/CONTROL_SINCRONIA.md).
+
+[Los terminales](depuracion/zorro20261213/DICCIONARIO_FUENTE.md) corresponden a visitas físicas a 20 módulo 27. [La primera visita](depuracion/zorro20261213/PRIORIDAD_R.md) se calcula por descenso y un [segundo selector](depuracion/zorro20261213/SELECTOR_FINAL.md) da el extremo final. [La lectura en el corte](depuracion/zorro20261213/LECTURA_CORTE.md) se contrasta en [419 655 lados](depuracion/zorro20261213/CONTROL_EXTREMOS.md) y se compara con [el descenso de los mismos mínimos](depuracion/zorro20261213/ESTRATOS_VISITAS.md).
+
+[La ventana por fechas](depuracion/zorro20261213/PREFIJO_EXACTO.md) determina las hojas aun si se repiten visitas. Con ella se reconstruyeron [18 particiones completas](depuracion/zorro20261213/CONTROL_VENTANA.md) y se separaron las [entradas a la componente de uno](depuracion/zorro20261213/ENTRADAS_BASE.md) de la lectura de la propia hoja uno.
+
+[Cuatro visitas pendientes](depuracion/zorro20261213/DEMORA_VISITAS.md) impiden que el lado salga en seis fechas. Si todos sus compañeros cumplen el mismo límite, el descenso exige [una entrada desde fuera](depuracion/zorro20261213/ENTRADA_FORZADA.md). Los [máximos de hojas iniciales](depuracion/zorro20261213/HOJAS_MINIMO.md) sin elegido menor son dos y tres según el lado.
+
+El [contraste con la literatura](depuracion/zorro20261213/CONTRASTE_FASE_TRES.md) separa cuántos mínimos nuevos aparecen de la [masa de cada mínimo fijo](depuracion/zorro20261213/MASA_LIMITE.md). En nueve alturas, [27 570 de 33 780](depuracion/zorro20261213/CONTROL_LITERATURA.md) izquierdos nuevos fuera de la base están unidos a mínimos anteriores. La reducción asintótica depende de resultados externos.
+
 El [balance por animal](depuracion/zorro20261213/RECORRIDO.md#balance-del-16-de-diciembre) distingue estas cuentas, las equivalencias demostradas y los enlaces que siguen abiertos.
 
 ## Publicación y sucesiones del 15 de diciembre de 2026

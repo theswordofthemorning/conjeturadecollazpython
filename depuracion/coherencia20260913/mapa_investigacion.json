@@ -10318,6 +10318,1353 @@
         "zorro_control_fibra_visitas",
         "zorro_control_fibra_recortes"
       ]
+    },
+    {
+      "id": "zorro_masa_persistente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Masa de una componente persistente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Un mismo mínimo que persista exigiría muchos índices izquierdos de la franja en su componente.",
+      "limite": "Falta acotar por arriba la masa de los mínimos antiguos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+        "depuracion/zorro20261213/TrasladoCono.lean",
+        "depuracion/zorro20261213/FranjaCono.lean",
+        "depuracion/zorro20261213/MasaCono.lean",
+        "depuracion/zorro20261213/UmbralPersistencia.lean",
+        "depuracion/zorro20261213/evidencia_persistencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_persistencia_contra",
+        "zorro_persistencia_criterio",
+        "zorro_persistencia_raiz",
+        "zorro_persistencia_inyeccion",
+        "zorro_persistencia_potencia",
+        "zorro_persistencia_noventa"
+      ]
+    },
+    {
+      "id": "zorro_encuentro_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos prefijos dirigidos y un descenso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La conexión equivale a alcanzar el mismo terminal mediante dos prefijos activos, también en presencia de ciclos.",
+      "limite": "Para contar todas las marcas hasta uno se requiere una cadena terminada.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/CadenaMarcas.lean",
+        "depuracion/zorro20261213/EncuentroMarcas.lean",
+        "depuracion/zorro20261213/TestigosPersistencia.lean",
+        "depuracion/zorro20261213/evidencia_persistencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_persistencia_encuentro",
+        "zorro_persistencia_descenso",
+        "zorro_persistencia_lista",
+        "zorro_persistencia_coste",
+        "zorro_persistencia_ultimo",
+        "zorro_persistencia_testigos"
+      ]
+    },
+    {
+      "id": "zorro_visita_veintisiete",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Retorno a veinte módulo veintisiete",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una racha explícita o una contracción en cuarenta pasos da una prueba cuantitativa de la visita de Monks y coautores.",
+      "limite": "El regreso no produce necesariamente un elegido menor.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+        "depuracion/zorro20261213/PesoVeintisiete.lean",
+        "depuracion/zorro20261213/MarcaPendiente.lean",
+        "depuracion/zorro20261213/VisitaVeintisiete.lean",
+        "depuracion/zorro20261213/evidencia_persistencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_persistencia_veinte",
+        "zorro_persistencia_suficiente",
+        "zorro_persistencia_racha",
+        "zorro_persistencia_peso",
+        "zorro_persistencia_decima",
+        "zorro_persistencia_suelo"
+      ]
+    },
+    {
+      "id": "zorro_control_persistencia",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Quién continúa al mover los límites",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las marcas inactivas separan a los que alcanzan la componente de uno mejor que el número de salidas exteriores en esta muestra.",
+      "limite": "Las tasas condicionan por el mismo mínimo inicial.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+        "depuracion/zorro20261213/control_persistencia.py",
+        "depuracion/zorro20261213/medir_persistencia.sh",
+        "depuracion/zorro20261213/medir_marcas.sh",
+        "depuracion/zorro20261213/marcas_persistencia.cpp",
+        "depuracion/zorro20261213/cruce_persistencia_20261216.jsonl",
+        "depuracion/zorro20261213/seguimiento_20261216.txt",
+        "depuracion/zorro20261213/evidencia_persistencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_persistencia_plazo",
+        "zorro_control_persistencia_base",
+        "zorro_control_persistencia_marcas",
+        "zorro_control_persistencia_exterior",
+        "zorro_control_persistencia_ejes",
+        "zorro_control_persistencia_admision"
+      ]
+    },
+    {
+      "id": "zorro_control_alturas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cierre de los lados iniciales de altura veintiuno",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los 8388608 lados de la red inicial quedan conectados con uno por primera vez a altura 40. A 39 faltan dos.",
+      "limite": "El universo inicial queda fijo. No se construye la red entera a altura 40.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/umbral_marcas.cpp",
+        "depuracion/zorro20261213/contraste_marcas.cpp",
+        "depuracion/zorro20261213/resolver_persistencia.sh",
+        "depuracion/zorro20261213/control_extremos.py",
+        "depuracion/zorro20261213/seguimiento_20261216.txt",
+        "depuracion/zorro20261213/cruce_persistencia_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_persistencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_alturas_umbral",
+        "zorro_control_alturas_critica",
+        "zorro_control_alturas_grupos",
+        "zorro_control_alturas_seguir",
+        "zorro_control_alturas_visita",
+        "zorro_control_alturas_inyeccion"
+      ]
+    },
+    {
+      "id": "zorro_mitad_nueva",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Masa de los índices recién admitidos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La cota inferior de visitantes alcanza cada mitad izquierda nueva incluso sin fechas positivas.",
+      "limite": "La constante disminuye y falta la cota superior para mínimos antiguos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MITAD_NUEVA.md",
+        "depuracion/zorro20261213/MitadNueva.lean",
+        "depuracion/zorro20261213/MasaMitad.lean",
+        "depuracion/zorro20261213/MasaCono.lean",
+        "depuracion/zorro20261213/UmbralPersistencia.lean",
+        "depuracion/zorro20261213/control_mitad.py",
+        "depuracion/zorro20261213/evidencia_transicion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_mitad_umbral",
+        "zorro_mitad_exponente",
+        "zorro_mitad_colocar",
+        "zorro_mitad_disjunta",
+        "zorro_mitad_potencia",
+        "zorro_control_mitad_pares"
+      ]
+    },
+    {
+      "id": "zorro_progresiones_conos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Ventanas y progresiones de visitantes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada progresión fija y cada ventana de razón fija mayor que uno conservan el exponente de la tabla.",
+      "limite": "Prueba escrita. Las constantes dependen del módulo y de la razón.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+        "depuracion/zorro20261213/control_progresiones.py",
+        "depuracion/zorro20261213/evidencia_transicion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_progresiones_ventana",
+        "zorro_progresiones_techo",
+        "zorro_progresiones_plantilla",
+        "zorro_progresiones_ajuste",
+        "zorro_progresiones_fecha",
+        "zorro_control_progresiones_ensayo"
+      ]
+    },
+    {
+      "id": "zorro_entrada_nueva",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Terminales de grado uno en el último cuarto",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se fuerzan entradas directas a la componente anterior incluso cuando su mínimo permanece fijo.",
+      "limite": "La ausencia de flechas entrantes se prueba al plazo cero.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_NUEVA.md",
+        "depuracion/zorro20261213/EntradaNueva.lean",
+        "depuracion/zorro20261213/control_mitad.py",
+        "depuracion/zorro20261213/evidencia_transicion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_entrada_sola",
+        "zorro_entrada_activa",
+        "zorro_entrada_cuarto",
+        "zorro_entrada_antigua",
+        "zorro_control_entrada_residuos",
+        "zorro_control_entrada_cuarto"
+      ]
+    },
+    {
+      "id": "zorro_coste_encuentro",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Precio mínimo de un encuentro de prefijos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los dos brazos dirigidos conservan la distancia mínima incluso con pesos nulos.",
+      "limite": "No se da una cota universal para el primer descenso.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+        "depuracion/zorro20261213/CosteEncuentro.lean",
+        "depuracion/zorro20261213/evidencia_transicion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_coste_exacto",
+        "zorro_coste_red",
+        "zorro_coste_reducir",
+        "zorro_coste_contraer",
+        "zorro_coste_sin_salida",
+        "zorro_coste_bloqueado"
+      ]
+    },
+    {
+      "id": "zorro_control_transicion",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Flechas que explican el descenso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se distinguen apertura, entrada desde otro mínimo y coste de la primera conexión inferior.",
+      "limite": "Mediciones de los cortes 13 a 21. Falta controlar el crecimiento de las distancias.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/control_transicion.py",
+        "depuracion/zorro20261213/consultar_transicion.py",
+        "depuracion/zorro20261213/transicion_sumideros.cpp",
+        "depuracion/zorro20261213/contraste_transicion.cpp",
+        "depuracion/zorro20261213/medir_transicion.sh",
+        "depuracion/zorro20261213/contrastar_transicion.sh",
+        "depuracion/zorro20261213/distancias_20261216.txt",
+        "depuracion/zorro20261213/cruce_transicion_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_transicion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_transicion_franja",
+        "zorro_control_transicion_coste",
+        "zorro_control_transicion_apertura",
+        "zorro_control_transicion_entrada",
+        "zorro_control_transicion_cerca",
+        "zorro_control_transicion_masa"
+      ]
+    },
+    {
+      "id": "zorro_orden_huellas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Un representante para cada ampliación",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las huellas acumuladas desde dos lados de la misma componente son comparables por inclusión.",
+      "limite": "El representante que alcanza el máximo puede depender del plazo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+        "depuracion/zorro20261213/OrdenHuellas.lean",
+        "depuracion/zorro20261213/HojasComunes.lean",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_orden_huellas_comparar",
+        "zorro_orden_huellas_maximo",
+        "zorro_orden_huellas_frontera",
+        "zorro_orden_huellas_invariante",
+        "zorro_orden_huellas_base",
+        "zorro_orden_huellas_reemplazo"
+      ]
+    },
+    {
+      "id": "zorro_ritmo_huellas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Secuencia común y ritmo de incorporación",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Todos los prefijos siguen una única sucesión de conjuntos, con repeticiones y sin saltos.",
+      "limite": "El límite de un tercio es asintótico y no se ha probado que se alcance en plazos largos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_HUELLAS.md",
+        "depuracion/zorro20261213/SinSaltosHuellas.lean",
+        "depuracion/zorro20261213/RitmoHuellas.lean",
+        "depuracion/zorro20261213/control_ritmo.py",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ritmo_huellas_cota",
+        "zorro_ritmo_huellas_suma",
+        "zorro_ritmo_huellas_sin_saltos",
+        "zorro_ritmo_huellas_cambio",
+        "zorro_ritmo_huellas_tabla",
+        "zorro_control_ritmo_potencial"
+      ]
+    },
+    {
+      "id": "zorro_traslado_bajadas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Recuperar una ruta desde la órbita inicial",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Toda mezcla finita de T y bajadas se lleva a una fecha de la órbita inicial seguida de una ruta de bajadas.",
+      "limite": "La cota depende de la ruta de partida.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+        "depuracion/zorro20261213/TrasladoBajadas.lean",
+        "depuracion/zorro20261213/control_ritmo.py",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_traslado_bajadas_trans",
+        "zorro_traslado_bajadas_coste",
+        "zorro_traslado_bajadas_vertical",
+        "zorro_traslado_bajadas_marca",
+        "zorro_traslado_bajadas_ansari",
+        "zorro_control_traslado_coste"
+      ]
+    },
+    {
+      "id": "zorro_prolongacion_total",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cualquier lado alcanza su marca pendiente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Sin plazo prefijado todos los lados de una componente reproducen la misma secuencia de terminales.",
+      "limite": "La renovación de sumideros no garantiza un elegido menor.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/ProlongacionTotal.lean",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_prolongacion_marca",
+        "zorro_prolongacion_relevo",
+        "zorro_prolongacion_sigue",
+        "zorro_prolongacion_cierre",
+        "zorro_prolongacion_cualquiera",
+        "zorro_prolongacion_etapa"
+      ]
+    },
+    {
+      "id": "zorro_control_prolongaciones",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuántos lados bastan para bajar",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se separan el mínimo, los demás lados de la componente y las aportaciones exteriores.",
+      "limite": "Sólo se amplían fechas y se mide hasta cinco más.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+        "depuracion/zorro20261213/control_prolongaciones.py",
+        "depuracion/zorro20261213/testigos_prolongaciones.py",
+        "depuracion/zorro20261213/prolongaciones.cpp",
+        "depuracion/zorro20261213/hojas_prolongadas.cpp",
+        "depuracion/zorro20261213/medir_prolongaciones.sh",
+        "depuracion/zorro20261213/medir_hojas_prolongadas.sh",
+        "depuracion/zorro20261213/prolongaciones_20261216.txt",
+        "depuracion/zorro20261213/testigos_prolongaciones_20261216.txt",
+        "depuracion/zorro20261213/cruce_prolongaciones_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_prolongaciones_uno",
+        "zorro_control_prolongaciones_franja",
+        "zorro_control_prolongaciones_propio",
+        "zorro_control_prolongaciones_direcciones",
+        "zorro_control_prolongaciones_orden",
+        "zorro_control_prolongaciones_apertura"
+      ]
+    },
+    {
+      "id": "zorro_tercero_exterior",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Un enlace indispensable desde fuera",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una componente sin elegido puede aportar la única prolongación capaz de activar el descenso a tiempo.",
+      "limite": "El camino está formalizado y la exclusividad procede de un censo finito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TERCERO_EXTERIOR.md",
+        "depuracion/zorro20261213/TerceroExterior.lean",
+        "depuracion/zorro20261213/control_terceros.py",
+        "depuracion/zorro20261213/testigos_prolongaciones.py",
+        "depuracion/zorro20261213/testigos_prolongaciones_20261216.txt",
+        "depuracion/zorro20261213/evidencia_prolongaciones.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tercero_exterior_enlace",
+        "zorro_tercero_exterior_marca",
+        "zorro_control_tercero_aislado",
+        "zorro_control_tercero_necesario",
+        "zorro_control_tercero_exclusivo",
+        "zorro_control_tercero_cinco"
+      ]
+    },
+    {
+      "id": "zorro_pares_relativos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Diferencia de pares en un encuentro",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los prefijos con un valor común permiten comparar cuentas de pares antes de saber si hay llegada a uno.",
+      "limite": "Puede haber varios encuentros. Se compara cada certificado concreto.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_RELATIVOS.md",
+        "depuracion/zorro20261213/ParesRelativos.lean",
+        "depuracion/zorro20261213/control_pares_relativos.py",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_pares_componer",
+        "zorro_pares_propia",
+        "zorro_pares_vertical",
+        "zorro_pares_ruta",
+        "zorro_pares_marca",
+        "zorro_pares_flecha"
+      ]
+    },
+    {
+      "id": "zorro_alternativa_terminal",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Repetición en todas las trazas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada traza de terminales distingue llegada, repetición sin llegada y fuga de la órbita de partida.",
+      "limite": "No se descartan las dos últimas posibilidades.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+        "depuracion/zorro20261213/CaminoTerminal.lean",
+        "depuracion/zorro20261213/AlternativaTerminal.lean",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_traza_repite",
+        "zorro_traza_vuelta",
+        "zorro_traza_desde",
+        "zorro_traza_diferencia",
+        "zorro_traza_llegada",
+        "zorro_traza_escapa"
+      ]
+    },
+    {
+      "id": "zorro_rango_relativo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cierre de la componente y fuga uniforme",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La repetición equivale al cierre para algún plazo con el límite de índices fijo.",
+      "limite": "El cierre puede provenir de un ciclo distinto del de uno.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RANGO_RELATIVO.md",
+        "depuracion/zorro20261213/RangoRelativo.lean",
+        "depuracion/zorro20261213/CierreComponente.lean",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rango_cierre",
+        "zorro_rango_misma",
+        "zorro_rango_unico",
+        "zorro_rango_todas",
+        "zorro_rango_rutas",
+        "zorro_rango_retorno"
+      ]
+    },
+    {
+      "id": "zorro_sincronia_huellas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Encuentro físico después de una salida",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "A partir de la primera salida, tres fechas determinan todas las huellas posteriores de un lado.",
+      "limite": "La fecha intermedia no tiene por qué añadir hojas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/TramoComun.lean",
+        "depuracion/zorro20261213/TresFechas.lean",
+        "depuracion/zorro20261213/SincroniaHuellas.lean",
+        "depuracion/zorro20261213/CierreComponente.lean",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_sincronia_comun",
+        "zorro_sincronia_grande",
+        "zorro_sincronia_tramo",
+        "zorro_sincronia_fechas",
+        "zorro_sincronia_puente",
+        "zorro_sincronia_perfil"
+      ]
+    },
+    {
+      "id": "zorro_dos_representantes",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Una pareja para todos los plazos comunes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos lados fijos bastan simultáneamente para todas las prolongaciones de una componente.",
+      "limite": "El límite de índices es fijo y se prolonga por un plazo común.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+        "depuracion/zorro20261213/DosRepresentantes.lean",
+        "depuracion/zorro20261213/TramoComun.lean",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_representantes_dos",
+        "zorro_representantes_primero",
+        "zorro_representantes_clase",
+        "zorro_representantes_tipo",
+        "zorro_representantes_pareja",
+        "zorro_representantes_red"
+      ]
+    },
+    {
+      "id": "zorro_control_sincronia",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Relevos necesarios al cambiar el plazo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En catorce componentes se necesitan dos lados para todos los plazos y tres pertenecen a la subpoblación de mínimos.",
+      "limite": "Conteo finito por componente y corte de altura.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+        "depuracion/zorro20261213/control_sincronia.py",
+        "depuracion/zorro20261213/medir_sincronia.sh",
+        "depuracion/zorro20261213/contraste_sincronia.py",
+        "depuracion/zorro20261213/sincronia_20261216.txt",
+        "depuracion/zorro20261213/cruce_sincronia_20261216.jsonl",
+        "depuracion/zorro20261213/relevos_20261216.txt",
+        "depuracion/zorro20261213/contraste_sincronia_20261216.txt",
+        "depuracion/zorro20261213/evidencia_sincronia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_sincronia_real",
+        "zorro_control_sincronia_terna",
+        "zorro_control_sincronia_minimo",
+        "zorro_control_sincronia_varios",
+        "zorro_control_sincronia_primero",
+        "zorro_control_sincronia_lados"
+      ]
+    },
+    {
+      "id": "zorro_retorno_fuente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Detectar ciclos por el regreso a una fuente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una órbita positiva repite y evita uno para algún origen si y sólo si hay una fuente n cuyo terminal es accesible desde 18n+13.",
+      "limite": "La existencia de un ciclo sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RETORNO_FUENTE.md",
+        "depuracion/zorro20261213/RetornoFuente.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_retorno_fuente_1",
+        "zorro_retorno_fuente_2",
+        "zorro_retorno_fuente_3",
+        "zorro_retorno_fuente_4",
+        "zorro_retorno_fuente_5",
+        "zorro_retorno_fuente_6"
+      ]
+    },
+    {
+      "id": "zorro_diccionario_fuente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Los terminales son visitas a veinte módulo veintisiete",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Un terminal de fuente n es accesible exactamente cuando hay una visita a 27n+20 desde la segunda fecha.",
+      "limite": "Se excluyen las dos primeras fechas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/VisitaFuente.lean",
+        "depuracion/zorro20261213/DiccionarioFuente.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_diccionario_fuente_1",
+        "zorro_diccionario_fuente_2",
+        "zorro_diccionario_fuente_3",
+        "zorro_diccionario_fuente_4",
+        "zorro_diccionario_fuente_5",
+        "zorro_diccionario_fuente_6"
+      ]
+    },
+    {
+      "id": "zorro_prioridad_r",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Una bajada para la primera visita",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera visita a 20 módulo 27 contando desde la fecha dos tiene su terminal en la fecha cero.",
+      "limite": "Una vuelta se decide en tiempo finito. La cadena completa puede seguir.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIORIDAD_R.md",
+        "depuracion/zorro20261213/PrimeraPrevia.lean",
+        "depuracion/zorro20261213/PrimeraVertical.lean",
+        "depuracion/zorro20261213/PrioridadR.lean",
+        "depuracion/zorro20261213/SelectorPrimera.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_prioridad_r_1",
+        "zorro_prioridad_r_2",
+        "zorro_prioridad_r_3",
+        "zorro_prioridad_r_4",
+        "zorro_prioridad_r_5",
+        "zorro_prioridad_r_6"
+      ]
+    },
+    {
+      "id": "zorro_ultima_hoja",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El último contacto con la componente antigua",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una hoja antigua reaparece después de K menos dos exactamente si el valor visitado en K es periódico.",
+      "limite": "Se exige que la marca no estuviera activa.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ULTIMA_HOJA.md",
+        "depuracion/zorro20261213/UltimaHoja.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ultima_hoja_1",
+        "zorro_ultima_hoja_2",
+        "zorro_ultima_hoja_3",
+        "zorro_ultima_hoja_4",
+        "zorro_ultima_hoja_5",
+        "zorro_ultima_hoja_6"
+      ]
+    },
+    {
+      "id": "zorro_intervalo_visitas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Huecos y ciclos en la lista de visitas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Si una huella o componente contiene la etiqueta de una visita posterior y falta la de una visita anterior, hay una fuente accesible con punto común periódico.",
+      "limite": "Una laguna implica un ciclo no trivial.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+        "depuracion/zorro20261213/IntervaloVisitas.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_intervalo_visitas_1",
+        "zorro_intervalo_visitas_2",
+        "zorro_intervalo_visitas_3",
+        "zorro_intervalo_visitas_4",
+        "zorro_intervalo_visitas_5",
+        "zorro_intervalo_visitas_6"
+      ]
+    },
+    {
+      "id": "zorro_selector_final",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El extremo de todas las hojas acumuladas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Si la órbita no acaba en un ciclo no trivial, sus hojas hasta H son exactamente los terminales entre la primera elección del origen y la última del valor en H, por accesibilidad.",
+      "limite": "Para la caracterización por intervalo se mantiene la alternativa de ciclo ajeno a uno.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SELECTOR_FINAL.md",
+        "depuracion/zorro20261213/SelectorFinal.lean",
+        "depuracion/zorro20261213/ExtremoMonotono.lean",
+        "depuracion/zorro20261213/EntreExtremos.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_selector_final_1",
+        "zorro_selector_final_2",
+        "zorro_selector_final_3",
+        "zorro_selector_final_4",
+        "zorro_selector_final_5",
+        "zorro_selector_final_6"
+      ]
+    },
+    {
+      "id": "zorro_lectura_corte",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuántas visitas anticipa el valor final",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Si la hoja uno no aparece hasta H, existe una visita a 20 módulo 27 desde H más cuatro cuya etiqueta ya está en la huella.",
+      "limite": "La garantía de visita admite ciclos. La lectura exacta descarta el caso de ciclo no trivial.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LECTURA_CORTE.md",
+        "depuracion/zorro20261213/AnticipoVisitas.lean",
+        "depuracion/zorro20261213/LecturaCorte.lean",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_lectura_corte_1",
+        "zorro_lectura_corte_2",
+        "zorro_lectura_corte_3",
+        "zorro_lectura_corte_4",
+        "zorro_lectura_corte_5",
+        "zorro_lectura_corte_6"
+      ]
+    },
+    {
+      "id": "zorro_control_extremos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos extremos frente a todas las ramas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los 419655 lados consultados tienen su última hoja antigua dos pasos antes de la visita al valor del sumidero.",
+      "limite": "Enumeración finita fuera de la componente de uno.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+        "depuracion/zorro20261213/control_regla.py",
+        "depuracion/zorro20261213/control_extremos.py",
+        "depuracion/zorro20261213/extremos_visitas.cpp",
+        "depuracion/zorro20261213/medir_extremos.sh",
+        "depuracion/zorro20261213/extremos_20261216.txt",
+        "depuracion/zorro20261213/lectura_corte_20261216.txt",
+        "depuracion/zorro20261213/visitas_corte.py",
+        "depuracion/zorro20261213/cruce_extremos_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_extremos_1",
+        "zorro_control_extremos_2",
+        "zorro_control_extremos_3",
+        "zorro_control_extremos_4",
+        "zorro_control_extremos_5",
+        "zorro_control_extremos_6"
+      ]
+    },
+    {
+      "id": "zorro_estratos_visitas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · La anticipación y el descenso a cinco fechas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre aislados, con una visita anticipada descienden 27938 de 80328 y con varias 3974 de 27153.",
+      "limite": "Los cortes no se tratan como muestras independientes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+        "depuracion/zorro20261213/estratos_visitas.py",
+        "depuracion/zorro20261213/estratos_20261216.txt",
+        "depuracion/zorro20261213/extremos_20261216.txt",
+        "depuracion/zorro20261213/cruce_extremos_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_extremos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_estratos_visitas_1",
+        "zorro_control_estratos_visitas_2",
+        "zorro_control_estratos_visitas_3",
+        "zorro_control_estratos_visitas_4",
+        "zorro_control_estratos_visitas_5",
+        "zorro_control_estratos_visitas_6"
+      ]
+    },
+    {
+      "id": "zorro_plazo_hojas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El límite de las previas y su monotonía",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El coste λ se calcula por recursión decreciente con coste uno para P, dos para D y uno para V en ese orden de prioridad.",
+      "limite": "Se controla la fecha de búsqueda, sin estimar cuándo se alcanza uno.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_HOJAS.md",
+        "depuracion/zorro20261213/PlazoHojas.lean",
+        "depuracion/zorro20261213/RelojCorte.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_plazo_hojas_1",
+        "zorro_plazo_hojas_2",
+        "zorro_plazo_hojas_3",
+        "zorro_plazo_hojas_4",
+        "zorro_plazo_hojas_5",
+        "zorro_plazo_hojas_6"
+      ]
+    },
+    {
+      "id": "zorro_ventana_exacta",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Una sola ventana para todas las bajadas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada aparición de una previa en b equivale a la de la misma previa de fuente, una fecha después en 2b+1, cuando cabe V.",
+      "limite": "La etiqueta uno se resuelve por el valor final.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_EXACTA.md",
+        "depuracion/zorro20261213/TodasLasPrevias.lean",
+        "depuracion/zorro20261213/VentanaExacta.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ventana_exacta_1",
+        "zorro_ventana_exacta_2",
+        "zorro_ventana_exacta_3",
+        "zorro_ventana_exacta_4",
+        "zorro_ventana_exacta_5",
+        "zorro_ventana_exacta_6"
+      ]
+    },
+    {
+      "id": "zorro_prefijo_exacto",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · La fecha final de un prefijo finito",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La huella hasta H contiene la hoja de fuente n si y sólo si T visita 27n+20 entre 2 y D+2.",
+      "limite": "Se permiten visitas repetidas. La aparición futura fuera de la ventana es otra cuestión.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+        "depuracion/zorro20261213/PrefijoExacto.lean",
+        "depuracion/zorro20261213/PuntoFinal.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_prefijo_exacto_1",
+        "zorro_prefijo_exacto_2",
+        "zorro_prefijo_exacto_3",
+        "zorro_prefijo_exacto_4",
+        "zorro_prefijo_exacto_5",
+        "zorro_prefijo_exacto_6"
+      ]
+    },
+    {
+      "id": "zorro_reconstruccion_hojas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Intersección de dos prefijos por visitas ordinarias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El conjunto de hojas se reconstruye con las visitas a 20 módulo 27 entre 2 y D+2 y el indicador de uno.",
+      "limite": "La equivalencia de particiones se deduce por cierre transitivo. Lean cubre la equivalencia por pareja.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+        "depuracion/zorro20261213/ReconstruccionHojas.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reconstruccion_hojas_1",
+        "zorro_reconstruccion_hojas_2",
+        "zorro_reconstruccion_hojas_3",
+        "zorro_reconstruccion_hojas_4",
+        "zorro_reconstruccion_hojas_5",
+        "zorro_reconstruccion_hojas_6"
+      ]
+    },
+    {
+      "id": "zorro_longitud_ventana",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitud lineal en los bits del origen y el plazo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para cada a positivo existe n con λ(a)≤2n y, si n>0, 3·4ⁿ≤4·3ⁿ·(a−1).",
+      "limite": "No estima tiempo de llegada a uno ni coste unitario de enteros grandes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+        "depuracion/zorro20261213/LongitudVentana.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_longitud_ventana_1",
+        "zorro_longitud_ventana_2",
+        "zorro_longitud_ventana_3",
+        "zorro_longitud_ventana_4",
+        "zorro_longitud_ventana_5",
+        "zorro_longitud_ventana_6"
+      ]
+    },
+    {
+      "id": "zorro_marcas_anidadas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuántas hojas puede exigir una sola fecha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para cada j hay un lado izquierdo elegido de valor a lo sumo 216·32ʲ con al menos j+1 hojas en fecha cero.",
+      "limite": "La cota inferior es para enumeración de hojas, sin restricción a mínimos persistentes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+        "depuracion/zorro20261213/MarcasAnidadas.lean",
+        "depuracion/zorro20261213/DescensoAnidado.lean",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_marcas_anidadas_1",
+        "zorro_marcas_anidadas_2",
+        "zorro_marcas_anidadas_3",
+        "zorro_marcas_anidadas_4",
+        "zorro_marcas_anidadas_5",
+        "zorro_marcas_anidadas_6"
+      ]
+    },
+    {
+      "id": "zorro_control_ventana",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Particiones reconstruidas sólo por fechas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se reconstruyeron las 18 particiones por visitas con coincidencia por código en 33 488 896 lados contados con repetición.",
+      "limite": "Son sumas sobre cortes que pueden repetir lados. El programa no está formalizado.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_VENTANA.md",
+        "depuracion/zorro20261213/control_marcas_anidadas.py",
+        "depuracion/zorro20261213/red_por_visitas.cpp",
+        "depuracion/zorro20261213/control_ventana_exacta.py",
+        "depuracion/zorro20261213/particiones_visitas_20261216.txt",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_ventana_1",
+        "zorro_control_ventana_2",
+        "zorro_control_ventana_3",
+        "zorro_control_ventana_4",
+        "zorro_control_ventana_5",
+        "zorro_control_ventana_6"
+      ]
+    },
+    {
+      "id": "zorro_entradas_base",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Llegar a la componente del uno por otra etiqueta",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En 39 986 de 40 445 entradas a la base basta prolongar un lado propio hasta una etiqueta de la base antigua. Sólo 56 mínimos añaden el propio uno por algún lado propio.",
+      "limite": "La salida de un lado y el descenso de la componente son sucesos distintos. Los resultados se limitan a estos cortes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADAS_BASE.md",
+        "depuracion/zorro20261213/control_ventana_exacta.py",
+        "depuracion/zorro20261213/ventana_exacta_20261216.txt",
+        "depuracion/zorro20261213/cruce_ventana_exacta_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_ventana_exacta.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_entradas_base_1",
+        "zorro_control_entradas_base_2",
+        "zorro_control_entradas_base_3",
+        "zorro_control_entradas_base_4",
+        "zorro_control_entradas_base_5",
+        "zorro_control_entradas_base_6"
+      ]
+    },
+    {
+      "id": "zorro_visitas_salida",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · La única visita intermedia de la salida",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos fechas distintas con valor 20 módulo 27 distan al menos tres pasos.",
+      "limite": "No se limita la demora hasta la primera salida.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITAS_SALIDA.md",
+        "depuracion/zorro20261213/VisitasSalida.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_visitas_salida_1",
+        "zorro_visitas_salida_2",
+        "zorro_visitas_salida_3",
+        "zorro_visitas_salida_4",
+        "zorro_visitas_salida_5",
+        "zorro_visitas_salida_6"
+      ]
+    },
+    {
+      "id": "zorro_demora_visitas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuatro visitas impiden salir en seis fechas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La antepenúltima visita hasta K ocurre a más tardar en m cuando hay al menos tres visitas.",
+      "limite": "No basta el bloqueo de un solo lado para impedir la fusión de su componente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_VISITAS.md",
+        "depuracion/zorro20261213/DemoraVisitas.lean",
+        "depuracion/zorro20261213/BarreraVisitas.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_demora_visitas_1",
+        "zorro_demora_visitas_2",
+        "zorro_demora_visitas_3",
+        "zorro_demora_visitas_4",
+        "zorro_demora_visitas_5",
+        "zorro_demora_visitas_6"
+      ]
+    },
+    {
+      "id": "zorro_entrada_forzada",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuándo la ampliación debe venir de fuera",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Todo lado de la componente con sumidero de fuente n tiene primera visita a 27n+20.",
+      "limite": "La entrada puede venir de una componente sin elegido menor.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+        "depuracion/zorro20261213/EntradaForzada.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_entrada_forzada_1",
+        "zorro_entrada_forzada_2",
+        "zorro_entrada_forzada_3",
+        "zorro_entrada_forzada_4",
+        "zorro_entrada_forzada_5",
+        "zorro_entrada_forzada_6"
+      ]
+    },
+    {
+      "id": "zorro_piso_minimo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Límites inferiores en todas las ramas de un mínimo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada hoja en el plazo de v tiene índice distinguido l con v≤2l.",
+      "limite": "Las cotas necesarias no garantizan permanencia.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PISO_MINIMO.md",
+        "depuracion/zorro20261213/PisoMinimo.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_piso_minimo_1",
+        "zorro_piso_minimo_2",
+        "zorro_piso_minimo_3",
+        "zorro_piso_minimo_4",
+        "zorro_piso_minimo_5",
+        "zorro_piso_minimo_6"
+      ]
+    },
+    {
+      "id": "zorro_ramas_minimo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Separaciones sucesivas en las ramas de un mínimo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una mitad par o una doble preferida conserva todas las hojas salvo a lo sumo una.",
+      "limite": "Se comparan hojas desde cada valor, con plazo local cero.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMAS_MINIMO.md",
+        "depuracion/zorro20261213/RamasMinimo.lean",
+        "depuracion/zorro20261213/PrimeraRama.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ramas_minimo_1",
+        "zorro_ramas_minimo_2",
+        "zorro_ramas_minimo_3",
+        "zorro_ramas_minimo_4",
+        "zorro_ramas_minimo_5",
+        "zorro_ramas_minimo_6"
+      ]
+    },
+    {
+      "id": "zorro_hojas_minimo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos hojas a la izquierda y tres a la derecha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Si un valor que respeta v tiene al menos tres hojas, llega sin perder hojas a una separación de altura al menos 12v+1.",
+      "limite": "La unión sobre las fechas siguientes puede superar estos límites.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/HOJAS_MINIMO.md",
+        "depuracion/zorro20261213/HojasMinimo.lean",
+        "depuracion/zorro20261213/AislarMinimo.lean",
+        "depuracion/zorro20261213/CotasAlcanzadas.lean",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_hojas_minimo_1",
+        "zorro_hojas_minimo_2",
+        "zorro_hojas_minimo_3",
+        "zorro_hojas_minimo_4",
+        "zorro_hojas_minimo_5",
+        "zorro_hojas_minimo_6"
+      ]
+    },
+    {
+      "id": "zorro_control_barrera",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · La barrera en todos los lados de la componente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En 94 623 lados de 419 655 quedan cuatro visitas o más y ninguno añade hoja exterior en seis fechas.",
+      "limite": "Medición del censo y de la franja, sin independencia entre alturas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_BARRERA.md",
+        "depuracion/zorro20261213/control_barrera.py",
+        "depuracion/zorro20261213/control_entrada_forzada.py",
+        "depuracion/zorro20261213/barrera_20261216.txt",
+        "depuracion/zorro20261213/entradas_forzadas_20261216.txt",
+        "depuracion/zorro20261213/cruce_barrera_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_barrera_1",
+        "zorro_control_barrera_2",
+        "zorro_control_barrera_3",
+        "zorro_control_barrera_4",
+        "zorro_control_barrera_5",
+        "zorro_control_barrera_6"
+      ]
+    },
+    {
+      "id": "zorro_control_entrada",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuándo el contacto anticipa el propio origen",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El único descenso con bloqueo colectivo es de 8134871 a 4453515 en h=21 y queda en la franja.",
+      "limite": "Se separan primera fecha de incorporación y visita física. Los criterios pueden solaparse.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_ENTRADA.md",
+        "depuracion/zorro20261213/control_entrada_forzada.py",
+        "depuracion/zorro20261213/entradas_forzadas_20261216.txt",
+        "depuracion/zorro20261213/control_barrera.py",
+        "depuracion/zorro20261213/barrera_20261216.txt",
+        "depuracion/zorro20261213/evidencia_barrera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_entrada_1",
+        "zorro_control_entrada_2",
+        "zorro_control_entrada_3",
+        "zorro_control_entrada_4",
+        "zorro_control_entrada_5",
+        "zorro_control_entrada_6"
+      ]
+    },
+    {
+      "id": "zorro_contraste_fase_tres",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Qué cuenta cada resultado de la literatura",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Bajo la cota canónica de la proposición 4 de Weaver y Wren 110 con los parámetros de (30), N(h)=O(2^((θ−1/240)h)), θ=H₂(log₃ 2).",
+      "limite": "Las cotas asintóticas son implicaciones escritas sujetas a las estimaciones citadas. Se acota el número de mínimos nuevos, sin controlar su masa.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+        "depuracion/zorro20261213/TransferenciaMasa.lean",
+        "depuracion/zorro20261213/evidencia_literatura.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_contraste_fase_tres_1",
+        "zorro_contraste_fase_tres_2",
+        "zorro_contraste_fase_tres_3",
+        "zorro_contraste_fase_tres_4",
+        "zorro_contraste_fase_tres_5",
+        "zorro_contraste_fase_tres_6",
+        "zorro_contraste_fase_tres_7"
+      ]
+    },
+    {
+      "id": "zorro_masa_limite",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Masa de cada mínimo fijo en la mitad nueva",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Suponiendo Leen y Mazur, si H tiende a infinito, Collatz equivale a que el máximo de masa de la mitad nueva por componente de mínimo positivo sea o(L) en una subsucesión.",
+      "limite": "Las deducciones de densidad asumen los teoremas indicados de Leen y la positividad usa Mazur. Lean local certifica sólo la transferencia finita. Falta excluir una clase positiva ajena a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_LIMITE.md",
+        "depuracion/zorro20261213/TransferenciaMasa.lean",
+        "depuracion/zorro20261213/evidencia_literatura.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_masa_limite_1",
+        "zorro_masa_limite_2",
+        "zorro_masa_limite_3",
+        "zorro_masa_limite_4",
+        "zorro_masa_limite_5",
+        "zorro_masa_limite_6"
+      ]
+    },
+    {
+      "id": "zorro_control_literatura",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuánto pesan los mínimos anteriores",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En 33 780 izquierdos fuera de la base, 6 210 tienen mínimo nuevo y 27 570 uno anterior.",
+      "limite": "Conteos finitos. Las dos comprobaciones usan inventarios comunes. Las proporciones por lado y por mínimo tienen denominadores distintos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_LITERATURA.md",
+        "depuracion/zorro20261213/control_literatura.py",
+        "depuracion/zorro20261213/contraste_literatura.cpp",
+        "depuracion/zorro20261213/cruce_literatura_20261216.jsonl",
+        "depuracion/zorro20261213/evidencia_literatura.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_control_literatura_1",
+        "zorro_control_literatura_2",
+        "zorro_control_literatura_3",
+        "zorro_control_literatura_4",
+        "zorro_control_literatura_5",
+        "zorro_control_literatura_6"
+      ]
     }
   ],
   "relaciones": [
@@ -17614,6 +18961,1506 @@
         "depuracion/zorro20261213/CONTROL_DERECHAS.md",
         "depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md"
       ]
+    },
+    {
+      "desde": "zorro_conos_uniformes",
+      "hasta": "zorro_masa_persistente",
+      "tipo": "usa",
+      "detalle": "Separar las ramas activas.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONOS_UNIFORMES.md",
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_tablas_conos",
+      "hasta": "zorro_masa_persistente",
+      "tipo": "usa",
+      "detalle": "Reutilizar pesos y márgenes.",
+      "fuentes": [
+        "depuracion/zorro20261213/TABLAS_CONOS.md",
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_masa_persistente",
+      "tipo": "usa",
+      "detalle": "Fijar el primer elegido que falla.",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_terminales",
+      "hasta": "zorro_encuentro_marcas",
+      "tipo": "usa",
+      "detalle": "Seleccionar una flecha por fuente.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_TERMINALES.md",
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_encuentro_marcas",
+      "tipo": "usa",
+      "detalle": "Distinguir existencia y terminación.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_interior",
+      "hasta": "zorro_encuentro_marcas",
+      "tipo": "usa",
+      "detalle": "Preservar el código al ampliar.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_INTERIOR.md",
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_biyeccion_retorno",
+      "hasta": "zorro_visita_veintisiete",
+      "tipo": "usa",
+      "detalle": "Separar el primer regreso de los elegidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/BIYECCION_RETORNO.md",
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_visita_veintisiete",
+      "tipo": "usa",
+      "detalle": "Aplicar el suelo a un mínimo.",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_encuentro_marcas",
+      "hasta": "zorro_visita_veintisiete",
+      "tipo": "usa",
+      "detalle": "Distinguir visita y encuentro.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_fibra_total",
+      "hasta": "zorro_control_persistencia",
+      "tipo": "usa",
+      "detalle": "Reutilizar la selección de componentes.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md",
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_encuentro_marcas",
+      "hasta": "zorro_control_persistencia",
+      "tipo": "usa",
+      "detalle": "Contar marcas ausentes.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_masa_persistente",
+      "hasta": "zorro_control_persistencia",
+      "tipo": "usa",
+      "detalle": "Contrastar máximos de franja.",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_persistencia",
+      "hasta": "zorro_control_alturas",
+      "tipo": "usa",
+      "detalle": "Seguir desde los cortes iniciales.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+        "depuracion/zorro20261213/CONTROL_ALTURAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_encuentro_marcas",
+      "hasta": "zorro_control_alturas",
+      "tipo": "usa",
+      "detalle": "Usar el máximo de los costes.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/CONTROL_ALTURAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_veintisiete",
+      "hasta": "zorro_control_alturas",
+      "tipo": "usa",
+      "detalle": "Contrastar primeras visitas.",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+        "depuracion/zorro20261213/CONTROL_ALTURAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_masa_persistente",
+      "hasta": "zorro_mitad_nueva",
+      "tipo": "usa",
+      "detalle": "Cambiar la condición del extremo.",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+        "depuracion/zorro20261213/MITAD_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_tablas_conos",
+      "hasta": "zorro_mitad_nueva",
+      "tipo": "usa",
+      "detalle": "Conservar los pesos.",
+      "fuentes": [
+        "depuracion/zorro20261213/TABLAS_CONOS.md",
+        "depuracion/zorro20261213/MITAD_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_mitad_nueva",
+      "tipo": "usa",
+      "detalle": "Aplicar al primer elegido que falla.",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/MITAD_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_mitad_nueva",
+      "hasta": "zorro_progresiones_conos",
+      "tipo": "usa",
+      "detalle": "Conservar la disjunción al cambiar el borde.",
+      "fuentes": [
+        "depuracion/zorro20261213/MITAD_NUEVA.md",
+        "depuracion/zorro20261213/PROGRESIONES_CONOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_conos_uniformes",
+      "hasta": "zorro_progresiones_conos",
+      "tipo": "usa",
+      "detalle": "Contar hojas de una raíz aperiódica.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONOS_UNIFORMES.md",
+        "depuracion/zorro20261213/PROGRESIONES_CONOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_masa_persistente",
+      "hasta": "zorro_progresiones_conos",
+      "tipo": "usa",
+      "detalle": "Transportar conexiones bajo techo.",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+        "depuracion/zorro20261213/PROGRESIONES_CONOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_mitad_nueva",
+      "hasta": "zorro_entrada_nueva",
+      "tipo": "usa",
+      "detalle": "Prescribir un intervalo más corto.",
+      "fuentes": [
+        "depuracion/zorro20261213/MITAD_NUEVA.md",
+        "depuracion/zorro20261213/ENTRADA_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_aislamiento_red",
+      "hasta": "zorro_entrada_nueva",
+      "tipo": "usa",
+      "detalle": "Usar el índice distinguido.",
+      "fuentes": [
+        "depuracion/zorro20261213/AISLAMIENTO_RED.md",
+        "depuracion/zorro20261213/ENTRADA_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_progresiones_conos",
+      "hasta": "zorro_entrada_nueva",
+      "tipo": "usa",
+      "detalle": "Cuantificar dos clases prescritas.",
+      "fuentes": [
+        "depuracion/zorro20261213/PROGRESIONES_CONOS.md",
+        "depuracion/zorro20261213/ENTRADA_NUEVA.md"
+      ]
+    },
+    {
+      "desde": "zorro_encuentro_marcas",
+      "hasta": "zorro_coste_encuentro",
+      "tipo": "usa",
+      "detalle": "Ponderar las dos trazas.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_huellas",
+      "hasta": "zorro_coste_encuentro",
+      "tipo": "usa",
+      "detalle": "Referir la distancia a los dos lados.",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_HUELLAS.md",
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_sumideros",
+      "hasta": "zorro_coste_encuentro",
+      "tipo": "usa",
+      "detalle": "Conservar los terminales sin flecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_SUMIDEROS.md",
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_coste_encuentro",
+      "hasta": "zorro_control_transicion",
+      "tipo": "usa",
+      "detalle": "Medir las distancias en el grafo contraído.",
+      "fuentes": [
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_persistencia",
+      "hasta": "zorro_control_transicion",
+      "tipo": "usa",
+      "detalle": "Mantener los mismos mínimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PERSISTENCIA.md",
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md"
+      ]
+    },
+    {
+      "desde": "zorro_mitad_nueva",
+      "hasta": "zorro_control_transicion",
+      "tipo": "usa",
+      "detalle": "Contar sólo la última mitad.",
+      "fuentes": [
+        "depuracion/zorro20261213/MITAD_NUEVA.md",
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_orden_huellas",
+      "tipo": "usa",
+      "detalle": "Identificar la primera rama exterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_terminales",
+      "hasta": "zorro_orden_huellas",
+      "tipo": "usa",
+      "detalle": "Conservar un solo sucesor.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_TERMINALES.md",
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_coste_encuentro",
+      "hasta": "zorro_orden_huellas",
+      "tipo": "usa",
+      "detalle": "Permitir un extremo sin salida.",
+      "fuentes": [
+        "depuracion/zorro20261213/COSTE_ENCUENTRO.md",
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_orden_huellas",
+      "hasta": "zorro_ritmo_huellas",
+      "tipo": "usa",
+      "detalle": "Usar el primer contacto exterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+        "depuracion/zorro20261213/RITMO_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fechas_terminales",
+      "hasta": "zorro_ritmo_huellas",
+      "tipo": "usa",
+      "detalle": "Filtrar las fechas posibles.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHAS_TERMINALES.md",
+        "depuracion/zorro20261213/RITMO_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_ritmo_huellas",
+      "tipo": "usa",
+      "detalle": "Identificar la rama añadida.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/RITMO_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_terminales_huella",
+      "hasta": "zorro_traslado_bajadas",
+      "tipo": "usa",
+      "detalle": "Usar las rutas de bajadas.",
+      "fuentes": [
+        "depuracion/zorro20261213/TERMINALES_HUELLA.md",
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_fuente",
+      "hasta": "zorro_traslado_bajadas",
+      "tipo": "usa",
+      "detalle": "Contar los impares hasta la marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_FUENTE.md",
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_traslado_bajadas",
+      "tipo": "usa",
+      "detalle": "Comparar el orden de códigos con el natural.",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_traslado_bajadas",
+      "hasta": "zorro_prolongacion_total",
+      "tipo": "usa",
+      "detalle": "Concatenar las flechas desde el mismo lado.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_ritmo_huellas",
+      "hasta": "zorro_prolongacion_total",
+      "tipo": "usa",
+      "detalle": "Recuperar cada etapa.",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_HUELLAS.md",
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_encuentro_marcas",
+      "hasta": "zorro_prolongacion_total",
+      "tipo": "usa",
+      "detalle": "Orientar prefijos al sumidero.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_transicion",
+      "hasta": "zorro_control_prolongaciones",
+      "tipo": "usa",
+      "detalle": "Mantener los mismos cortes y mínimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md"
+      ]
+    },
+    {
+      "desde": "zorro_orden_huellas",
+      "hasta": "zorro_control_prolongaciones",
+      "tipo": "usa",
+      "detalle": "Escoger representantes máximos.",
+      "fuentes": [
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md"
+      ]
+    },
+    {
+      "desde": "zorro_ritmo_huellas",
+      "hasta": "zorro_control_prolongaciones",
+      "tipo": "usa",
+      "detalle": "Comparar las etapas individuales.",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_HUELLAS.md",
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_prolongaciones",
+      "hasta": "zorro_tercero_exterior",
+      "tipo": "usa",
+      "detalle": "Buscar incidencias exclusivas.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+        "depuracion/zorro20261213/TERCERO_EXTERIOR.md"
+      ]
+    },
+    {
+      "desde": "zorro_prolongacion_total",
+      "hasta": "zorro_tercero_exterior",
+      "tipo": "usa",
+      "detalle": "Comparar los relojes.",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/TERCERO_EXTERIOR.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_transicion",
+      "hasta": "zorro_tercero_exterior",
+      "tipo": "usa",
+      "detalle": "Recuperar la componente de uno.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/TERCERO_EXTERIOR.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_terminales",
+      "hasta": "zorro_pares_relativos",
+      "tipo": "usa",
+      "detalle": "Da la fuente de cada flecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_TERMINALES.md",
+        "depuracion/zorro20261213/PARES_RELATIVOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_traslado_bajadas",
+      "hasta": "zorro_pares_relativos",
+      "tipo": "usa",
+      "detalle": "Usa la racha hasta la marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+        "depuracion/zorro20261213/PARES_RELATIVOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_terminales_huella",
+      "hasta": "zorro_pares_relativos",
+      "tipo": "usa",
+      "detalle": "Determina los pasos permitidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/TERMINALES_HUELLA.md",
+        "depuracion/zorro20261213/PARES_RELATIVOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pares_relativos",
+      "hasta": "zorro_alternativa_terminal",
+      "tipo": "usa",
+      "detalle": "Cada salto da ventaja positiva.",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_RELATIVOS.md",
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_prolongacion_total",
+      "hasta": "zorro_alternativa_terminal",
+      "tipo": "usa",
+      "detalle": "Cada término es accesible desde el mismo origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_alternativa_terminal",
+      "tipo": "usa",
+      "detalle": "La cuenta hasta uno desciende cuando hay llegada.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_alternativa_terminal",
+      "hasta": "zorro_rango_relativo",
+      "tipo": "usa",
+      "detalle": "Relaciona las trazas con la repetición ordinaria.",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+        "depuracion/zorro20261213/RANGO_RELATIVO.md"
+      ]
+    },
+    {
+      "desde": "zorro_prolongacion_total",
+      "hasta": "zorro_rango_relativo",
+      "tipo": "usa",
+      "detalle": "El cierre se transmite entre lados.",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/RANGO_RELATIVO.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_veintisiete",
+      "hasta": "zorro_rango_relativo",
+      "tipo": "usa",
+      "detalle": "Compara la clase de encuentros con las visitas de Monks y colaboradores.",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+        "depuracion/zorro20261213/RANGO_RELATIVO.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_sincronia_huellas",
+      "tipo": "usa",
+      "detalle": "Proporciona la reducción inicial y el índice común.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_etiquetas_regreso",
+      "hasta": "zorro_sincronia_huellas",
+      "tipo": "usa",
+      "detalle": "Generaliza los dos casos del regreso distinguido.",
+      "fuentes": [
+        "depuracion/zorro20261213/ETIQUETAS_REGRESO.md",
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_rango_relativo",
+      "hasta": "zorro_sincronia_huellas",
+      "tipo": "usa",
+      "detalle": "La fuga implica salidas y valores comunes arbitrariamente grandes.",
+      "fuentes": [
+        "depuracion/zorro20261213/RANGO_RELATIVO.md",
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_dos_representantes",
+      "tipo": "usa",
+      "detalle": "Permite cubrir tres mínimos de fechas.",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/DOS_REPRESENTANTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_orden_huellas",
+      "hasta": "zorro_dos_representantes",
+      "tipo": "usa",
+      "detalle": "Invierte el orden de elección del representante y del plazo.",
+      "fuentes": [
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+        "depuracion/zorro20261213/DOS_REPRESENTANTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_prolongaciones",
+      "hasta": "zorro_dos_representantes",
+      "tipo": "usa",
+      "detalle": "Separa los contactos colectivos del coste por códigos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+        "depuracion/zorro20261213/DOS_REPRESENTANTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_representantes",
+      "hasta": "zorro_control_sincronia",
+      "tipo": "usa",
+      "detalle": "Comprueba cuándo hace falta la pareja.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_REPRESENTANTES.md",
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_prolongaciones",
+      "hasta": "zorro_control_sincronia",
+      "tipo": "usa",
+      "detalle": "Contrasta las fechas hasta cinco pasos adicionales.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_control_sincronia",
+      "tipo": "usa",
+      "detalle": "Determina el instante de cada primer contacto.",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_alternativa_terminal",
+      "hasta": "zorro_retorno_fuente",
+      "tipo": "usa",
+      "detalle": "Ventaja y repetición",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md",
+        "depuracion/zorro20261213/RETORNO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_pares_relativos",
+      "hasta": "zorro_retorno_fuente",
+      "tipo": "usa",
+      "detalle": "Caminos dirigidos",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_RELATIVOS.md",
+        "depuracion/zorro20261213/RETORNO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_prolongacion_total",
+      "hasta": "zorro_retorno_fuente",
+      "tipo": "usa",
+      "detalle": "Traslado al mismo origen",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/RETORNO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_retorno_fuente",
+      "hasta": "zorro_diccionario_fuente",
+      "tipo": "usa",
+      "detalle": "Regreso a la fuente",
+      "fuentes": [
+        "depuracion/zorro20261213/RETORNO_FUENTE.md",
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_veintisiete",
+      "hasta": "zorro_diccionario_fuente",
+      "tipo": "usa",
+      "detalle": "Visitas a la progresión",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_VEINTISIETE.md",
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_diccionario_fuente",
+      "tipo": "usa",
+      "detalle": "Dos ramas de la reducción",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_prioridad_r",
+      "tipo": "usa",
+      "detalle": "Preimágenes y fechas",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/PRIORIDAD_R.md"
+      ]
+    },
+    {
+      "desde": "zorro_traslado_bajadas",
+      "hasta": "zorro_prioridad_r",
+      "tipo": "usa",
+      "detalle": "Paso vertical",
+      "fuentes": [
+        "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+        "depuracion/zorro20261213/PRIORIDAD_R.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_prioridad_r",
+      "tipo": "usa",
+      "detalle": "Primera salida recursiva",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/PRIORIDAD_R.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_ultima_hoja",
+      "tipo": "usa",
+      "detalle": "Preimágenes de la clase",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/ULTIMA_HOJA.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_ultima_hoja",
+      "tipo": "usa",
+      "detalle": "Reloj de la componente",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/ULTIMA_HOJA.md"
+      ]
+    },
+    {
+      "desde": "zorro_retorno_fuente",
+      "hasta": "zorro_ultima_hoja",
+      "tipo": "usa",
+      "detalle": "Retorno dirigido",
+      "fuentes": [
+        "depuracion/zorro20261213/RETORNO_FUENTE.md",
+        "depuracion/zorro20261213/ULTIMA_HOJA.md"
+      ]
+    },
+    {
+      "desde": "zorro_retorno_fuente",
+      "hasta": "zorro_intervalo_visitas",
+      "tipo": "usa",
+      "detalle": "Camino desde las hojas iniciales",
+      "fuentes": [
+        "depuracion/zorro20261213/RETORNO_FUENTE.md",
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_intervalo_visitas",
+      "tipo": "usa",
+      "detalle": "Orden de las visitas",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_orden_huellas",
+      "hasta": "zorro_intervalo_visitas",
+      "tipo": "usa",
+      "detalle": "Conservación entre hojas",
+      "fuentes": [
+        "depuracion/zorro20261213/ORDEN_HUELLAS.md",
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_prioridad_r",
+      "hasta": "zorro_selector_final",
+      "tipo": "usa",
+      "detalle": "Primera visita por prioridad",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIORIDAD_R.md",
+        "depuracion/zorro20261213/SELECTOR_FINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_intervalo_visitas",
+      "hasta": "zorro_selector_final",
+      "tipo": "usa",
+      "detalle": "Ausencia de huecos",
+      "fuentes": [
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+        "depuracion/zorro20261213/SELECTOR_FINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_retorno_fuente",
+      "hasta": "zorro_selector_final",
+      "tipo": "usa",
+      "detalle": "Acceso al extremo",
+      "fuentes": [
+        "depuracion/zorro20261213/RETORNO_FUENTE.md",
+        "depuracion/zorro20261213/SELECTOR_FINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_selector_final",
+      "hasta": "zorro_lectura_corte",
+      "tipo": "usa",
+      "detalle": "Monotonía del extremo final",
+      "fuentes": [
+        "depuracion/zorro20261213/SELECTOR_FINAL.md",
+        "depuracion/zorro20261213/LECTURA_CORTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_lectura_corte",
+      "tipo": "usa",
+      "detalle": "Correspondencia física",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/LECTURA_CORTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_prioridad_r",
+      "hasta": "zorro_lectura_corte",
+      "tipo": "usa",
+      "detalle": "Selección de la primera fecha",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIORIDAD_R.md",
+        "depuracion/zorro20261213/LECTURA_CORTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_selector_final",
+      "hasta": "zorro_control_extremos",
+      "tipo": "usa",
+      "detalle": "Reloj de la última hoja",
+      "fuentes": [
+        "depuracion/zorro20261213/SELECTOR_FINAL.md",
+        "depuracion/zorro20261213/CONTROL_EXTREMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_lectura_corte",
+      "hasta": "zorro_control_extremos",
+      "tipo": "usa",
+      "detalle": "Medición en el corte",
+      "fuentes": [
+        "depuracion/zorro20261213/LECTURA_CORTE.md",
+        "depuracion/zorro20261213/CONTROL_EXTREMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_sincronia",
+      "hasta": "zorro_control_extremos",
+      "tipo": "usa",
+      "detalle": "Población fuera de la base",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+        "depuracion/zorro20261213/CONTROL_EXTREMOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_extremos",
+      "hasta": "zorro_estratos_visitas",
+      "tipo": "usa",
+      "detalle": "Cálculo de las anticipaciones",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_EXTREMOS.md",
+        "depuracion/zorro20261213/ESTRATOS_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_sincronia",
+      "hasta": "zorro_estratos_visitas",
+      "tipo": "usa",
+      "detalle": "Identidad del mínimo",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+        "depuracion/zorro20261213/ESTRATOS_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_transicion",
+      "hasta": "zorro_estratos_visitas",
+      "tipo": "usa",
+      "detalle": "Descenso a cinco fechas",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/ESTRATOS_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_lectura_corte",
+      "hasta": "zorro_plazo_hojas",
+      "tipo": "usa",
+      "detalle": "Racha y anticipación",
+      "fuentes": [
+        "depuracion/zorro20261213/LECTURA_CORTE.md",
+        "depuracion/zorro20261213/PLAZO_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_selector_final",
+      "hasta": "zorro_plazo_hojas",
+      "tipo": "usa",
+      "detalle": "Prioridad de bajada",
+      "fuentes": [
+        "depuracion/zorro20261213/SELECTOR_FINAL.md",
+        "depuracion/zorro20261213/PLAZO_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_prioridad_r",
+      "hasta": "zorro_plazo_hojas",
+      "tipo": "usa",
+      "detalle": "Fecha de previa",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIORIDAD_R.md",
+        "depuracion/zorro20261213/PLAZO_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_plazo_hojas",
+      "hasta": "zorro_ventana_exacta",
+      "tipo": "usa",
+      "detalle": "Límite de fechas",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_HOJAS.md",
+        "depuracion/zorro20261213/VENTANA_EXACTA.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_ventana_exacta",
+      "tipo": "usa",
+      "detalle": "Fuentes y previas",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/VENTANA_EXACTA.md"
+      ]
+    },
+    {
+      "desde": "zorro_prioridad_r",
+      "hasta": "zorro_ventana_exacta",
+      "tipo": "usa",
+      "detalle": "Borde de la primera visita",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIORIDAD_R.md",
+        "depuracion/zorro20261213/VENTANA_EXACTA.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_exacta",
+      "hasta": "zorro_prefijo_exacto",
+      "tipo": "usa",
+      "detalle": "Equivalencia por bajadas",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_EXACTA.md",
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md"
+      ]
+    },
+    {
+      "desde": "zorro_selector_final",
+      "hasta": "zorro_prefijo_exacto",
+      "tipo": "usa",
+      "detalle": "Hoja seleccionada",
+      "fuentes": [
+        "depuracion/zorro20261213/SELECTOR_FINAL.md",
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ultima_hoja",
+      "hasta": "zorro_prefijo_exacto",
+      "tipo": "usa",
+      "detalle": "Acceso hasta el final",
+      "fuentes": [
+        "depuracion/zorro20261213/ULTIMA_HOJA.md",
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijo_exacto",
+      "hasta": "zorro_reconstruccion_hojas",
+      "tipo": "usa",
+      "detalle": "Fecha límite",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_reconstruccion_hojas",
+      "tipo": "usa",
+      "detalle": "Unicidad de la fuente",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_intervalo_visitas",
+      "hasta": "zorro_reconstruccion_hojas",
+      "tipo": "usa",
+      "detalle": "Alcance del orden",
+      "fuentes": [
+        "depuracion/zorro20261213/INTERVALO_VISITAS.md",
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_reconstruccion_hojas",
+      "hasta": "zorro_longitud_ventana",
+      "tipo": "usa",
+      "detalle": "Extremo de lectura",
+      "fuentes": [
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+        "depuracion/zorro20261213/LONGITUD_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_plazo_hojas",
+      "hasta": "zorro_longitud_ventana",
+      "tipo": "usa",
+      "detalle": "Coste de la racha",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_HOJAS.md",
+        "depuracion/zorro20261213/LONGITUD_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_lectura_corte",
+      "hasta": "zorro_longitud_ventana",
+      "tipo": "usa",
+      "detalle": "Ventana del corte",
+      "fuentes": [
+        "depuracion/zorro20261213/LECTURA_CORTE.md",
+        "depuracion/zorro20261213/LONGITUD_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_ventana",
+      "hasta": "zorro_marcas_anidadas",
+      "tipo": "usa",
+      "detalle": "Máximo en bits",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_VENTANA.md",
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijo_exacto",
+      "hasta": "zorro_marcas_anidadas",
+      "tipo": "usa",
+      "detalle": "Visitas acotadas",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_EXACTO.md",
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_marcas_anidadas",
+      "tipo": "usa",
+      "detalle": "Fuente de la hoja",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_reconstruccion_hojas",
+      "hasta": "zorro_control_ventana",
+      "tipo": "usa",
+      "detalle": "Etiquetas ordinarias",
+      "fuentes": [
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+        "depuracion/zorro20261213/CONTROL_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_marcas_anidadas",
+      "hasta": "zorro_control_ventana",
+      "tipo": "usa",
+      "detalle": "Familias grandes",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+        "depuracion/zorro20261213/CONTROL_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_sincronia",
+      "hasta": "zorro_control_ventana",
+      "tipo": "usa",
+      "detalle": "Grupos de partida",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_SINCRONIA.md",
+        "depuracion/zorro20261213/CONTROL_VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_ventana",
+      "hasta": "zorro_entradas_base",
+      "tipo": "usa",
+      "detalle": "Calendario acotado",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_VENTANA.md",
+        "depuracion/zorro20261213/ENTRADAS_BASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_estratos_visitas",
+      "hasta": "zorro_entradas_base",
+      "tipo": "usa",
+      "detalle": "Extremo del mínimo",
+      "fuentes": [
+        "depuracion/zorro20261213/ESTRATOS_VISITAS.md",
+        "depuracion/zorro20261213/ENTRADAS_BASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_transicion",
+      "hasta": "zorro_entradas_base",
+      "tipo": "usa",
+      "detalle": "Destino del descenso",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/ENTRADAS_BASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_visitas_salida",
+      "tipo": "usa",
+      "detalle": "Visitas físicas",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/VISITAS_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_visitas_salida",
+      "tipo": "usa",
+      "detalle": "Fecha del encuentro",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/VISITAS_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_visitas_salida",
+      "tipo": "usa",
+      "detalle": "Forma de la salida",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/VISITAS_SALIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_visitas_salida",
+      "hasta": "zorro_demora_visitas",
+      "tipo": "usa",
+      "detalle": "Excepción interior",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITAS_SALIDA.md",
+        "depuracion/zorro20261213/DEMORA_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_entradas_base",
+      "hasta": "zorro_demora_visitas",
+      "tipo": "usa",
+      "detalle": "Visitas hasta el extremo",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADAS_BASE.md",
+        "depuracion/zorro20261213/DEMORA_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_sincronia_huellas",
+      "hasta": "zorro_demora_visitas",
+      "tipo": "usa",
+      "detalle": "Fechas por lado",
+      "fuentes": [
+        "depuracion/zorro20261213/SINCRONIA_HUELLAS.md",
+        "depuracion/zorro20261213/DEMORA_VISITAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_visitas",
+      "hasta": "zorro_entrada_forzada",
+      "tipo": "usa",
+      "detalle": "Bloqueo individual",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_VISITAS.md",
+        "depuracion/zorro20261213/ENTRADA_FORZADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_prolongacion_total",
+      "hasta": "zorro_entrada_forzada",
+      "tipo": "usa",
+      "detalle": "Acceso al sumidero",
+      "fuentes": [
+        "depuracion/zorro20261213/PROLONGACION_TOTAL.md",
+        "depuracion/zorro20261213/ENTRADA_FORZADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_diccionario_fuente",
+      "hasta": "zorro_entrada_forzada",
+      "tipo": "usa",
+      "detalle": "Lectura de su fuente",
+      "fuentes": [
+        "depuracion/zorro20261213/DICCIONARIO_FUENTE.md",
+        "depuracion/zorro20261213/ENTRADA_FORZADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_marcas_anidadas",
+      "hasta": "zorro_piso_minimo",
+      "tipo": "usa",
+      "detalle": "Código menor por hoja",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+        "depuracion/zorro20261213/PISO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_piso_minimo",
+      "tipo": "usa",
+      "detalle": "Elección de códigos",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/PISO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_aislamiento_red",
+      "hasta": "zorro_piso_minimo",
+      "tipo": "usa",
+      "detalle": "Índice de una hoja",
+      "fuentes": [
+        "depuracion/zorro20261213/AISLAMIENTO_RED.md",
+        "depuracion/zorro20261213/PISO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_piso_minimo",
+      "hasta": "zorro_ramas_minimo",
+      "tipo": "usa",
+      "detalle": "Condición heredada",
+      "fuentes": [
+        "depuracion/zorro20261213/PISO_MINIMO.md",
+        "depuracion/zorro20261213/RAMAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_exacta",
+      "hasta": "zorro_ramas_minimo",
+      "tipo": "usa",
+      "detalle": "Previas perdidas",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_EXACTA.md",
+        "depuracion/zorro20261213/RAMAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_plazo_hojas",
+      "hasta": "zorro_ramas_minimo",
+      "tipo": "usa",
+      "detalle": "Prioridades y tiempo",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_HOJAS.md",
+        "depuracion/zorro20261213/RAMAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ramas_minimo",
+      "hasta": "zorro_hojas_minimo",
+      "tipo": "usa",
+      "detalle": "Altura de una separación",
+      "fuentes": [
+        "depuracion/zorro20261213/RAMAS_MINIMO.md",
+        "depuracion/zorro20261213/HOJAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_marcas_anidadas",
+      "hasta": "zorro_hojas_minimo",
+      "tipo": "usa",
+      "detalle": "Familia sin restricción",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCAS_ANIDADAS.md",
+        "depuracion/zorro20261213/HOJAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_hojas_minimo",
+      "tipo": "usa",
+      "detalle": "Mínimo elegido",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/HOJAS_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_entrada_forzada",
+      "hasta": "zorro_control_barrera",
+      "tipo": "usa",
+      "detalle": "Entrada necesaria",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_FORZADA.md",
+        "depuracion/zorro20261213/CONTROL_BARRERA.md"
+      ]
+    },
+    {
+      "desde": "zorro_hojas_minimo",
+      "hasta": "zorro_control_barrera",
+      "tipo": "usa",
+      "detalle": "Tamaño en fecha cero",
+      "fuentes": [
+        "depuracion/zorro20261213/HOJAS_MINIMO.md",
+        "depuracion/zorro20261213/CONTROL_BARRERA.md"
+      ]
+    },
+    {
+      "desde": "zorro_entradas_base",
+      "hasta": "zorro_control_barrera",
+      "tipo": "usa",
+      "detalle": "Cohorte y retraso",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADAS_BASE.md",
+        "depuracion/zorro20261213/CONTROL_BARRERA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_barrera",
+      "hasta": "zorro_control_entrada",
+      "tipo": "usa",
+      "detalle": "Caso con bloqueo colectivo",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_BARRERA.md",
+        "depuracion/zorro20261213/CONTROL_ENTRADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_prolongaciones",
+      "hasta": "zorro_control_entrada",
+      "tipo": "usa",
+      "detalle": "Sentido de la conexión",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_PROLONGACIONES.md",
+        "depuracion/zorro20261213/CONTROL_ENTRADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_reconstruccion_hojas",
+      "hasta": "zorro_control_entrada",
+      "tipo": "usa",
+      "detalle": "Visita de la fuente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECONSTRUCCION_HOJAS.md",
+        "depuracion/zorro20261213/CONTROL_ENTRADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_piso_minimo",
+      "hasta": "zorro_contraste_fase_tres",
+      "tipo": "usa",
+      "detalle": "Suelo en cada fecha",
+      "fuentes": [
+        "depuracion/zorro20261213/PISO_MINIMO.md",
+        "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md"
+      ]
+    },
+    {
+      "desde": "zorro_induccion_impares",
+      "hasta": "zorro_contraste_fase_tres",
+      "tipo": "usa",
+      "detalle": "Traslado de los elegidos",
+      "fuentes": [
+        "depuracion/zorro20261213/INDUCCION_IMPARES.md",
+        "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md"
+      ]
+    },
+    {
+      "desde": "zorro_prefijo_impar",
+      "hasta": "zorro_contraste_fase_tres",
+      "tipo": "usa",
+      "detalle": "Pesos de paridad",
+      "fuentes": [
+        "depuracion/zorro20261213/PREFIJO_IMPAR.md",
+        "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md"
+      ]
+    },
+    {
+      "desde": "zorro_mitad_nueva",
+      "hasta": "zorro_masa_limite",
+      "tipo": "usa",
+      "detalle": "Mitad de índices recién admitidos",
+      "fuentes": [
+        "depuracion/zorro20261213/MITAD_NUEVA.md",
+        "depuracion/zorro20261213/MASA_LIMITE.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_huellas",
+      "hasta": "zorro_masa_limite",
+      "tipo": "usa",
+      "detalle": "Paso bajo el techo",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_HUELLAS.md",
+        "depuracion/zorro20261213/MASA_LIMITE.md"
+      ]
+    },
+    {
+      "desde": "zorro_masa_persistente",
+      "hasta": "zorro_masa_limite",
+      "tipo": "usa",
+      "detalle": "Mínimo persistente",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_PERSISTENTE.md",
+        "depuracion/zorro20261213/MASA_LIMITE.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_transicion",
+      "hasta": "zorro_control_literatura",
+      "tipo": "usa",
+      "detalle": "Inventarios por sumidero",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_TRANSICION.md",
+        "depuracion/zorro20261213/CONTROL_LITERATURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_contraste_fase_tres",
+      "hasta": "zorro_control_literatura",
+      "tipo": "usa",
+      "detalle": "Pruebas de desplazamiento",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTRASTE_FASE_TRES.md",
+        "depuracion/zorro20261213/CONTROL_LITERATURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_masa_limite",
+      "hasta": "zorro_control_literatura",
+      "tipo": "usa",
+      "detalle": "Masa por código fijo",
+      "fuentes": [
+        "depuracion/zorro20261213/MASA_LIMITE.md",
+        "depuracion/zorro20261213/CONTROL_LITERATURA.md"
+      ]
     }
   ],
   "inventario": [
@@ -18554,7 +21401,57 @@
         "zorro_red_interior",
         "zorro_salida_interior",
         "zorro_recorte_total_y",
-        "zorro_control_fibra_total"
+        "zorro_control_fibra_total",
+        "zorro_masa_persistente",
+        "zorro_encuentro_marcas",
+        "zorro_visita_veintisiete",
+        "zorro_control_persistencia",
+        "zorro_control_alturas",
+        "zorro_mitad_nueva",
+        "zorro_progresiones_conos",
+        "zorro_entrada_nueva",
+        "zorro_coste_encuentro",
+        "zorro_control_transicion",
+        "zorro_orden_huellas",
+        "zorro_ritmo_huellas",
+        "zorro_traslado_bajadas",
+        "zorro_prolongacion_total",
+        "zorro_control_prolongaciones",
+        "zorro_tercero_exterior",
+        "zorro_pares_relativos",
+        "zorro_alternativa_terminal",
+        "zorro_rango_relativo",
+        "zorro_sincronia_huellas",
+        "zorro_dos_representantes",
+        "zorro_control_sincronia",
+        "zorro_retorno_fuente",
+        "zorro_diccionario_fuente",
+        "zorro_prioridad_r",
+        "zorro_ultima_hoja",
+        "zorro_intervalo_visitas",
+        "zorro_selector_final",
+        "zorro_lectura_corte",
+        "zorro_control_extremos",
+        "zorro_estratos_visitas",
+        "zorro_plazo_hojas",
+        "zorro_ventana_exacta",
+        "zorro_prefijo_exacto",
+        "zorro_reconstruccion_hojas",
+        "zorro_longitud_ventana",
+        "zorro_marcas_anidadas",
+        "zorro_control_ventana",
+        "zorro_entradas_base",
+        "zorro_visitas_salida",
+        "zorro_demora_visitas",
+        "zorro_entrada_forzada",
+        "zorro_piso_minimo",
+        "zorro_ramas_minimo",
+        "zorro_hojas_minimo",
+        "zorro_control_barrera",
+        "zorro_control_entrada",
+        "zorro_contraste_fase_tres",
+        "zorro_masa_limite",
+        "zorro_control_literatura"
       ],
       "fuente": "depuracion/zorro20261213/RECORRIDO.md"
     }

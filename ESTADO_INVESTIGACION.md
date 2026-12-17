@@ -4,6 +4,8 @@
 
 ## Fase actual
 
+**[Relevo a la laptop](depuracion/zorro20261213/RELEVO_PORTATIL.md).** Continuar la investigación. Los papers quedan pendientes.
+
 **[Fase 3 · El Zorro de 3 Collatz](FASE_3_EL_ZORRO_DE_3_COLLATZ.md)** · [Balance por animal](depuracion/zorro20261213/RECORRIDO.md#balance-del-16-de-diciembre) · [Tablas del mapa](depuracion/mapa20261011/MapaDependenciasComplex.html#base).
 
 [Acuerdo](depuracion/zorro20261213/TANDAS.md#balance-de-cada-mejora) y [tres preguntas](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda).
@@ -16,11 +18,11 @@
 
 **[Inducción simultánea](depuracion/zorro20261213/INDUCCION_AISLADAS.md).** h≥20, H=⌊6h/5⌋, [izquierda sin contacto](depuracion/zorro20261213/TRES_CLASES_IZQUIERDA.md) exige 21 o 63 módulo 64, 303 módulo 512 o k=39768215, resuelto. [Filtro (20,3)](depuracion/zorro20261213/VISITANTE_TRES.md).
 
-**[Inducción impar](depuracion/zorro20261213/INDUCCION_IMPARES.md).** A H=⌊6h/5⌋ y L=2ʰ⁺¹ quedan 33 336 y 62 522 pendientes en h=20 y 21. Desde [h=13](depuracion/zorro20261213/PLAZO_TOTAL.md) todos los regresos interiores unen ambos lados. Los elegidos regresan dentro del plazo desde h=30 y todos los lados desde h=35.
+**[Inducción impar](depuracion/zorro20261213/INDUCCION_IMPARES.md).** En cinco fechas bajan de franja 41 011 de 41 429 descensos. De 40 445 [entradas a la base](depuracion/zorro20261213/ENTRADAS_BASE.md), 39 986 son directas y 56 añaden la hoja 1.
 
-**[Red interior](depuracion/zorro20261213/RED_INTERIOR.md).** Basta un prefijo completo por destino exterior. En [18 escenarios](depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md), 197 525 de 234 959 componentes pendientes tienen una sola salida. Se explican los 159 giros sin visita derecha y se pueden retirar 766 enlaces simultáneamente.
+**[Visitas](depuracion/zorro20261213/PREFIJO_EXACTO.md).** Con B≥3 visitas pendientes, [salir exige ≥3B−5 fechas](depuracion/zorro20261213/DEMORA_VISITAS.md). Con B≥4 en cada lado, unirse en seis fechas exige [entrada exterior](depuracion/zorro20261213/ENTRADA_FORZADA.md). En cinco fechas [desciende uno de 87](depuracion/zorro20261213/CONTROL_ENTRADA.md). Máximos iniciales sin descenso, [dos hojas izquierdas y tres derechas](depuracion/zorro20261213/HOJAS_MINIMO.md).
 
-**Siguiente paso.** Buscar elegidos menores al [admitir las salidas](depuracion/zorro20261213/SALIDA_INTERIOR.md) en otra altura. Falta garantizar el descenso. Sin salida quedaría un ciclo no trivial. Divergencia abierta.
+**[Literatura](depuracion/zorro20261213/CONTRASTE_FASE_TRES.md).** Con Weaver y Wren, exponente ≤0,945789 para mínimos nuevos. [El 81,62 %](depuracion/zorro20261213/CONTROL_LITERATURA.md) de los izquierdos nuevos fuera de la base tiene mínimo anterior. Con Leen y Mazur basta [masa máxima sublineal](depuracion/zorro20261213/MASA_LIMITE.md) fuera de la base en una subsucesión. Seguir cada mínimo fijo entre alturas y buscar qué impide masa lineal en [ciclos](depuracion/zorro20261213/RETORNO_FUENTE.md) y [fuga](depuracion/zorro20261213/RANGO_RELATIVO.md).
 
 **Gatas y Ratón.** [Tres sitios](depuracion/zorro20261213/TERMINAL.md) en g=2372. Falta excluir [1907/593](depuracion/zorro20261213/CONTINUACIONES.md) y revisar g=2371. [Altura óptima](depuracion/zorro20261213/FRANJAS.md), [sin retorno](depuracion/zorro20261213/TERNAS.md), [visitas](depuracion/zorro20261213/UN_PASO.md), [márgenes](depuracion/zorro20261213/MARGEN_VISITA.md) y [prefijo completo](depuracion/zorro20261213/VISITA_CUATRO.md).
 
@@ -60,7 +62,7 @@ Perdices. [Mezcla excepcional](depuracion/perdices20261025/FRECUENCIAS_TEMPORALE
 
 ## Evidencia y conservación
 
-[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) con [349 piezas y 709 relaciones](depuracion/mapa20261011/auditoria_mapa.json). [Registro](depuracion/coherencia20260913/registro.json) con 1917 afirmaciones (1495 demostradas, 399 medidas, 13 conjeturadas, diez refutadas). [SQLite](depuracion/zorro20261213/VARIACIONES.md) reúne 257 series, 9191 variaciones y 6941 cruces A/B/C/D.
+[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) con [399 piezas y 859 relaciones](depuracion/mapa20261011/auditoria_mapa.json). [Registro](depuracion/coherencia20260913/registro.json) con 2218 afirmaciones (1714 demostradas, 481 medidas, 13 conjeturadas, diez refutadas). [SQLite](depuracion/zorro20261213/VARIACIONES.md) reúne 307 series, 9191 variaciones y 6941 cruces A/B/C/D.
 
 [Balance](depuracion/balance20261025/evidencia.json), [Ocelotas](depuracion/cst20260930/evidencia_rozier.json), [Perdices](depuracion/perdices20261007/congruencias_codex20261016/evidencia_sesion.json) y [altas anteriores](depuracion/revision20261210/evidencia_registro_cigarras.json). [Casa](depuracion/casa20261005_recuperada/RECUPERACION.md) y [conciliación](depuracion/jinetas20261010/CONCILIACION.md) conservan dos huellas pendientes.
 

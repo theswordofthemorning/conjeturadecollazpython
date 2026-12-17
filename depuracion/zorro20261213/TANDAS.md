@@ -459,6 +459,206 @@ Guardar por ventana el código o su testigo reproducible, la agrupación, el est
 
 [El control](CONTROL_FIBRA_TOTAL.md) coteja los prefijos, mide las salidas y resuelve los dos conflictos de recorte.
 
+## C99, B90 y A89 · Un mínimo fijo
+
+[La masa](MASA_PERSISTENTE.md) que requiere una componente persistente se cuenta por índices distintos en una franja. Una cota superior suficientemente pequeña para mínimos antiguos bastaría.
+
+## C100, B91 y A90 · Dos tramos que se encuentran
+
+[El encuentro](ENCUENTRO_MARCAS.md) de prefijos orientados caracteriza el descenso sin excluir ciclos. Una cadena terminada permite además medir la primera conexión con uno.
+
+## C101, B92 y A91 · Visitas positivas
+
+[El módulo 27](VISITA_VEINTISIETE.md) permite separar el lazo en 26 y acotar la contracción en los tramos que lo evitan. Para los propios elegidos ya se conocía la fórmula más precisa.
+
+## C102, B93 y A92 · Ensayos sobre el mismo mínimo
+
+[El seguimiento](CONTROL_PERSISTENCIA.md) separa las conexiones con uno de las fusiones entre mínimos positivos. Se contrastan ambas ampliaciones parciales y la conjunta.
+
+## C103, B94 y A93 · Primer cierre conjunto
+
+[La altura 40](CONTROL_ALTURAS.md) es exacta para la población de altura 21. El problema general es encontrar la primera intersección con un elegido menor sin esperar a conocer la cadena completa.
+
+## C104, B95 y A94 · Última mitad
+
+[Cada mitad nueva](MITAD_NUEVA.md) hereda el exponente para la misma componente. Se mantiene la necesidad de acotar por arriba cuánto acumula cada mínimo persistente.
+
+## C105, B96 y A95 · Progresiones
+
+[El ajuste de la ventana](PROGRESIONES_CONOS.md) permite prescribir la clase de los visitantes de cada rama. Falta precisar la dependencia cuantitativa del módulo.
+
+## C106, B97 y A96 · Último cuarto
+
+[Entradas nuevas](ENTRADA_NUEVA.md) de elegidos derechos apuntan a la componente anterior mediante terminales de grado uno. La prueba de grado requiere plazo cero.
+
+## C107, B98 y A97 · Coste mínimo
+
+[Dos prefijos dirigidos](COSTE_ENCUENTRO.md) bastan incluso con precio cero para las flechas antiguas. Con salida bloqueada sigue siendo posible un descenso por entrada.
+
+## C108, B99 y A98 · Distancias
+
+[La medición](CONTROL_TRANSICION.md) separa el descenso a un elegido menor de la bajada de franja. Falta explicar las fusiones entre mínimos positivos.
+
+## C109, B100 y A99 · Orden de las huellas
+
+[Las huellas](ORDEN_HUELLAS.md) de una componente son comparables. Un representante máximo por componente conserva todos los contactos de una ampliación finita de fechas.
+
+## C110, B101 y A100 · Etapas sin saltos
+
+[La secuencia](RITMO_HUELLAS.md) es común. En d fechas hay a lo sumo ⌊(d+4)/3⌋ etapas nuevas entre todos los lados de una componente.
+
+## C111, B102 y A101 · Traslado de rutas
+
+[Las bajadas](TRASLADO_BAJADAS.md) se trasladan al final con coste acotado por ruta. Se compara con la suficiencia recursiva de Ansari.
+
+## C112, B103 y A102 · Sin plazo
+
+[El mismo lado](PROLONGACION_TOTAL.md) acaba alcanzando su marca de salida. Queda abierta la sucesión de relevos indefinidos.
+
+## C113, B104 y A103 · Mínimo de lados
+
+[Los dos recuentos](CONTROL_PROLONGACIONES.md) coinciden. Para bajar de franja hay un único caso de tres lados a cinco fechas más.
+
+## C114, B105 y A104 · Un tercero necesario
+
+[En h=21](TERCERO_EXTERIOR.md) una componente sin elegido aporta la única vía de descenso dentro de tres fechas adicionales.
+
+## C115, B106 y A105 · Pares relativos
+
+[Comparar prefijos](PARES_RELATIVOS.md) da una ventaja positiva por salto sin exigir llegada.
+
+## C116, B107 y A106 · Elecciones libres
+
+[Cada traza](ALTERNATIVA_TERMINAL.md) distingue llegada, repetición sin llegada y fuga.
+
+## C117, B108 y A107 · Cierre
+
+[La fuga uniforme](RANGO_RELATIVO.md) excluye la absorción de todas las hojas futuras en una red finita.
+
+## C118, B109 y A108 · Encuentro de la componente
+
+[Si hay salida](SINCRONIA_HUELLAS.md), todos los lados de la componente pasan por el mismo 27n+20.
+
+## C119, B110 y A109 · Pareja fija
+
+[Dos lados](DOS_REPRESENTANTES.md) cubren la unión de huellas simultáneamente para todos los plazos comunes.
+
+## C120, B111 y A110 · Necesidad de relevo
+
+[En catorce componentes](CONTROL_SINCRONIA.md) hacen falta ambos lados. Tres pertenecen a la población de mínimos elegidos en la franja nueva.
+
+## C121, B112 y A111 · Detectar ciclos por el regreso a una fuente
+
+[Una órbita positiva repite y evita uno para algún origen si y sólo si hay una fuente n cuyo terminal es accesible desde 18n+13.](RETORNO_FUENTE.md)
+
+## C122, B113 y A112 · Los terminales son visitas a veinte módulo veintisiete
+
+[Un terminal de fuente n es accesible exactamente cuando hay una visita a 27n+20 desde la segunda fecha.](DICCIONARIO_FUENTE.md)
+
+## C123, B114 y A113 · Una bajada para la primera visita
+
+[La primera visita a 20 módulo 27 contando desde la fecha dos tiene su terminal en la fecha cero.](PRIORIDAD_R.md)
+
+## C124, B115 y A114 · El último contacto con la componente antigua
+
+[Una hoja antigua reaparece después de K menos dos exactamente si el valor visitado en K es periódico.](ULTIMA_HOJA.md)
+
+## C125, B116 y A115 · Huecos y ciclos en la lista de visitas
+
+[Si una huella o componente contiene la etiqueta de una visita posterior y falta la de una visita anterior, hay una fuente accesible con punto común periódico.](INTERVALO_VISITAS.md)
+
+## C126, B117 y A116 · El extremo de todas las hojas acumuladas
+
+[Si la órbita no acaba en un ciclo no trivial, sus hojas hasta H son exactamente los terminales entre la primera elección del origen y la última del valor en H, por accesibilidad.](SELECTOR_FINAL.md)
+
+## C127, B118 y A117 · Cuántas visitas anticipa el valor final
+
+[Si la hoja uno no aparece hasta H, existe una visita a 20 módulo 27 desde H más cuatro cuya etiqueta ya está en la huella.](LECTURA_CORTE.md)
+
+## C128, B119 y A118 · Dos extremos frente a todas las ramas
+
+[Los 419655 lados consultados tienen su última hoja antigua dos pasos antes de la visita al valor del sumidero.](CONTROL_EXTREMOS.md)
+
+## C129, B120 y A119 · La anticipación y el descenso a cinco fechas
+
+[Entre aislados, con una visita anticipada descienden 27938 de 80328 y con varias 3974 de 27153.](ESTRATOS_VISITAS.md)
+
+## C130, B121 y A120 · El límite de las previas y su monotonía
+
+[El coste λ se calcula por recursión decreciente con coste uno para P, dos para D y uno para V en ese orden de prioridad.](PLAZO_HOJAS.md)
+
+## C131, B122 y A121 · Una sola ventana para todas las bajadas
+
+[Cada aparición de una previa en b equivale a la de la misma previa de fuente, una fecha después en 2b+1, cuando cabe V.](VENTANA_EXACTA.md)
+
+## C132, B123 y A122 · La fecha final de un prefijo finito
+
+[La huella hasta H contiene la hoja de fuente n si y sólo si T visita 27n+20 entre 2 y D+2.](PREFIJO_EXACTO.md)
+
+## C133, B124 y A123 · Intersección de dos prefijos por visitas ordinarias
+
+[El conjunto de hojas se reconstruye con las visitas a 20 módulo 27 entre 2 y D+2 y el indicador de uno.](RECONSTRUCCION_HOJAS.md)
+
+## C134, B125 y A124 · Longitud lineal en los bits del origen y el plazo
+
+[Para cada a positivo existe n con λ(a)≤2n y, si n>0, 3·4ⁿ≤4·3ⁿ·(a−1).](LONGITUD_VENTANA.md)
+
+## C135, B126 y A125 · Cuántas hojas puede exigir una sola fecha
+
+[Para cada j hay un lado izquierdo elegido de valor a lo sumo 216·32ʲ con al menos j+1 hojas en fecha cero.](MARCAS_ANIDADAS.md)
+
+## C136, B127 y A126 · Particiones reconstruidas sólo por fechas
+
+[Se reconstruyeron las 18 particiones por visitas con coincidencia por código en 33 488 896 lados contados con repetición.](CONTROL_VENTANA.md)
+
+## C137, B128 y A127 · Llegar a la componente del uno por otra etiqueta
+
+[En 39 986 de 40 445 entradas a la base basta prolongar un lado propio hasta una etiqueta de la base antigua. Sólo 56 mínimos añaden el propio uno por algún lado propio.](ENTRADAS_BASE.md)
+
+## C138, B129 y A128 · La única visita intermedia de la salida
+
+[Dos fechas distintas con valor 20 módulo 27 distan al menos tres pasos.](VISITAS_SALIDA.md)
+
+## C139, B130 y A129 · Cuatro visitas impiden salir en seis fechas
+
+[La antepenúltima visita hasta K ocurre a más tardar en m cuando hay al menos tres visitas.](DEMORA_VISITAS.md)
+
+## C140, B131 y A130 · Cuándo la ampliación debe venir de fuera
+
+[Todo lado de la componente con sumidero de fuente n tiene primera visita a 27n+20.](ENTRADA_FORZADA.md)
+
+## C141, B132 y A131 · Límites inferiores en todas las ramas de un mínimo
+
+[Cada hoja en el plazo de v tiene índice distinguido l con v≤2l.](PISO_MINIMO.md)
+
+## C142, B133 y A132 · Separaciones sucesivas en las ramas de un mínimo
+
+[Una mitad par o una doble preferida conserva todas las hojas salvo a lo sumo una.](RAMAS_MINIMO.md)
+
+## C143, B134 y A133 · Dos hojas a la izquierda y tres a la derecha
+
+[Si un valor que respeta v tiene al menos tres hojas, llega sin perder hojas a una separación de altura al menos 12v+1.](HOJAS_MINIMO.md)
+
+## C144, B135 y A134 · La barrera en todos los lados de la componente
+
+[En 94 623 lados de 419 655 quedan cuatro visitas o más y ninguno añade hoja exterior en seis fechas.](CONTROL_BARRERA.md)
+
+## C145, B136 y A135 · Cuándo el contacto anticipa el propio origen
+
+[El único descenso con bloqueo colectivo es de 8134871 a 4453515 en h=21 y queda en la franja.](CONTROL_ENTRADA.md)
+
+## C146, B137 y A136 · Qué cuenta cada resultado de la literatura
+
+[Para los mínimos nuevos, la concentración de Weaver y Wren permite ahorrar 1/240 en el exponente.](CONTRASTE_FASE_TRES.md)
+
+## C147, B138 y A137 · Masa de cada mínimo fijo en la mitad nueva
+
+[Con Leen y Mazur basta que la masa máxima fuera de la base sea sublineal en una subsucesión.](MASA_LIMITE.md)
+
+## C148, B139 y A138 · Cuánto pesan los mínimos anteriores
+
+[De 33 780 izquierdos de la mitad nueva fuera de la base, 27 570 tienen mínimo anterior.](CONTROL_LITERATURA.md)
+
 ## Consultas y conservación
 
 En [tandas.json](tandas.json) hay una ficha por tanda. La fecha corresponde a la revisión. Los contrastes opcionales citan la fecha original de la serie. Añadir una ficha con identificador nuevo y conservar las anteriores. Cada caso enlaza una afirmación de referencia mediante su clave. Si se cambia de unidad, abrir una ficha distinta y anotar cómo se relaciona con la anterior.

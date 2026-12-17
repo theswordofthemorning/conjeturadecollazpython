@@ -1,0 +1,154 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+TrasladoCono
+'TrasladoCono.inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.pasoAtras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoCono.raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+FranjaCono
+'FranjaCono.positivo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.incluir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.suma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+MasaCono
+'FranjaCono.porRamas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FranjaCono.porPotencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+UmbralPersistencia
+'UmbralPersistencia.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.incondicional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.conFilas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.mismoMinimo' does not depend on any axioms
+'UmbralPersistencia.existeMinimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralPersistencia.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+CadenaMarcas
+'CadenaMarcas.completo' depends on axioms: [propext, Quot.sound]
+'CadenaMarcas.enlaceUno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaMarcas.sube' does not depend on any axioms
+'CadenaMarcas.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+EncuentroMarcas
+'EncuentroMarcas.constante' depends on axioms: [propext, Quot.sound]
+'EncuentroMarcas.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncuentroMarcas.prefijo' depends on axioms: [propext, Quot.sound]
+'EncuentroMarcas.descenso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncuentroMarcas.ultimo' does not depend on any axioms
+TestigosPersistencia
+'TestigosPersistencia.primera' does not depend on any axioms
+'TestigosPersistencia.ultima' does not depend on any axioms
+'TestigosPersistencia.llegan' does not depend on any axioms
+PesoVeintisiete
+'PesoVeintisiete.tabla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoVeintisiete.baja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoVeintisiete.cae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoVeintisiete.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoVeintisiete.cuarenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarcaPendiente
+'MarcaPendiente.izquierdo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaPendiente.suelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaPendiente.cuarenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaPendiente.bloque' depends on axioms: [propext, Quot.sound]
+VisitaVeintisiete
+'VisitaVeintisiete.desde26' depends on axioms: [propext, Quot.sound]
+'VisitaVeintisiete.visita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VisitaVeintisiete.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Controles externos. Altura, plazo, terminales, flechas, componentes, aislados, máximo y lados en la base
+13 15 21931 21001 930 661 33 31179
+13 20 22400 21803 597 418 33 31767
+13 16 22038 21198 840 596 33 31386
+14 16 44064 42379 1685 1209 33 62733
+14 21 44915 43836 1079 780 38 63737
+14 15 43874 42001 1873 1354 33 62461
+14 18 44465 43068 1397 1011 33 63231
+15 18 89077 86186 2891 2062 40 126197
+15 23 90515 88630 1885 1330 40 127794
+15 16 88304 84823 3481 2490 40 125192
+15 19 89397 86730 2667 1900 40 126512
+16 19 178795 173417 5378 3821 40 252829
+16 24 181594 177991 3603 2522 44 255784
+16 18 178170 172339 5831 4125 40 252047
+16 20 179460 174513 4947 3513 40 253564
+17 20 358799 348999 9800 6911 48 507286
+17 25 363795 357139 6656 4683 48 512720
+17 19 357493 346839 10654 7524 48 505748
+17 21 359974 350947 9027 6346 48 508596
+18 21 719938 701830 18108 12726 49 1016518
+18 26 729262 716908 12354 8595 49 1026693
+18 20 717627 698012 19615 13802 48 1014001
+18 22 722153 705351 16802 11766 49 1018705
+19 22 1443818 1410433 33385 23355 52 2037563
+19 27 1461117 1438142 22975 15946 53 2055861
+19 21 1439571 1403484 36087 25279 52 2032861
+19 24 1451477 1422900 28577 19922 53 2045925
+20 24 2902878 2846101 56777 39551 61 4092315
+20 29 2932906 2893109 39797 27707 66 4123184
+20 22 2887606 2821119 66487 46431 54 4075478
+20 25 2909797 2857022 52775 36780 61 4099613
+21 25 5820404 5714183 106221 73781 66 8198173
+21 30 5876057 5801669 74388 51513 66 8253972
+21 24 5806365 5692118 114247 79393 66 8183625
+Verificación independiente al corte superior y al anterior
+85870 cadenas, 1804575 marcas activas y 85870 ausencias
+20350 cadenas, 411920 marcas activas y 20350 ausencias
+cadenas 96f06c5f2c69fbfdc27582bc5992435c9d12ef3b0412f2365f16088e21487682
+solucion 2bcdb5e63997a55347ef3acc8a3979745e60af0759039f0af366c568934b2ab8
+otras 470e07d7f93018b6ec0476a1d4ee27ad675f2e23d82c2ded67187ed3cadb0ec1
+sin_elegido 95f2da4e4041d0fe815e96edb2cf1ddfc2ccfb92dc127cdbc77fbe83b12c46bd
+positiva 13 528 0 395 3 10 14
+inyeccion 13 3 398
+positiva 14 959 0 722 3 12 16
+inyeccion 14 3 752
+positiva 15 1719 0 1285 3 13 17
+inyeccion 15 3 1957
+positiva 16 3137 0 2378 3 16 20
+inyeccion 16 3 3695
+positiva 17 5760 0 4350 3 15 19
+inyeccion 17 3 7548
+positiva 18 10573 0 8038 3 17 21
+inyeccion 18 3 15101
+positiva 19 19660 0 14949 3 19 23
+inyeccion 19 3 31152
+positiva 20 33336 0 25313 3 20 24
+inyeccion 20 4 62910
+positiva 21 62522 0 47696 3 20 24
+inyeccion 21 4 125075
+cadena 18039 730559 240 32 3245837417 444241385
+marca 18039 22 26 0 0 0 5402 20746
+marca 18039 22 27 0 0 0 6964 26996
+marca 18039 23 26 1109350829 14 444241385 1 33
+marca 18039 23 27 1109350829 14 444241385 1 33
+ausencias 18039 21 444241385 1124486009 1265046761 3202149617
+ausencias 18039 22 444241385
+ausencias 18039 23
+cadena 5849775 236915867 380 59 728381276390033 249463951176689
+marca 5849775 39 46 0 0 0 295258 1253361
+marca 5849775 39 48 0 0 0 484470 2059933
+marca 5849775 40 46 155739116601083 12 249463951176689 1 1677
+marca 5849775 40 48 155739116601083 12 249463951176689 1 2513
+ausencias 5849775 39 249463951176689
+ausencias 5849775 40
+SHA-256
+d92e64095683792b5ccb85603015278c7ff887b1488da5034de7f92ec3a2d0f8  TrasladoCono.lean
+d6a36a53d59260c1800197ed3f32279693c88168cc18f166435f82cb197cc2b0  FranjaCono.lean
+900f0e7eb6b100249f344a065bb80d7e223334d77f928be3c3877aa96b8d1cfa  MasaCono.lean
+5f9e1d7ea33689c85e43ae8c793935fc0c1d3cb87bece1af997df83f688a4d85  UmbralPersistencia.lean
+265803b9eaf3fcbc60663148a75a84906d0c6a690cda8204269ce7f337511403  CadenaMarcas.lean
+c791e4cad74626028898c2f1732be97eec3f92ff6a1d175502189e372b08c549  EncuentroMarcas.lean
+9f488a68ed1aacddf38237bf293379d16d9facc839ed8969ac26dce7009597b9  TestigosPersistencia.lean
+8b78e465623fd41a1d22b1711088aba8f03833ddc9b8aeaa961d24f3a370aef7  PesoVeintisiete.lean
+15803f33296ecfe427eb32aed024f5aaaa84aa7b0eb986959cf94108e1fcf353  MarcaPendiente.lean
+3bb0979ac6b99a8dd3c2e1c0a7a531a1e429ea596f5eeca7acb44d61e953717c  VisitaVeintisiete.lean
+61218de059d7df2414ea7e95f33a4476cd28d037ec26feceb20c74670e825387  control_persistencia.py
+c684c5792d49fa1f130678d5f1c9cc99d2951e9900ba31d015c9cc49481f338d  control_extremos_alturas.py
+e5761f94d7d099327dc9a48de61ab43f662564e4ceb939bde8561e563103e664  medir_persistencia.sh
+1851bac90bf60feb709b878245baf0cd2750f8413b8244e68aea68722bb464a6  medir_marcas.sh
+2a264e57b08386f704deda6ab7becbd260604f7d016aed3d8f4776ac797b3e36  resolver_persistencia.sh
+32dedf0840904c6b146da38c8a6e4cf5b92ee825531153f4360095b72d1e21d8  contraste_marcas.cpp
+f83fe91406042eb80be801758ca0075a4f75f5f064691c6737afde9e8959dd95  marcas_persistencia.cpp
+5caff3bf832a8b798ad3bd05d51691c7f6f4bda6af5119f7be2c649fd2f532cc  umbral_marcas.cpp
+c4686c9ee97435548b5865c008f85b87144b5fdb234b67d145ae4d7bdd701a1a  sumideros.cpp
+b303fdc4fb190655d129f7f9309eb27d21621ef52d2e33aacfb3910b93e101dc  contraste_sumideros.cpp
+bfe4b71ebaa7fa43a12a410944f41a2df9ae003d15b90a92ac8a0061aa2eaecb  lados_sumideros.cpp
+a41b9c4b3edf9b50562604038c5acaf3d6c4e43d40e02a5c86905e7612061cfb  lados_contraste.cpp
+d057fb4655a66d6e2d47627fd945e4afb1369659adedee0123e9b8bcb3b7eaf3  seguimiento_20261216.txt
+8cee9599dc56ba53ef44380dedfb1952fea99e492516b9c1b79b26ab6dc268c0  cruce_persistencia_20261216.jsonl

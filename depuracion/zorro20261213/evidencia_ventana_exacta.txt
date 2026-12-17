@@ -1,0 +1,66 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+PlazoHojas
+'PlazoHojas.valor' depends on axioms: [propext, Quot.sound]
+'PlazoHojas.sinVertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+RelojCorte
+'PlazoHojas.avanza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.tiempo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.cotaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+TodasLasPrevias
+'PlazoHojas.todas' depends on axioms: [propext, Classical.choice, Quot.sound]
+VentanaExacta
+'PlazoHojas.necesaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefijoExacto
+'PlazoHojas.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+PuntoFinal
+'PlazoHojas.verticalFondo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.punto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReconstruccionHojas
+'PlazoHojas.uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.destino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.lectura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.cruce' depends on axioms: [propext, Classical.choice, Quot.sound]
+LongitudVentana
+'PlazoHojas.pasos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoHojas.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarcasAnidadas
+'MarcasAnidadas.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcasAnidadas.tramos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcasAnidadas.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+DescensoAnidado
+'DescensoAnidado.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DescensoAnidado.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.3
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+python3 -B control_marcas_anidadas.py 16384 8 128
+1 [0, 2, 2, 4, 4, 6, 6, 8, 8] [1]
+3 [1, 5, 5, 5, 5, 5, 7, 7, 9] [1]
+5 [4, 4, 4, 4, 4, 6, 6, 8, 8] [1]
+11 [2, 10, 10, 10, 10, 10, 10, 10, 10] [1, 7]
+17 [9, 9, 9, 9, 9, 9, 9, 9, 9] [1, 7]
+35 [10, 10, 10, 10, 10, 10, 10, 10, 10] [1, 7]
+prefijos 147456 incidencias 287628
+j 0 bits 7 marcas 1 plazo 11
+j 1 bits 13 marcas 2 plazo 21
+j 2 bits 16 marcas 3 plazo 19
+j 128 bits 646 marcas 129 plazo 647
+familias 129 marcas 8385
+e1a65271372507321787c185f3d7d3cf9d5dccd8df8adbc7d21667dbd4ec3972  PlazoHojas.lean
+37a3a6b9f4d53ba803632c966ebb06e51a979ddec63ce4c4937fb6ddcda8e793  RelojCorte.lean
+dd5b4192e926c376311d0f1d0722591c73b72a6bdddef5b521db86dfc8f57aad  TodasLasPrevias.lean
+d9f8a30115ac6b452acc66b1be49ced4dbe3e44c14141b9e735e921ec0b7c735  VentanaExacta.lean
+5ccdaa07a7b9d07561b906c4a91fdcd69508c54340a6e651bf8d62fe1545edc3  PrefijoExacto.lean
+6764c7d46e358f17e2d5b31aa2dcde83503487682da1f43bd88716f17ffcf120  PuntoFinal.lean
+1b61d2c75003f159ea299a17c2db67b41baf1587fcffa9312565a72c6872ffe9  ReconstruccionHojas.lean
+1f44549f343c6e7f6683871fd2500f30092673c8ca24e960076be3a626d03d58  LongitudVentana.lean
+eb921690d96896da40b78ffa895d4f846b8eba05ceeeabb9f93c5929e3b56385  MarcasAnidadas.lean
+93fed81e6d3202da3023f58c4ab5bc2e28a4e8cf30588a8b4b24c7f29bf142de  DescensoAnidado.lean
+4f9182a4b98b9d62fd5795c5c936aef47007df2f55ad55581fdfd721dcff1936  control_marcas_anidadas.py
+ef03f7bc13de3c73a48cc21208ea34aab4bb31971c15ce35e83a719e926acf32  red_por_visitas.cpp
+d598a6dc6ce9919328e9435c14fccf2195011bdce87d345fc34e264ca2349c38  control_ventana_exacta.py
+4425d209ca168750140d26bc0f26d9f0140111e3e7e7f4e70c32f260edcc8dff  particiones_visitas_20261216.txt
+e258f4a0c24fd844b12b8709337d81533e5506fe20e17048774853ae1e73ba9c  cruce_ventana_exacta_20261216.jsonl
+0155f5169cb6a09f64cb1131ccbb48d609141f9f3d5c76146057ddf580f898a3  ventana_exacta_20261216.txt
