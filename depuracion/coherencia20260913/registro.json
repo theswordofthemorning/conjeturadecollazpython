@@ -22349,6 +22349,852 @@
       "enunciado": "Los conteos coinciden con la red completa para 58048 pares de límites y techos. Se cotejaron los 706 puestos cubiertos hasta X=16384.",
       "fuente": "control_rango_precio.py y evidencia_rango_precio.txt.",
       "notas": "Muestra de terminales 1<m≤X de T, ordenada por H(m)/m, con infinitos al final. E(M) cuenta los cierres de precio ≤M. Selección por congruencias hasta X=10^40."
+    },
+    {
+      "clave": "zorro_precio_mitad_vivos",
+      "fichero": "depuracion/zorro20261213/PRECIO_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En un vértice vivo caben a lo sumo una entrada y una salida orientadas bajo M.",
+      "fuente": "PRECIO_MITAD.md, Orientar D y la inversa de R.",
+      "notas": "Red P,D,R,V de T en positivos, c=24n+17, M=c−1, n≥0. Lean cubre las aristas, la componente y la comparación. La terminación es escrita."
+    },
+    {
+      "clave": "zorro_precio_mitad_camino",
+      "fichero": "depuracion/zorro20261213/PRECIO_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada búsqueda termina y devuelve el mínimo si supera M/2 o cero en otro caso.",
+      "fuente": "PRECIO_MITAD.md, Recorrer las dos componentes desde sus extremos.",
+      "notas": "Red P,D,R,V de T en positivos, c=24n+17, M=c−1, n≥0. Lean cubre las aristas, la componente y la comparación. La terminación es escrita."
+    },
+    {
+      "clave": "zorro_precio_mitad_perdida",
+      "fichero": "depuracion/zorro20261213/PRECIO_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cifras distintas devuelven el mayor de los mínimos, cifras iguales excluyen la pérdida con c<2m.",
+      "fuente": "PRECIO_MITAD.md, Comparar las dos cifras.",
+      "notas": "Red P,D,R,V de T en positivos, c=24n+17, M=c−1, n≥0. Lean cubre las aristas, la componente y la comparación. La terminación es escrita."
+    },
+    {
+      "clave": "zorro_precio_mitad_control",
+      "fichero": "depuracion/zorro20261213/PRECIO_MITAD.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las primeras 200000 activaciones se contaron 146322 pérdidas con c<2m. Hasta n=16384 se cotejó también la red completa.",
+      "fuente": "evidencia_precio_mitad.txt",
+      "notas": "Red P,D,R,V de T en positivos, c=24n+17, M=c−1, n≥0. Lean cubre las aristas, la componente y la comparación. La terminación es escrita."
+    },
+    {
+      "clave": "zorro_giros_mitad_ramas",
+      "fichero": "depuracion/zorro20261213/GIROS_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el límite las dos búsquedas normalizadas son independientes y comienzan en 2/3 y 3/4.",
+      "fuente": "GIROS_MITAD.md, Separar las congruencias binarias y ternarias.",
+      "notas": "T en positivos. Leyes límite por activación sin cierre y por terminal, H(m)/m. Las reglas locales están formalizadas. La rotación y la ley límite tienen prueba escrita."
+    },
+    {
+      "clave": "zorro_giros_mitad_sucesiones",
+      "fichero": "depuracion/zorro20261213/GIROS_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Hay dos sucesiones infinitas estrictamente crecientes hacia dos con masas racionales computables.",
+      "fuente": "GIROS_MITAD.md, Seguir los mínimos sucesivos de cada rotación.",
+      "notas": "T en positivos. Leyes límite por activación sin cierre y por terminal, H(m)/m. Las reglas locales están formalizadas. La rotación y la ley límite tienen prueba escrita."
+    },
+    {
+      "clave": "zorro_giros_mitad_extremo",
+      "fichero": "depuracion/zorro20261213/GIROS_MITAD.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Ninguna de las dos leyes tiene un átomo en dos.",
+      "fuente": "GIROS_MITAD.md, Acotar la masa de las continuaciones.",
+      "notas": "T en positivos. Leyes límite por activación sin cierre y por terminal, H(m)/m. Las reglas locales están formalizadas. La rotación y la ley límite tienen prueba escrita."
+    },
+    {
+      "clave": "zorro_giros_mitad_control",
+      "fichero": "depuracion/zorro20261213/GIROS_MITAD.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "A 74 pasos, las masas bajo dos quedan entre 0,73161562974173484661688191 y 0,73161562974173484661688192 por activación y entre 0,53509966739368295051837713 y 0,53509966739368295051837714 por terminal.",
+      "fuente": "evidencia_giros_mitad.txt",
+      "notas": "T en positivos. Leyes límite por activación sin cierre y por terminal, H(m)/m. Las reglas locales están formalizadas. La rotación y la ley límite tienen prueba escrita."
+    },
+    {
+      "clave": "zorro_margen_giro_uniforme",
+      "fichero": "depuracion/zorro20261213/MARGEN_GIRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La distancia de R(Y,X) a la suma de λ(q)(Y−qX)₊/24 para q<2 es a lo sumo 12(1+⌊log₂Y⌋)³.",
+      "fuente": "MARGEN_GIRO.md, Truncar las búsquedas y acotar el redondeo.",
+      "notas": "Red de T. R(Y,X) cuenta terminales m>X con H(m)≤Y y H(m)<2m. λ es la ley por activación y E cuenta cierres. Las desigualdades locales están en Lean. La suma del error y el límite son escritos."
+    },
+    {
+      "clave": "zorro_margen_giro_banda",
+      "fichero": "depuracion/zorro20261213/MARGEN_GIRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "N(X,M)−E(M)=X f(M/X)+O(log³(2X)) uniformemente, con f dada por la ley bajo dos.",
+      "fuente": "MARGEN_GIRO.md, Restar los cierres explícitamente.",
+      "notas": "Red de T. R(Y,X) cuenta terminales m>X con H(m)≤Y y H(m)<2m. λ es la ley por activación y E cuenta cierres. Las desigualdades locales están en Lean. La suma del error y el límite son escritos."
+    },
+    {
+      "clave": "zorro_margen_giro_extremo",
+      "fichero": "depuracion/zorro20261213/MARGEN_GIRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "N(X,2X)/X tiende a f(2), estrictamente entre 0,016376330195670991341542065490 y 0,016376330195670991341542065491.",
+      "fuente": "MARGEN_GIRO.md, Evaluar f en dos.",
+      "notas": "Red de T. R(Y,X) cuenta terminales m>X con H(m)≤Y y H(m)<2m. λ es la ley por activación y E cuenta cierres. Las desigualdades locales están en Lean. La suma del error y el límite son escritos."
+    },
+    {
+      "clave": "zorro_margen_giro_control",
+      "fichero": "depuracion/zorro20261213/MARGEN_GIRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se verificaron todos los cortes enteros para nueve techos. En Y=4800000 el error no superó 15,210 unidades.",
+      "fuente": "evidencia_margen_giro.txt",
+      "notas": "Red de T. R(Y,X) cuenta terminales m>X con H(m)≤Y y H(m)<2m. λ es la ley por activación y E cuenta cierres. Las desigualdades locales están en Lean. La suma del error y el límite son escritos."
+    },
+    {
+      "clave": "zorro_vecinas_lazo_tres",
+      "fichero": "depuracion/zorro20261213/VECINAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada condición universal s−1∼s para q≡11 mod 72, q≡59 mod 72 o q≡19 mod 24 equivale por separado a Collatz.",
+      "fuente": "VECINAS_LAZO.md, Descender mediante caminos afines de una sola clase.",
+      "notas": "T en positivos tras 1. s=4q−1, encuentro con relojes libres. H(s) es el primer techo de conexión a un menor en P,D,R,V. Equivalencias en Lean. Falta demostrar la reunión universal en una fila."
+    },
+    {
+      "clave": "zorro_vecinas_lazo_rebote",
+      "fichero": "depuracion/zorro20261213/VECINAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las tres filas los primeros descensos son 1 y 5. En la fecha 5 se obtienen u y 9u+1 con 8u=3q−1.",
+      "fuente": "VECINAS_LAZO.md, Avanzar cinco fechas de T.",
+      "notas": "T en positivos tras 1. s=4q−1, encuentro con relojes libres. H(s) es el primer techo de conexión a un menor en P,D,R,V. Equivalencias en Lean. Falta demostrar la reunión universal en una fila."
+    },
+    {
+      "clave": "zorro_vecinas_lazo_lazo",
+      "fichero": "depuracion/zorro20261213/VECINAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las tres filas la fuente s tiene flecha a sí misma y H(s)=6q−1. Basta exigir la reunión de vecinos para los lazos con q≡11 mod 12.",
+      "fuente": "VECINAS_LAZO.md, Comprobar el índice de pérdida.",
+      "notas": "T en positivos tras 1. s=4q−1, encuentro con relojes libres. H(s) es el primer techo de conexión a un menor en P,D,R,V. Equivalencias en Lean. Falta demostrar la reunión universal en una fila."
+    },
+    {
+      "clave": "zorro_vecinas_lazo_nueve",
+      "fichero": "depuracion/zorro20261213/VECINAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Collatz equivale a u∼9u+1 para todo u≡7 mod 9.",
+      "fuente": "VECINAS_LAZO.md, Transportar el encuentro con relojes libres.",
+      "notas": "T en positivos tras 1. s=4q−1, encuentro con relojes libres. H(s) es el primer techo de conexión a un menor en P,D,R,V. Equivalencias en Lean. Falta demostrar la reunión universal en una fila."
+    },
+    {
+      "clave": "zorro_vecinas_lazo_control",
+      "fichero": "depuracion/zorro20261213/VECINAS_LAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las tablas de descenso tienen 177, 170 y 91 hojas. Se reconstruyeron las palabras y se contrastaron las afines en 0 y 1.",
+      "fuente": "evidencia_vecinas_lazo.txt",
+      "notas": "T en positivos tras 1. s=4q−1, encuentro con relojes libres. H(s) es el primer techo de conexión a un menor en P,D,R,V. Equivalencias en Lean. Falta demostrar la reunión universal en una fila."
+    },
+    {
+      "clave": "zorro_techo_lazo_frontera",
+      "fichero": "depuracion/zorro20261213/TECHO_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si x≥1 no llega a 1 y 517(x+1)≤1536Y, existe en B(Y) un par con exactamente un extremo en su clase. Collatz equivale a tener bandas completas a alturas arbitrariamente grandes.",
+      "fuente": "TECHO_LAZO.md, Colorear por la clase de encuentro de x.",
+      "notas": "T en positivos. B(Y) toma q≡19 mod 24 en [Y,384Y], s=4q−1, Y entero positivo. J(q) cobra la conexión de s−1 y s, H(s)=6q−1. Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior."
+    },
+    {
+      "clave": "zorro_techo_lazo_ampliada",
+      "fichero": "depuracion/zorro20261213/TECHO_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La red ampliada conecta a 1 todos los x≥1 con 517(x+1)≤1536Y. Cada componente original de ese intervalo ajena al 1 corta algún par de la banda.",
+      "fuente": "TECHO_LAZO.md, Agregar las aristas de vecinos en B(Y).",
+      "notas": "T en positivos. B(Y) toma q≡19 mod 24 en [Y,384Y], s=4q−1, Y entero positivo. J(q) cobra la conexión de s−1 y s, H(s)=6q−1. Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior."
+    },
+    {
+      "clave": "zorro_techo_lazo_cuenta",
+      "fichero": "depuracion/zorro20261213/TECHO_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si M≥2304Y y 517(X+1)≤1536Y, hay al menos N(X,M) pares con J(q)>M en B(Y).",
+      "fuente": "TECHO_LAZO.md, Contar componentes que tocan el intervalo.",
+      "notas": "T en positivos. B(Y) toma q≡19 mod 24 en [Y,384Y], s=4q−1, Y entero positivo. J(q) cobra la conexión de s−1 y s, H(s)=6q−1. Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior."
+    },
+    {
+      "clave": "zorro_techo_lazo_media",
+      "fichero": "depuracion/zorro20261213/TECHO_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para 0<δ<((3/4)ln 3−ln 2)/ln 2 la media de min(J(q),Y^(1+δ))/H(s) crece al menos como una constante positiva por ln Y.",
+      "fuente": "TECHO_LAZO.md, Integrar la cola de la ventana de marcas.",
+      "notas": "T en positivos. B(Y) toma q≡19 mod 24 en [Y,384Y], s=4q−1, Y entero positivo. J(q) cobra la conexión de s−1 y s, H(s)=6q−1. Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior."
+    },
+    {
+      "clave": "zorro_techo_lazo_control",
+      "fichero": "depuracion/zorro20261213/TECHO_LAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las 26 hojas de subida contienen 211 consultas con razones entre 2 y 384. En Y=32768 se contaron 57785 pares separados bajo 2304Y entre 522923 pares.",
+      "fuente": "evidencia_vecinas_lazo.txt",
+      "notas": "T en positivos. B(Y) toma q≡19 mod 24 en [Y,384Y], s=4q−1, Y entero positivo. J(q) cobra la conexión de s−1 y s, H(s)=6q−1. Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior."
+    },
+    {
+      "clave": "zorro_doble_lazo_inmediata",
+      "fichero": "depuracion/zorro20261213/DOBLE_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para q=768i+403, i≥0, se tiene J(q)=H(s)=6q−1.",
+      "fuente": "DOBLE_LAZO.md, Conectar por V desde el extremo de la izquierda.",
+      "notas": "T en positivos. s=4q−1, H(s) cuesta llegar a algún menor y J(q) unir s−1 con s en la red P,D,R,V. Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos."
+    },
+    {
+      "clave": "zorro_doble_lazo_barrera",
+      "fichero": "depuracion/zorro20261213/DOBLE_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para a≡4 mod 12, q=(64a−7)/3 en las tres filas, a=2ʳv con v impar y z=3ʳv≡1 mod 4, se cumple J(q)≥2z−1.",
+      "fuente": "DOBLE_LAZO.md, Reducir los dos lados a fuentes cerradas distintas.",
+      "notas": "T en positivos. s=4q−1, H(s) cuesta llegar a algún menor y J(q) unir s−1 con s en la red P,D,R,V. Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos."
+    },
+    {
+      "clave": "zorro_doble_lazo_fecha",
+      "fichero": "depuracion/zorro20261213/DOBLE_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera igualdad simultánea ocurre en 6k+16 con sitio 243b+47 y peso común 6k+6. La elección v=1, k=32j+26 da una familia infinita.",
+      "fuente": "DOBLE_LAZO.md, Comparar los dos prefijos y las ocho fechas finales.",
+      "notas": "T en positivos. s=4q−1, H(s) cuesta llegar a algún menor y J(q) unir s−1 con s en la red P,D,R,V. Tomar k≥1, a=64ᵏv≡4,40 o 28 mod 108, q=(64a−7)/3, 729ᵏv=256b+49. Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos."
+    },
+    {
+      "clave": "zorro_doble_lazo_escala",
+      "fichero": "depuracion/zorro20261213/DOBLE_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada una de las tres filas, para todo Y suficientemente grande hay q∈[Y,2Y) con encuentro síncrono probado y J(q) de orden Y^log₂3.",
+      "fuente": "DOBLE_LAZO.md, Elegir v por congruencias y variar k.",
+      "notas": "T en positivos. s=4q−1, H(s) cuesta llegar a algún menor y J(q) unir s−1 con s en la red P,D,R,V. Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos."
+    },
+    {
+      "clave": "zorro_doble_lazo_control",
+      "fichero": "depuracion/zorro20261213/DOBLE_LAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se cotejaron 54055 comparaciones con la red directa hasta 1200000 y 192 primeras fechas síncronas con su peso.",
+      "fuente": "evidencia_vecinas_lazo.txt",
+      "notas": "T en positivos. s=4q−1, H(s) cuesta llegar a algún menor y J(q) unir s−1 con s en la red P,D,R,V. Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos."
+    },
+    {
+      "clave": "zorro_semillas_lazo_arbol",
+      "fichero": "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada clase de encuentro, al menos cX^(3/4) índices a en [X,4X) tienen 2a−1 en la clase, con c>0 dependiente de ella y X grande.",
+      "fuente": "SEMILLAS_LAZO.md, Distribuir pesos por residuos en el árbol inverso impar.",
+      "notas": "T en positivos con relojes independientes. Fₓ(Y) cuenta q≡19 mod 24 en [Y,384Y] con exactamente un vecino de 4q−2,4q−1 en la clase de x. Lean verifica pesos y rutas finitas. La prueba de multiplicidad es escrita. Falta una cota superior para las separaciones permanentes."
+    },
+    {
+      "clave": "zorro_semillas_lazo_puente",
+      "fichero": "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para a≡11 mod 12 una diferencia entre los colores de a y 2a fuerza otra entre p y 2p para algún p≡19 mod 24 con 3a≤p≤1157a. El color de t indica si x∼2t−1.",
+      "fuente": "SEMILLAS_LAZO.md, Trasladar una diferencia de color mediante seis rutas.",
+      "notas": "T en positivos con relojes independientes. Fₓ(Y) cuenta q≡19 mod 24 en [Y,384Y] con exactamente un vecino de 4q−2,4q−1 en la clase de x. Lean verifica pesos y rutas finitas. La prueba de multiplicidad es escrita. Falta una cota superior para las separaciones permanentes."
+    },
+    {
+      "clave": "zorro_semillas_lazo_multiplicidad",
+      "fichero": "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si x no llega a 1, existe cₓ>0 y una sucesión ilimitada de Y con Fₓ(Y)≥cₓY^(3/8)/ln Y. Basta para Collatz que los fallos permanentes totales sean o(Y^(3/8)/ln Y).",
+      "fuente": "SEMILLAS_LAZO.md, Usar récords del giro y contar cargas por posición.",
+      "notas": "T en positivos con relojes independientes. Fₓ(Y) cuenta q≡19 mod 24 en [Y,384Y] con exactamente un vecino de 4q−2,4q−1 en la clase de x. Lean verifica pesos y rutas finitas. La prueba de multiplicidad es escrita. Falta una cota superior para las separaciones permanentes."
+    },
+    {
+      "clave": "zorro_semillas_lazo_control",
+      "fichero": "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las 486 unidades módulo 729 tienen seis hijos cada una en el certificado. Sus pesos están entre 6790 y 100000. Hay 30 posiciones de consulta con razones entre 43/11 y 1157.",
+      "fuente": "evidencia_semillas_lazo.txt",
+      "notas": "T en positivos con relojes independientes. Fₓ(Y) cuenta q≡19 mod 24 en [Y,384Y] con exactamente un vecino de 4q−2,4q−1 en la clase de x. Lean verifica pesos y rutas finitas. La prueba de multiplicidad es escrita. Falta una cota superior para las separaciones permanentes."
+    },
+    {
+      "clave": "zorro_cola_lazos_cambio",
+      "fichero": "depuracion/zorro20261213/COLA_LAZOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para el color x∼2b−1, cada cambio exige algún q∈Bₓ con 3b≤16q y q≤7108608b. Un q puede justificar a lo sumo 108 cambios.",
+      "fuente": "COLA_LAZOS.md, Encadenar rutas de hijas con las seis rutas de lazos.",
+      "notas": "T en positivos con relojes independientes. Bₓ contiene q≡19 mod 24 con exactamente uno entre 4q−2,4q−1 en la clase de x. Prueba escrita con los márgenes de la tabla de nivel 20. Lean cubre la recurrencia finita y la aritmética. Sin esa tabla se obtiene 3/4. La cota superior sigue abierta."
+    },
+    {
+      "clave": "zorro_cola_lazos_cola",
+      "fichero": "depuracion/zorro20261213/COLA_LAZOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para s=0,9100003, existe cₓ>0 tal que la suma de 1/q sobre q∈Bₓ con q≥Y es al menos cₓY^(s−1) para todo Y grande. Se permite suma infinita.",
+      "fuente": "COLA_LAZOS.md, Sumar el coste sobre las duplicaciones de un intervalo.",
+      "notas": "T en positivos con relojes independientes. Bₓ contiene q≡19 mod 24 con exactamente uno entre 4q−2,4q−1 en la clase de x. Prueba escrita con los márgenes de la tabla de nivel 20. Lean cubre la recurrencia finita y la aritmética. Sin esa tabla se obtiene 3/4. La cota superior sigue abierta."
+    },
+    {
+      "clave": "zorro_cola_lazos_bandas",
+      "fichero": "depuracion/zorro20261213/COLA_LAZOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si x no llega a 1, hay al menos cₓY^0,9100003 elementos de Bₓ en [Y,384Y] para una sucesión ilimitada de Y. Una cota o(Y^0,9100003) para todos los pendientes al crecer Y bastaría para Collatz.",
+      "fuente": "COLA_LAZOS.md, Agrupar los recíprocos por intervalos diádicos.",
+      "notas": "T en positivos con relojes independientes. Bₓ contiene q≡19 mod 24 con exactamente uno entre 4q−2,4q−1 en la clase de x. Prueba escrita con los márgenes de la tabla de nivel 20. Lean cubre la recurrencia finita y la aritmética. Sin esa tabla se obtiene 3/4. La cota superior sigue abierta."
+    },
+    {
+      "clave": "zorro_cola_lazos_control",
+      "fichero": "depuracion/zorro20261213/COLA_LAZOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las 328 posiciones de las dos tablas de hijas admiten carga modular máxima 27. Las 30 del puente admiten carga máxima 4. Se cotejaron por enteros los márgenes del cambio de exponente a partir de los parámetros registrados.",
+      "fuente": "evidencia_cola_lazos.txt",
+      "notas": "T en positivos con relojes independientes. Bₓ contiene q≡19 mod 24 con exactamente uno entre 4q−2,4q−1 en la clase de x. Prueba escrita con los márgenes de la tabla de nivel 20. Lean cubre la recurrencia finita y la aritmética. Sin esa tabla se obtiene 3/4. La cota superior sigue abierta."
+    },
+    {
+      "clave": "zorro_visita_siete_minimo",
+      "fichero": "depuracion/zorro20261213/VISITA_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si 3ʳ divide t y 2ⁱ divide uₜ+1, entonces Tʲ(A)=Tⁱ(uₜ) con wⱼ(A)≤i+r+2 exige (A,j)=(uₜ,i) o A≥12t+9. Este mínimo distinto se alcanza en j=i+2.",
+      "fuente": "VISITA_SIETE.md, Retirar una traslación con una cifra ternaria por impar.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. q=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Lean cubre el mínimo, la exclusión local y las comparaciones enteras. El recuento es escrito. La reunión posterior y la regla para otros certificados siguen abiertas."
+    },
+    {
+      "clave": "zorro_visita_siete_anteriores",
+      "fichero": "depuracion/zorro20261213/VISITA_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si 3^(r+4) divide t y 2ⁱ divide uₜ+1, ningún yₖ con 0≤k≤t alcanza Tⁱ(uₜ) con wⱼ(yₖ)≤i+r+2.",
+      "fuente": "VISITA_SIETE.md, Conservar cuatro cifras ternarias más.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. q=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Lean cubre el mínimo, la exclusión local y las comparaciones enteras. El recuento es escrito. La reunión posterior y la regla para otros certificados siguen abiertas."
+    },
+    {
+      "clave": "zorro_visita_siete_bloques",
+      "fichero": "depuracion/zorro20261213/VISITA_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con h=5n, H=⌊122h/125⌋, r=⌊3h/200⌋ y n suficientemente grande hay ≥2^(0,912h) q en [16·2ʰ,32·2ʰ) sin reunión de uₜ e yₜ hasta H en ambos relojes y sin contacto de uₜ hasta H con A<uₜ ni con yₖ de k<t mediante visitantes con ≤r+2 impares. La recurrencia es imposible para métodos que necesiten uno de esos contactos.",
+      "fuente": "VISITA_SIETE.md, Combinar la altura y los dos relojes en la misma palabra.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. q=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Lean cubre el mínimo, la exclusión local y las comparaciones enteras. El recuento es escrito. La reunión posterior y la regla para otros certificados siguen abiertas."
+    },
+    {
+      "clave": "zorro_visita_siete_control",
+      "fichero": "depuracion/zorro20261213/VISITA_SIETE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se cotejaron 117763 caminos en 12328 consultas con repeticiones. Con cinco impares iniciales y 14 bits libres se retuvieron 4869 de 16384 palabras. No hubo reuniones hasta 19 en tres representantes por palabra retenida.",
+      "fuente": "evidencia_visita_siete.txt",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. q=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Lean cubre el mínimo, la exclusión local y las comparaciones enteras. El recuento es escrito. La reunión posterior y la regla para otros certificados siguen abiertas."
+    },
+    {
+      "clave": "zorro_relevo_siete_dos",
+      "fichero": "depuracion/zorro20261213/RELEVO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para t=18v y f=64v+2, T⁶(u_f)=T(uₜ)=243v+11 y T⁵(y_f)=yₜ=1458v+64. Por tanto uₜ∼yₜ equivale a u_f∼y_f.",
+      "fuente": "RELEVO_SIETE.md, Seguir las dos órbitas del segundo índice.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. qₜ=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Para t=18v sea f=64v+2. Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida."
+    },
+    {
+      "clave": "zorro_relevo_siete_primero",
+      "fichero": "depuracion/zorro20261213/RELEVO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si 18∣t, 3^(r+4)∣t y 2ⁱ∣uₜ+1, las únicas visitas de uₖ o yₖ para k≤f a Tⁱ(uₜ) con wⱼ≤i+r+2 son uₜ en j=i y, si i≥1, u_f en j=i+5.",
+      "fuente": "RELEVO_SIETE.md, Acotar el entero tras retirar la traslación y examinar seis órbitas.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. qₜ=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Para t=18v sea f=64v+2. Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida."
+    },
+    {
+      "clave": "zorro_relevo_siete_bloques",
+      "fichero": "depuracion/zorro20261213/RELEVO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada clase de encuentro, si Bₙ cuenta los qₜ de [32ⁿ,32ⁿ⁺¹) con exactamente un lado en la clase y Dₙ restringe a 36∤t, se tiene Bₙ≤2Dₙ+Dₙ₊₁. Basta la regla de 23 para pendientes en los representantes con 36∤t.",
+      "fuente": "RELEVO_SIETE.md, Contar preimágenes en bloques del mismo tamaño relativo.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. qₜ=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Para t=18v sea f=64v+2. Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida."
+    },
+    {
+      "clave": "zorro_relevo_siete_contacto",
+      "fichero": "depuracion/zorro20261213/RELEVO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h=5n, H=⌊122h/125⌋, r=⌊3h/200⌋ y n grande, en [32ⁿ,32ⁿ⁺¹) hay ≥2^(0,912(h−5)) índices de la fila q_f con 36∤f sin reunión directa hasta H ni visita a la izquierda hasta H desde un índice anterior con 36∤k usando ≤r+2 impares. Entre todos los k<f el único con contacto es el t que da f=64(t/18)+2.",
+      "fuente": "RELEVO_SIETE.md, El contacto al cambiar de representante.",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. qₜ=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Para t=18v sea f=64v+2. Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida."
+    },
+    {
+      "clave": "zorro_relevo_siete_control",
+      "fichero": "depuracion/zorro20261213/RELEVO_SIETE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En t=0…100000 se recorrieron 6251 enlaces con repeticiones. Las 9234 consultas inversas hasta el índice alternativo inclusive coincidieron con la lista de visitas.",
+      "fuente": "evidencia_relevo_siete.txt",
+      "notas": "T en positivos, wⱼ cuenta entradas impares en j pasos. qₜ=24t+19, uₜ=9t+7, yₜ=81t+64, t≥0. Para t=18v sea f=64v+2. Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida."
+    },
+    {
+      "clave": "zorro_cruce_siete_sitios",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "T^(d+2)(uₜ)=T(u_K)=288m−1, T^(d+5)(yₜ)=T⁵(u_L)=324m−1 y T⁶(y_K)=T⁷(y_L)=19683m−61. Dos cualesquiera de P(t), P(K), P(L) implican la tercera, donde P(j) significa uⱼ∼yⱼ.",
+      "fuente": "CRUCE_SIETE.md, Comparar las tres parejas de órbitas por traslación.",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_cruce_siete_primero",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para t>0 múltiplo de 4 y de 3^(r+4), r≥0, hasta k=9t/2+3 inclusive sólo uₜ, u_{32t/9+2} y u_{9t/2+3} pueden visitar Tⁱ(uₜ) si 2ⁱ∣z y el visitante consume a lo sumo i+r+2 impares. Las fechas respectivas son i, i+5 cuando i≥1 e i−1 cuando i≥2.",
+      "fuente": "CRUCE_SIETE.md, Extender la clasificación de visitantes a dos centros nuevos.",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_cruce_siete_bloques",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si Bₙ cuenta separaciones de una clase fija en 32ⁿ≤qₜ<32ⁿ⁺¹ y Dₙ omite t≡0 mod 36, 56 mod 128 o 3842 mod 8192, Bₙ≤2Dₙ+Dₙ₊₁. Exigir P sólo en los índices conservados equivale a Collatz.",
+      "fuente": "CRUCE_SIETE.md, Asignar un índice distinto a cada separación omitida.",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_cruce_siete_disjuntos",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada clase fija la separación en t es la disyunción exclusiva de las separaciones en K y L. Con s=ν₂(z)≥7 se obtienen s−6 rutas cuyos dos índices pertenecen a cadenas unitarias distintas, sin colisiones aun entre diferentes t.",
+      "fuente": "CRUCE_SIETE.md, Recuperar el exponente mediante la valoración ternaria.",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_cruce_siete_peso",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para toda función no negativa de soporte finito en los índices, la suma sobre separaciones t de la suma en sus rutas del mínimo de los pesos en K y L está acotada por la suma del peso sobre separaciones en índices conservados.",
+      "fuente": "CRUCE_SIETE.md, Sumar sobre los testigos disjuntos.",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_cruce_siete_control",
+      "fichero": "depuracion/zorro20261213/CRUCE_SIETE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hasta t=1000000 se comprobaron 15626 rutas con 31252 índices distintos y 42780 destinos posibles sin colisión para los omitidos. Los 6141 árboles inversos ensayados coincidieron con la clasificación.",
+      "fuente": "evidencia_cruce_siete.txt",
+      "notas": "T en positivos. t,d≥0, z=9t+8, qₜ=24t+19, uₜ=z−1, yₜ=9z−8. Para cada 2^(d+7)∣z sean m=3ᵈz/2^(d+7), K=64m−1 y L=384m−2. Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta."
+    },
+    {
+      "clave": "zorro_salida_cruce_desfase",
+      "fichero": "depuracion/zorro20261213/SALIDA_CRUCE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Condicionado a ν₂(z)=s y Tˢ(uₜ)≡−2 mod 2³⁰, bajo bits de paridad restantes independientes con probabilidad 631/1000 de impar, el riesgo de tocar desfase cero después del prefijo en alguna comparación con yₜ o y_{K_d} es menor que 2/5 hasta cualquier horizonte finito.",
+      "fuente": "SALIDA_CRUCE.md, Fijar un prefijo de treinta pasos y sumar las cotas de riesgo.",
+      "notas": "T en positivos, qₜ=24t+19, z=9t+8, uₜ=z−1, yₜ=9z−8. h=5n, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1. K_d=64·3ᵈz/2^(d+7)−1 para 0≤d≤s−7 y ν₂(z)=s. Lean comprueba la parte finita del control de desfases. La cuenta asintótica es escrita. Se permiten reuniones posteriores y otros tipos de certificados."
+    },
+    {
+      "clave": "zorro_salida_cruce_rutas",
+      "fichero": "depuracion/zorro20261213/SALIDA_CRUCE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para n grande hay ≥2^(0,912h) índices con qₜ en [16·2ʰ,32·2ʰ), ν₂(z)=s y 3^(r+4)∣t sin reunión directa entre uₜ e yₜ hasta H ni entre u_{K_d} e y_{K_d} hasta H−d−1 para todo 0≤d≤s−7.",
+      "fuente": "SALIDA_CRUCE.md, Contar palabras comunes y retirar coincidencias de pendientes distintas.",
+      "notas": "T en positivos, qₜ=24t+19, z=9t+8, uₜ=z−1, yₜ=9z−8. h=5n, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1. K_d=64·3ᵈz/2^(d+7)−1 para 0≤d≤s−7 y ν₂(z)=s. Lean comprueba la parte finita del control de desfases. La cuenta asintótica es escrita. Se permiten reuniones posteriores y otros tipos de certificados."
+    },
+    {
+      "clave": "zorro_salida_cruce_anterior",
+      "fichero": "depuracion/zorro20261213/SALIDA_CRUCE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En esos mismos orígenes K₀ es conservado en el bloque n+1. Ningún extremo de un índice conservado menor alcanza la izquierda de K₀ en las fechas 0 a H−1 con un visitante de a lo sumo r+1 entradas impares. Este método restringido de certificación deja demasiados pendientes para la regla de 23.",
+      "fuente": "SALIDA_CRUCE.md, Trasladar una visita al lado izquierdo en la fecha siguiente.",
+      "notas": "T en positivos, qₜ=24t+19, z=9t+8, uₜ=z−1, yₜ=9z−8. h=5n, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1. K_d=64·3ᵈz/2^(d+7)−1 para 0≤d≤s−7 y ν₂(z)=s. Lean comprueba la parte finita del control de desfases. La cuenta asintótica es escrita. Se permiten reuniones posteriores y otros tipos de certificados."
+    },
+    {
+      "clave": "zorro_salida_cruce_control",
+      "fichero": "depuracion/zorro20261213/SALIDA_CRUCE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En las 28 comparaciones iniciales se cotejaron treinta pasos de centros racionales con órbitas enteras positivas. Los desfases finales van de 5 a 29 y la suma de riesgos con la cola es menor que 2/5.",
+      "fuente": "evidencia_salida_cruce.txt",
+      "notas": "T en positivos, qₜ=24t+19, z=9t+8, uₜ=z−1, yₜ=9z−8. h=5n, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1. K_d=64·3ᵈz/2^(d+7)−1 para 0≤d≤s−7 y ν₂(z)=s. Lean comprueba la parte finita del control de desfases. La cuenta asintótica es escrita. Se permiten reuniones posteriores y otros tipos de certificados."
+    },
+    {
+      "clave": "zorro_rectangulo_siete_cuatro",
+      "fichero": "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para m≥1 y (A,B,C,E)=(8192,12288,8748,13122)m, U(A)∼U(B), U(C)∼U(E), V(A)∼V(C), V(B)∼V(E). Tres reuniones P(p−1) entre las cuatro implican la restante. El número de separaciones de una clase fija entre las cuatro es par.",
+      "fuente": "RECTANGULO_SIETE.md, Cruzar dos pares de encuentros sobre cuatro índices.",
+      "notas": "T en positivos, qₜ=24p−5, U(p)=9p−2, V(p)=81p−17. P(t) significa U(p)∼V(p) con relojes independientes. R es el conjunto conservado en A231. Las sustituciones son incondicionales. La estimación de la frontera es escrita y requiere una cota de pendientes todavía abierta."
+    },
+    {
+      "clave": "zorro_rectangulo_siete_franja",
+      "fichero": "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada D≥0 fijo Collatz equivale a exigir P(t) en R con las dos omisiones siguientes. Omitir p par con ν₃(p)≥D+8 y omitir 8192∣p con ν₃(p)<D.",
+      "fuente": "RECTANGULO_SIETE.md, Subir o bajar la valoración ternaria sin cambiar de sentido.",
+      "notas": "T en positivos, qₜ=24p−5, U(p)=9p−2, V(p)=81p−17. P(t) significa U(p)∼V(p) con relojes independientes. R es el conjunto conservado en A231. Las sustituciones son incondicionales. La estimación de la frontera es escrita y requiere una cota de pendientes todavía abierta."
+    },
+    {
+      "clave": "zorro_rectangulo_siete_escala",
+      "fichero": "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada D fijo y β>0, si las separaciones de una clase fija con p≤X en el conjunto reducido son O(X^β), también lo son en toda la fila. La regla de 23 sigue siendo suficiente en el conjunto reducido.",
+      "fuente": "RECTANGULO_SIETE.md, Sumar una serie geométrica doble de dilataciones.",
+      "notas": "T en positivos, qₜ=24p−5, U(p)=9p−2, V(p)=81p−17. P(t) significa U(p)∼V(p) con relojes independientes. R es el conjunto conservado en A231. Las sustituciones son incondicionales. La estimación de la frontera es escrita y requiere una cota de pendientes todavía abierta."
+    },
+    {
+      "clave": "zorro_rectangulo_siete_control",
+      "fichero": "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se comprobaron los cuatro encuentros en m de 1 a 10000 y las sustituciones desde 2^a·3^b con 1≤a≤25, 0≤b≤25 para D=0,1,2,8,15.",
+      "fuente": "evidencia_rectangulo_siete.txt",
+      "notas": "T en positivos, qₜ=24p−5, U(p)=9p−2, V(p)=81p−17. P(t) significa U(p)∼V(p) con relojes independientes. R es el conjunto conservado en A231. Las sustituciones son incondicionales. La estimación de la frontera es escrita y requiere una cota de pendientes todavía abierta."
+    },
+    {
+      "clave": "zorro_fases_derecha_tres",
+      "fichero": "depuracion/zorro20261213/FASES_DERECHA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para (a,i) en (22,11), (51,27), (54,29) y a<s, los dos extremos de L llegan a (X+2)/2ⁱ en a+1+i pasos. P(K) equivale a P(t) en cada caso.",
+      "fuente": "FASES_DERECHA.md, Igualar el centro y el exponente de tres.",
+      "notas": "T en positivos. z=9t+8=2ˢv, v impar, s≥7, X=3ˢv−1, 2³⁰∣X+2. Para a=s−d−1 entre 6 y s−1, m=2^(a−6)3ᵈv, K=64m−1, L=384m−2. P(i) significa 9i+7∼81i+64. La exhaustividad y el conteo asintótico tienen prueba escrita. La equivalencia de consultas no decide su valor."
+    },
+    {
+      "clave": "zorro_fases_derecha_lista",
+      "fichero": "depuracion/zorro20261213/FASES_DERECHA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si v>200·2³⁰(3/2)^(s+30), no hay reunión en K hasta a+30. En L hasta a+31 sólo hay reuniones en las tres fases admisibles de C244, a partir de la fecha indicada y con los dos relojes iguales.",
+      "fuente": "FASES_DERECHA.md, Descartar las pendientes distintas por altura y limitar los empates por el número de pares.",
+      "notas": "T en positivos. z=9t+8=2ˢv, v impar, s≥7, X=3ˢv−1, 2³⁰∣X+2. Para a=s−d−1 entre 6 y s−1, m=2^(a−6)3ᵈv, K=64m−1, L=384m−2. P(i) significa 9i+7∼81i+64. La exhaustividad y el conteo asintótico tienen prueba escrita. La equivalencia de consultas no decide su valor."
+    },
+    {
+      "clave": "zorro_fases_derecha_ocho",
+      "fichero": "depuracion/zorro20261213/FASES_DERECHA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para D≥0 fijo, en los mismos ≥2^(0,912h) orígenes de B233 para h grande quedan exactamente ocho K de C241 en la franja de B234, los de d=D,…,D+7. Ninguno resuelve su pregunta por reunión directa al plazo H−d−1. Los tres K equivalentes de C244 quedan fuera.",
+      "fuente": "FASES_DERECHA.md, Comparar la valoración de K+1 con la franja.",
+      "notas": "T en positivos. z=9t+8=2ˢv, v impar, s≥7, X=3ˢv−1, 2³⁰∣X+2. Para a=s−d−1 entre 6 y s−1, m=2^(a−6)3ᵈv, K=64m−1, L=384m−2. P(i) significa 9i+7∼81i+64. La exhaustividad y el conteo asintótico tienen prueba escrita. La equivalencia de consultas no decide su valor."
+    },
+    {
+      "clave": "zorro_fases_derecha_control",
+      "fichero": "depuracion/zorro20261213/FASES_DERECHA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para diez longitudes s entre 7 y 256 se contrastaron los dos relojes sobre positivos con la tabla racional de 93 fases iniciales. No hubo discrepancias.",
+      "fuente": "evidencia_fases_derecha.txt",
+      "notas": "T en positivos. z=9t+8=2ˢv, v impar, s≥7, X=3ˢv−1, 2³⁰∣X+2. Para a=s−d−1 entre 6 y s−1, m=2^(a−6)3ᵈv, K=64m−1, L=384m−2. P(i) significa 9i+7∼81i+64. La exhaustividad y el conteo asintótico tienen prueba escrita. La equivalencia de consultas no decide su valor."
+    },
+    {
+      "clave": "zorro_puente_principia_adyacentes",
+      "fichero": "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los pares adyacentes (16u,16u+1) y (4q−2,4q−1) producen (u,9u+1) en cuatro y cinco pasos respectivamente.",
+      "fuente": "PUENTE_PRINCIPIA.md, Comparar cuatro y cinco pasos de T.",
+      "notas": "T en positivos. Para t≥0 sean q=24t+19 y u=9t+7. P es una propiedad con P(x)⇔P(T(x)). Se llama discrepancia a P(u) distinto de P(9u+1). La cuenta por potencias tiene prueba escrita. No impone dos antepasados de una pareja prescrita. Acotación común no asegura encuentro."
+    },
+    {
+      "clave": "zorro_puente_principia_etiqueta",
+      "fichero": "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "P es constante en los positivos si y sólo si no tiene discrepancias en la fila. Basta que para Y arbitrariamente grandes no las haya en Y≤q≤384Y. Para la acotación esto equivale a que toda órbita sea acotada.",
+      "fuente": "PUENTE_PRINCIPIA.md, Propagar una propiedad invariante hacia la unidad.",
+      "notas": "T en positivos. Para t≥0 sean q=24t+19 y u=9t+7. P es una propiedad con P(x)⇔P(T(x)). Se llama discrepancia a P(u) distinto de P(9u+1). La cuenta por potencias tiene prueba escrita. No impone dos antepasados de una pareja prescrita. Acotación común no asegura encuentro."
+    },
+    {
+      "clave": "zorro_puente_principia_masa",
+      "fichero": "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con la tabla de conos de nivel 20, si P no es constante hay al menos c_P Y^0,9100003 discrepancias de P en Y≤q≤384Y para una sucesión ilimitada de Y, con c_P>0.",
+      "fuente": "PUENTE_PRINCIPIA.md, Repetir el argumento de la cola para dos colores invariantes.",
+      "notas": "T en positivos. Para t≥0 sean q=24t+19 y u=9t+7. P es una propiedad con P(x)⇔P(T(x)). Se llama discrepancia a P(u) distinto de P(9u+1). La cuenta por potencias tiene prueba escrita. No impone dos antepasados de una pareja prescrita. Acotación común no asegura encuentro."
+    },
+    {
+      "clave": "zorro_puente_principia_control",
+      "fichero": "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En t de 0 a 100000 se comprobaron ambos orígenes adyacentes. En la captura del grafo de Principia de 09:35 UTC se distinguieron seis notas con enlace a obra y diecinueve con enlace al autor entre las 25 de la vista.",
+      "fuente": "evidencia_puente_principia.txt",
+      "notas": "T en positivos. Para t≥0 sean q=24t+19 y u=9t+7. P es una propiedad con P(x)⇔P(T(x)). Se llama discrepancia a P(u) distinto de P(9u+1). La cuenta por potencias tiene prueba escrita. No impone dos antepasados de una pareja prescrita. Acotación común no asegura encuentro."
+    },
+    {
+      "clave": "zorro_tres_ramas_pausas",
+      "fichero": "depuracion/zorro20261213/TRES_RAMAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con m bits uniformes, un nivel inicial j≥1 y pausas decididas antes de cada bit, si cada movimiento usa ambos signos con igual probabilidad, sobreviven sin tocar cero al menos tantas palabras como sumas de m signos en (−j,j]. Para j=1 son al menos binom(m,⌊m/2⌋).",
+      "fuente": "TRES_RAMAS.md, Comparar por inducción con un paseo sin pausas.",
+      "notas": "T en positivos. Para h=5n tomar q=24t+19 en [16·2ʰ,32·2ʰ), z=9t+8=2ˢv con v impar, X=3ˢv−1, 2³⁰∣X+2, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1, 3^(r+4)∣t. Para D≥0 fijo usar las ocho rutas d=D,…,D+7 de C241. Los grupos son uₜ y los u_K, yₜ y los u_L, y todos los y_K e y_L. Lean certifica la cuenta de palabras con pausas y los pasos aritméticos indicados. Los recuentos asintóticos y el traslado a trayectorias tienen prueba escrita. No se afirma separación permanente."
+    },
+    {
+      "clave": "zorro_tres_ramas_larga",
+      "fichero": "depuracion/zorro20261213/TRES_RAMAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo h=5n suficientemente grande hay al menos 2^(0,9602h) índices t para los cuales los tres grupos de sitios hasta la fecha común H son disjuntos dos a dos. El plazo vale desde cada uno de los 34 extremos.",
+      "fuente": "TRES_RAMAS.md, Ordenar tres pendientes y retirar encuentros aislados por palabra.",
+      "notas": "T en positivos. Para h=5n tomar q=24t+19 en [16·2ʰ,32·2ʰ), z=9t+8=2ˢv con v impar, X=3ˢv−1, 2³⁰∣X+2, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1, 3^(r+4)∣t. Para D≥0 fijo usar las ocho rutas d=D,…,D+7 de C241. Los grupos son uₜ y los u_K, yₜ y los u_L, y todos los y_K e y_L. Lean certifica la cuenta de palabras con pausas y los pasos aritméticos indicados. Los recuentos asintóticos y el traslado a trayectorias tienen prueba escrita. No se afirma separación permanente."
+    },
+    {
+      "clave": "zorro_tres_ramas_altura",
+      "fichero": "depuracion/zorro20261213/TRES_RAMAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para todo h=5n suficientemente grande al menos 2^(0,912h) índices t satisfacen los tres puntos de B233 y tienen los tres grupos disjuntos hasta ⌊0,038h⌋.",
+      "fuente": "TRES_RAMAS.md, Acotar la deriva adversa de una diferencia de pesos bajo la ley de B233.",
+      "notas": "T en positivos. Para h=5n tomar q=24t+19 en [16·2ʰ,32·2ʰ), z=9t+8=2ˢv con v impar, X=3ˢv−1, 2³⁰∣X+2, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1, 3^(r+4)∣t. Para D≥0 fijo usar las ocho rutas d=D,…,D+7 de C241. Los grupos son uₜ y los u_K, yₜ y los u_L, y todos los y_K e y_L. Lean certifica la cuenta de palabras con pausas y los pasos aritméticos indicados. Los recuentos asintóticos y el traslado a trayectorias tienen prueba escrita. No se afirma separación permanente."
+    },
+    {
+      "clave": "zorro_tres_ramas_control",
+      "fichero": "depuracion/zorro20261213/TRES_RAMAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La cuenta se cotejó hasta 96 bits por recurrencia y en cinco series de 4096 palabras. Con D=0 se observaron los tres grupos disjuntos para h=1000,2500,8000 hasta las fechas 981,2445,7813 respectivamente.",
+      "fuente": "evidencia_tres_ramas.txt",
+      "notas": "T en positivos. Para h=5n tomar q=24t+19 en [16·2ʰ,32·2ʰ), z=9t+8=2ˢv con v impar, X=3ˢv−1, 2³⁰∣X+2, s=⌈2h/125⌉, H=⌊122(h+5)/125⌋+1, r=⌊3(h+5)/200⌋+1, 3^(r+4)∣t. Para D≥0 fijo usar las ocho rutas d=D,…,D+7 de C241. Los grupos son uₜ y los u_K, yₜ y los u_L, y todos los y_K e y_L. Lean certifica la cuenta de palabras con pausas y los pasos aritméticos indicados. Los recuentos asintóticos y el traslado a trayectorias tienen prueba escrita. No se afirma separación permanente."
+    },
+    {
+      "clave": "zorro_umbral_visitante_techo",
+      "fichero": "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h grande la ausencia de visitantes anteriores implica w_H(uₜ)≥H/L−O(1). El límite superior de log₂(cuenta)/h es a lo sumo E₀, incluso sin imponer las separaciones.",
+      "fuente": "UMBRAL_VISITANTE.md, Convertir una visita de coste cero en una condición de peso.",
+      "notas": "T en positivos. h=5n y dominio de B233 con 2³⁰∣X+2. Se cuentan t con las dos exclusiones directas de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior a u_{K₀} hasta H−1 desde R de A231 con ≤bₕ impares. 0≤bₕ≤r+1, bₕ/h→β. L=log₂3, pβ=((976−1000β)/L+1000β−16)/960 y Eβ=(24−15L+960H₂(pβ))/1000. Lean verifica el control de las órbitas, las desigualdades de margen y la visita por mitades. El argumento asintótico es escrito. La separación de los tres grupos se exige hasta ⌊0,038h⌋."
+    },
+    {
+      "clave": "zorro_umbral_visitante_suelo",
+      "fichero": "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El límite inferior de log₂(cuenta)/h es al menos Eβ. Para bₕ=r+1 se obtienen al menos 2^(0,9124h) orígenes para h grande.",
+      "fuente": "UMBRAL_VISITANTE.md, Elegir la probabilidad de impar en función del presupuesto.",
+      "notas": "T en positivos. h=5n y dominio de B233 con 2³⁰∣X+2. Se cuentan t con las dos exclusiones directas de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior a u_{K₀} hasta H−1 desde R de A231 con ≤bₕ impares. 0≤bₕ≤r+1, bₕ/h→β. L=log₂3, pβ=((976−1000β)/L+1000β−16)/960 y Eβ=(24−15L+960H₂(pβ))/1000. Lean verifica el control de las órbitas, las desigualdades de margen y la visita por mitades. El argumento asintótico es escrito. La separación de los tres grupos se exige hasta ⌊0,038h⌋."
+    },
+    {
+      "clave": "zorro_umbral_visitante_exacto",
+      "fichero": "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si bₕ=o(h) el límite de log₂(cuenta)/h existe y vale E₀≈0,9166387102. Para bₕ=r+1 quedan E₀,₀₁₅≈0,9124679359 como cota inferior y E₀ como superior.",
+      "fuente": "UMBRAL_VISITANTE.md, Hacer coincidir los exponentes de las dos cotas.",
+      "notas": "T en positivos. h=5n y dominio de B233 con 2³⁰∣X+2. Se cuentan t con las dos exclusiones directas de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior a u_{K₀} hasta H−1 desde R de A231 con ≤bₕ impares. 0≤bₕ≤r+1, bₕ/h→β. L=log₂3, pβ=((976−1000β)/L+1000β−16)/960 y Eβ=(24−15L+960H₂(pβ))/1000. Lean verifica el control de las órbitas, las desigualdades de margen y la visita por mitades. El argumento asintótico es escrito. La separación de los tres grupos se exige hasta ⌊0,038h⌋."
+    },
+    {
+      "clave": "zorro_umbral_visitante_control",
+      "fichero": "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se cotejaron 131071 representantes de palabras de longitud 0 a 16, los 28 niveles y los márgenes de entropía con aritmética entera.",
+      "fuente": "evidencia_umbral_visitante.txt",
+      "notas": "T en positivos. h=5n y dominio de B233 con 2³⁰∣X+2. Se cuentan t con las dos exclusiones directas de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior a u_{K₀} hasta H−1 desde R de A231 con ≤bₕ impares. 0≤bₕ≤r+1, bₕ/h→β. L=log₂3, pβ=((976−1000β)/L+1000β−16)/960 y Eβ=(24−15L+960H₂(pβ))/1000. Lean verifica el control de las órbitas, las desigualdades de margen y la visita por mitades. El argumento asintótico es escrito. La separación de los tres grupos se exige hasta ⌊0,038h⌋."
+    },
+    {
+      "clave": "zorro_sufijo_visitante_codigo",
+      "fichero": "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Fijados el peso j y la longitud l de una palabra inversa maximizadora, el residuo del blanco módulo 3ʲ y la longitud k del sufijo real de peso j, hay a lo sumo 1+⌊j·2^(k−l)/3⌋ sufijos posibles y k≥l.",
+      "fuente": "SUFIJO_VISITANTE.md, Codificar el sufijo real por el cociente de su aditivo.",
+      "notas": "T en positivos. Nₕ(bₕ) cuenta los t de A237, h=5n, con las exclusiones de reunión de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior permitida en K₀ hasta H−1. Se mantiene 3^(r+4)∣t. L=log₂3, p₀=(976/L−16)/960, E₀=(24−15L+960H₂(p₀))/1000. Lean comprueba la codificación de los aditivos, la cota de los códigos y márgenes numéricos. La cola probabilística y el orden asintótico tienen prueba escrita. No se deduce separación permanente."
+    },
+    {
+      "clave": "zorro_sufijo_visitante_cola",
+      "fichero": "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En una ventana de paridades independientes con probabilidad de impar 1/2<p≤5/8, la probabilidad conjunta de observar al menos b impares y tener ganancia inversa máxima de grado ≤b al final al menos U>1 es ≤C_p U^(−1/32), uniformemente en b y en la longitud.",
+      "fuente": "SUFIJO_VISITANTE.md, Sumar sobre el peso y la fecha de la palabra inversa.",
+      "notas": "T en positivos. Nₕ(bₕ) cuenta los t de A237, h=5n, con las exclusiones de reunión de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior permitida en K₀ hasta H−1. Se mantiene 3^(r+4)∣t. L=log₂3, p₀=(976/L−16)/960, E₀=(24−15L+960H₂(p₀))/1000. Lean comprueba la codificación de los aditivos, la cota de los códigos y márgenes numéricos. La cola probabilística y el orden asintótico tienen prueba escrita. No se deduce separación permanente."
+    },
+    {
+      "clave": "zorro_sufijo_visitante_orden",
+      "fichero": "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Uniformemente para 0≤bₕ≤r+1 resulta Nₕ(bₕ)=Θ_D(2^(E₀h)/√h), E₀≈0,9166387102. El mismo orden vale si se omiten las condiciones de separación y se conserva la exclusión de visitantes en la población fijada.",
+      "fuente": "SUFIJO_VISITANTE.md, Fijar el peso final a distancia constante del umbral.",
+      "notas": "T en positivos. Nₕ(bₕ) cuenta los t de A237, h=5n, con las exclusiones de reunión de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior permitida en K₀ hasta H−1. Se mantiene 3^(r+4)∣t. L=log₂3, p₀=(976/L−16)/960, E₀=(24−15L+960H₂(p₀))/1000. Lean comprueba la codificación de los aditivos, la cota de los códigos y márgenes numéricos. La cola probabilística y el orden asintótico tienen prueba escrita. No se deduce separación permanente."
+    },
+    {
+      "clave": "zorro_sufijo_visitante_control",
+      "fichero": "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Por dos recorridos se cotejaron 9841 máximos. En longitud hasta 16 se verificaron 2924 sufijos en 1356 fibras. Se controlaron 17 pares de peso y longitud en la cola a partir de 2 y 480 casos de concordancia.",
+      "fuente": "evidencia_sufijo_visitante.txt",
+      "notas": "T en positivos. Nₕ(bₕ) cuenta los t de A237, h=5n, con las exclusiones de reunión de B233, los tres grupos de A236 separados hasta ⌊0,038h⌋ para D fijo y sin visita anterior permitida en K₀ hasta H−1. Se mantiene 3^(r+4)∣t. L=log₂3, p₀=(976/L−16)/960, E₀=(24−15L+960H₂(p₀))/1000. Lean comprueba la codificación de los aditivos, la cota de los códigos y márgenes numéricos. La cola probabilística y el orden asintótico tienen prueba escrita. No se deduce separación permanente."
+    },
+    {
+      "clave": "zorro_reloj_sesgado_tabla",
+      "fichero": "depuracion/zorro20261213/RELOJ_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con f igual a 1 en discordancia y −1 en concordancia, la magnitud de la esperanza a 27 pasos se acota por 0,01954 más el exceso tabulado de J módulo 8192. El exceso ponderado por las estancias tiene media espacial menor que 0,006. Se usa la continuación algebraica incluso al cruzar cero.",
+      "fuente": "RELOJ_SESGADO.md, Propagar la esperanza del signo por residuos y acotar los levantamientos.",
+      "notas": "T en positivos. Se usa la población de A238 con h=5n y 3^(r+4)∣t. Probabilidad de impar p=(976/log₂3−16)/960 en la trayectoria X. Para un par se parte de x=3^J y+c con J>0 entero, c entero. Una discordancia es un paso de paridades distintas. La comparación se sigue hasta el primer cero de J. Prueba escrita asistida por un cálculo finito entero en dos implementaciones. Lean cubre la transición y márgenes indicados. La tabla, la concentración y el traslado asintótico no están formalizados. Quedan fuera los encuentros posteriores."
+    },
+    {
+      "clave": "zorro_reloj_sesgado_ritmo",
+      "fichero": "depuracion/zorro20261213/RELOJ_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con bits independientes de X, uniformemente para J inicial positivo O(h) y hasta O(h) pasos antes de la parada, el número D de discordancias en i pasos satisface |2D−i|≤0,023i+o(h) salvo probabilidad o(h^(−3)).",
+      "fuente": "RELOJ_SESGADO.md, Cobrar las estancias al cambiar de nivel.",
+      "notas": "T en positivos. Se usa la población de A238 con h=5n y 3^(r+4)∣t. Probabilidad de impar p=(976/log₂3−16)/960 en la trayectoria X. Para un par se parte de x=3^J y+c con J>0 entero, c entero. Una discordancia es un paso de paridades distintas. La comparación se sigue hasta el primer cero de J. Prueba escrita asistida por un cálculo finito entero en dos implementaciones. Lean cubre la transición y márgenes indicados. La tabla, la concentración y el traslado asintótico no están formalizados. Quedan fuera los encuentros posteriores."
+    },
+    {
+      "clave": "zorro_reloj_sesgado_largo",
+      "fichero": "depuracion/zorro20261213/RELOJ_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con las condiciones de A238 y la separación conjunta de los tres grupos prolongada a H para todas las rutas 0≤d≤⌊h/5000⌋, la cuenta sigue siendo Θ(2^(E₀h)/√h) uniformemente para 0≤bₕ≤r+1. Incluye las ocho rutas de cualquier D fijo para h grande.",
+      "fuente": "RELOJ_SESGADO.md, Restar los dos relojes y prolongar todos los bits finales.",
+      "notas": "T en positivos. Se usa la población de A238 con h=5n y 3^(r+4)∣t. Probabilidad de impar p=(976/log₂3−16)/960 en la trayectoria X. Para un par se parte de x=3^J y+c con J>0 entero, c entero. Una discordancia es un paso de paridades distintas. La comparación se sigue hasta el primer cero de J. Prueba escrita asistida por un cálculo finito entero en dos implementaciones. Lean cubre la transición y márgenes indicados. La tabla, la concentración y el traslado asintótico no están formalizados. Quedan fuera los encuentros posteriores."
+    },
+    {
+      "clave": "zorro_reloj_sesgado_control",
+      "fichero": "depuracion/zorro20261213/RELOJ_SESGADO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las 8192 filas a 15 bits y 13 pasos adicionales coincidieron en dos implementaciones, con suma ponderada 468860077 en unidades de 1/10⁷. Se contrastaron veinte tablas pequeñas con una tercera implementación.",
+      "fuente": "evidencia_reloj_sesgado.txt",
+      "notas": "T en positivos. Se usa la población de A238 con h=5n y 3^(r+4)∣t. Probabilidad de impar p=(976/log₂3−16)/960 en la trayectoria X. Para un par se parte de x=3^J y+c con J>0 entero, c entero. Una discordancia es un paso de paridades distintas. La comparación se sigue hasta el primer cero de J. Prueba escrita asistida por un cálculo finito entero en dos implementaciones. Lean cubre la transición y márgenes indicados. La tabla, la concentración y el traslado asintótico no están formalizados. Quedan fuera los encuentros posteriores."
+    },
+    {
+      "clave": "zorro_plazo_sesgado_libre",
+      "fichero": "depuracion/zorro20261213/PLAZO_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para una fracción positiva de la capa de B241 se mantienen desniveles positivos en todas las comparaciones de los tres grupos hasta sus plazos para 0≤d≤⌊h/1250⌋, en una fracción 1−o(1) de las extensiones.",
+      "fuente": "PLAZO_SESGADO.md, Prolongar con bits equiprobables tras la capa de peso fijo.",
+      "notas": "T en positivos y población aritmética de A238. Para h=5n, 0≤u≤9/40000 fijo, η=0,976+u, Hᵤ=H+⌊uh⌋ y B=H+⌊9h/40000⌋+F+1 con F≥0 entero fijo. Las condiciones directa y de visitantes de A238 usan Hᵤ en lugar de H. Se separan los grupos de A239 hasta B para t, B−d−1 para K y B−d para L. Prueba escrita basada en la tabla de C249. Lean comprueba las igualdades de fechas y los márgenes indicados. El conteo asintótico y la concentración no están formalizados. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_plazo_sesgado_cuenta",
+      "fichero": "depuracion/zorro20261213/PLAZO_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con las tres condiciones y 0≤d≤⌊h/1250⌋ para los grupos, la cuenta es Θ(2^(E(η)h)/√h) uniformemente para 0≤bₕ≤r+1. Con L=log₂3, E(η)=1−η−0,015L+(η−0,016)H₂((η/L−0,016)/(η−0,016))>0,9163.",
+      "fuente": "PLAZO_SESGADO.md, Ajustar el peso al nuevo plazo y contar representantes.",
+      "notas": "T en positivos y población aritmética de A238. Para h=5n, 0≤u≤9/40000 fijo, η=0,976+u, Hᵤ=H+⌊uh⌋ y B=H+⌊9h/40000⌋+F+1 con F≥0 entero fijo. Las condiciones directa y de visitantes de A238 usan Hᵤ en lugar de H. Se separan los grupos de A239 hasta B para t, B−d−1 para K y B−d para L. Prueba escrita basada en la tabla de C249. Lean comprueba las igualdades de fechas y los márgenes indicados. El conteo asintótico y la concentración no están formalizados. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_plazo_sesgado_comun",
+      "fichero": "depuracion/zorro20261213/PLAZO_SESGADO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para u,v≥0 fijos con u+v≤9/40000 se conserva el orden de B241 exigiendo separación hasta Hᵤ en todos los orígenes de las rutas 0≤d≤⌊vh⌋+F. En particular se ganan ⌊h/40000⌋ pasos con todas las rutas de A239.",
+      "fuente": "PLAZO_SESGADO.md, Repartir los bits sobrantes entre las fechas y los índices.",
+      "notas": "T en positivos y población aritmética de A238. Para h=5n, 0≤u≤9/40000 fijo, η=0,976+u, Hᵤ=H+⌊uh⌋ y B=H+⌊9h/40000⌋+F+1 con F≥0 entero fijo. Las condiciones directa y de visitantes de A238 usan Hᵤ en lugar de H. Se separan los grupos de A239 hasta B para t, B−d−1 para K y B−d para L. Prueba escrita basada en la tabla de C249. Lean comprueba las igualdades de fechas y los márgenes indicados. El conteo asintótico y la concentración no están formalizados. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_plazo_sesgado_control",
+      "fichero": "depuracion/zorro20261213/PLAZO_SESGADO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se comprobaron los redondeos y los extremos de las fechas en 8000 residuos de h=5n con F=7. Se calcularon los exponentes para u igual a 0, 1/40000 y 9/40000.",
+      "fuente": "evidencia_plazo_sesgado.txt",
+      "notas": "T en positivos y población aritmética de A238. Para h=5n, 0≤u≤9/40000 fijo, η=0,976+u, Hᵤ=H+⌊uh⌋ y B=H+⌊9h/40000⌋+F+1 con F≥0 entero fijo. Las condiciones directa y de visitantes de A238 usan Hᵤ en lugar de H. Se separan los grupos de A239 hasta B para t, B−d−1 para K y B−d para L. Prueba escrita basada en la tabla de C249. Lean comprueba las igualdades de fechas y los márgenes indicados. El conteo asintótico y la concentración no están formalizados. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_puente_desfase_rigidez",
+      "fichero": "depuracion/zorro20261213/PUENTE_DESFASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las palabras conservadas, un encuentro con fecha relativa menor ≤R+D y mayor ≤R+U exigiría que ambas fechas relativas y ambos exponentes totales de tres coincidieran.",
+      "fuente": "PUENTE_DESFASE.md, Controlar la altura antes de aplicar la separación logarítmica.",
+      "notas": "T en positivos, h=5n suficientemente grande. En una subfamilia del mismo orden de B241, sea R=B−s, U=⌊2,15h⌋. Los plazos base son α+R desde cada origen de alineación α. Comparar X con Y o Z en todas las rutas admisibles con D=⌊0,117h⌋. Para Y frente a Z de ruta d≤⌊h/1250⌋ usar D=⌊h/10000⌋+⌊4(⌊h/1250⌋−d)/11⌋. Prueba escrita que usa la cota de Baker y Wüstholz, el cálculo de C249 y la capa de B241. Lean comprueba desigualdades de crecimiento, márgenes y el paso del corte a cadenas. No cubre la estimación logarítmica ni la construcción asintótica. Quedan abiertos los encuentros fuera de los plazos."
+    },
+    {
+      "clave": "zorro_puente_desfase_plazos",
+      "fichero": "depuracion/zorro20261213/PUENTE_DESFASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "No se reúnen los pares entre grupos indicados con fecha relativa menor ≤R+D y mayor ≤R+U. La cuenta sigue siendo Θ(2^(E(η)h)/√h) con los visitantes de B241 excluidos. Hasta H se separan los tres grupos para todas las rutas d≤⌊9h/20000⌋.",
+      "fuente": "PUENTE_DESFASE.md, Gastar el margen de los niveles después del último bit elegido.",
+      "notas": "T en positivos, h=5n suficientemente grande. En una subfamilia del mismo orden de B241, sea R=B−s, U=⌊2,15h⌋. Los plazos base son α+R desde cada origen de alineación α. Comparar X con Y o Z en todas las rutas admisibles con D=⌊0,117h⌋. Para Y frente a Z de ruta d≤⌊h/1250⌋ usar D=⌊h/10000⌋+⌊4(⌊h/1250⌋−d)/11⌋. Prueba escrita que usa la cota de Baker y Wüstholz, el cálculo de C249 y la capa de B241. Lean comprueba desigualdades de crecimiento, márgenes y el paso del corte a cadenas. No cubre la estimación logarítmica ni la construcción asintótica. Quedan abiertos los encuentros fuera de los plazos."
+    },
+    {
+      "clave": "zorro_puente_desfase_cadena",
+      "fichero": "depuracion/zorro20261213/PUENTE_DESFASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con contactos exteriores dentro de sus plazos base, si las distancias del primer y último enlace al máximo son ≤U, ambas deben exceder D. Un intermediario con intervalo ≤U es imposible. Con dos de plazos locales ≤H el primero debe avanzar más de D pasos y el segundo retroceder más de D.",
+      "fuente": "PUENTE_DESFASE.md, Medir los dos tramos hasta el máximo de los contactos.",
+      "notas": "T en positivos, h=5n suficientemente grande. En una subfamilia del mismo orden de B241, sea R=B−s, U=⌊2,15h⌋. Los plazos base son α+R desde cada origen de alineación α. Comparar X con Y o Z en todas las rutas admisibles con D=⌊0,117h⌋. Para Y frente a Z de ruta d≤⌊h/1250⌋ usar D=⌊h/10000⌋+⌊4(⌊h/1250⌋−d)/11⌋. Prueba escrita que usa la cota de Baker y Wüstholz, el cálculo de C249 y la capa de B241. Lean comprueba desigualdades de crecimiento, márgenes y el paso del corte a cadenas. No cubre la estimación logarítmica ni la construcción asintótica. Quedan abiertos los encuentros fuera de los plazos."
+    },
+    {
+      "clave": "zorro_puente_desfase_control",
+      "fichero": "depuracion/zorro20261213/PUENTE_DESFASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se contrastaron 137257 secuencias de desplazamientos y 52 rutas de alineación. Entre 177790 cadenas de dos intermediarios de 1 a 40 con plazos locales 4 y extremos hasta 1, las 2970 que satisfacen el corte con D=0 y U=8 exigen el máximo interior.",
+      "fuente": "evidencia_puente_desfase.txt",
+      "notas": "T en positivos, h=5n suficientemente grande. En una subfamilia del mismo orden de B241, sea R=B−s, U=⌊2,15h⌋. Los plazos base son α+R desde cada origen de alineación α. Comparar X con Y o Z en todas las rutas admisibles con D=⌊0,117h⌋. Para Y frente a Z de ruta d≤⌊h/1250⌋ usar D=⌊h/10000⌋+⌊4(⌊h/1250⌋−d)/11⌋. Prueba escrita que usa la cota de Baker y Wüstholz, el cálculo de C249 y la capa de B241. Lean comprueba desigualdades de crecimiento, márgenes y el paso del corte a cadenas. No cubre la estimación logarítmica ni la construcción asintótica. Quedan abiertos los encuentros fuera de los plazos."
+    },
+    {
+      "clave": "zorro_peso_puente_continuaciones",
+      "fichero": "depuracion/zorro20261213/PESO_PUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los ⌊0,175h⌋ pasos posteriores a cada plazo de base, X lee más de 0,0205h impares y cada Y y Z más de 0,0375h pares. Hasta ⌊0,79h⌋ pasos, el peso de cada prefijo de longitud k es mayor que 0,415k menos 0,084h en X y menos 0,044h en Y o Z.",
+      "fuente": "PESO_PUENTE.md, Contar las fibras por altura y los residuos de continuación.",
+      "notas": "T en positivos, h=5n grande. Subfamilia del mismo orden de B242 con sus visitantes, u, F fijos y 0≤bₕ≤r+1. Se parte del grupo X y se termina en Y o Z, para todas las rutas admisibles. Los plazos de base son los de C251. Los costes positivo y negativo suman por separado las partes positiva y negativa del cambio de peso entre entrada y salida en cada intermediario. Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_peso_puente_coste",
+      "fichero": "depuracion/zorro20261213/PESO_PUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "No hay encuentro entre X y Y o Z hasta los plazos de base más ⌊0,175h⌋, incluido el par original hasta ⌊1,151h⌋. Para un encuentro con hasta 1,2h impares adicionales por lado se requieren más de 0,0205h impares adicionales en X y más de 0,1375h en Y o Z.",
+      "fuente": "PESO_PUENTE.md, Prolongar un encuentro equilibrado y excluir la caída seguida de retorno.",
+      "notas": "T en positivos, h=5n grande. Subfamilia del mismo orden de B242 con sus visitantes, u, F fijos y 0≤bₕ≤r+1. Se parte del grupo X y se termina en Y o Z, para todas las rutas admisibles. Los plazos de base son los de C251. Los costes positivo y negativo suman por separado las partes positiva y negativa del cambio de peso entre entrada y salida en cada intermediario. Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_peso_puente_cadenas",
+      "fichero": "depuracion/zorro20261213/PESO_PUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con contactos exteriores dentro de los plazos de base y hasta 1,2h impares internos por sentido, toda cadena exige coste positivo mayor que 0,0205h y negativo mayor que 0,1375h. Con dos intermediarios de fechas locales ≤H esos costes se pagan por separado en los dos tramos centrales.",
+      "fuente": "PESO_PUENTE.md, Transportar los pesos de los contactos al máximo de la cadena.",
+      "notas": "T en positivos, h=5n grande. Subfamilia del mismo orden de B242 con sus visitantes, u, F fijos y 0≤bₕ≤r+1. Se parte del grupo X y se termina en Y o Z, para todas las rutas admisibles. Los plazos de base son los de C251. Los costes positivo y negativo suman por separado las partes positiva y negativa del cambio de peso entre entrada y salida en cada intermediario. Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_peso_puente_control",
+      "fichero": "depuracion/zorro20261213/PESO_PUENTE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 65535 trayectorias iniciales de hasta 15 pasos hubo 21834 fibras por longitud, destino y peso. Se verificó el transporte de impares en 177790 cadenas de dos intermediarios, con exceso positivo de cobro en 13014.",
+      "fuente": "evidencia_peso_puente.txt",
+      "notas": "T en positivos, h=5n grande. Subfamilia del mismo orden de B242 con sus visitantes, u, F fijos y 0≤bₕ≤r+1. Se parte del grupo X y se termina en Y o Z, para todas las rutas admisibles. Los plazos de base son los de C251. Los costes positivo y negativo suman por separado las partes positiva y negativa del cambio de peso entre entrada y salida en cada intermediario. Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente."
     }
   ],
   "nodos": [

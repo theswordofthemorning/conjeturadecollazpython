@@ -669,7 +669,7 @@ Las dos series partían de C98, B89 y A88. El [balance del 16](RECORRIDO.md#bala
 | B | B90–B171 | B140–B221 |
 | A | A89–A170 | A139–A220 |
 
-El mismo desplazamiento se aplica a las tres notas pendientes de registro, desde [C231, B222 y A221](PRECIO_MITAD.md) hasta [C233, B224 y A223](MARGEN_GIRO.md), pasando por [C232, B223 y A222](GIROS_MITAD.md). Todavía no forman parte de las 674 fichas de `tandas.json`.
+El desplazamiento se conserva en [C231, B222 y A221](PRECIO_MITAD.md), [C232, B223 y A222](GIROS_MITAD.md) y [C233, B224 y A223](MARGEN_GIRO.md). Las tres notas ya están en el registro.
 
 ## C149, B140 y A139 · Reiniciar en las visitas
 
@@ -998,6 +998,78 @@ El [tercer precio](TERCER_PRECIO.md) cumple 16H=27m+23. Las tres familias cubren
 ## C230, B221 y A220 · Posición central
 
 La [mediana](RANGO_PRECIO.md) se acerca a 27/16 con término 345/(112X). Una suma por congruencias cuenta los mínimos descontando los cierres.
+
+## C231–C233, B222–B224 y A221–A223 · La banda hasta dos
+
+Los [recorridos](PRECIO_MITAD.md) localizan las pérdidas por encima de la mitad del techo. Las [rotaciones](GIROS_MITAD.md) clasifican las masas y el [error uniforme](MARGEN_GIRO.md) controla todos los cortes.
+
+## C234–C236, B225–B227 y A224–A226 · Vecinos y coste
+
+[C234, B225 y A224](VECINAS_LAZO.md) reducen el encuentro universal a tres progresiones de lazos, cada una suficiente. [C235, B226 y A225](TECHO_LAZO.md) localizan la frontera de una misma clase en cada banda y cuentan precios altos. [C236, B227 y A226](DOBLE_LAZO.md) comparan la reunión inmediata con una familia de encuentros síncronos cuyo precio relativo no está acotado.
+
+## C237, B228 y A227 · Frontera de una clase
+
+[El árbol inverso y seis rutas](SEMILLAS_LAZO.md) fuerzan al menos del orden de Y^(3/8)/ln Y pares en la frontera de una misma clase excepcional para una sucesión de bandas.
+
+## C238, B229 y A228 · Peso de la frontera
+
+[Los cambios entre madre e hija](COLA_LAZOS.md) se cargan a los lazos con multiplicidad a lo sumo 108. La suma de recíprocos desde cualquier corte alto exige una sucesión de bandas con al menos cₓY^s pares para la misma clase excepcional. El árbol pequeño da s=3/4 y el margen del nivel 20 permite s=0,9100003.
+
+## C239, B230 y A229 · El menor visitante de 9t+7
+
+[El mínimo distinto](VISITA_SIETE.md) se alcanza en 12t+9 durante la racha y con presupuesto de impares. Aun concediendo las consultas anteriores, el contacto directo en los plazos de A229 deja al menos 2^(0,912h) pendientes por bloque grande.
+
+## C240, B231 y A230 · Dos índices con los mismos lados
+
+[La flecha de 18v a 64v+2](RELEVO_SIETE.md) da encuentros por ambos lados. En la familia construida por A229 el segundo índice es el primero distinto que toca la izquierda. Se pueden omitir los t múltiplos de 36 para el criterio de frontera. El contacto con el índice omitido es circular si se lo usa para resolver el par de partida. Hasta aquí se reunieron 704 fichas.
+
+## C241, B232 y A231 · Conexiones entre cadenas
+
+[El cruce por −17](CRUCE_SIETE.md) enlaza uₜ e yₜ con dos extremos izquierdos distintos cuyos derechos se reúnen. Con s=ν₂(9t+8)≥7 hay s−6 rutas sin repetir índices. El primer contacto fuera de la cadena se localiza para los orígenes con suficiente divisibilidad ternaria. La separación de una clase fija en el origen exige exactamente una separación por ruta. Se pueden omitir tanto los orígenes difíciles como sus relevos en la regla de 23.
+
+## C242, B233 y A232 · Un obstáculo común al salir
+
+[Una sola palabra](SALIDA_CRUCE.md) permite estudiar simultáneamente todas las consultas K de esas rutas. Hay ≥2^(0,912h) orígenes donde ninguna se resuelve por encuentro directo al plazo H−d−1. En K₀ tampoco alcanza el contacto corto con índices anteriores conservados. Falta comparar las dos ramas con un argumento que admita encuentros más tardíos o controle la frontera permanente. Hasta aquí se reunieron 710 fichas.
+
+## C243, B234 y A233 · Cuatro preguntas y ocho valoraciones
+
+[El rectángulo](RECTANGULO_SIETE.md) cruza dos encuentros por la racha impar y dos por la vuelta de −17. Cualesquiera tres reuniones implican la cuarta. En p=t+1 múltiplo de 8192 se pueden conservar las ocho valoraciones ν₃(p) de D a D+7 para cualquier D fijo. Los demás p siguen las condiciones de B234. La cuenta de separaciones conserva el exponente. La regla de 23 en la franja sigue abierta.
+
+## C244, B235 y A234 · Las tres fases de L
+
+[La tabla de la derecha](FASES_DERECHA.md) da tres consultas L resueltas en las fases 22, 51 y 54 bajo el prefijo de C242. En cada caso la consulta K equivale al par original. En la familia de B233 para h grande quedan exactamente ocho K en la franja, todos sin reunión directa al plazo largo. Falta ese control para L. Hasta aquí se reunieron 716 fichas.
+
+## C245, B236 y A235 · La comparación par de Principia
+
+[El mapa de Mali](MAPA_PRINCIPIA.md) permite seguir las menciones hasta los archivos de comparación par. [Los dos orígenes](PUENTE_PRINCIPIA.md) llevan a u y 9u+1. Para cada propiedad invariante por T, basta la concordancia en bandas arbitrariamente altas de la fila para probar su constancia en positivos. La cota de discrepancias fija dos etiquetas y deja libres las órbitas individuales. Hasta aquí se reunieron 719 fichas.
+
+## C246, B237 y A236 · Tres grupos de trayectorias
+
+[Las ocho rutas](TRES_RAMAS.md) pueden fallar juntas hasta H. Los 34 prefijos forman tres grupos disjuntos incluso con relojes independientes. La cuenta uniforme da ≥2^(0,9602h) orígenes. Al conservar también la exclusión de visitantes de K₀, la cuenta con sesgo da ≥2^(0,912h) orígenes y separación de los tres grupos hasta ⌊0,038h⌋. Hasta aquí se reunieron 722 fichas.
+
+## C247, B238 y A237 · Cuántos orígenes evitan la entrada anterior
+
+[El exponente sin visitantes](UMBRAL_VISITANTE.md) se obtiene comparando la altura que exige evitar seis mitades con la altura suficiente para impedir todos los contactos permitidos. Con presupuesto sublineal de impares coinciden los exponentes, E₀≈0,9166387102. Con el presupuesto r+1 quedaba un intervalo en esa etapa. Se mantiene el módulo ternario de B233 en ambas cuentas.
+
+## C248, B239 y A238 · El sufijo observado y la ganancia inversa
+
+[El camino real](SUFIJO_VISITANTE.md) limita la cantidad de palabras compatibles con un máximo inverso grande. Al fijar el peso final se obtiene Θ_D(2^(E₀h)/√h) para todos los presupuestos desde cero hasta r+1. Las ocho rutas conservan los tres grupos disjuntos hasta ⌊0,038h⌋. En esta etapa faltaba llegar a H con exclusión de visitantes. Hasta aquí se reunieron 728 fichas.
+
+## C249, B240 y A239 · Los relojes de discordancias bajo el sesgo de X
+
+[El reloj sesgado](RELOJ_SESGADO.md) acota la desviación de cada cuenta de discordancias y permite restar las dos comparaciones que comparten X. Con la exclusión de visitantes de A238 se alcanza H a la vez para todas las rutas 0≤d≤⌊h/5000⌋ sin perder el orden Θ(2^(E₀h)/√h).
+
+## C250, B241 y A240 · Las fechas por ruta y el plazo común
+
+[El tramo final equiprobable](PLAZO_SESGADO.md) permite cubrir hasta ⌊h/1250⌋ con fechas distintas por origen. Para d≤⌊h/5000⌋ se puede prolongar en ⌊h/40000⌋ el plazo común y el del blanco de las visitas, con exponente ≈0,9166374620. Hasta aquí se reunieron 734 fichas.
+
+## C251, B242 y A241 · El desfase de los intermediarios
+
+[La altura y la sincronía relativa](PUENTE_DESFASE.md) prolongan la separación del par original hasta ⌊1,093h⌋. Si los contactos exteriores respetan los plazos de base, un solo intermediario con intervalo ≤⌊2,15h⌋ no basta. Con dos de plazos locales ≤H, X frente a Y o Z exige más de ⌊0,117h⌋ pasos por lado hasta el contacto central. Hasta aquí se reunieron 737 fichas.
+
+## C252, B243 y A242 · Cuánto pesa conectar dos grupos
+
+[Los impares de los dos tramos](PESO_PUENTE.md) prolongan la separación del par original hasta ⌊1,151h⌋. Desde X hacia Y o Z, con contactos exteriores dentro de los plazos de base y a lo sumo 1,2h impares por sentido, se necesitan más de 0,0205h y 0,1375h impares respectivamente. Si cada aparición intermedia aporta hasta r+1, hacen falta al menos doce. Hay 740 fichas en [tandas.json](tandas.json).
 
 ## Consultas y conservación
 

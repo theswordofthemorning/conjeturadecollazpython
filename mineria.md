@@ -1,5 +1,13 @@
 # Minería del laboratorio de Collatz
 
+## Fase 3 del Zorro · 17 de diciembre de 2026
+
+**Publicado en Zenodo.** Omar Javier Said Duran, [*Two rotations and the first connection to a smaller integer in a Collatz graph*](https://doi.org/10.5281/zenodo.25330581), versión 1. [Concepto](https://doi.org/10.5281/zenodo.25330580) · [PDF, suplemento y alcance](papers/fase3_20261217/LEEME.md) · [huellas de ambas descargas públicas](papers/fase3_20261217/deposito.json). El artículo determina la ley de H(m)/m por debajo de dos, la corrección de la mediana y un error uniforme. La finitud para todo terminal sigue abierta.
+
+Antes del depósito, Zenodo devolvió 15 registros en 14 conceptos [por ORCID](https://zenodo.org/api/records?q=metadata.creators.person_or_org.identifiers.identifier%3A%220009-0009-1418-2558%22&allversions=true&size=25). La búsqueda amplia de «Said Duran» dio 30 registros en 22 conceptos, incluidos esos 15. [DataCite por autor](https://api.datacite.org/dois?query=creators.name%3A%22Said+Duran%2C+Omar+Javier%22&page%5Bsize%5D=50) devolvió 29 resultados. Los depósitos del [13 de diciembre](https://doi.org/10.5281/zenodo.25173189) y del [15 de diciembre](https://doi.org/10.5281/zenodo.25220569) estudian certificados de encuentro y visitas antes de la coalescencia equilibrada. No se encontró un depósito del autor con esta ley del techo mínimo.
+
+A las 11:33 de Chile, Codex publicó esta versión por encargo de Omar. Claude revisaba antecedentes en CollatzConexions. El artículo reconoce el criterio de descenso de Principia. La revisión bibliográfica de *Merging with smaller numbers* queda separada. Para continuar, consultar el [expediente de esta versión](papers/fase3_20261217/LEEME.md). Las tres fichas de la versión ya están en el registro. El estudio posterior de [vecinos con dos relojes](depuracion/zorro20261213/VECINAS_LAZO.md) queda fuera de este depósito.
+
 ## Publicaciones y envíos de la cosecha
 
 **Diez de diciembre en Chile, 11 de diciembre de 2026 en Zenodo.** Los cuatro preprints de esta cosecha están publicados. Los cuatro PDF y sus cuatro suplementos se descargaron de los registros públicos y coinciden byte a byte con los archivos locales.

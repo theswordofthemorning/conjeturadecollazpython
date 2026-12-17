@@ -42,6 +42,17 @@ def preparar(salida, objetivos):
         if nombre in pendientes:
             raise ValueError(f"Importación circular en {nombre}")
         pendientes.add(nombre)
+        if nombre == "TablasCargaCola":
+            subprocess.run([sys.executable, "-B", str(ZORRO / "control_cola_lazos.py"),
+                            "--destino", str(salida / "TablasCargaCola.lean")],
+                           check=True, stdout=subprocess.PIPE)
+        if nombre == "TablasColaLazos":
+            from tablas_cola_lazos import generar as generar_cola
+            generar_cola(salida / "TablasColaLazos.lean")
+        if nombre == "TablasLazos":
+            from tablas_lazos import preparar as preparar_lazos
+            preparar_lazos(ZORRO / "caminos_lazos_20261217.txt",
+                           ZORRO / "bandas_lazos_20261217.txt", salida / "TablasLazos.lean", False)
         archivo = nombre + ".lean"
         # TramoComun y SalidaExacta tienen homónimos en Ratón.
         for carpeta in (salida, ZORRO, RATON):

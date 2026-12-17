@@ -4,25 +4,33 @@
 
 ## Fase actual
 
+**[Vecinos](depuracion/zorro20261213/VECINAS_LAZO.md).** Collatz ⇔ 4q−2∼4q−1 con relojes libres para q≡19 mod 24. [Frontera](depuracion/zorro20261213/TECHO_LAZO.md) · [Sincronía](depuracion/zorro20261213/DOBLE_LAZO.md) · [Control](depuracion/zorro20261213/evidencia_vecinas_lazo.txt).
+
+[Principia](depuracion/zorro20261213/MAPA_PRINCIPIA.md) compara u,9u+1 (u=9t+7). [Criterio por etiquetas](depuracion/zorro20261213/PUENTE_PRINCIPIA.md) en [Lean](depuracion/zorro20261213/evidencia_lean_principia.txt). Preimágenes conjuntas prescritas abiertas.
+
+**[Frontera](depuracion/zorro20261213/COLA_LAZOS.md).** Si x↛1, ≥cₓY^s separaciones permanentes en una subsucesión de bandas. [s=3/4](depuracion/zorro20261213/SEMILLAS_LAZO.md), [s=0,9100003, nivel 20](depuracion/zorro20261213/TABLAS_CONOS.md). [Control](depuracion/zorro20261213/evidencia_cola_lazos.txt). Objetivo por [bloques ×32](depuracion/zorro20261213/COLA_LAZOS.md#objetivo-por-bloques-de-razón-32), Uₙ₊₁≤23Uₙ+C·22ⁿ.
+
+**[Ocho rutas](depuracion/zorro20261213/TRES_RAMAS.md).** [K y L](depuracion/zorro20261213/CRUCE_SIETE.md) en la [franja](depuracion/zorro20261213/RECTANGULO_SIETE.md). ≥2^(0,9602h) orígenes con tres grupos disjuntos hasta H. [Fases](depuracion/zorro20261213/FASES_DERECHA.md) · [Lean](depuracion/zorro20261213/evidencia_lean_tres_ramas.txt).
+
+**[Sin visitantes](depuracion/zorro20261213/SUFIJO_VISITANTE.md).** [Relojes](depuracion/zorro20261213/RELOJ_SESGADO.md) y [plazos](depuracion/zorro20261213/PLAZO_SESGADO.md). Con u=0, Θ(2^(E₀h)/√h), E₀≈0,9166387102, hasta r+1 impares.
+
+**[Coste de los intermediarios](depuracion/zorro20261213/PESO_PUENTE.md).** Par original separado hasta ⌊1,151h⌋. X frente a Y o Z, al menos doce tramos con ≤r+1 impares cada uno y [plazos exteriores de base](depuracion/zorro20261213/PUENTE_DESFASE.md). [Lean parcial](depuracion/zorro20261213/evidencia_lean_peso_puente.txt) · [Control](depuracion/zorro20261213/evidencia_peso_puente.txt). Estudiar reutilización entre rutas. Separación permanente abierta.
+
 **[El Zorro](FASE_3_EL_ZORRO_DE_3_COLLATZ.md)** · [Balance](depuracion/zorro20261213/RECORRIDO.md#balance-del-17-de-diciembre) · [Tablas](depuracion/mapa20261011/MapaDependenciasComplex.html#base).
 
-[674 tandas](depuracion/zorro20261213/TANDAS.md#correspondencia-de-las-tandas-del-17-de-diciembre) · [Preguntas](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda).
+[740 tandas](depuracion/zorro20261213/TANDAS.md#correspondencia-de-las-tandas-del-17-de-diciembre) · [Preguntas](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda).
 
-[Relevo del 16](depuracion/zorro20261213/RELEVO_PORTATIL.md) · [Visitas](depuracion/zorro20261213/PREFIJO_EXACTO.md) · [Entradas](depuracion/zorro20261213/ENTRADA_FORZADA.md). El [control](depuracion/zorro20261213/CONTROL_LITERATURA.md) distingue mínimos nuevos y antiguos. Falta acotar la [masa de cada mínimo fijo](depuracion/zorro20261213/MASA_LIMITE.md) en ciclos y fuga.
+[Relevo](depuracion/zorro20261213/RELEVO_PORTATIL.md) · [Visitas](depuracion/zorro20261213/PREFIJO_EXACTO.md) · [Entradas](depuracion/zorro20261213/ENTRADA_FORZADA.md). [Control](depuracion/zorro20261213/CONTROL_LITERATURA.md) · [Masa de cada mínimo](depuracion/zorro20261213/MASA_LIMITE.md) abierta.
 
 [Copa](depuracion/zorro20261213/UMBRAL_CONOS.md) X^(0,91+o(1)). [Inducción impar](depuracion/zorro20261213/INDUCCION_IMPARES.md), 33336/62522 pendientes (h=20,21, plazo ⌊6h/5⌋). [Regresos](depuracion/zorro20261213/PLAZO_TOTAL.md) desde h=35.
 
-**[Lista](depuracion/zorro20261213/LISTA_TERMINALES.md).** [Distancias](depuracion/zorro20261213/ORIENTACION_ALTURA.md) · [peso](depuracion/zorro20261213/PERIODO_TERMINAL.md). Pandas exige ≥2477 prefijos cíclicos (h=26).
+**[Lista](depuracion/zorro20261213/LISTA_TERMINALES.md).** [Distancias](depuracion/zorro20261213/ORIENTACION_ALTURA.md) · [peso](depuracion/zorro20261213/PERIODO_TERMINAL.md). Pandas ≥2477 prefijos cíclicos (h=26).
 
-**[Código](depuracion/zorro20261213/PRIMER_CODIGO.md).** [Fallos hasta h+⌊log₂ h⌋−1](depuracion/zorro20261213/DEMORA_LOGARITMICA.md). [Red](depuracion/zorro20261213/RED_DOS_FECHAS.md) E≤3, N≥E. [502/6561 clases](depuracion/zorro20261213/FUENTE_ENTRANTE.md) a [27](depuracion/zorro20261213/TOPE_ENTRANTE.md).
+**[Caída](depuracion/zorro20261213/CAIDA_MARCAS.md).** [Dos bloques](depuracion/zorro20261213/REGRESO_RAPIDO.md), >X^0,85394455 mínimos, caída <X^0,21000564 y techo >X^1,12 (X grande). [Lean](depuracion/zorro20261213/TODO_BANDA.md) desde X≥2^4194304 para 0,8539 y 0,2101. [Precios](depuracion/zorro20261213/PRECIO_MINIMO.md) ∈(M,16M), picos ∈(2M,72M), M=⌊X^1,12⌋. [Evidencia](depuracion/zorro20261213/evidencia_limpia_banda.txt).
 
-**[Coste uno](depuracion/zorro20261213/FLECHAS_UNITARIAS.md).** [Colas](depuracion/zorro20261213/LEY_UNITARIA.md) 6^(−b)·4^(−j). [Antecesor único](depuracion/zorro20261213/UMBRAL_ENTRANTE.md) hasta tres. [Coste mínimo](depuracion/zorro20261213/PRECIO_ENTRANTE.md) seis sólo en 61 y 142 módulo 243.
+**[Ciclos](depuracion/zorro20261213/CICLO_TECHO.md).** Revisar máximo impar <2·mínimo. [Cierres](depuracion/zorro20261213/CIERRE_TECHO.md) ↔ ciclos no triviales ([máximos 20 mod 27](depuracion/zorro20261213/MAXIMO_CICLO.md)).
 
-**[Caída](depuracion/zorro20261213/CAIDA_MARCAS.md).** [Dos bloques](depuracion/zorro20261213/REGRESO_RAPIDO.md), >X^0,85394455 mínimos, caída <X^0,21000564 y techo >X^1,12 (X grande). [Lean](depuracion/zorro20261213/TODO_BANDA.md) desde X≥2^4194304 para 0,8539 y 0,2101 con [precios](depuracion/zorro20261213/PRECIO_MINIMO.md) distintos ∈(M,16M), picos ∈(2M,72M), M=⌊X^1,12⌋. [Evidencia](depuracion/zorro20261213/evidencia_limpia_banda.txt).
-
-**[Ciclos](depuracion/zorro20261213/CICLO_TECHO.md).** [Cierres](depuracion/zorro20261213/CIERRE_TECHO.md) ↔ ciclos no triviales ([máximos 20 mod 27](depuracion/zorro20261213/MAXIMO_CICLO.md)).
-
-**[Techo hasta 1](depuracion/zorro20261213/DETECTOR_TECHO.md).** H=máx(x,24n+17 por visita a 27n+20 desde fecha 2). [Pico](depuracion/zorro20261213/PICO_ORDINARIO.md) 2(P+1)≤9(H+1), óptimo.
+**[Techo](depuracion/zorro20261213/DETECTOR_TECHO.md).** H₁=máx(x,24n+17 al visitar 27n+20 desde fecha 2). [Pico](depuracion/zorro20261213/PICO_ORDINARIO.md) 2(P+1)≤9(H₁+1), óptimo.
 
 **[Conexión](depuracion/zorro20261213/RED_FINITA.md).** [B(M)=M^β/(log M)^(3/2)](depuracion/zorro20261213/LONGITUD_PREFIJOS.md), β=H₂(log₃ 2). O(B) pasos y [M/24+O(B/log M) componentes](depuracion/zorro20261213/SUMA_PERIODOS.md).
 
@@ -34,14 +42,6 @@
 
 **[Emparejamiento](depuracion/zorro20261213/EMPAREJAR_FUENTE.md).** [Circuitos y cadena](depuracion/zorro20261213/CADENA_TECHO.md). [Rayo](depuracion/zorro20261213/RAYO_FUENTE.md) ⇔ divergencia.
 
-**[Fuera de circuito](depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md).** [Récords](depuracion/zorro20261213/RECORD_FUENTE.md) · [Cruce](depuracion/zorro20261213/CRUCE_ADITIVO.md). [Fechas](depuracion/zorro20261213/RELOJ_ADITIVO.md) · [Llegadas](depuracion/zorro20261213/PESO_LLEGADA.md). A(X,M)=O(X²/M+X^α/√ln X), α=(1+β)/2.
-
-[liminf A/N>1](depuracion/zorro20261213/ENSAYOS_RECORD.md). [Récords](depuracion/zorro20261213/RECORD_GANANCIA.md) · [ritmo](depuracion/zorro20261213/RITMO_RECORD.md) 0,726329756104… por ln K.
-
-[Separaciones](depuracion/zorro20261213/BLOQUE_INTERMEDIO.md), [testigos](depuracion/zorro20261213/TESTIGO_INTERMEDIO.md) y [omisiones](depuracion/zorro20261213/VENTANA_FLECHA.md). ≥0,807609095740 ln K flechas con alta probabilidad.
-
-[Cadenas](depuracion/zorro20261213/LIMITE_CADENAS.md)/[circuitos](depuracion/zorro20261213/CORTE_CIRCUITO.md), Σℓ^(1/α)=O(M). [Árbol](depuracion/zorro20261213/CORTE_INVERSO.md) · [flecha local](depuracion/zorro20261213/FLECHA_LOCAL.md).
-
 [Reconstrucción](depuracion/zorro20261213/COMPONENTE_LOCAL.md) y [leyes límite](depuracion/zorro20261213/LEY_LONGITUD.md) con medias computables. [>R^0,951 circuitos de ≥0,01969 ln R](depuracion/zorro20261213/INCORPORAR_CADENA.md) para R grande.
 
 [Espaciado](depuracion/zorro20261213/SEPARACION_TERNARIA.md)/[parada](depuracion/zorro20261213/COMPENSA_TERNARIA.md)/[compensación](depuracion/zorro20261213/MOMENTO_TERNARIO.md). [0,3524032414](depuracion/zorro20261213/CONTINUACION_TERNARIA.md)<c<[0,5403433441](depuracion/zorro20261213/MAXIMO_TERNARIO.md).
@@ -50,13 +50,9 @@
 
 [Primeros precios](depuracion/zorro20261213/DOS_PRECIOS.md)/[tercero](depuracion/zorro20261213/TERCER_PRECIO.md). [Mediana](depuracion/zorro20261213/RANGO_PRECIO.md) 27/16+345/(112X)+O(log X/X²).
 
-**Pendiente de registro.** [Recorridos para H(m)<2m](depuracion/zorro20261213/PRECIO_MITAD.md), [ley por rotaciones](depuracion/zorro20261213/GIROS_MITAD.md) y [error uniforme](depuracion/zorro20261213/MARGEN_GIRO.md). Lean cubre los lemas locales.
-
-**Siguiente paso.** Verificar el argumento de diferencias para ciclos con máximo impar menor que el doble del mínimo. Collatz abierto.
+**[Preprint del 17](https://doi.org/10.5281/zenodo.25330581)** · [Verificación](papers/fase3_20261217/LEEME.md). [H(m)<2m](depuracion/zorro20261213/PRECIO_MITAD.md), [ley por rotaciones](depuracion/zorro20261213/GIROS_MITAD.md) y [error uniforme](depuracion/zorro20261213/MARGEN_GIRO.md). Lean local.
 
 **Gatas y Ratón.** [Tres sitios](depuracion/zorro20261213/TERMINAL.md) en g=2372. Excluir [1907/593](depuracion/zorro20261213/CONTINUACIONES.md), revisar g=2371. [Altura](depuracion/zorro20261213/FRANJAS.md), [visitas](depuracion/zorro20261213/UN_PASO.md) y [prefijo](depuracion/zorro20261213/VISITA_CUATRO.md).
-
-[Umbrales](depuracion/zorro20261213/UMBRAL_35.md), [primera terna](depuracion/zorro20261213/COPA_17.md) y [profundidad común](depuracion/zorro20261213/ARBOL_FINITO.md). [IPP](depuracion/zorro20261213/PRIMERA_RUPTURA.md), [separación dos](depuracion/zorro20261213/PARES_SEPARADOS.md) y [X−1](depuracion/zorro20261213/VECINO_ANTERIOR.md).
 
 ## Decisión estratégica
 
@@ -74,7 +70,7 @@
 - **Vicuñas.** [Cuarto visitante <1 % para t≥512](depuracion/revision20261209/RADIO_ANTES_DEL_DESCENSO.md). [Construcción para t≥3](depuracion/revision20261210/VISITA_CONSTRUIDA.md).
 - **Menor contraejemplo.** [Triángulos](depuracion/revision20261209/ADELANTO_TRIANGULAR.md) 122/330. [Inventario](depuracion/revision20261209/INVENTARIO_POR_CANDIDATO.md), [sincronía](depuracion/revision20261209/ALUMNOS_SINCRONOS.md) y [antecedentes](depuracion/revision20261209/AUDITORIA_EXTERNAS.md).
 - **Certificación.** Con v₃(m)≥166, [≤1 por millón](depuracion/revision20261209/VISITAS_POR_VALORACION.md) admite visita inmediata. [Coste de Wren](depuracion/revision20261209/COSTO_PRIMER_PASO.md) en W=20, Lean hasta W=16.
-- **Garner/Wu.** [Alpacas](depuracion/garner20260926/Alpacas.md). Wu 2 probado. [Wu 1](depuracion/gao20260920/formal/WuEnunciado.lean) equivale a convergencia en densidad 1. [Altura](depuracion/gao20260920/formal/AlturaT.lean). Falta el [impreso](papers/revision20260927/cnki_wu_20261017.md).
+- **Garner/Wu.** [Alpacas](depuracion/garner20260926/Alpacas.md). Wu 2 probado. [Wu 1](depuracion/gao20260920/formal/WuEnunciado.lean) equivale a convergencia en densidad 1. [Altura](depuracion/gao20260920/formal/AlturaT.lean). Pendiente [impreso](papers/revision20260927/cnki_wu_20261017.md).
 - **Ocelotas.** [Cruce 13 132](depuracion/cst20260930/PLAZO_UNIFORME.md) en Lean desde 2. 301 993 local, 10 439 860 590 externo. [83 rachas](depuracion/cst20260930/revision_rozier_20261016/REVISION.md) requiere LMN o Rhin y cobertura externa.
 - **Perdices.** [Colisiones](depuracion/perdices20261007/COLISIONES.md) da recíprocos sumables y producto divergente en órbitas positivas inyectivas. [Mínimos](depuracion/perdices20261007/MINIMOS.md) reduce Collatz a MuroB y ausencia de ciclos no triviales. [Condiciones de reapertura](depuracion/balance20261025/BALANCE.md#condiciones-para-reabrir-la-búsqueda).
 
@@ -88,11 +84,11 @@ Perdices. [Mezcla excepcional](depuracion/perdices20261025/FRECUENCIAS_TEMPORALE
 
 ## Revisión y publicación
 
-[Pendientes](gaopendientes.md) · [prioridad](papers/revision20260927/REVISION.md) y [Rozier](depuracion/cst20260930/revision_rozier_20261016/PLAN_RESPUESTA.md). [Manuscritos I–III](papers/README.md) y [expediente JAR](papers/jar/LEEME.md). [IV en Zenodo](https://doi.org/10.5281/zenodo.25028197). [Qeios](papers/qeios/LEEME.md) retirado. [Palomar](papers/palomar/LEEME.md) verifica Gao. [Minería](mineria.md) pendiente (4 preprints, 2 OEIS).
+[Pendientes](gaopendientes.md) · [prioridad](papers/revision20260927/REVISION.md) y [Rozier](depuracion/cst20260930/revision_rozier_20261016/PLAN_RESPUESTA.md). [Manuscritos I–III](papers/README.md) y [expediente JAR](papers/jar/LEEME.md). [IV en Zenodo](https://doi.org/10.5281/zenodo.25028197). [Qeios](papers/qeios/LEEME.md) retirado. [Palomar](papers/palomar/LEEME.md) verifica Gao. [Minería y depósitos](mineria.md).
 
 ## Evidencia y conservación
 
-[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) · [481 piezas y 1082 relaciones](depuracion/mapa20261011/auditoria_mapa.json). [2625 afirmaciones](depuracion/coherencia20260913/registro.json) (2037 demostradas, 565 medidas, 13 conjeturadas, diez refutadas). [SQLite](depuracion/zorro20261213/VARIACIONES.md) con 329 series, 9191 variaciones y 6941 cruces A/B/C/D.
+[Mapa](depuracion/mapa20261011/MapaDependenciasComplex.html) · [503 piezas y 1163 relaciones](depuracion/mapa20261011/auditoria_mapa.json). [2719 afirmaciones](depuracion/coherencia20260913/registro.json) (2109 demostradas, 587 medidas, 13 conjeturadas, diez refutadas). [SQLite](depuracion/zorro20261213/VARIACIONES.md) con 329 series, 9191 variaciones, 6941 cruces A/B/C/D.
 
 [Balance](depuracion/balance20261025/evidencia.json), [Ocelotas](depuracion/cst20260930/evidencia_rozier.json), [Perdices](depuracion/perdices20261007/congruencias_codex20261016/evidencia_sesion.json) y [altas anteriores](depuracion/revision20261210/evidencia_registro_cigarras.json). Dos huellas pendientes en [Casa](depuracion/casa20261005_recuperada/RECUPERACION.md) y [conciliación](depuracion/jinetas20261010/CONCILIACION.md).
 

@@ -70,6 +70,36 @@ Las [continuaciones ternarias](CONTINUACION_TERNARIA.md) y el [máximo hasta tre
 
 Los [dos primeros precios](DOS_PRECIOS.md) y el [tercero](TERCER_PRECIO.md) reúnen 199/384 de la ley del terminal. La [mediana](RANGO_PRECIO.md) vale 27/16+345/(112X)+O(log X/X²).
 
+Los [dos recorridos](PRECIO_MITAD.md), las [rotaciones](GIROS_MITAD.md) y el [error uniforme](MARGEN_GIRO.md) completan la banda inferior al doble. [Preprint del 17 de diciembre](https://doi.org/10.5281/zenodo.25330581).
+
+[Los vecinos de Perras y Gatas](VECINAS_LAZO.md) vuelven en tres progresiones del Ratón. En cada una, demostrar el encuentro de todos los pares con relojes libres equivale a Collatz, pese a que todos los derechos bajan al quinto paso y ya tienen lazo en el emparejamiento. La [frontera de una misma clase](TECHO_LAZO.md) debe reaparecer en cada banda alta si no llega a 1. En [una familia de reunión demostrada](DOBLE_LAZO.md), el cociente entre el precio de reunir al par y el de alcanzar un menor puede ser arbitrariamente grande.
+
+[Las antepasadas de una clase](SEMILLAS_LAZO.md) elevan la cota de separaciones permanentes a una constante por Y^(3/8)/ln Y a lo largo de una sucesión de bandas. Es preciso distinguirlas de las reuniones caras ya certificadas.
+
+[La suma de recíprocos](COLA_LAZOS.md) transporta a la fila de lazos el argumento de las dos hijas y de las dos escalas. En una sucesión de bandas, el exponente de la cuenta para una clase fija alcanza 3/4 con el árbol pequeño y 0,9100003 con la tabla de nivel 20. El control de una cola infinita desde ciertos cortes también sería suficiente para Collatz. La cota superior sigue abierta.
+
+[Las entradas en la racha de 9t+7](VISITA_SIETE.md) descartan la regla de 23 para los métodos que necesitan un contacto directo en esos plazos. [El índice 64v+2 conserva ambos lados de 18v](RELEVO_SIETE.md). La regla sigue siendo suficiente si se omiten los múltiplos de 36 del parámetro. Incluso entre los representantes restantes, los contactos cortos dejan demasiados pendientes. Queda abierta una prueba de la recurrencia por otros medios.
+
+[Las rutas entre cadenas](CRUCE_SIETE.md) usan la vuelta de −17 para sustituir un par por otros dos. Los índices no se repiten al variar el origen ni al cambiar la ruta. Se conserva la desigualdad por bloques al omitir a la vez los orígenes de racha larga de A229 y sus relevos. [Tras la salida](SALIDA_CRUCE.md) hay demasiados orígenes sin reunión directa al plazo ajustado en todas sus consultas K. El obstáculo de las visitas desde representantes anteriores se mantiene en K₀.
+
+[Los rectángulos](RECTANGULO_SIETE.md) permiten elegir ocho valoraciones ternarias consecutivas para p=t+1 múltiplo de 8192. La reducción preserva cualquier exponente positivo de la frontera para un corte fijo. [En las fases 22, 51 y 54](FASES_DERECHA.md), el prefijo común de treinta bits cierra L y conserva ambos lados en K. Para las rachas de B233 suficientemente largas, esas tres K se eliminan al elegir la franja. La comparación al plazo largo se aborda en B237.
+
+[El mapa de Principia](MAPA_PRINCIPIA.md) enlaza la comparación par con la fila de vecinos. [La equivalencia para propiedades invariantes](PUENTE_PRINCIPIA.md) está [formalizada en Lean](PuentePrincipia.lean). La cota escrita de discrepancias deja abierta la cuestión de las preimágenes conjuntas de dos valores prescritos.
+
+[Tres grupos de trayectorias](TRES_RAMAS.md) separa las ocho consultas K y las ocho L a plazo H, sobre los mismos orígenes y con todos los cruces entre rutas. La prueba usa una ley uniforme. Bajo la ley de altura de B233 llega a ⌊0,038h⌋. Para una cadena con intermediarios conviene medir el [desfase acumulado](TRES_RAMAS.md#cómo-leer-b237-si-se-introducen-otros-orígenes). [Lean](evidencia_lean_tres_ramas.txt) y [control](evidencia_tres_ramas.txt).
+
+[El umbral de las visitas](UMBRAL_VISITANTE.md) determina el exponente para presupuestos sublineales de impares y mejora la cota inferior de A236 a 0,9124 para el presupuesto lineal. La ley de las preimágenes de la trayectoria condicionada se estudia en B239. [Lean](evidencia_lean_umbral_visitante.txt) y [control](evidencia_umbral_visitante.txt).
+
+[El sufijo real](SUFIJO_VISITANTE.md) cierra el intervalo para r+1 y recupera el divisor √h al contar una sola capa de peso. La entrada por mitades y la construcción que excluye el presupuesto completo dan el mismo orden. Para prolongar los tres grupos hasta H quedaba controlar las discordancias de Y frente a Zₐ al fijar el peso de X. [Lean](evidencia_lean_sufijo_visitante.txt) y [control](evidencia_sufijo_visitante.txt).
+
+[Los dos relojes de X](RELOJ_SESGADO.md) resuelven esa comparación. En cada par, el sesgo de sus discordancias se estima con una tabla de 8192 filas y la duración de las estancias en cada nivel. Se conserva la separación hasta H para d≤⌊h/5000⌋ con la exclusión de visitantes. [Lean parcial](evidencia_lean_reloj_sesgado.txt) y [cálculo entero](evidencia_reloj_sesgado.txt).
+
+[Las fechas por origen](PLAZO_SESGADO.md) permiten llegar hasta d=⌊h/1250⌋ con una prolongación equiprobable. Para las rutas de A239 se ganan ⌊h/40000⌋ pasos de plazo común y del blanco de los visitantes. Queda abierta la separación permanente. [Lean parcial](evidencia_lean_plazo_sesgado.txt) y [márgenes](evidencia_plazo_sesgado.txt).
+
+[El desfase necesario](PUENTE_DESFASE.md) combina el control de la altura con la rigidez de los relojes. En una subfamilia del mismo orden de B241 el par original sigue separado hasta ⌊1,093h⌋. Un intermediario con ≤⌊2,15h⌋ pasos entre contactos no conecta los extremos bajo los plazos de base. Con dos de plazos locales ≤H el máximo queda en el enlace central. [Lean parcial](evidencia_lean_puente_desfase.txt) y [control](evidencia_puente_desfase.txt).
+
+[El coste en impares](PESO_PUENTE.md) usa la altura mínima para acotar cuántos t alcanzan el mismo sitio. En una subfamilia del mismo orden, la separación del par original llega a ⌊1,151h⌋. Con los plazos exteriores de base se excluyen cadenas de hasta once intermediarios de X a Y o Z cuando cada tramo tiene hasta r+1 impares, sin limitar el número de pares. [Lean parcial](evidencia_lean_peso_puente.txt) y [control](evidencia_peso_puente.txt).
+
 ## Balance del 16 de diciembre
 
 Ratón y Leonas con Cigarras y Vicuñas añaden 133 fichas, 546 afirmaciones demostradas, incluidas implicaciones condicionales, y 191 medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.

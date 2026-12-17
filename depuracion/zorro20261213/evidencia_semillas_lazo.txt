@@ -1,0 +1,27 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+321 módulos desde fuentes limpias. Verificación por núcleo de las nueve tandas y de las seis rutas.
+bbc9c2b27992016df8c9fb15827bf27d92db6689fa4f1777d49a3b8ea607e32d  SemillasLazo.lean
+2650a28e60dee679f3d554716ddacd8c9e4f6cff0f5445cda635a2197550ee3f  puente_lazos_20261217.txt
+'SemillasLazo.redondeo' depends on axioms: [propext]
+'SemillasLazo.tanda0' does not depend on any axioms
+'SemillasLazo.tanda81' does not depend on any axioms
+'SemillasLazo.tanda162' does not depend on any axioms
+'SemillasLazo.tanda243' does not depend on any axioms
+'SemillasLazo.tanda324' does not depend on any axioms
+'SemillasLazo.tanda405' does not depend on any axioms
+'SemillasLazo.tanda486' does not depend on any axioms
+'SemillasLazo.tanda567' does not depend on any axioms
+'SemillasLazo.tanda648' does not depend on any axioms
+'SemillasLazo.camino48_23' does not depend on any axioms
+'SemillasLazo.camino48_47' does not depend on any axioms
+'SemillasLazo.camino96_11' does not depend on any axioms
+'SemillasLazo.camino96_59' does not depend on any axioms
+'SemillasLazo.camino96_35' does not depend on any axioms
+'SemillasLazo.camino96_83' does not depend on any axioms
+f1c84c160a8c3082a93dd08bcbae13e47c1327aa29ed6f41bf128fe0c4844ed6  PuenteLazo.lean
+'PuenteLazo.lleva' depends on axioms: [propext, Quot.sound]
+'PuenteLazo.trasladar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuenteLazo.frontera' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_semillas_lazo.py
+residuos, pesos extremos, menor margen 486 6790 100000 72304456
+consultas, razones, factor 30 43/11 1157 21837643776

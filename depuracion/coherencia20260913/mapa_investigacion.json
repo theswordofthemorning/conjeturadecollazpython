@@ -13879,6 +13879,577 @@
         "zorro_rango_precio_lineal",
         "zorro_rango_precio_control"
       ]
+    },
+    {
+      "id": "zorro_precio_mitad",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos recorridos para H(m)<2m",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos recorridos encuentran la pérdida de precio relativo menor que dos sin levantar la red completa.",
+      "limite": "Lean cubre las aristas, la componente y la comparación. La terminación es escrita.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MITAD.md",
+        "depuracion/zorro20261213/AristasMitad.lean",
+        "depuracion/zorro20261213/CaminoMitad.lean",
+        "depuracion/zorro20261213/PrecioMitad.lean",
+        "depuracion/zorro20261213/precio_mitad.py",
+        "depuracion/zorro20261213/control_precio_mitad.py",
+        "depuracion/zorro20261213/evidencia_precio_mitad.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_precio_mitad_vivos",
+        "zorro_precio_mitad_camino",
+        "zorro_precio_mitad_perdida",
+        "zorro_precio_mitad_control"
+      ]
+    },
+    {
+      "id": "zorro_giros_mitad",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos rotaciones y todos los átomos hasta dos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los precios relativos menores que dos se ordenan en dos sucesiones que tienden a dos. Las masas de los átomos son racionales.",
+      "limite": "Las reglas locales están formalizadas. La rotación y la ley límite tienen prueba escrita.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/GIROS_MITAD.md",
+        "depuracion/zorro20261213/GiroIzquierdo.lean",
+        "depuracion/zorro20261213/GiroDerecho.lean",
+        "depuracion/zorro20261213/giros_mitad.py",
+        "depuracion/zorro20261213/control_giros_mitad.py",
+        "depuracion/zorro20261213/evidencia_giros_mitad.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_giros_mitad_ramas",
+        "zorro_giros_mitad_sucesiones",
+        "zorro_giros_mitad_extremo",
+        "zorro_giros_mitad_control"
+      ]
+    },
+    {
+      "id": "zorro_margen_giro",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Error uniforme en la banda hasta el doble",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una cota uniforme permite contar mínimos hasta el doble del corte. En el extremo la proporción tiende a 0,01637633…",
+      "limite": "Las desigualdades locales están en Lean. La suma del error y el límite son escritos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MARGEN_GIRO.md",
+        "depuracion/zorro20261213/ErrorGiros.lean",
+        "depuracion/zorro20261213/MargenGiro.lean",
+        "depuracion/zorro20261213/control_margen_giro.py",
+        "depuracion/zorro20261213/evidencia_margen_giro.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_margen_giro_uniforme",
+        "zorro_margen_giro_banda",
+        "zorro_margen_giro_extremo",
+        "zorro_margen_giro_control"
+      ]
+    },
+    {
+      "id": "zorro_vecinas_lazo",
+      "titulo": "Perras, Gatas y Ratón · Vecinos con dos relojes en un lazo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada una de tres progresiones de vecinos basta para Collatz. En el quinto paso se pregunta por u y 9u+1.",
+      "limite": "Equivalencias en Lean. Falta demostrar la reunión universal en una fila.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/VecinasLazo.lean",
+        "depuracion/zorro20261213/LazoFuente.lean",
+        "depuracion/zorro20261213/tablas_lazos.py",
+        "depuracion/zorro20261213/caminos_lazos_20261217.txt",
+        "depuracion/zorro20261213/control_vecinas_lazo.py",
+        "depuracion/zorro20261213/evidencia_vecinas_lazo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_vecinas_lazo_tres",
+        "zorro_vecinas_lazo_rebote",
+        "zorro_vecinas_lazo_lazo",
+        "zorro_vecinas_lazo_nueve",
+        "zorro_vecinas_lazo_control"
+      ]
+    },
+    {
+      "id": "zorro_techo_lazo",
+      "titulo": "Ratón y Leonas · Una misma clase separa a los vecinos en cada banda",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una misma clase excepcional tendría frontera en toda banda alta. Las componentes finitas dan una cota para el número de pares caros.",
+      "limite": "Lean cubre la frontera y la red ampliada. La cuenta y la media son escritas. Separación bajo techo admite reunión posterior.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_LAZO.md",
+        "depuracion/zorro20261213/PasosLazo.lean",
+        "depuracion/zorro20261213/BandaLazo.lean",
+        "depuracion/zorro20261213/TechoLazo.lean",
+        "depuracion/zorro20261213/bandas_lazos_20261217.txt",
+        "depuracion/zorro20261213/LazoFuente.lean",
+        "depuracion/zorro20261213/tablas_lazos.py",
+        "depuracion/zorro20261213/preparar_relevo.py",
+        "depuracion/zorro20261213/evidencia_vecinas_lazo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_techo_lazo_frontera",
+        "zorro_techo_lazo_ampliada",
+        "zorro_techo_lazo_cuenta",
+        "zorro_techo_lazo_media",
+        "zorro_techo_lazo_control"
+      ]
+    },
+    {
+      "id": "zorro_doble_lazo",
+      "titulo": "Gatas, Ratón y Leonas · Reunión efectiva con un coste relativo sin cota",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Hay pares que se reúnen al activarse la fuente y pares de reunión síncrona demostrada con J/H arbitrariamente grande.",
+      "limite": "Lean verifica las rutas, la barrera y la primera igualdad. El peso, la cota superior y la frecuencia por congruencias son escritos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DOBLE_LAZO.md",
+        "depuracion/zorro20261213/DobleLazo.lean",
+        "depuracion/zorro20261213/ReunionLazo.lean",
+        "depuracion/zorro20261213/control_vecinas_lazo.py",
+        "depuracion/zorro20261213/evidencia_vecinas_lazo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_doble_lazo_inmediata",
+        "zorro_doble_lazo_barrera",
+        "zorro_doble_lazo_fecha",
+        "zorro_doble_lazo_escala",
+        "zorro_doble_lazo_control"
+      ]
+    },
+    {
+      "id": "zorro_semillas_lazo",
+      "titulo": "Ratón y Leonas · Muchos vecinos en la frontera de una sola clase",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una misma clase excepcional exigiría al menos del orden de Y^(3/8)/ln Y separaciones permanentes en una sucesión de bandas.",
+      "limite": "Lean verifica pesos y rutas finitas. La prueba de multiplicidad es escrita. Falta una cota superior para las separaciones permanentes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+        "depuracion/zorro20261213/SemillasLazo.lean",
+        "depuracion/zorro20261213/semillas_lazos.py",
+        "depuracion/zorro20261213/puente_lazos_20261217.txt",
+        "depuracion/zorro20261213/control_semillas_lazo.py",
+        "depuracion/zorro20261213/evidencia_semillas_lazo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_semillas_lazo_arbol",
+        "zorro_semillas_lazo_puente",
+        "zorro_semillas_lazo_multiplicidad",
+        "zorro_semillas_lazo_control"
+      ]
+    },
+    {
+      "id": "zorro_cola_lazos",
+      "titulo": "Ratón, Leonas y Cigarras · El peso de la frontera en todas las escalas futuras",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Si x no llega a 1, su frontera tiene al menos cₓY^0,9100003 pares en una sucesión de bandas. Una desigualdad para la suma de recíprocos vale en todos los cortes altos.",
+      "limite": "Prueba escrita con los márgenes de la tabla de nivel 20. Lean cubre la recurrencia finita y la aritmética. Sin esa tabla se obtiene 3/4. La cota superior sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/ColaLazos.lean",
+        "depuracion/zorro20261213/control_cola_lazos.py",
+        "depuracion/zorro20261213/PuenteLazo.lean",
+        "depuracion/zorro20261213/evidencia_cola_lazos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cola_lazos_cambio",
+        "zorro_cola_lazos_cola",
+        "zorro_cola_lazos_bandas",
+        "zorro_cola_lazos_control"
+      ]
+    },
+    {
+      "id": "zorro_visita_siete",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El menor visitante de 9t+7 y los índices anteriores",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una racha determina el menor visitante distinto. Exigir contacto con los índices anteriores dentro del presupuesto de impares o reunión directa a plazo fijo deja demasiados pendientes para la regla de 23.",
+      "limite": "Lean cubre el mínimo, la exclusión local y las comparaciones enteras. El recuento es escrito. La reunión posterior y la regla para otros certificados siguen abiertas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_SIETE.md",
+        "depuracion/zorro20261213/VisitaSiete.lean",
+        "depuracion/zorro20261213/AnterioresSiete.lean",
+        "depuracion/zorro20261213/control_visita_siete.py",
+        "depuracion/zorro20261213/evidencia_visita_siete.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_visita_siete_minimo",
+        "zorro_visita_siete_anteriores",
+        "zorro_visita_siete_bloques",
+        "zorro_visita_siete_control"
+      ]
+    },
+    {
+      "id": "zorro_relevo_siete",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El primer índice que conserva ambos lados",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El primer índice distinto con acceso a la izquierda de la familia difícil conserva ambos lados. Se pueden omitir los múltiplos de 36 sin perder el exponente de la frontera.",
+      "limite": "Lean cubre los encuentros, la forma y el filtro de destinos. El ensamblaje y las cadenas son escritos. Falta reunir lados distintos sin usar circularmente el par de partida.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELEVO_SIETE.md",
+        "depuracion/zorro20261213/RelevoSiete.lean",
+        "depuracion/zorro20261213/control_relevo_siete.py",
+        "depuracion/zorro20261213/control_visita_siete.py",
+        "depuracion/zorro20261213/evidencia_relevo_siete.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_relevo_siete_dos",
+        "zorro_relevo_siete_primero",
+        "zorro_relevo_siete_bloques",
+        "zorro_relevo_siete_contacto",
+        "zorro_relevo_siete_control"
+      ]
+    },
+    {
+      "id": "zorro_cruce_siete",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Un triángulo entre cadenas distintas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Tres encuentros entre cadenas distintas permiten omitir dos familias adicionales sin cambiar la cota por bloques.",
+      "limite": "Lean verifica los tres encuentros, las consultas y la separación. El mínimo de entrada y la aplicación asintótica tienen prueba escrita. La reunión de cada par sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_SIETE.md",
+        "depuracion/zorro20261213/CruceSiete.lean",
+        "depuracion/zorro20261213/control_cruce_siete.py",
+        "depuracion/zorro20261213/control_visita_siete.py",
+        "depuracion/zorro20261213/evidencia_cruce_siete.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cruce_siete_sitios",
+        "zorro_cruce_siete_primero",
+        "zorro_cruce_siete_bloques",
+        "zorro_cruce_siete_disjuntos",
+        "zorro_cruce_siete_peso",
+        "zorro_cruce_siete_control"
+      ]
+    },
+    {
+      "id": "zorro_salida_cruce",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Un mismo origen para todas las rutas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una sola elección del origen impide la reunión directa dentro del plazo en cada K_d. El primer K sigue sin contacto corto con índices conservados anteriores.",
+      "limite": "Lean comprueba la parte finita del control de desfases. La cuenta asintótica es escrita. Se permiten reuniones posteriores y otros tipos de certificados.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/SalidaCruce.lean",
+        "depuracion/zorro20261213/control_salida_cruce.py",
+        "depuracion/zorro20261213/control_visita_siete.py",
+        "depuracion/zorro20261213/evidencia_salida_cruce.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_salida_cruce_desfase",
+        "zorro_salida_cruce_rutas",
+        "zorro_salida_cruce_anterior",
+        "zorro_salida_cruce_control"
+      ]
+    },
+    {
+      "id": "zorro_rectangulo_siete",
+      "titulo": "Ratón, Leonas y Vicuñas · Rectángulos y ocho valoraciones consecutivas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El cruce de dos identidades permite elegir una franja de ocho valoraciones ternarias para p múltiplo de 8192. Los demás p siguen una regla distinta.",
+      "limite": "Las sustituciones son incondicionales. La estimación de la frontera es escrita y requiere una cota de pendientes todavía abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+        "depuracion/zorro20261213/RectanguloSiete.lean",
+        "depuracion/zorro20261213/control_rectangulo_siete.py",
+        "depuracion/zorro20261213/control_cruce_siete.py",
+        "depuracion/zorro20261213/evidencia_rectangulo_siete.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rectangulo_siete_cuatro",
+        "zorro_rectangulo_siete_franja",
+        "zorro_rectangulo_siete_escala",
+        "zorro_rectangulo_siete_control"
+      ]
+    },
+    {
+      "id": "zorro_fases_derecha",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Las tres reuniones de la derecha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En las fases 22, 51 y 54 una reunión cerrada de L convierte K en consulta equivalente al par original. Son exactamente las fases que cierran L al plazo indicado para v grande.",
+      "limite": "La exhaustividad y el conteo asintótico tienen prueba escrita. La equivalencia de consultas no decide su valor.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FASES_DERECHA.md",
+        "depuracion/zorro20261213/FasesDerecha.lean",
+        "depuracion/zorro20261213/control_fases_derecha.py",
+        "depuracion/zorro20261213/SalidaCruce.lean",
+        "depuracion/zorro20261213/evidencia_fases_derecha.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_fases_derecha_tres",
+        "zorro_fases_derecha_lista",
+        "zorro_fases_derecha_ocho",
+        "zorro_fases_derecha_control"
+      ]
+    },
+    {
+      "id": "zorro_puente_principia",
+      "titulo": "Ratón y Leonas · La comparación par de Principia en la fila de vecinos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La comparación par de Principia para u≡7 mod 9 detecta si cualquier propiedad invariante es constante. Una discrepancia fuerza muchas discrepancias de esa propiedad.",
+      "limite": "La cuenta por potencias tiene prueba escrita. No impone dos antepasados de una pareja prescrita. Acotación común no asegura encuentro.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+        "depuracion/zorro20261213/PuentePrincipia.lean",
+        "depuracion/zorro20261213/MAPA_PRINCIPIA.md",
+        "depuracion/zorro20261213/control_puente_principia.py",
+        "depuracion/zorro20261213/evidencia_puente_principia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_puente_principia_adyacentes",
+        "zorro_puente_principia_etiqueta",
+        "zorro_puente_principia_masa",
+        "zorro_puente_principia_control"
+      ]
+    },
+    {
+      "id": "zorro_tres_ramas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Tres grupos de trayectorias en las ocho rutas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Es posible que fallen las ocho rutas al plazo largo incluso al cruzar trayectorias de rutas distintas. Se obtiene otro plazo al exigir también la barrera de visitantes de K₀.",
+      "limite": "Lean certifica la cuenta de palabras con pausas y los pasos aritméticos indicados. Los recuentos asintóticos y el traslado a trayectorias tienen prueba escrita. No se afirma separación permanente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/TresRamas.lean",
+        "depuracion/zorro20261213/control_tres_ramas.py",
+        "depuracion/zorro20261213/evidencia_lean_tres_ramas.txt",
+        "depuracion/zorro20261213/evidencia_tres_ramas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tres_ramas_pausas",
+        "zorro_tres_ramas_larga",
+        "zorro_tres_ramas_altura",
+        "zorro_tres_ramas_control"
+      ]
+    },
+    {
+      "id": "zorro_umbral_visitante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El exponente de los orígenes sin visitante anterior",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La visita por mitades da una cota superior que coincide con el exponente de la construcción si el presupuesto de impares es sublineal. Para r+1 subsiste un intervalo.",
+      "limite": "Lean verifica el control de las órbitas, las desigualdades de margen y la visita por mitades. El argumento asintótico es escrito. La separación de los tres grupos se exige hasta ⌊0,038h⌋.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+        "depuracion/zorro20261213/UmbralVisitante.lean",
+        "depuracion/zorro20261213/control_umbral_visitante.py",
+        "depuracion/zorro20261213/evidencia_lean_umbral_visitante.txt",
+        "depuracion/zorro20261213/evidencia_umbral_visitante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_umbral_visitante_techo",
+        "zorro_umbral_visitante_suelo",
+        "zorro_umbral_visitante_exacto",
+        "zorro_umbral_visitante_control"
+      ]
+    },
+    {
+      "id": "zorro_sufijo_visitante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El presupuesto lineal y el factor de raíz cuadrada",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El sufijo real de la trayectoria controla la cola de la máxima ganancia inversa. El exponente y el factor de raíz cuadrada se conservan desde cero hasta r+1 impares del visitante.",
+      "limite": "Lean comprueba la codificación de los aditivos, la cota de los códigos y márgenes numéricos. La cola probabilística y el orden asintótico tienen prueba escrita. No se deduce separación permanente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+        "depuracion/zorro20261213/SufijoVisitante.lean",
+        "depuracion/zorro20261213/control_sufijo_visitante.py",
+        "depuracion/zorro20261213/evidencia_lean_sufijo_visitante.txt",
+        "depuracion/zorro20261213/../revision20261210/MAXIMO_INVERSO_POR_RESIDUO.md",
+        "depuracion/zorro20261213/evidencia_sufijo_visitante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_sufijo_visitante_codigo",
+        "zorro_sufijo_visitante_cola",
+        "zorro_sufijo_visitante_orden",
+        "zorro_sufijo_visitante_control"
+      ]
+    },
+    {
+      "id": "zorro_reloj_sesgado",
+      "titulo": "Cigarras, Ratón, Leonas y Vicuñas · Las tres ramas hasta el plazo largo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El reloj de discordancias bajo el sesgo de X permite prolongar la separación de los tres grupos hasta H manteniendo la exclusión de visitantes de K₀. Vale para una cantidad de rutas que crece linealmente.",
+      "limite": "Prueba escrita asistida por un cálculo finito entero en dos implementaciones. Lean cubre la transición y márgenes indicados. La tabla, la concentración y el traslado asintótico no están formalizados. Quedan fuera los encuentros posteriores.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_SESGADO.md",
+        "depuracion/zorro20261213/RelojSesgado.lean",
+        "depuracion/zorro20261213/control_reloj_sesgado.py",
+        "depuracion/zorro20261213/reloj_sesgado.cpp",
+        "depuracion/zorro20261213/contraste_reloj_sesgado.cpp",
+        "depuracion/zorro20261213/cotas_reloj_sesgado.txt",
+        "depuracion/zorro20261213/evidencia_lean_reloj_sesgado.txt",
+        "depuracion/zorro20261213/../revision20261210/RELOJ_DE_DISCORDANCIAS.md",
+        "depuracion/zorro20261213/evidencia_reloj_sesgado.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reloj_sesgado_tabla",
+        "zorro_reloj_sesgado_ritmo",
+        "zorro_reloj_sesgado_largo",
+        "zorro_reloj_sesgado_control"
+      ]
+    },
+    {
+      "id": "zorro_plazo_sesgado",
+      "titulo": "Ratón, Cigarras y Vicuñas · Repartir los pasos adicionales entre fechas y rutas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una extensión con bits equiprobables conserva los desniveles de las rutas hasta ⌊h/1250⌋. Se puede repartir el margen entre ampliar el plazo común y añadir rutas.",
+      "limite": "Prueba escrita basada en la tabla de C249. Lean comprueba las igualdades de fechas y los márgenes indicados. El conteo asintótico y la concentración no están formalizados. No implica separación permanente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_SESGADO.md",
+        "depuracion/zorro20261213/PlazoSesgado.lean",
+        "depuracion/zorro20261213/control_plazo_sesgado.py",
+        "depuracion/zorro20261213/evidencia_lean_plazo_sesgado.txt",
+        "depuracion/zorro20261213/evidencia_plazo_sesgado.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_plazo_sesgado_libre",
+        "zorro_plazo_sesgado_cuenta",
+        "zorro_plazo_sesgado_comun",
+        "zorro_plazo_sesgado_control"
+      ]
+    },
+    {
+      "id": "zorro_puente_desfase",
+      "titulo": "Ratón, Cigarras y Vicuñas · El desfase necesario para conectar dos grupos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una reunión con un reloj corto y el otro largo exigiría sincronía relativa. Se excluye un intermediario de intervalo acotado y se determina el orden de los contactos si se usan dos.",
+      "limite": "Prueba escrita que usa la cota de Baker y Wüstholz, el cálculo de C249 y la capa de B241. Lean comprueba desigualdades de crecimiento, márgenes y el paso del corte a cadenas. No cubre la estimación logarítmica ni la construcción asintótica. Quedan abiertos los encuentros fuera de los plazos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PUENTE_DESFASE.md",
+        "depuracion/zorro20261213/PuenteDesfase.lean",
+        "depuracion/zorro20261213/control_puente_desfase.py",
+        "depuracion/zorro20261213/evidencia_lean_puente_desfase.txt",
+        "depuracion/zorro20261213/evidencia_puente_desfase.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_puente_desfase_rigidez",
+        "zorro_puente_desfase_plazos",
+        "zorro_puente_desfase_cadena",
+        "zorro_puente_desfase_control"
+      ]
+    },
+    {
+      "id": "zorro_peso_puente",
+      "titulo": "Ratón, Cigarras y Vicuñas · El coste en impares de conectar las ramas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El conteo de orígenes por sitio obliga a leer impares y pares en las continuaciones reales. Prolonga el plazo del par original y exige un presupuesto mínimo de impares en los dos sentidos de cualquier cadena.",
+      "limite": "Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_PUENTE.md",
+        "depuracion/zorro20261213/PesoPuente.lean",
+        "depuracion/zorro20261213/control_peso_puente.py",
+        "depuracion/zorro20261213/evidencia_lean_peso_puente.txt",
+        "depuracion/zorro20261213/evidencia_peso_puente.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_peso_puente_continuaciones",
+        "zorro_peso_puente_coste",
+        "zorro_peso_puente_cadenas",
+        "zorro_peso_puente_control"
+      ]
     }
   ],
   "relaciones": [
@@ -24905,6 +25476,816 @@
         "depuracion/zorro20261213/RAZON_PRECIO.md",
         "depuracion/zorro20261213/RANGO_PRECIO.md"
       ]
+    },
+    {
+      "desde": "zorro_rango_precio",
+      "hasta": "zorro_precio_mitad",
+      "tipo": "usa",
+      "detalle": "Ampliar el intervalo de precios relativos.",
+      "fuentes": [
+        "depuracion/zorro20261213/RANGO_PRECIO.md",
+        "depuracion/zorro20261213/PRECIO_MITAD.md"
+      ]
+    },
+    {
+      "desde": "zorro_razon_precio",
+      "hasta": "zorro_precio_mitad",
+      "tipo": "usa",
+      "detalle": "Comparar los mínimos antes de la pérdida.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/PRECIO_MITAD.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_mitad",
+      "hasta": "zorro_giros_mitad",
+      "tipo": "usa",
+      "detalle": "Pasar de los recorridos a posiciones normalizadas.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MITAD.md",
+        "depuracion/zorro20261213/GIROS_MITAD.md"
+      ]
+    },
+    {
+      "desde": "zorro_razon_precio",
+      "hasta": "zorro_giros_mitad",
+      "tipo": "usa",
+      "detalle": "Distinguir el muestreo por terminal y por activación.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/GIROS_MITAD.md"
+      ]
+    },
+    {
+      "desde": "zorro_giros_mitad",
+      "hasta": "zorro_margen_giro",
+      "tipo": "usa",
+      "detalle": "Sumar las masas de las dos rotaciones.",
+      "fuentes": [
+        "depuracion/zorro20261213/GIROS_MITAD.md",
+        "depuracion/zorro20261213/MARGEN_GIRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_rango_precio",
+      "hasta": "zorro_margen_giro",
+      "tipo": "usa",
+      "detalle": "Recuperar el conteo de mínimos a partir de las pérdidas.",
+      "fuentes": [
+        "depuracion/zorro20261213/RANGO_PRECIO.md",
+        "depuracion/zorro20261213/MARGEN_GIRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_suma_periodos",
+      "hasta": "zorro_margen_giro",
+      "tipo": "usa",
+      "detalle": "Descartar la contribución lineal de los cierres.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUMA_PERIODOS.md",
+        "depuracion/zorro20261213/MARGEN_GIRO.md"
+      ]
+    },
+    {
+      "desde": "perras",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Identificar los dos primeros pasos mixtos.",
+      "fuentes": [
+        "teoremadeperras.txt",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "gatas",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Reconocer el rebote con parámetro par.",
+      "fuentes": [
+        "teoremadegatas.txt",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "chanchitos",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Seguir la rama P2 hasta el quinto paso.",
+      "fuentes": [
+        "teoremadelos3chanchitos.txt",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_una_clase",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Traducir la pregunta de índices a vecinos consecutivos.",
+      "fuentes": [
+        "depuracion/zorro20261213/UNA_CLASE.md",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_precios",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Identificar la pérdida de la fuente en su propia activación.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_PRECIOS.md",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_emparejar_fuente",
+      "hasta": "zorro_vecinas_lazo",
+      "tipo": "usa",
+      "detalle": "Interpretar el lazo de una flecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md",
+        "depuracion/zorro20261213/VECINAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_techo_lazo",
+      "tipo": "usa",
+      "detalle": "Usar la progresión 19 módulo 24.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/TECHO_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_banda_once",
+      "hasta": "zorro_techo_lazo",
+      "tipo": "usa",
+      "detalle": "Adaptar el transporte por bandas a una propiedad de componente.",
+      "fuentes": [
+        "depuracion/zorro20261213/BANDA_ONCE.md",
+        "depuracion/zorro20261213/TECHO_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_techo_lazo",
+      "tipo": "usa",
+      "detalle": "Separar las fuentes cerradas.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/TECHO_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_marcas",
+      "hasta": "zorro_techo_lazo",
+      "tipo": "usa",
+      "detalle": "Transferir la cota de mínimos a precios truncados.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_MARCAS.md",
+        "depuracion/zorro20261213/TECHO_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_doble_lazo",
+      "tipo": "usa",
+      "detalle": "Partir del par del quinto paso.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/DOBLE_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_doble_lazo",
+      "tipo": "usa",
+      "detalle": "Aplicar la separación de dos terminales cerrados.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/DOBLE_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_doble_lazo",
+      "tipo": "usa",
+      "detalle": "Calcular J en las órbitas que llegan a 1.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/DOBLE_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_lazo",
+      "hasta": "zorro_doble_lazo",
+      "tipo": "usa",
+      "detalle": "Distinguir los precios altos finitos dentro de la banda.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_LAZO.md",
+        "depuracion/zorro20261213/DOBLE_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_multiplicidad_banda",
+      "hasta": "zorro_semillas_lazo",
+      "tipo": "usa",
+      "detalle": "Reutilizar las cargas de diferencias y el giro con una clase fija.",
+      "fuentes": [
+        "depuracion/zorro20261213/MULTIPLICIDAD_BANDA.md",
+        "depuracion/zorro20261213/SEMILLAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_lazo",
+      "hasta": "zorro_semillas_lazo",
+      "tipo": "usa",
+      "detalle": "Propagar cada diferencia de color hasta la banda de lazos.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_LAZO.md",
+        "depuracion/zorro20261213/SEMILLAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_arcos",
+      "hasta": "zorro_semillas_lazo",
+      "tipo": "usa",
+      "detalle": "Contrastar el número de cambios con la medida del desacuerdo.",
+      "fuentes": [
+        "depuracion/zorro20261213/ARCOS.md",
+        "depuracion/zorro20261213/SEMILLAS_LAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_semillas_lazo",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Llevar el cambio de color a la fila de los lazos y obtener la variante con 3/4.",
+      "fuentes": [
+        "depuracion/zorro20261213/SEMILLAS_LAZO.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_hijas",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Contar cambios de color entre madre e hija.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_HIJAS.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_escalas",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Identificar el color final bajo dos dilataciones.",
+      "fuentes": [
+        "depuracion/zorro20261213/ESCALAS.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_escalas",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Trasladar ambas clases a un intervalo con carga ocho.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_ESCALAS.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_conos_uniformes",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Aplicar la inducción a dos destinos coprimos con tres.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONOS_UNIFORMES.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_tablas_conos",
+      "hasta": "zorro_cola_lazos",
+      "tipo": "usa",
+      "detalle": "Usar el margen mínimo registrado del nivel 20.",
+      "fuentes": [
+        "depuracion/zorro20261213/TABLAS_CONOS.md",
+        "depuracion/zorro20261213/COLA_LAZOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Usar los dos extremos al quinto paso de la fila 19 módulo 24.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_entrada_menor",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Llevar la forma de entrada y la traslación inversa a la racha de 9t+7.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_MENOR.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_entrada_externa",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Comparar el visitante mínimo en todos los sitios de un prefijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_EXTERNA.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_ley_comun",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Controlar el signo de la diferencia de pesos hasta agotar los bits disponibles.",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_COMUN.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_anteriores",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Examinar el primer contacto incluso al conceder todas las reuniones anteriores.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_ANTERIORES.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_visita_siete",
+      "tipo": "usa",
+      "detalle": "Comparar los pendientes de los procedimientos restringidos con la regla de 23.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/VISITA_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_relevo_siete",
+      "tipo": "usa",
+      "detalle": "Comparar ambos extremos de la fila 19 por separado.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/RELEVO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_siete",
+      "hasta": "zorro_relevo_siete",
+      "tipo": "usa",
+      "detalle": "Determinar el primer índice alternativo que llega durante la racha de impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_SIETE.md",
+        "depuracion/zorro20261213/RELEVO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_una_clase",
+      "hasta": "zorro_relevo_siete",
+      "tipo": "usa",
+      "detalle": "Buscar una palabra con una sola consulta distinta.",
+      "fuentes": [
+        "depuracion/zorro20261213/UNA_CLASE.md",
+        "depuracion/zorro20261213/RELEVO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_relevo_siete",
+      "tipo": "usa",
+      "detalle": "Conservar el criterio de pendientes en bloques de razón 32.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/RELEVO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_relevo_siete",
+      "hasta": "zorro_cruce_siete",
+      "tipo": "usa",
+      "detalle": "Salir de la cadena sin volver a invocar el par omitido.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELEVO_SIETE.md",
+        "depuracion/zorro20261213/CRUCE_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_triangulo",
+      "hasta": "zorro_cruce_siete",
+      "tipo": "usa",
+      "detalle": "Comparar tres consultas con dos relojes.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRIANGULO.md",
+        "depuracion/zorro20261213/CRUCE_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_siete",
+      "hasta": "zorro_cruce_siete",
+      "tipo": "usa",
+      "detalle": "Extender el límite de los contactos hasta el primer cruce.",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_SIETE.md",
+        "depuracion/zorro20261213/CRUCE_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_cruce_siete",
+      "tipo": "usa",
+      "detalle": "Usar los dos extremos reducidos de la fila 19.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/CRUCE_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_cruce_siete",
+      "tipo": "usa",
+      "detalle": "Conservar el criterio sobre la frontera en bloques de razón 32.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/CRUCE_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_siete",
+      "hasta": "zorro_salida_cruce",
+      "tipo": "usa",
+      "detalle": "Seguir la consulta K de cada ruta al salir de la racha.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_SIETE.md",
+        "depuracion/zorro20261213/SALIDA_CRUCE.md"
+      ]
+    },
+    {
+      "desde": "zorro_visita_siete",
+      "hasta": "zorro_salida_cruce",
+      "tipo": "usa",
+      "detalle": "Usar la ley sesgada en una única palabra y contar representantes.",
+      "fuentes": [
+        "depuracion/zorro20261213/VISITA_SIETE.md",
+        "depuracion/zorro20261213/SALIDA_CRUCE.md"
+      ]
+    },
+    {
+      "desde": "zorro_relevo_siete",
+      "hasta": "zorro_salida_cruce",
+      "tipo": "usa",
+      "detalle": "Transferir el límite de las visitas al índice conservado.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELEVO_SIETE.md",
+        "depuracion/zorro20261213/SALIDA_CRUCE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_siete",
+      "hasta": "zorro_rectangulo_siete",
+      "tipo": "usa",
+      "detalle": "Partir del conjunto R al conservar índices impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_SIETE.md",
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_cruce",
+      "hasta": "zorro_rectangulo_siete",
+      "tipo": "usa",
+      "detalle": "Cruzar los relojes del ciclo de −17 y de la racha de impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_rectangulo_siete",
+      "tipo": "usa",
+      "detalle": "Sumar la frontera por dilataciones en ambos sentidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_rectangulo_siete",
+      "tipo": "usa",
+      "detalle": "Interpretar las consultas mediante la equivalencia de la fila 19.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_cruce",
+      "hasta": "zorro_fases_derecha",
+      "tipo": "usa",
+      "detalle": "Reusar los treinta bits para la comparación de la derecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/FASES_DERECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_siete",
+      "hasta": "zorro_fases_derecha",
+      "tipo": "usa",
+      "detalle": "Transportar la reunión de L a la equivalencia de los dos pares restantes.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_SIETE.md",
+        "depuracion/zorro20261213/FASES_DERECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_rectangulo_siete",
+      "hasta": "zorro_fases_derecha",
+      "tipo": "usa",
+      "detalle": "Ubicar las consultas K en la franja elegida.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+        "depuracion/zorro20261213/FASES_DERECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_puente_principia",
+      "tipo": "usa",
+      "detalle": "Identificar los dos orígenes adyacentes de los mismos extremos.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/PUENTE_PRINCIPIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_lazo",
+      "hasta": "zorro_puente_principia",
+      "tipo": "usa",
+      "detalle": "Propagar cualquier etiqueta invariante desde una banda.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_LAZO.md",
+        "depuracion/zorro20261213/PUENTE_PRINCIPIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_puente_principia",
+      "tipo": "usa",
+      "detalle": "Tratar dos colores que pueden incluir muchas clases.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/PUENTE_PRINCIPIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_cruce",
+      "hasta": "zorro_tres_ramas",
+      "tipo": "usa",
+      "detalle": "Alinear los tres extremos y contrastar la ley de altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/TRES_RAMAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_rectangulo_siete",
+      "hasta": "zorro_tres_ramas",
+      "tipo": "usa",
+      "detalle": "Elegir las ocho valoraciones de K+1 que se conservan.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECTANGULO_SIETE.md",
+        "depuracion/zorro20261213/TRES_RAMAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fases_derecha",
+      "hasta": "zorro_tres_ramas",
+      "tipo": "usa",
+      "detalle": "Fijar los treinta primeros bits y prolongar la consulta L.",
+      "fuentes": [
+        "depuracion/zorro20261213/FASES_DERECHA.md",
+        "depuracion/zorro20261213/TRES_RAMAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_ramas",
+      "hasta": "zorro_umbral_visitante",
+      "tipo": "usa",
+      "detalle": "Usar los tres grupos y el testigo de entrada mediante mitades.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/UMBRAL_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_cruce",
+      "hasta": "zorro_umbral_visitante",
+      "tipo": "usa",
+      "detalle": "Conservar todas las consultas K y modificar la ley de las paridades.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/UMBRAL_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_siete",
+      "hasta": "zorro_umbral_visitante",
+      "tipo": "usa",
+      "detalle": "Excluir los contactos anteriores durante la racha inicial.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_SIETE.md",
+        "depuracion/zorro20261213/UMBRAL_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_umbral_visitante",
+      "hasta": "zorro_sufijo_visitante",
+      "tipo": "usa",
+      "detalle": "Cerrar el intervalo de A237 para el presupuesto lineal.",
+      "fuentes": [
+        "depuracion/zorro20261213/UMBRAL_VISITANTE.md",
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_ramas",
+      "hasta": "zorro_sufijo_visitante",
+      "tipo": "usa",
+      "detalle": "Conservar la separación de las ocho rutas hasta el plazo de A236.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_cruce",
+      "hasta": "zorro_sufijo_visitante",
+      "tipo": "usa",
+      "detalle": "Controlar también las primeras discordancias tardías al fijar el peso final.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_CRUCE.md",
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_sufijo_visitante",
+      "hasta": "zorro_reloj_sesgado",
+      "tipo": "usa",
+      "detalle": "Retener una fracción positiva de la capa y la ausencia de visitantes.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+        "depuracion/zorro20261213/RELOJ_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_ramas",
+      "hasta": "zorro_reloj_sesgado",
+      "tipo": "usa",
+      "detalle": "Comparar fechas relativas en los tres grupos y retirar cruces de pendientes diferentes.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/RELOJ_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "cigarras",
+      "hasta": "zorro_reloj_sesgado",
+      "tipo": "usa",
+      "detalle": "Separar pasos físicos y cambios de nivel, y cobrar las esperas según la valoración del nivel.",
+      "fuentes": [
+        "depuracion/gao20260924/Cigarras.md",
+        "depuracion/zorro20261213/RELOJ_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_sesgado",
+      "hasta": "zorro_plazo_sesgado",
+      "tipo": "usa",
+      "detalle": "Conservar desniveles lineales en la parte sesgada.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_SESGADO.md",
+        "depuracion/zorro20261213/PLAZO_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "zorro_sufijo_visitante",
+      "hasta": "zorro_plazo_sesgado",
+      "tipo": "usa",
+      "detalle": "Ajustar el peso del bloque inicial al plazo del blanco.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUFIJO_VISITANTE.md",
+        "depuracion/zorro20261213/PLAZO_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_ramas",
+      "hasta": "zorro_plazo_sesgado",
+      "tipo": "usa",
+      "detalle": "Dar a cada origen una fecha final según su alineación.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/PLAZO_SESGADO.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_relojes_cuarto",
+      "hasta": "zorro_puente_desfase",
+      "tipo": "usa",
+      "detalle": "Aplicar separación logarítmica al encuentro de dos trayectorias altas.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_RELOJES_CUARTO.md",
+        "depuracion/zorro20261213/PUENTE_DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_sesgado",
+      "hasta": "zorro_puente_desfase",
+      "tipo": "usa",
+      "detalle": "Acotar las ganancias por ambos lados con el coeficiente previo al redondeo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_SESGADO.md",
+        "depuracion/zorro20261213/PUENTE_DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_plazo_sesgado",
+      "hasta": "zorro_puente_desfase",
+      "tipo": "usa",
+      "detalle": "Conservar el peso, los plazos relativos y el orden de la cuenta.",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_SESGADO.md",
+        "depuracion/zorro20261213/PUENTE_DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_ramas",
+      "hasta": "zorro_puente_desfase",
+      "tipo": "usa",
+      "detalle": "Prolongar cada contacto al máximo de las fechas de enlace.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_RAMAS.md",
+        "depuracion/zorro20261213/PUENTE_DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_puente_desfase",
+      "hasta": "zorro_peso_puente",
+      "tipo": "usa",
+      "detalle": "Usar la altura, la diferencia de niveles y el máximo de las fechas de enlace.",
+      "fuentes": [
+        "depuracion/zorro20261213/PUENTE_DESFASE.md",
+        "depuracion/zorro20261213/PESO_PUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_sesgado",
+      "hasta": "zorro_peso_puente",
+      "tipo": "usa",
+      "detalle": "Controlar los pesos de los intervalos anteriores al plazo de base.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_SESGADO.md",
+        "depuracion/zorro20261213/PESO_PUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_plazo_sesgado",
+      "hasta": "zorro_peso_puente",
+      "tipo": "usa",
+      "detalle": "Conservar la cuenta de orígenes y la condición sobre visitantes.",
+      "fuentes": [
+        "depuracion/zorro20261213/PLAZO_SESGADO.md",
+        "depuracion/zorro20261213/PESO_PUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_continuacion_real",
+      "hasta": "zorro_peso_puente",
+      "tipo": "usa",
+      "detalle": "Contar destinos y controlar la continuación cuando ya no quedan bits libres.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTINUACION_REAL.md",
+        "depuracion/zorro20261213/PESO_PUENTE.md"
+      ]
     }
   ],
   "inventario": [
@@ -25977,7 +27358,29 @@
         "zorro_razon_precio",
         "zorro_dos_precios",
         "zorro_tercer_precio",
-        "zorro_rango_precio"
+        "zorro_rango_precio",
+        "zorro_precio_mitad",
+        "zorro_giros_mitad",
+        "zorro_margen_giro",
+        "zorro_vecinas_lazo",
+        "zorro_techo_lazo",
+        "zorro_doble_lazo",
+        "zorro_semillas_lazo",
+        "zorro_cola_lazos",
+        "zorro_visita_siete",
+        "zorro_relevo_siete",
+        "zorro_cruce_siete",
+        "zorro_salida_cruce",
+        "zorro_rectangulo_siete",
+        "zorro_fases_derecha",
+        "zorro_puente_principia",
+        "zorro_tres_ramas",
+        "zorro_umbral_visitante",
+        "zorro_sufijo_visitante",
+        "zorro_reloj_sesgado",
+        "zorro_plazo_sesgado",
+        "zorro_puente_desfase",
+        "zorro_peso_puente"
       ],
       "fuente": "depuracion/zorro20261213/RECORRIDO.md"
     }

@@ -1,0 +1,448 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{16394B}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{rust}{HTML}{A23C14}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Omar Javier Said Duran},pdftitle={Two rotations and the first connection to a smaller integer in a Collatz graph}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\term}{\mathcal T}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.3em}
+\setlist[itemize]{leftmargin=1.55em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\begin{document}
+\title[Two rotations in a Collatz graph]{Two rotations and the first connection to a smaller integer in a Collatz graph}
+\author[O. J. Said Duran]{Omar Javier Said Duran}
+\address{Independent Researcher, Calama, Chile}
+\urladdr{https://orcid.org/0009-0009-1418-2558}
+\date{17 December 2026. Preprint, version 1. \doi{10.5281/zenodo.25330581}}
+\subjclass[2020]{11B37, 11K31, 05C40}
+\keywords{Collatz map, orbit intersection, connected components, irrational rotations, natural density}
+\begin{abstract}
+Join positive integers by four elementary reductions that preserve intersection of forward Collatz orbits. Retain only endpoints at most $M$. For a vertex $m>1$ with no decreasing edge, let $H(m)$ be the first ceiling at which its component contains a smaller integer. Two irrational rotations determine the limiting distribution of $H(m)/m$ below two. Its atoms form two increasing sequences tending to two. Every mass is rational and effectively computable. The proportion with $H(m)<2m$ tends to $0.53509966739\ldots$. Over all vertices without a decreasing edge in $(1,X]$, retaining infinite ratios, the median is $27/16+345/(112X)+O(\log X/X^2)$. We also give an explicit uniform counting error of order $\log^3 Y$ for losses of component minima below ratio two and ceiling $Y$. The proofs use no convergence assumption. The supplement contains Lean checks of the local rules and exact finite comparisons with the full graph.
+\end{abstract}
+\maketitle
+
+\section{The size of a connection}
+Consider the shortcut map on the positive integers,
+\[
+ T(x)=\begin{cases}
+ x/2 & x\text{ even},\\
+ (3x+1)/2 & x\text{ odd}.
+ \end{cases}
+\]
+We take $T^0$ to be the identity and continue iteration after $1$. Two vertices meet if $T^i(x)=T^j(y)$ for some $i,j\ge0$. The times may differ. Meeting is transitive by advancing the earlier of the two visits on the common orbit.
+
+The classical stopping-time question asks how long the forward orbit takes to fall below its start \cite{Terras,Lag}. Another question asks whether a smaller integer can reach a point on that orbit \cite{Merge,Four}. Here we put a size constraint on a chain of such certificates. We allow moves in both directions and charge the largest vertex used by the chain. The internal iterates that justify an edge may exceed the ceiling. For example, $31$ first connects to a smaller integer at ceiling $41$ through $31,41,27$, even though $T(31)=47$.
+
+Write $x+1=2^r v$ with $v$ odd, and put $F(x)=3^r v$. The undirected graph $G_M$ has vertices $1,\ldots,M$ and the following edges, listed from their larger to their smaller endpoint. Either direction may be traversed.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Rule&Condition on $x$&Smaller endpoint $y$&$(i,j)$ with $T^i(x)=T^j(y)$\\
+\midrule
+P&$x$ even&$x/2$&$(1,0)$\\
+D&$x>1,\ x\equiv1\pmod4$&$(3x+1)/4$&$(2,0)$\\
+R&$x\equiv2\pmod3$&$(2x-1)/3$&$(0,1)$\\
+V&$x>1$ odd, $F(x)\equiv1\pmod4$&$(x-1)/2$&$(r+2,r+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $T^r(x)=F(x)-1$ for odd $x$. In V, $T^{r-1}(y)=F(x)/3-1$ and $F(x)/3\equiv3\pmod4$, giving the common value $(F(x)-1)/4$. The other three identities follow directly. P and R include every ordinary step whose endpoints fit. Thus in the union over $M$, connectivity is precisely meeting.
+
+A \emph{terminal} has no smaller neighbour. Besides $1$, the terminals form
+\begin{equation}\label{term}
+ \term=\{m>1:m\equiv3,7\pmod {12},\ F(m)\equiv3\pmod4\}.
+\end{equation}
+This follows by excluding the four rules in turn. For $m\in\term$ put
+\[
+ H(m)=\min\{M\ge m:\text{$m$ is connected in $G_M$ to some $y<m$}\},
+ \qquad \min\varnothing=\infty .
+\]
+All nonterminals already have a smaller neighbour when they appear. Finiteness of $H$ on every terminal is equivalent to the Collatz conjecture, by strong induction using transitivity of meeting. The asynchronous descent criterion itself also appears in the Principia formalization \cite{Prin}. Our question concerns the least ceiling in the four-rule graph. The density statements below leave the pointwise conjecture open.
+
+\subsection*{Results and sampling conventions}
+All ceilings and cutoffs are integers. Write $U(X)=|\term\cap[1,X]|$. The empirical terminal measure gives weight $1/U(X)$ to each such $m$, for $U(X)>0$. We retain infinite values when taking ranks.
+
+\begin{theorem}\label{main}
+For terminals up to $X$, the measures restricted to $H(m)/m<2$ converge weakly on $[1,2]$ to a discrete subprobability $\PP$. Its atoms are the reciprocals of the successive strict running minima, including the starting points, of the following two sequences:
+\[
+\begin{array}{c|c|ll}
+ &s_0&\multicolumn{2}{c}{s_{j+1}\ \text{as a function of }s=s_j}\\
+\midrule
+\LL&2/3&4s/3\quad(s<3/4)&2s/3\quad(s>3/4)\\
+\RR&3/4&9s/8\quad(s<2/3)&3s/4\quad(s>2/3).
+\end{array}
+\]
+Each list of reciprocals increases to $2$. Each mass is rational and can be obtained in finitely many steps. The total mass lies strictly between $0.53509966739368$ and $0.53509966739369$. The fraction in a shrinking neighbourhood of $2$, from either side, tends to zero in the sense of \eqref{boundary} below.
+\end{theorem}
+
+\begin{theorem}\label{median}
+The lower median, upper median and their average for the full terminal sample all satisfy
+\[
+ \operatorname{med}_{m\in\term,\ m\le X}\frac{H(m)}m
+ =\frac{27}{16}+\frac{345}{112X}+O\!\left(\frac{\log X}{X^2}\right).
+\]
+The fraction at or below $27/16$ tends to $23/48$. The limiting mass through the atom at $27/16$ is $199/384$.
+\end{theorem}
+
+For $Y\ge2$, $X\ge0$ let
+\[
+ R(Y,X)=\#\{m\in\term:m>X,\ H(m)\le Y,\ H(m)<2m\}.
+\]
+Write $\lambda_q=2\PP(\{q\})/q$ and $t_+=\max(t,0)$.
+\begin{theorem}\label{count}
+For $h=1+\fl{\log_2 Y}$, uniformly in $X$,
+\[
+ \left|R(Y,X)-\frac1{24}\sum_{q<2}\lambda_q(Y-qX)_+\right|\le 12h^3.
+\]
+If $N(X,M)$ counts components of $G_M$ whose least vertex is in $(1,X]$, then for $1\le K\le2$,
+\begin{equation}\label{f}
+ \lim_{X\to\infty}\frac{N(X,\fl{KX})}{X}
+ = f(K)=\frac{2-K+\sum_{q<2}\lambda_q(K-q)_+}{24}.
+\end{equation}
+In particular $0.01637633019567<f(2)<0.01637633019568$.
+\end{theorem}
+
+The uniform estimate concerns $R$. For $N$ the corresponding finite formula has an additional term accounting for redundant connections. We bound it separately in Section~\ref{activation}.
+
+\section{Which insertions change an old component?}\label{activation}
+Put
+\[
+ c_n=24n+17,\qquad p_n=16n+11,\qquad d_n=18n+13\qquad(n\ge0).
+\]
+Call the insertion of $c_n$ an \emph{activation}. In $G_{c_n-1}$ let $a_n,b_n$ be the minima of the components of $p_n,d_n$, respectively.
+
+\begin{lemma}\label{event}
+A merger of old components is possible only at an activation. If $a_n\ne b_n$, exactly one old minimum is lost, namely $m=\max(a_n,b_n)$, and $H(m)=c_n$. If $a_n=b_n$ the activation is redundant.
+\end{lemma}
+\begin{proof}
+At insertion of $x$, only its smaller neighbours matter. We list all pairs of reductions with common start.
+\begin{itemize}
+\item P and R at $6j+2$ give $3j+1$ and $4j+1$, already joined by D or equal for $j=0$.
+\item D and V require $x=8j+5$. From the D child $6j+4$ use P and R to reach $2j+1$. From the V child $4j+2$ use P.
+\item R and V commute to $(x-2)/3$. Indeed R preserves $F$, since it multiplies $x+1$ by $2/3$ and $3\mid x+1$.
+\item D and R require $x\equiv5\pmod {12}$. At $24j+5$ V also applies, so the preceding comparisons suffice. At $24j+17$ we have $F(x)=36j+27\equiv3\pmod4$. The only children are $p_j$ and $d_j$.
+\end{itemize}
+In all the comparisons the joining paths are strictly below $x$. At an activation the two children therefore settle the question. Component minima can only decrease after a vertex appears, so the losing minimum has its first connection at that ceiling.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=.90cm, every node/.style={font=\small}]
+\draw[dashed,teal] (-.55,2.27)--(6.25,2.27);
+\node[anchor=west,teal,font=\footnotesize] at (4.3,2.52) {$M=208$};
+\foreach \x/\y/\lab in {0/0/123,1/1.8/185,2/0.65/139,4/1.05/157,5/0/118,6/-.85/59}
+  \node[draw=navy,fill=ice,rounded corners=3pt,minimum width=.84cm,minimum height=.52cm] (n\lab) at (\x,\y) {$\lab$};
+\node[draw=rust,fill=rust!9,rounded corners=3pt,minimum width=.9cm,minimum height=.55cm] (n209) at (3,2.95) {$209$};
+\foreach \a/\b/\lab in {185/123/R,185/139/D,157/118/D,118/59/P}
+  \draw[->,navy,thick] (n\a)--node[midway,fill=white,inner sep=1pt]{\lab}(n\b);
+\foreach \a/\b/\lab in {209/139/R,209/157/D}
+  \draw[->,rust,thick] (n\a)--node[midway,fill=white,inner sep=1pt]{\lab}(n\b);
+\node[anchor=north,teal] at (0,-.35) {$m$};
+\end{tikzpicture}
+\caption{Activation $n=8$. The component of $139$ under $208$ is precisely $\{123,139,185\}$, as one checks by the four rules and their inverses. The other branch already reaches $59$. Thus $H(123)=209$. Arrows show the reductions.}
+\label{example}
+\end{figure}
+
+\subsection*{Redundancies and the number of components}
+Write $E(M)$ for the number of redundant activations through $M$. Every terminal creates a component. By Lemma~\ref{event}, the total number of components is
+\begin{equation}\label{components}
+ 1+U(M)-\fl{(M+7)/24}+E(M).
+\end{equation}
+Here $U(X)=X/12+O(\log(2X))$. Indeed in \eqref{term} we need $r\ge2$, $3\nmid v$ and $v\equiv3(-1)^r\pmod4$. These are two classes modulo $12$ for $v$. Summing $(X+1)/(6\cdot2^r)+O(1)$ through $r=\fl{\log_2(X+1)}$ gives the claim.
+
+\begin{prop}\label{small}
+We have $E(M)=O(M^\beta)$ with $\beta=\log_2(5/2)-(3/5)\log_2(3/2)<1$.
+\end{prop}
+\begin{proof}
+For each integer choose a terminal reached by reductions, consistently for all ceilings. On $p_n$ take R repeatedly until this becomes impossible. More precisely one may always take R first, then any fixed order of the other rules. Since $p_n+1=4(4n+3)$, the R chain replaces each factor $3$ in $4n+3$ by $2$. Its endpoint $s_n$ is terminal and $F(s_n)=36n+27$. The $s_n$ are distinct and exhaust $\term$. In fact $F(m)$ for $m\in\term$ is divisible by $9$ and congruent to $3$ modulo $4$, hence equals $36n+27$ for a unique $n\ge0$. Its exponent of $3$ recovers $r$, and then $m$.
+
+On the terminals through $M$, including $1$, draw one directed edge $s_n\to e(d_n)$ for each $c_n\le M$, with $e$ the chosen terminal. These vertices and edges describe exactly the components of $G_M$ after taking weak connectivity. This follows by induction on insertion. An ordinary nonterminal attaches to one component by the comparisons in Lemma~\ref{event}. A terminal is isolated at birth. At $c_n$ the new edge joins precisely the two components of the children, possibly the same one.
+
+Each vertex has at most one outgoing edge. A finite weak component has either a single sink or a single directed cycle, allowing loops. This follows by following the outgoing edges, since adjacent vertices have the same eventual destination. Counting edges gives exactly $E(M)$ components of the second kind by \eqref{components}. They stay pairwise separate at all larger ceilings, as no existing cycle can acquire another exit. Thus one representative per such component gives $E(M)$ integers whose forward orbits are pairwise disjoint. Any meeting would fit under some finite ceiling.
+
+For completeness let $h=\ceil{\log_2(M+1)}$. The first $h$ parities correspond bijectively to residues modulo $2^h$. Indeed adding $2^j$ preserves the first $j$ parities and changes the $j$th iterate by the odd integer $3^w$, where $w$ counts the odd steps so far. For $x\le M$ with $w$ odd steps in $h$ steps,
+\[
+ T^h(x)\le 3^w2^{-h}(x+2^h).
+\]
+To see this, divide each step by the cumulative slope. An odd step at time $i$ adds at most $2^i$ to the normalized value. When $w\le3h/5$, the distinct images of our representatives occupy at most $2\cdot3^{3h/5}$ positions. All remaining parity words together number at most
+\[
+ (3/2)^{-3h/5}\sum_{w=0}^h\binom hw(3/2)^w=2^{\beta h}.
+\]
+Since $(3/5)\log_2 3<\beta<1$, this suffices.
+\end{proof}
+
+\section{Two paths at an activation}\label{paths}
+Fix $n$, abbreviate $c=c_n$ and $L=c-1$. For a vertex $x$ of $G_L$ define its score as its component minimum if that minimum exceeds $L/2$, and zero otherwise. We need just the scores of $p_n$ and $d_n$. If they differ, their maximum is the unique loss with $H(m)<2m$. Equal scores contribute nothing in this range. Indeed $L$ is even and $2m>L$ is equivalent to $2m>c$.
+
+Call $x$ \emph{admissible} when
+\begin{equation}\label{admit}
+ 2x>L,\quad x\text{ odd},\quad F(x)\equiv3\pmod4,\quad
+ x\equiv1\pmod4\ \Longrightarrow\ 3x+1>2L .
+\end{equation}
+Failure implies score zero, directly or by one of P, V, D. At an admissible vertex the only possible incident edges are D and R, since the inverses of P and V exceed $L$. Orient D downwards and R upwards, so the possible forward steps are
+\[
+ x\longrightarrow (3x+1)/4,\qquad x\longrightarrow (3x+1)/2.
+\]
+There is at most one outgoing edge by \eqref{admit}, and at most one incoming edge since the two targets are respectively $1$ and $2$ modulo $3$. The vertex $p_n$ has no outgoing edge and $d_n$ has no incoming edge. The missing neighbour in each case would be $c$.
+
+\begin{lemma}\label{path}
+Walk backwards from $p_n$ and forwards from $d_n$. On each path return zero at the first inadmissible vertex. If the path ends while admissible, return the smallest vertex seen. Both walks terminate and give the required scores.
+\end{lemma}
+\begin{proof}
+A first repetition before stopping would force a preceding repetition by uniqueness of the edge in the opposite direction, or an edge at the initial endpoint in the missing direction. Both are impossible. The graph is finite. In the absence of a failure the path exhausts its component, as all possible incident edges have been accounted for. A failure gives a path to the lower half.
+\end{proof}
+
+We give the exact transitions used in the count. A successful stop always returns the running minimum. An escape returns zero.
+
+\smallskip
+\noindent\textbf{Left path.} Its start $p_n$ satisfies \eqref{admit}. At an admissible $x$, decide whether $4x+2\le 3c$. We call this the low side.
+\begin{itemize}
+\item For $x\equiv0\pmod3$ stop successfully.
+\item For $x\equiv1\pmod3$ continue to $(4x-1)/3$ on the low side, and stop successfully otherwise.
+\item For $x\equiv2\pmod3$ escape on the low side, and continue to $(2x-1)/3$ otherwise.
+\end{itemize}
+Indeed the inverse D neighbour fits exactly on the low side. It is $1$ modulo $4$, has $F=2x+1$ and satisfies \eqref{admit} since $2x>L$. The R child has the same $F$ as $x$ and is in the upper half precisely when $4x>3L+2$. Since $4\mid L$, this complements $4x\le3L+1$. In that upper half the final implication of \eqref{admit} follows from $2x>L$.
+
+\smallskip
+\noindent\textbf{Right path.} Observe the start $d_n$ and subsequently only the images of D. These observed vertices are odd and above $L/2$. If $F(x)\not\equiv3\pmod4$, escape. Otherwise write $r=\nu_2(x+1)$.
+\begin{itemize}
+\item If $3x+3>2c$, stop successfully for $r\ge2$. For $r=1$ continue to $(3x+1)/4$. This continuation occurs exactly at $x\equiv1\pmod8$ on this side.
+\item If $3x+3\le2c$, escape for $r=1$. For $r\ge2$ first visit $y=(3x+1)/2$. Stop successfully there for $r\ge3$, and for $r=2$ continue to $(9x+5)/8$. The latter continuation occurs exactly at $x\equiv11\pmod{16}$ on this side.
+\end{itemize}
+In the second case $y>x$, $F(y)=F(x)$, $\nu_2(y+1)=r-1$ and $3y+1>2L$. Hence intermediate $y$ cannot lower the minimum. The two continuation congruences follow by substituting $r=1,2$ in $F(x)$. They also show the next observed value is odd. The high-side inequality gives $(3x+1)/4>L/2$, and $(9x+5)/8>x$ on the other continuation.
+
+\section{The limiting experiment}\label{rot}
+At any fixed observation index $j$, starting at zero, $x$ is affine in $n$ on each continuing progression. Its leading term relative to $c$ is $s_j$ in Theorem~\ref{main}. The geometric tests eventually agree with comparisons of $s$ against $3/4$ on the left and $2/3$ on the right. There can be no tie. Left positions have reduced denominator $3^{j+1}$ and right positions have reduced denominator a positive power of two with numerator divisible by three. The following probabilities are conditional on reaching the observation. The unspecified probability is escape.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Path & Side & Next position & Continue & Successful stop\\
+\midrule
+$\LL$&$s<3/4$&$4s/3$&$1/3$&$1/3$\\
+$\LL$&$s>3/4$&$2s/3$&$1/3$&$2/3$\\
+$\RR$&$s>2/3$&$3s/4$&$1/4$&$1/4$\\
+$\RR$&$s<2/3$&$9s/8$&$1/8$&$1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{prob}
+For uniform indices $n$ in an initial interval of growing length, the two finite histories converge jointly to independent paths with the displayed probabilities. The chance that at least one path has not stopped after $h$ observations per path is at most $3^{-h}+4^{-h}$ in the limiting experiment.
+\end{lemma}
+\begin{proof}
+For the ideal comparisons, reaching observation $j$ on the left specifies one residue class of $n$ modulo $3^j$. In this class $x$ has step a power of two. Initially it has step $16$. Selecting one of the three residues and applying the continuation divides by three and multiplies the old step by four or two after refinement. All three residues are equally frequent.
+
+On the right the corresponding step is twice a power of three, initially $18$. The two continuations select one class in four or eight, after which the step is multiplied by three or nine. Thus all odd residues modulo a power of two are equidistributed at each observation. Among odd integers the event $\nu_2(x+1)=r$, $F(x)\equiv3\pmod4$ has density $2^{-r-1}$ for $r\ge1$. Summing from $r=2$ or $r=3$ gives the two probabilities of success.
+
+Truncate the valuations at any fixed bound. The Chinese remainder theorem gives independence of the ternary and binary conditions. The omitted upper tail tends to zero geometrically for each finite history. Replacing the ideal comparisons by the exact ones changes only finitely many indices at each fixed depth, by the nonzero slope gaps. Multiplying the continuation probabilities gives the asserted tail bound.
+\end{proof}
+
+\subsection*{From the experiment to the terminal sample}
+Let $Z_\LL,Z_\RR$ be the two outputs, zero for escape and the smallest ideal position seen for a successful stop. Define $Z=\max(Z_\LL,Z_\RR)$ and set
+\begin{equation}\label{mass}
+ \lambda_q=\Pr(Z=1/q),\qquad \PP(\{q\})=\frac q2\lambda_q,\quad 1\le q<2.
+\end{equation}
+The omitted outcome $Z=0$ contributes no mass. In particular, these are measures of total mass at most one.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First restrict both paths to finitely many observations and bounded valuations. Each pair of completed histories occupies finitely many progressions in $n$, up to finitely many exceptions. Every successful score is the minimum of finitely many affine expressions with slopes relative to $c$ given by the visited positions. A left slope and a right slope cannot agree. Thus equality of two positive scores occurs only finitely often for these histories. At positive output $z$, the lost vertex is $m=zc+O(1)$ and $c/m\to q=1/z$. A progression of frequency $p$ among activations contributes
+\[
+ \frac{pY}{24}+O(1)\quad(c\le Y),\qquad
+ \frac{pqX}{24}+O(1)\quad(m\le X).
+\]
+Distinct losses give distinct vertices by Lemma~\ref{event}. Division by $U(X)$ explains the factor $q/2$. Lemma~\ref{prob} allows removal of both truncations, because $m\le X$ and $c<2m$ imply $c<2X$. Testing against any bounded continuous function proves the claimed weak convergence. Under sampling by activations, normalization by all or by nonredundant activations gives the same limit by Proposition~\ref{small}.
+
+We also have
+\begin{equation}\label{boundary}
+ \lim_{\epsilon\downarrow0}\limsup_{X\to\infty}
+ \frac{\#\{m\in\term:m\le X,\ |H(m)/m-2|<\epsilon\}}{U(X)}=0 .
+\end{equation}
+Indeed each completed escape gives an actual vertex with limiting ratio to $c$ strictly below $1/2$. On the left it has ratio $2s/3$ with $s<3/4$. On the right it has ratio $3s/4$ with $s<2/3$, or $s/2$ with $s\le3/4$. Each success has minimum ratio strictly above $1/2$. At fixed truncations these inequalities give a common positive gap for all sufficiently large indices. All remaining events with $\epsilon<1$ have $c<3X$ and can be made arbitrarily sparse by Lemma~\ref{prob}. This proves \eqref{boundary}.
+
+On the left $\log_2(2s)$ advances by $\log_2(4/3)$ modulo one. On the right $\log_{3/2}(2s)$ advances by $\log_{3/2}(9/8)$ modulo one, using $(0,1]$ for its representatives. Both angles are irrational by unique factorization. Each forward orbit and each of its tails is dense. Indeed among $N+1$ multiples of the angle two lie in one of $N$ equal subintervals. Their positive index difference gives a nonzero step within $1/N$ of zero in one direction, and its successive multiples approximate every point within $1/N$.
+
+The strict records on each side therefore tend to $1/2$. Each occurs with positive probability by stopping there and having the other path escape at its first observation. A maximum of two outputs cannot add a new positive value. Finally, to calculate a mass at any rational $q<2$, follow each path until its running minimum is strictly below $1/q$. All later outcomes on that path are then smaller than $1/q$ and can be combined. Only finitely many products of rational probabilities are required.
+
+For numerical bounds, retain only pairs completed within $h$ observations per path. By Lemma~\ref{prob} the missing mass in either measure is at most $3^{-h}+4^{-h}$. More precisely one can subtract $12^{-h}$ from this upper bound, using independence and monotonicity of $u+v-uv$. The rational sum at $h=90$ gives the bound in the theorem and
+\[
+ 0.73161562974173 < \sum_{q<2}\lambda_q < 0.73161562974174 .
+\]
+The supplement gives the integer endpoints after outward rounding.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Initial atoms in increasing order. The two columns sample different objects.}
+\label{atoms}
+\begin{tabular}{rcc}
+\toprule
+$q$ & Activations $\lambda_q$ & Terminals $\PP(\{q\})$\\
+\midrule
+$4/3$ & $1/4$ & $1/6$\\
+$3/2$ & $5/12$ & $5/16$\\
+$27/16$ & $5/108$ & $5/128$\\
+$16/9$ & $1147/82944$ & $1147/93312$\\
+$4096/2187$ & $1147/21233664$ & $1147/22674816$\\
+$243/128$ & $53824827419/11284439629824$ & $53824827419/11888133931008$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact separation of the first three families}
+Call $n$ good if $n\bmod 9\in\{1,2,4,5,7\}$. For $n\equiv8\pmod9$ put $k=(8n-1)/9$. In the following table each row is used only if all earlier rows failed.
+
+\begin{prop}\label{first}
+The following three cases account for every loss with $H(m)/m<23/13$.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+ & Test & Lost minimum & Identity\\
+\midrule
+1 & $d_n\in\term$ & $d_n$ & $3H=4m-1$\\
+2 & $n$ good & $p_n$ & $2H=3m+1$\\
+3 & $n\equiv8\pmod9$, $k$ good & $p_k$ & $16H=27m+23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each listed ratio is less than $17/10$. Every other loss satisfies $4m\le54n+40$.
+\end{prop}
+\begin{proof}
+If $d_n$ is terminal the right path stops there, as $3d_n+1>2L$. Since $p_n<d_n$, row 1 follows. Otherwise $d_n\equiv1\pmod3$ excludes R. It has a D or V child, whence $4b_n\le54n+40$.
+
+Start on the left at $p_n$, on the low side. For $n\equiv1\pmod3$ the path stops. For $n\equiv0\pmod3$ an R step gives $a_n\le(32n+21)/3$. When $n\equiv2\pmod3$ take the inverse D step to $t=(4p_n-1)/3$. It is high, as direct substitution gives $4t+2>3c$. It has an incoming R edge exactly when $n\equiv8\pmod9$. Thus for all good $n$ the minimum is $p_n$, strictly greater than $b_n$ after row 1 has failed.
+
+If $n\equiv8\pmod9$, then $p_n=d_k$, $t=c_k$ and the next vertex is $p_k=(128n+83)/9$. This vertex satisfies $2p_k>L$ and $4p_k+2\le3c$. Its possible inverse D step is again to the high side, since $4(4p_k-1)/3+2>3c$. Repeating the residue test with $k$ proves $a_n=p_k$ for good $k$. This exceeds $(54n+40)/4$. Substituting the value of $p_k$ gives row 3.
+
+For $3\mid k$ there is a path down to $(32k+21)/3$. For $k\equiv8\pmod9$ there is a path to $(128k+83)/9$. In either case
+\[
+ a_n\le (128k+83)/9=(1024n+619)/81\le(54n+40)/4 .
+\]
+The same final bound follows for $3\mid n$ from the earlier R step. Consequently $23m\le13c$ for $n\ge6$ outside the table. For $n<6$ only $n=0,3$ can remain. The bound on $4m$ and oddness give $m\le9,49$ respectively, which suffice. In the table the three identities, with $m\ge11$ in row 2 and $m\ge123$ in row 3, give the claimed strict upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{median}]
+The condition $d_n\in\term$ means, for some $r\ge2$,
+\[
+ 9n+7\equiv 3(-1)^r2^{r-1}\pmod {2^{r+1}} .
+\]
+These disjoint classes have total density $1/4$. Their count among the first $J$ indices is $J/4+O(\log(2J))$, since $2^{r-1}\le9J+7$ for a contributing class and the omitted geometric tail costs $O(1)$. The same argument after a Chinese remainder intersection gives independence, with logarithmic counting error, from any fixed condition modulo $81$. The ternary tests in rows 2 and 3 retain respectively five classes modulo $9$ and the classes $8,26,35,53,62$ modulo $81$. Thus the three frequencies among activations are $1/4,5/12,5/108$. Counting instead by $m\le X$ uses the upper bounds
+\[
+ n\le (X-13)/18,\qquad n\le (X-11)/16,\qquad n\le (9X-83)/128
+\]
+in the respective rows. Their counts satisfy
+\[
+ (A_1,A_2,A_3)(X)=\frac X{12}\left(\frac16,\frac5{16},\frac5{128}\right)
+ +O(\log(2X)).
+\]
+The ratios in successive rows occupy disjoint ordered intervals. Within row 3 the ratio decreases strictly as $m$ increases. Since $23/48<1/2<199/384$, either central rank lies in row 3 for sufficiently large $X$. For its terminal $m$ the exact rank is
+\[
+ A_1(X)+A_2(X)+A_3(X)-A_3(m-1)=U(X)/2+O(1).
+\]
+It follows that $m=7X/15+O(\log X)$. Substitution into $27/16+23/(16m)$ proves the expansion. Row 3 approaches $27/16$ from above, giving the distinction between the empirical cutoff and the limiting atom.
+\end{proof}
+
+\section{A uniform error for the count}\label{error}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Replace the geometric comparisons by the comparisons on the ideal positions, retaining the exact congruence tests. Work with $c=24n+17\le Y$. At step $j$, arrival in this model specifies one residue class modulo $D$. On the left $D=3^j$. On the right start at $D=1$ and multiply by $4$ or $8$ at each continuation. In lowest terms $s=a/b$ has denominator $3D$ on the left and $4D$ on the right. The class and the affine expression for $x$ are defined even if an earlier exact comparison would have disagreed.
+
+\smallskip
+\noindent\textbf{Changed sides.}
+As long as the same steps are used,
+\begin{equation}\label{delta}
+ |x-sc|\le 2(j+1)s .
+\end{equation}
+The starting differences are $-1/3$ and $1/4$ respectively. Under $x\mapsto ux+v$ and $s\mapsto us$ the normalized difference changes by $v/(us)$, of absolute value less than two for each of the four affine steps since $us>1/2$ and $|v|\le5/8$. If the comparison of $4x+2$ with $3c$ disagrees with that of $4s$ with $3$, then $|4s-3|\ge1/b$ forces $c\le10(j+1)b$. The right test compares $3x+3$ with $2c$ and gives $c\le9(j+1)b$. Either first discrepancy requires $c\le36(j+1)D$. The candidates are spaced by $24D$, hence at most $3(j+1)$ per path and step. For $0\le j<h$ this costs at most $3h(h+1)$ indices.
+
+\smallskip
+\noindent\textbf{Truncation.}
+Retain $h$ observations on each side. Each continuing class after $h$ steps has modulus at least $2^h>Y$, so at most two indices remain undecided. Only use $r<h$ in right-hand stop and escape classes. This covers all exact arrivals that still agree, since $x+1\le c\le Y$. In the ideal probabilities the discarded mass from valuations is at most
+\[
+ \sum_{j\ge0}4^{-j}2^{1-h}=\frac83\,2^{-h}.
+\]
+Together with the two continuation tails this is less than $5\cdot2^{-h}$. Its contribution to the prediction of $R$ is less than one since $(Y-qX)_+\le Y$.
+
+\smallskip
+\noindent\textbf{Equal scores and the threshold.}
+Two equal positive scores cancel the loss. Each pair of observed positions, one per path, has distinct slopes and therefore agrees for at most one index $n$. The affine maps to those positions depend only on the ideal sequence of sides, since every continuation on a given side uses the same map. There are at most $h^2$ such coincidences. To decide whether a positive score exceeds $X$, test every observed vertex against $X$. An omitted intermediate right vertex is larger than its predecessor. A changed comparison needs $|sc-X|\le2h$ by \eqref{delta}. This restricts $c$ to an interval of length at most $8h$, containing at most $2h$ activation values. The total cost is at most $4h^2$.
+
+\smallskip
+\noindent\textbf{Rounding.}
+At each left step there are at most two terminal decisions, each on one congruence class. On the right there are at most two such classes for each $1\le r<h$, specified by $F\bmod4$ at that valuation. By the Chinese remainder theorem there are at most $4h^3$ joint classes. In each with $z>0$ and modulus $D'$ in $n$, the count in $X/z<c\le Y$ differs by at most one from $(Y-X/z)_+/(24D')$. Here the first positive member of the class of $c$ already has $n\ge0$. Summing the main terms gives the truncated prediction by \eqref{mass}. The combined error is at most
+\[
+ 3h(h+1)+2+1+h^2+4h^2+4h^3\le12h^3\qquad(h\ge2).
+\]
+
+Finally take $1\le X\le M\le2X$. A loss with $m>X$ and $H(m)\le M$ automatically satisfies $H(m)<2m$. Deleting all losses through $M$ and restoring those beyond $X$ gives
+\begin{equation}\label{restored}
+ N(X,M)-E(M)=U(X)-\fl{(M+7)/24}+R(M,X).
+\end{equation}
+Consequently $N(X,M)-E(M)=X f(M/X)+O(\log^3(2X))$ uniformly, including $M=1$ by inspection. The series in \eqref{f} is Lipschitz since the masses sum to at most one. Proposition~\ref{small} gives the limit. At $K=2$ we obtain $\sum_{q<2}(2-q)\lambda_q/24$ for $f(2)$. Each omitted term before division is bounded by its mass. The same $90$-step computation gives the stated interval.
+\end{proof}
+
+Each atom produces an upward jump $\lambda_q/24$ in the slope of $f$. Thus every closed interval in $[1,2)$ meets only finitely many changes of slope, but infinitely many occur as $K$ approaches $2$. The formula also distinguishes two questions about a terminal near size $X$. A ceiling of $2m$ varies with the sampled terminal, whereas the ceiling $2X$ is common to the entire sample.
+
+\section{Verification and scope}
+The supplement contains the source of this paper, a stand-alone finite check and the Lean dependency tree. All computations below use integer or rational arithmetic. Starting from the reductions themselves, \code{check.py} inserts vertices in increasing order and maintains the least element of each component by union and find. For V it iterates $T$ to the first even term instead of computing a valuation. It compares both truncated component minima against the two walks at every activation. At $X=16384$ it checks the $706$ ranks covered by Proposition~\ref{first} against the congruence calculation.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$Y$ & Activations & $R(Y,0)$ & Upper bound on observed error\\
+\midrule
+$17$ & $1$ & $0$ & $0.520$\\
+$41$ & $2$ & $1$ & $0.992$\\
+$209$ & $9$ & $7$ & $1.969$\\
+$65\,536$ & $2\,730$ & $2\,000$ & $6.275$\\
+$1\,048\,576$ & $43\,690$ & $31\,972$ & $11.254$\\
+$4\,800\,000$ & $200\,000$ & $146\,322$ & $15.210$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column bounds the absolute error in Theorem~\ref{count} for all integer $X\ge0$ at the listed ceiling. The prediction decreases between jumps of the exact count, so it suffices to check zero and both sides of each jump, adding the omitted tail bound. The largest run found no redundant activation. This finite observation imposes no restriction on larger ceilings.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
+\toprule
+Local statement & Selected Lean declarations\\
+\midrule
+First loss and the two minima & \code{PrecioMinimo.exacto}, \code{RazonPrecio.ramas}\\
+Admissible neighbours and path minimum & \code{AristasMitad.vecina}, \code{CaminoMitad.minimo}, \code{PrecioMitad.comparar}\\
+Exact transitions & \code{GiroIzquierdo.pasoUnico}, \code{GiroDerecho.directo}, \code{GiroDerecho.doble}\\
+First three families and order & \code{CortePrecio.corte}, \code{RangoPrecio.orden}\\
+Affine errors and comparison margins & \code{ErrorGiros.doble}, \code{MargenGiro.izquierda}, \code{MargenGiro.derecha}, \code{MargenGiro.umbral}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean 4.32.2 checks these declarations using only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The assembly of the paths, their termination, the counting and density arguments, the rotations, the median expansion and the global error bound are written proofs. The enumeration and the formal checks serve different purposes. Neither rules out exceptional starting values. Extending the two-path analysis beyond ratio two would require handling additional incident edges in the lower half of the graph.
+
+\section*{Computational assistance and availability}
+OpenAI Codex assisted with proof development, computations, Lean verification, writing and preparation of the deposit under the author's direction. The manuscript and tables are distributed under CC BY 4.0, and the Lean and Python sources under Apache 2.0. The preprint and reproducibility files are deposited together at \doi{10.5281/zenodo.25330581}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lag} J. C. Lagarias, \emph{The $3x+1$ problem: an overview}, \href{https://arxiv.org/abs/2111.02635}{arXiv:2111.02635} (2021).
+\bibitem{Prin} Principia, \emph{Collatz project}, \code{MixedDescent.lean}, declarations \code{collatz\_of\_mixed\_descent} and \code{mixed\_descent\_of\_collatz}, accessed 17 December 2026. \url{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5}.
+\bibitem{Merge} O. J. Said Duran, \emph{Merging with smaller numbers in the Collatz problem: a Lean-verified residue-class certificate and an obstruction from the negative cycles}, preprint (2026). \doi{10.5281/zenodo.25173189}.
+\bibitem{Four} O. J. Said Duran, \emph{A four-step threshold for visits from smaller integers before balanced Collatz coalescence}, preprint (2026). \doi{10.5281/zenodo.25220569}.
+\bibitem{Terras} R. Terras, \emph{A stopping time problem on the positive integers}, Acta Arith. \textbf{30} (1976), 241--252. \doi{10.4064/aa-30-3-241-252}.
+\end{thebibliography}
+\end{document}

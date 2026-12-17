@@ -1,0 +1,35 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+326 módulos desde fuentes limpias hasta TablasCargaCola, incluidas las tablas generadas. El margen usa los parámetros de evidencia_conos.txt del nivel 20. No se repite el censo.
+9a933a84f22e77be7ae41a3457f38e7ca2d78169571fae9a26e85d2f9dee3c58  ColaLazos.lean
+3c23d77653f01274ad2a91329b9eb90aba147d4468f5bd21592141720dd6aead  HijasCola.lean
+f49121fe4fe9926b60c89eb9cbe9cbd8050cd3bf9758e924ef01b8f1fc3bb1f9  CargaCola.lean
+6a96ad1c330298f16ac9922497e07d09d3784b71f9ab2c56ccda3ee06c8bbc6b  control_cola_lazos.py
+77af0f48009e878dee061e1646e2e0e56ca129f8c1dc0a4dde4f7d888849eb0b  tablas_cola_lazos.py
+e9d91b92ae3217142a72598f2411554d9fc2ce86c33ad7ae9581797cca2e49f6  banda_once_20261215.txt
+d70adf4e62978065b01c137fffe98d037064839e802f937358c89c03c5d9f6fb  dos_hijas_20261215.txt
+2650a28e60dee679f3d554716ddacd8c9e4f6cff0f5445cda635a2197550ee3f  puente_lazos_20261217.txt
+dc312a787901e1712dd4aeb17164a8ea88383fe475a0fa50686528e6a1d58341  evidencia_conos.txt
+1c6155a1acd008a950668306384571ca408373bbb7d466a0afe00185bfea283a  TablasColaLazos.lean
+f192832ae7526c69dd9cf3987c6427a6b8f4a3df664e4855168b8bfcd42b6244  TablasCargaCola.lean
+'ColaLazos.bloques' depends on axioms: [propext, Quot.sound]
+'ColaLazos.bases' does not depend on any axioms
+'ColaLazos.finita' depends on axioms: [propext, Quot.sound]
+'ColaLazos.cargo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColaLazos.margen' depends on axioms: [propext, Quot.sound]
+'ColaLazos.exponencial' does not depend on any axioms
+'HijasCola.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HijasCola.cambio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HijasCola.Hija0.completa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HijasCola.Hija1.completa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HijasCola.traslado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CargaCola.excluye' depends on axioms: [propext, Quot.sound]
+'CargaCola.carga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CargaCola.limite_hijas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CargaCola.limite_puente' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_cola_lazos.py
+banda_once_20261215.txt 35 120 1/8 6144
+dos_hijas_20261215.txt 88 208 1/16 22667/11
+puente_lazos_20261217.txt 6 30 43/11 1157
+cargas, producto, coste por índice 27 4 108 7108608
+Tres factores de nivel 20 comprobados por potencias enteras
+margen al aumentar en 3/10^7, por 5·10^7 152520678426144

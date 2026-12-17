@@ -1,0 +1,75 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+319 módulos desde fuentes limpias para ReunionLazo. Las cuatro búsquedas reproducen TablasLazos.lean.
+SHA-256 de las tablas y del módulo generado
+79128108045f7a12720ce1063d741d28744e6037b09c3c51e1b8eb9d084d3326  bandas_lazos_20261217.txt
+73dfe2242c20fbe7bc5ce2a8ae38f2d397d07dd721698c430bc63a0fdf843a95  caminos_lazos_20261217.txt
+e7c2e6fdaa6c694f3d219f95fa6d235ad2beb15a20f76f2f7689483cdf696312  TablasLazos.lean
+'PasosLazo.menos' depends on axioms: [propext, Quot.sound]
+'PasosLazo.cambio' depends on axioms: [propext, Quot.sound]
+'PasosLazo.mas' depends on axioms: [propext, Quot.sound]
+'PasosLazo.cota' depends on axioms: [propext, Quot.sound]
+'BandaLazo.cert' depends on axioms: [propext, Quot.sound]
+'BandaLazo.propaga' depends on axioms: [propext, Quot.sound]
+'BandaLazo.Bajar.cert' depends on axioms: [propext, Quot.sound]
+'BandaLazo.Bajar.domina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandaLazo.Bajar.frontera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaClase.Caso72_11.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaClase.Caso72_59.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaClase.Caso24_19.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandaLazo.sube' depends on axioms: [propext, Quot.sound]
+'BandaLazo.Bajar.baja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.cinco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.nueve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.mismaClase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VecinasLazo.alcanza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LazoFuente.localiza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LazoFuente.restringir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LazoFuente.separada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LazoFuente.cubre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LazoFuente.bandas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoLazo.conecta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoLazo.cortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoLazo.testigo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TechoLazo.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DobleLazo.cinco' depends on axioms: [propext, Quot.sound]
+'DobleLazo.mitad' depends on axioms: [propext, Quot.sound]
+'DobleLazo.barrera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DobleLazo.pronto' depends on axioms: [propext, Quot.sound]
+'DobleLazo.rapida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DobleLazo.lenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReunionLazo.fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReunionLazo.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_vecinas_lazo.py --techo 1200000 --bandas 32 128 512 2048 8192 32768 --casos 64 --plazo 4096 --ejemplos 33595 8999803
+tabla, m, r, hojas, módulo, pasos, consultas, mín y máx consulta, máx 2p
+caminos 72 11 177 9216 4358 299 1/2 20736 124416
+caminos 72 59 170 18432 3583 278 1/2 21732395/1048 5474583/44
+caminos 24 19 91 6144 1489 132 1/2 517/2 1551
+bandas 24 19 26 3072 2063 211 2 384 2304
+Red directa, M, pares, J≤M, comparaciones 1200000 13888 12391 54055
+Rápidas 64
+k, q inicial, H, cota de J, J observado, casos
+1 1363 8177 1457 13121 64
+2 87379 524273 1062881 9565937 64
+3 5592403 33554417 774840977 6973568801 64
+4 357913939 2147483633 564859072961 5083731656657 64
+5 22906492243 137438953457 411782264189297 3706040377703681 64
+6 1466015503699 8796093022193 300189270593998241 2701703435345984177 64
+7 93824992236883 562949953421297 218837978263024718417 8412867043263897524657 64
+8 6004799503160659 36028797018963953 159532886153745019726721 1435795975383705177540497 64
+k=2, clase, v, q, H, cota J, fecha, sitio 11 5953 520181075 3121086449 6327336545 28 3003013244
+k=2, clase, v, q, H, cota J, fecha, sitio 59 1345 117527891 705167345 1429576289 28 678490310
+k=2, clase, v, q, H, cota J, fecha, sitio 19 577 50419027 302514161 613282913 28 291069821
+Encuentros con el mismo reloj y peso 192
+Y, X, M, pares, J=H, J>M, N, q de mayor J/H, H, J
+32 94 73728 511 397 46 0 3835 23009 2017817
+128 379 294912 2043 1607 210 0 33595 201569 827370449
+512 1520 1179648 8171 6433 884 0 33595 201569 827370449
+2048 6083 4718592 32683 25750 3517 0 33595 201569 827370449
+8192 24337 18874368 130731 102852 14354 0 795451 4772705 69652901321
+32768 97352 75497472 522923 410578 57785 3 8999803 53998817 2101489777601
+q, vecinos, H, J, primera intersección, relojes 33595 134378 134379 201569 827370449 20 43 157
+marca de precio J, lado, fecha, n, sitio derecha 76 34473768 930791756
+q, vecinos, H, J, primera intersección, relojes 8999803 35999210 35999211 53998817 2101489777601 8 76 260
+marca de precio J, lado, fecha, n, sitio derecha 68 87562074066 2364175999802
