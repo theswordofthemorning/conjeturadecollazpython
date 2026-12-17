@@ -1,0 +1,16 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_fuente_entrante.txt y sus dependencias
+Reinicios TopeEntrante
+'Reinicios.sigue' depends on axioms: [propext, Quot.sound]
+'Reinicios.alzar' depends on axioms: [propext, Quot.sound]
+'Reinicios.clase' depends on axioms: [propext, Quot.sound]
+'Reinicios.retorno' depends on axioms: [propext, Quot.sound]
+'Reinicios.fusion' depends on axioms: [propext, Quot.sound]
+'TopeEntrante.baja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopeEntrante.traslado' depends on axioms: [propext, Quot.sound]
+'TopeEntrante.alta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopeEntrante.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_tope_entrante.py --indices 52488 --exponente 240
+certificados 4016 en 52488 índices
+fechas del certificado y de la visita [((1, 4), 1944), ((2, 5), 648), ((2, 6), 648), ((3, 6), 216), ((3, 7), 216), ((4, 7), 72), ((4, 8), 72), ((5, 8), 24), ((5, 9), 24), ((6, 9), 72), ((6, 10), 8), ((7, 10), 24), ((7, 11), 24), ((8, 11), 8), ((8, 12), 8), ((9, 12), 3), ((9, 13), 3), ((10, 14), 1), ((11, 14), 1)]
+pruebas adicionales en valoraciones 6 a 240 3760

@@ -1,0 +1,18 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_detector_techo.txt y sus dependencias
+PicoOrdinario IgualdadPicoOrdinario
+'PicoOrdinario.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PicoOrdinario.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PicoOrdinario.techo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IgualdadPicoOrdinario.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IgualdadPicoOrdinario.serie' depends on axioms: [propext, Quot.sound]
+'IgualdadPicoOrdinario.arbitraria' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_pico_ordinario.py --hasta 65536 --indices 0 1 2 10 100
+Hasta 65536 igualdades 3137
+v=1, origen, techo, pico (15, 17, 80)
+j 0 bits del origen 25 pico 2^ 27 fecha de llegada a 1 31
+origen, techo, pico 26512143 29826161 134217728
+j 1 bits del origen 79 pico 2^ 81 fecha de llegada a 1 85
+j 2 bits del origen 133 pico 2^ 135 fecha de llegada a 1 139
+j 10 bits del origen 565 pico 2^ 567 fecha de llegada a 1 571
+j 100 bits del origen 5425 pico 2^ 5427 fecha de llegada a 1 5431

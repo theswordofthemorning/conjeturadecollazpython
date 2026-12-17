@@ -1,0 +1,21 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_peso_llegada.txt y sus dependencias
+LimiteCadenas
+'LimiteCadenas.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimiteCadenas.componente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimiteCadenas.alto' depends on axioms: [propext, Quot.sound]
+'LimiteCadenas.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_limite_cadenas.py --techos 1 7 16 17 25696 25697 25698 65536 262144 1048576
+M mínimos nodos máximo diez_mayores temprana alto común
+1 0 0 0 0 0 0 0
+7 1 1 1 1 0 1 0
+16 1 1 1 1 0 1 0
+17 0 0 0 0 0 0 0
+25696 1069 1196 5 36 1167 29 0
+25697 1068 1196 5 38 1165 30 1
+Primeros pares de origen y precio compartido [(17131, 25697)]
+25698 1068 1196 5 38 1165 30 1
+Primeros pares de origen y precio compartido [(17131, 25697)]
+65536 2731 3051 5 42 3003 48 0
+262144 10923 12244 10 62 12093 151 0
+1048576 43691 48927 9 72 48512 415 0

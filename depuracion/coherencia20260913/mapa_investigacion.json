@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16",
+  "version": "2026-12-17",
   "raiz": {
     "id": "collatz",
     "titulo": "El arca del laboratorio",
@@ -10318,6 +10318,2220 @@
         "zorro_control_fibra_visitas",
         "zorro_control_fibra_recortes"
       ]
+    },
+    {
+      "id": "zorro_cambio_altura",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Reinicios y destinos nuevos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Todas las primeras salidas cubren dos pasos adicionales. Una mejora fuera de ellas requiere una fibra nueva. La visita en ocho pasos da una familia de descensos.",
+      "limite": "Sólo el primer miembro de la progresión gana cobertura en su franja. Falta el descenso general.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CAMBIO_ALTURA.md",
+        "depuracion/zorro20261213/CambioAltura.lean",
+        "depuracion/zorro20261213/DestinoNuevo.lean",
+        "depuracion/zorro20261213/PuenteAltura.lean",
+        "depuracion/zorro20261213/VisitaPosterior.lean",
+        "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_altura_reinicio",
+        "zorro_altura_reloj",
+        "zorro_altura_repetido",
+        "zorro_altura_nuevo",
+        "zorro_altura_propio",
+        "zorro_altura_distancia",
+        "zorro_altura_familia"
+      ]
+    },
+    {
+      "id": "zorro_control_cambio_altura",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Descensos al duplicar el límite",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre 22676 pendientes, ampliar la altura con el plazo fijo permite 10125 descensos. Un solo lado nuevo basta en 9073 de ellos.",
+      "limite": "Medición de h=13 a 18. Quedan 11507 al ampliar a la vez altura y plazo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md",
+        "depuracion/zorro20261213/cambio_altura.cpp",
+        "depuracion/zorro20261213/medir_cambio_altura.sh",
+        "depuracion/zorro20261213/control_cambio_altura.py",
+        "depuracion/zorro20261213/control_puentes_altura.py",
+        "depuracion/zorro20261213/cadenas_altura.py",
+        "depuracion/zorro20261213/cruce_cambio_altura_20261217.jsonl",
+        "depuracion/zorro20261213/cruce_puentes_altura_20261217.jsonl",
+        "depuracion/zorro20261213/cadenas_altura_20261217.jsonl",
+        "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_altura_comparar",
+        "zorro_altura_visita",
+        "zorro_altura_libre",
+        "zorro_altura_puente",
+        "zorro_altura_restante",
+        "zorro_altura_cadenas"
+      ]
+    },
+    {
+      "id": "zorro_lista_terminales",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Una lista para todo el prefijo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos rutas preferidas y las entradas pares fijan hasta qué hora recorrer las flechas. El recorrido da todas las hojas y todas las fuentes, aun con ciclos.",
+      "limite": "El cálculo requiere un plazo dado. No se prueba un descenso uniforme.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/PrioridadR.lean",
+        "depuracion/zorro20261213/UltimaHoja.lean",
+        "depuracion/zorro20261213/ExtremosPrefijo.lean",
+        "depuracion/zorro20261213/PesoFlechas.lean",
+        "depuracion/zorro20261213/PesoCruces.lean",
+        "depuracion/zorro20261213/PesoRamas.lean",
+        "depuracion/zorro20261213/PesoPrefijo.lean",
+        "depuracion/zorro20261213/ListaTerminales.lean",
+        "depuracion/zorro20261213/reloj_terminales.py",
+        "depuracion/zorro20261213/evidencia_orientacion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_lista_prioridad",
+        "zorro_lista_extremos",
+        "zorro_lista_encierra",
+        "zorro_lista_presupuesto",
+        "zorro_lista_hojas",
+        "zorro_lista_fuentes",
+        "zorro_lista_control"
+      ]
+    },
+    {
+      "id": "zorro_orientacion_altura",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos recorridos hacia delante",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos lados están conectados cuando sus recorridos se encuentran. La prioridad R permite sumar los dos costes dirigidos sin sobreprecio.",
+      "limite": "En los 10125 descensos medidos con prioridad R bastó uno de los dos sentidos. El caso general admite dos brazos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ORIENTACION_ALTURA.md",
+        "depuracion/zorro20261213/EncuentroFlechas.lean",
+        "depuracion/zorro20261213/GiroFlechas.lean",
+        "depuracion/zorro20261213/TramosAltura.lean",
+        "depuracion/zorro20261213/orientar_altura.cpp",
+        "depuracion/zorro20261213/medir_orientacion.sh",
+        "depuracion/zorro20261213/control_orientacion.py",
+        "depuracion/zorro20261213/cruce_orientacion_20261217.jsonl",
+        "depuracion/zorro20261213/ejemplos_orientacion_20261217.txt",
+        "depuracion/zorro20261213/evidencia_orientacion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_lista_encuentro",
+        "zorro_lista_tramos",
+        "zorro_lista_giro",
+        "zorro_lista_brazos",
+        "zorro_lista_coste",
+        "zorro_lista_sentido",
+        "zorro_lista_doble",
+        "zorro_lista_inverso"
+      ]
+    },
+    {
+      "id": "zorro_periodo_terminal",
+      "titulo": "Ratón, Leonas, Cigarras, Vicuñas y Pandas · Qué pesa una vuelta",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El peso primitivo de la lista cuenta los pares del periodo de T. Para x>2 distinto de 4, la primera llegada por la lista adelanta dos unidades. La cobertura bajo V limita los ciclos que caben en pocos prefijos.",
+      "limite": "La cota no excluye ciclos grandes ni trayectorias divergentes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PERIODO_TERMINAL.md",
+        "depuracion/zorro20261213/RelojComun.lean",
+        "depuracion/zorro20261213/PeriodoTerminal.lean",
+        "depuracion/zorro20261213/CotaReloj.lean",
+        "depuracion/zorro20261213/UmbralVuelta.lean",
+        "depuracion/zorro20261213/PrimeraHora.lean",
+        "depuracion/zorro20261213/PlazoUno.lean",
+        "depuracion/zorro20261213/control_periodo.py",
+        "depuracion/zorro20261213/evidencia_periodo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_periodo_comun",
+        "zorro_periodo_espectro",
+        "zorro_periodo_hora",
+        "zorro_periodo_plazo",
+        "zorro_periodo_peso",
+        "zorro_periodo_ventana",
+        "zorro_periodo_recubrir",
+        "zorro_periodo_tabla"
+      ]
+    },
+    {
+      "id": "zorro_primer_codigo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Primera hoja con código menor",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los 11507 pendientes de la ampliación conjunta encuentran una hoja de código menor prolongando sólo el origen hasta 292 pasos. Para 838855 ese plazo es exacto.",
+      "limite": "El máximo general sigue abierto. La población y el conteo son externos a Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMER_CODIGO.md",
+        "depuracion/zorro20261213/PrimerCodigo.lean",
+        "depuracion/zorro20261213/BordePrimerCodigo.lean",
+        "depuracion/zorro20261213/control_primer_codigo.py",
+        "depuracion/zorro20261213/primer_codigo_20261217.jsonl",
+        "depuracion/zorro20261213/cruce_primer_codigo_20261217.jsonl",
+        "depuracion/zorro20261213/evidencia_primer_codigo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_primer_codigo_inicio",
+        "zorro_primer_codigo_criterio",
+        "zorro_primer_codigo_tiempo",
+        "zorro_primer_codigo_empate",
+        "zorro_primer_codigo_borde",
+        "zorro_primer_codigo_censo",
+        "zorro_primer_codigo_plazos",
+        "zorro_primer_codigo_orden"
+      ]
+    },
+    {
+      "id": "zorro_fecha_elegida",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Prescribir la primera fecha",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para cada fecha N hay infinitos elegidos derechos cuya primera hoja de código menor aparece en N. En h=39+54m puede fallar el plazo h+3.",
+      "limite": "La fecha prescrita no controla todos los encuentros con otros lados.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md",
+        "depuracion/zorro20261213/BloquesCodigo.lean",
+        "depuracion/zorro20261213/EntrarBloques.lean",
+        "depuracion/zorro20261213/SalidaBloques.lean",
+        "depuracion/zorro20261213/ParametrosCodigo.lean",
+        "depuracion/zorro20261213/FechaElegida.lean",
+        "depuracion/zorro20261213/RetrasoCodigo.lean",
+        "depuracion/zorro20261213/control_fecha_elegida.py",
+        "depuracion/zorro20261213/evidencia_fecha_elegida.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_fecha_elegida_entrada",
+        "zorro_fecha_elegida_bloque",
+        "zorro_fecha_elegida_salida",
+        "zorro_fecha_elegida_parametros",
+        "zorro_fecha_elegida_fecha",
+        "zorro_fecha_elegida_demora"
+      ]
+    },
+    {
+      "id": "zorro_demora_logaritmica",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Un margen creciente sobre la altura",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En infinitas alturas h falla el plazo h+⌊log₂ h⌋−1 para la primera hoja de código menor.",
+      "limite": "Queda abierta la suficiencia de un plazo proporcional a h con coeficiente mayor que uno.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_LOGARITMICA.md",
+        "depuracion/zorro20261213/ColaImparCodigo.lean",
+        "depuracion/zorro20261213/LevantarCola.lean",
+        "depuracion/zorro20261213/DemoraLogaritmica.lean",
+        "depuracion/zorro20261213/control_demora_logaritmica.py",
+        "depuracion/zorro20261213/evidencia_demora_logaritmica.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_demora_logaritmica_cola",
+        "zorro_demora_logaritmica_ajuste",
+        "zorro_demora_logaritmica_escala",
+        "zorro_demora_logaritmica_logaritmo",
+        "zorro_demora_logaritmica_margen"
+      ]
+    },
+    {
+      "id": "zorro_atajo_derecho",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos primeras fechas distintas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En la red con límite p+1 el primer descenso puede ser exactamente en fecha 1 y el del propio origen en cualquier fecha positiva prescrita.",
+      "limite": "El plazo uno sólo se prueba para una familia. El efecto de ampliar el límite de índices es independiente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ATAJO_DERECHO.md",
+        "depuracion/zorro20261213/AtajoDerecho.lean",
+        "depuracion/zorro20261213/AislamientoCero.lean",
+        "depuracion/zorro20261213/FechaConAtajo.lean",
+        "depuracion/zorro20261213/AlturaConAtajo.lean",
+        "depuracion/zorro20261213/control_atajo_derecho.py",
+        "depuracion/zorro20261213/evidencia_atajo_derecho.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_atajo_derecho_enlace",
+        "zorro_atajo_derecho_aislado",
+        "zorro_atajo_derecho_clases",
+        "zorro_atajo_derecho_fechas",
+        "zorro_atajo_derecho_un_paso",
+        "zorro_atajo_derecho_altura"
+      ]
+    },
+    {
+      "id": "zorro_fuente_entrante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El origen que apunta al hijo R",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La fuente de la bifurcación 3p da descenso en 502 de 6561 clases ternarias del índice derecho p. Desde altura seis basta el plazo h.",
+      "limite": "El criterio exacto para ese origen no clasifica los demás encuentros.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md",
+        "depuracion/zorro20261213/FuenteEntrante.lean",
+        "depuracion/zorro20261213/ClasesEntrantes.lean",
+        "depuracion/zorro20261213/control_fuente_entrante.py",
+        "depuracion/zorro20261213/evidencia_fuente_entrante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_fuente_entrante_fuente",
+        "zorro_fuente_entrante_entrada",
+        "zorro_fuente_entrante_clasificacion",
+        "zorro_fuente_entrante_franja",
+        "zorro_fuente_entrante_conteo",
+        "zorro_fuente_entrante_control"
+      ]
+    },
+    {
+      "id": "zorro_red_dos_fechas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Los dos primeros pasos de la red",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Con hojas altas se caracterizan todos los descensos hasta plazo dos. Se fija la primera fecha de la red en uno, dos o tres y la propia en cualquier fecha no anterior.",
+      "limite": "La necesidad de las tres clases exige el umbral de tamaño y H≤2.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_DOS_FECHAS.md",
+        "depuracion/zorro20261213/HojasAltasDos.lean",
+        "depuracion/zorro20261213/CruceHojasAltas.lean",
+        "depuracion/zorro20261213/RedDosFechas.lean",
+        "depuracion/zorro20261213/TresPlazosPropios.lean",
+        "depuracion/zorro20261213/control_dos_fechas.py",
+        "depuracion/zorro20261213/evidencia_dos_fechas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_red_dos_fechas_formas",
+        "zorro_red_dos_fechas_necesario",
+        "zorro_red_dos_fechas_suficiente",
+        "zorro_red_dos_fechas_previas",
+        "zorro_red_dos_fechas_simultaneas",
+        "zorro_red_dos_fechas_control"
+      ]
+    },
+    {
+      "id": "zorro_tope_entrante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cambiar de visitante en valoraciones altas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En las 502 clases de la fuente 3p siempre bastan 27 pasos en la red y 30 para una visita ordinaria al valor de yₚ.",
+      "limite": "Se prueba suficiencia. Queda abierta la optimalidad del plazo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TOPE_ENTRANTE.md",
+        "depuracion/zorro20261213/TopeEntrante.lean",
+        "depuracion/zorro20261213/control_tope_entrante.py",
+        "depuracion/zorro20261213/evidencia_tope_entrante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tope_entrante_baja",
+        "zorro_tope_entrante_traslado",
+        "zorro_tope_entrante_tope"
+      ]
+    },
+    {
+      "id": "zorro_flechas_unitarias",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Las flechas de coste uno",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los terminales fuera de 13 módulo 18 bastan para la inducción. Las cadenas unitarias infinitas equivalen a una separación de pares que implica divergencia.",
+      "limite": "Se alcanzan todas las longitudes finitas. La existencia de una cadena infinita sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md",
+        "depuracion/zorro20261213/FlechaUnitaria.lean",
+        "depuracion/zorro20261213/CadenaUnitaria.lean",
+        "depuracion/zorro20261213/DivergenciaUnitaria.lean",
+        "depuracion/zorro20261213/LongitudUnitaria.lean",
+        "depuracion/zorro20261213/control_flechas_unitarias.py",
+        "depuracion/zorro20261213/evidencia_flechas_unitarias.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_flechas_unitarias_coste",
+        "zorro_flechas_unitarias_imagen",
+        "zorro_flechas_unitarias_bases",
+        "zorro_flechas_unitarias_separacion",
+        "zorro_flechas_unitarias_divergencia",
+        "zorro_flechas_unitarias_longitud",
+        "zorro_flechas_unitarias_control"
+      ]
+    },
+    {
+      "id": "zorro_ley_unitaria",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitudes a ambos lados del terminal",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La proporción con al menos b flechas previas y j posteriores de coste uno tiende a 6^(−b)·4^(−j).",
+      "limite": "Densidad en el orden por tamaño. La suma infinita es prueba escrita.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_UNITARIA.md",
+        "depuracion/zorro20261213/AritmeticaUnitaria.lean",
+        "depuracion/zorro20261213/ClasesUnitarias.lean",
+        "depuracion/zorro20261213/NodoUnitario.lean",
+        "depuracion/zorro20261213/PalabraUnitaria.lean",
+        "depuracion/zorro20261213/PeriodoUnitario.lean",
+        "depuracion/zorro20261213/control_ley_unitaria.py",
+        "depuracion/zorro20261213/evidencia_ley_unitaria.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ley_unitaria_clases",
+        "zorro_ley_unitaria_ley",
+        "zorro_ley_unitaria_infinita",
+        "zorro_ley_unitaria_control"
+      ]
+    },
+    {
+      "id": "zorro_umbral_entrante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Unicidad hasta tres, cobertura en seis",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El antecesor de coste hasta tres es único cuando existe. Aparece una colisión al admitir coste cuatro. Todo terminal mayor que 1 tiene una entrada de coste a lo sumo seis.",
+      "limite": "El coste de una flecha no compara los tamaños de sus extremos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/UMBRAL_ENTRANTE.md",
+        "depuracion/zorro20261213/FlechaDoble.lean",
+        "depuracion/zorro20261213/CapasEntrantes.lean",
+        "depuracion/zorro20261213/UmbralEntrante.lean",
+        "depuracion/zorro20261213/SeisEntrante.lean",
+        "depuracion/zorro20261213/control_umbral_entrante.py",
+        "depuracion/zorro20261213/evidencia_umbral_entrante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_umbral_entrante_dos",
+        "zorro_umbral_entrante_tres",
+        "zorro_umbral_entrante_colision",
+        "zorro_umbral_entrante_universal",
+        "zorro_umbral_entrante_control"
+      ]
+    },
+    {
+      "id": "zorro_precio_entrante",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Coste mínimo de una entrada",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La tabla módulo 243 da el mínimo exacto. Sólo dos de las 162 clases admisibles necesitan coste seis.",
+      "limite": "Se minimiza el coste de una flecha. Queda comparar el tamaño del origen con el destino.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_ENTRANTE.md",
+        "depuracion/zorro20261213/TerceraEntrante.lean",
+        "depuracion/zorro20261213/OptimoEntrante.lean",
+        "depuracion/zorro20261213/RutasEntrantes.lean",
+        "depuracion/zorro20261213/PrecioEntrante.lean",
+        "depuracion/zorro20261213/MinimoEntrante.lean",
+        "depuracion/zorro20261213/control_precio_entrante.py",
+        "depuracion/zorro20261213/evidencia_precio_entrante.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_precio_entrante_extremo",
+        "zorro_precio_entrante_minimo",
+        "zorro_precio_entrante_conteo",
+        "zorro_precio_entrante_densidad",
+        "zorro_precio_entrante_control"
+      ]
+    },
+    {
+      "id": "zorro_techo_terminal",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mínimos bajo un techo de valores",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las fuentes cerradas dan mínimos distintos sin descenso bajo el techo. Toda órbita de una de esas componentes visita un mismo valor superior al techo.",
+      "limite": "La separación por sí sola no garantiza una caída posterior.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/TechoTerminal.lean",
+        "depuracion/zorro20261213/MinimosTecho.lean",
+        "depuracion/zorro20261213/FamiliaTecho.lean",
+        "depuracion/zorro20261213/ExcursionTecho.lean",
+        "depuracion/zorro20261213/VisitaTerminal.lean",
+        "depuracion/zorro20261213/control_techo_terminal.py",
+        "depuracion/zorro20261213/evidencia_techo_terminal.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_techo_terminal_separacion",
+        "zorro_techo_terminal_minimos",
+        "zorro_techo_terminal_visita",
+        "zorro_techo_terminal_ilimitada",
+        "zorro_techo_terminal_densidad",
+        "zorro_techo_terminal_control"
+      ]
+    },
+    {
+      "id": "zorro_excursion_finita",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Excursiones superlineales con caída garantizada",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para todo X suficientemente grande, más de X^(16/25) orígenes hasta X bajan por T y requieren superar X^(28/25) para alcanzar un menor, incluso con todas las bajadas e inversas.",
+      "limite": "La prueba asegura una caída. No se concluye que se alcance 1 ni que los exponentes sean óptimos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/BinomioExcursion.lean",
+        "depuracion/zorro20261213/MasaExcursion.lean",
+        "depuracion/zorro20261213/PalabrasExcursion.lean",
+        "depuracion/zorro20261213/RetornoExcursion.lean",
+        "depuracion/zorro20261213/OrigenExcursion.lean",
+        "depuracion/zorro20261213/ExcursionFinita.lean",
+        "depuracion/zorro20261213/EscalasExcursion.lean",
+        "depuracion/zorro20261213/TodoTecho.lean",
+        "depuracion/zorro20261213/control_excursion_finita.py",
+        "depuracion/zorro20261213/evidencia_excursion_finita.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_excursion_finita_familia",
+        "zorro_excursion_finita_palabras",
+        "zorro_excursion_finita_descarte",
+        "zorro_excursion_finita_binomio",
+        "zorro_excursion_finita_escalas",
+        "zorro_excursion_finita_todo",
+        "zorro_excursion_finita_control"
+      ]
+    },
+    {
+      "id": "zorro_tiempo_techo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Tiempo hasta la visita común",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La suma de los peores tiempos por componente con fuente cerrada no supera 3M+2. Se conservan los exponentes de altura y cantidad con caída antes de X^(12/25) pasos.",
+      "limite": "El plazo individual se prueba para una familia de mínimos con caída efectiva.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TIEMPO_TECHO.md",
+        "depuracion/zorro20261213/TramoTecho.lean",
+        "depuracion/zorro20261213/EtiquetasTecho.lean",
+        "depuracion/zorro20261213/TiempoTecho.lean",
+        "depuracion/zorro20261213/PlazoTecho.lean",
+        "depuracion/zorro20261213/EscalaPlazo.lean",
+        "depuracion/zorro20261213/TodoPlazo.lean",
+        "depuracion/zorro20261213/control_tiempo_techo.py",
+        "depuracion/zorro20261213/evidencia_tiempo_techo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tiempo_techo_tramo",
+        "zorro_tiempo_techo_etiquetas",
+        "zorro_tiempo_techo_suma",
+        "zorro_tiempo_techo_descarte",
+        "zorro_tiempo_techo_todo",
+        "zorro_tiempo_techo_control"
+      ]
+    },
+    {
+      "id": "zorro_ciclo_techo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Componentes sin fuente cerrada y ciclos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El exceso sobre el recuento de las fuentes cerradas y la componente de 1 es no decreciente. Existe algún exceso exactamente cuando hay un ciclo ajeno al 1.",
+      "limite": "El criterio no excluye por sí mismo ciclos ni divergencia.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CICLO_TECHO.md",
+        "depuracion/zorro20261213/FronteraTecho.lean",
+        "depuracion/zorro20261213/InvarianteTecho.lean",
+        "depuracion/zorro20261213/CicloTecho.lean",
+        "depuracion/zorro20261213/PersistenciaTecho.lean",
+        "depuracion/zorro20261213/control_ciclo_techo.py",
+        "depuracion/zorro20261213/evidencia_ciclo_techo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ciclo_techo_frontera",
+        "zorro_ciclo_techo_estable",
+        "zorro_ciclo_techo_ciclo",
+        "zorro_ciclo_techo_equivalencia",
+        "zorro_ciclo_techo_persistencia",
+        "zorro_ciclo_techo_recuento",
+        "zorro_ciclo_techo_control"
+      ]
+    },
+    {
+      "id": "zorro_cierre_techo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Aparición de una componente de exceso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La conexión de sₙ y 18n+13 justo antes de añadir 24n+17 determina el incremento del exceso y obliga a un retorno en 27n+20.",
+      "limite": "El criterio caracteriza el cierre, sin excluir su presencia.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_TECHO.md",
+        "depuracion/zorro20261213/ProyeccionTecho.lean",
+        "depuracion/zorro20261213/NacimientoTecho.lean",
+        "depuracion/zorro20261213/CierreTecho.lean",
+        "depuracion/zorro20261213/control_cierre_techo.py",
+        "depuracion/zorro20261213/evidencia_cierre_techo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cierre_techo_proyeccion",
+        "zorro_cierre_techo_nacimiento",
+        "zorro_cierre_techo_retorno",
+        "zorro_cierre_techo_indice",
+        "zorro_cierre_techo_control"
+      ]
+    },
+    {
+      "id": "zorro_maximo_ciclo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El máximo de un ciclo en 20 módulo 27",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Todo ciclo ajeno al 1 tiene un máximo en la clase 20 módulo 27. Ese máximo identifica el cierre y su cuádruple acota el ciclo.",
+      "limite": "Son condiciones necesarias de los ciclos hipotéticos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_CICLO.md",
+        "depuracion/zorro20261213/PicosTecho.lean",
+        "depuracion/zorro20261213/CotaCiclo.lean",
+        "depuracion/zorro20261213/MaximoCiclo.lean",
+        "depuracion/zorro20261213/control_maximo_ciclo.py",
+        "depuracion/zorro20261213/evidencia_maximo_ciclo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_maximo_ciclo_regla",
+        "zorro_maximo_ciclo_altura",
+        "zorro_maximo_ciclo_maximo",
+        "zorro_maximo_ciclo_biyeccion",
+        "zorro_maximo_ciclo_control"
+      ]
+    },
+    {
+      "id": "zorro_detector_techo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Detector de componentes por visitas ordinarias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera marca exterior desde la fecha 2 identifica la fuente cerrada. Para los orígenes que llegan a 1 se obtiene el menor techo que permite conectarlos con 1.",
+      "limite": "La fórmula del mínimo se aplica cuando hay llegada efectiva a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/PrimeraMarca.lean",
+        "depuracion/zorro20261213/DetectorTecho.lean",
+        "depuracion/zorro20261213/ConexionMarca.lean",
+        "depuracion/zorro20261213/control_detector_techo.py",
+        "depuracion/zorro20261213/evidencia_detector_techo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_detector_techo_invariante",
+        "zorro_detector_techo_exacto",
+        "zorro_detector_techo_conexion",
+        "zorro_detector_techo_minimo",
+        "zorro_detector_techo_control"
+      ]
+    },
+    {
+      "id": "zorro_pico_ordinario",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Razón óptima entre pico y techo mínimo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre quienes llegan a 1, el pico más uno no supera 9/2 veces el menor techo más uno. Hay igualdad para orígenes arbitrariamente grandes.",
+      "limite": "La razón compara alturas. No prueba la llegada universal a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_ORDINARIO.md",
+        "depuracion/zorro20261213/PicoOrdinario.lean",
+        "depuracion/zorro20261213/IgualdadPicoOrdinario.lean",
+        "depuracion/zorro20261213/control_pico_ordinario.py",
+        "depuracion/zorro20261213/evidencia_pico_ordinario.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_pico_ordinario_pares",
+        "zorro_pico_ordinario_tope",
+        "zorro_pico_ordinario_igualdad",
+        "zorro_pico_ordinario_familia",
+        "zorro_pico_ordinario_control"
+      ]
+    },
+    {
+      "id": "zorro_longitud_acotada",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitud de un tramo acotado sin repeticiones",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La masa de las paridades y una contracción en 128 bloques dan una cota de longitud con exponente aproximado 0,954434003.",
+      "limite": "Se acota la trayectoria completa del tramo y se exige que sus valores sean distintos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_ACOTADA.md",
+        "depuracion/zorro20261213/MasaParidades.lean",
+        "depuracion/zorro20261213/SumaParidades.lean",
+        "depuracion/zorro20261213/ContraccionParidades.lean",
+        "depuracion/zorro20261213/LongitudAcotada.lean",
+        "depuracion/zorro20261213/control_longitud_acotada.py",
+        "depuracion/zorro20261213/evidencia_longitud_acotada.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_longitud_acotada_masa",
+        "zorro_longitud_acotada_contraccion",
+        "zorro_longitud_acotada_desplazamientos",
+        "zorro_longitud_acotada_longitud",
+        "zorro_longitud_acotada_control"
+      ]
+    },
+    {
+      "id": "zorro_red_finita",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Conexión por dos tramos finitos de T",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera marca exterior o una repetición permiten decidir cualquier conexión bajo M en O(M^α) pasos de T por origen, con α≈0,954434003.",
+      "limite": "El plazo es asintótico en el techo. Los tiempos de las pruebas finitas no son cotas generales.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_FINITA.md",
+        "depuracion/zorro20261213/PlazoMarca.lean",
+        "depuracion/zorro20261213/RedFinita.lean",
+        "depuracion/zorro20261213/red_finita.py",
+        "depuracion/zorro20261213/control_red_finita.py",
+        "depuracion/zorro20261213/evidencia_red_finita.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_red_finita_local",
+        "zorro_red_finita_plazo",
+        "zorro_red_finita_conexion",
+        "zorro_red_finita_uno",
+        "zorro_red_finita_control"
+      ]
+    },
+    {
+      "id": "zorro_longitud_binomial",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitud por la cola binomial",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El producto acumulado de las correcciones se acota por el tamaño del intervalo. La cola binomial ponderada da longitud O(X^β/√log X) con β≈0,94995552718833.",
+      "limite": "El exponente es una deducción escrita a partir de desigualdades enteras certificadas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_BINOMIAL.md",
+        "depuracion/zorro20261213/ProductoOrbita.lean",
+        "depuracion/zorro20261213/BalanceImpares.lean",
+        "depuracion/zorro20261213/SumaBinomial.lean",
+        "depuracion/zorro20261213/LongitudBinomial.lean",
+        "depuracion/zorro20261213/PlazoBinomial.lean",
+        "depuracion/zorro20261213/control_longitud_binomial.py",
+        "depuracion/zorro20261213/evidencia_longitud_binomial.txt",
+        "depuracion/zorro20261213/red_finita.py"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_longitud_binomial_producto",
+        "zorro_longitud_binomial_ventanas",
+        "zorro_longitud_binomial_periodo",
+        "zorro_longitud_binomial_cota",
+        "zorro_longitud_binomial_plazo",
+        "zorro_longitud_binomial_control"
+      ]
+    },
+    {
+      "id": "zorro_longitud_prefijos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitud con barrera en cada prefijo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La restricción de altura durante cada prefijo gana un factor logarítmico respecto a la cota binomial. El orden es O(X^β/(log X)^(3/2)).",
+      "limite": "La parte asintótica se demuestra por escrito. Las cotas finitas no deciden la llegada universal a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/ArbolPrefijos.lean",
+        "depuracion/zorro20261213/CapasPrefijos.lean",
+        "depuracion/zorro20261213/LongitudPrefijos.lean",
+        "depuracion/zorro20261213/control_longitud_prefijos.py",
+        "depuracion/zorro20261213/evidencia_longitud_prefijos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_longitud_prefijos_barrera",
+        "zorro_longitud_prefijos_arbol",
+        "zorro_longitud_prefijos_longitud",
+        "zorro_longitud_prefijos_orden",
+        "zorro_longitud_prefijos_control"
+      ]
+    },
+    {
+      "id": "zorro_suma_periodos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Suma de períodos y número de componentes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La unión de los puntos periódicos usa una sola cota de prefijos. Se limita el exceso y se obtiene C(M)=M/24+O(M^β/(log M)^(5/2)).",
+      "limite": "La cota admite ciclos ajenos al 1. Los pasos asintóticos son pruebas escritas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SUMA_PERIODOS.md",
+        "depuracion/zorro20261213/ProductoInyectivo.lean",
+        "depuracion/zorro20261213/UnionCiclos.lean",
+        "depuracion/zorro20261213/SumaPeriodos.lean",
+        "depuracion/zorro20261213/PeriodoAltura.lean",
+        "depuracion/zorro20261213/PuntosCiclicos.lean",
+        "depuracion/zorro20261213/CantidadCiclos.lean",
+        "depuracion/zorro20261213/CotaExceso.lean",
+        "depuracion/zorro20261213/control_suma_periodos.py",
+        "depuracion/zorro20261213/evidencia_suma_periodos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_suma_periodos_puntos",
+        "zorro_suma_periodos_altura",
+        "zorro_suma_periodos_cantidad",
+        "zorro_suma_periodos_orden",
+        "zorro_suma_periodos_componentes",
+        "zorro_suma_periodos_control"
+      ]
+    },
+    {
+      "id": "zorro_demora_diadica",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mínimos que tardan una escala diádica",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El orden exacto de los pendientes después de h fechas ya se alcanza en los aislados. Los mínimos que han bajado son M/24−Θ(B(M)).",
+      "limite": "Las barreras finitas están en Lean. Se estima su orden por escrito y la demora sola deja abierto el futuro de cada origen.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_DIADICA.md",
+        "depuracion/zorro20261213/BarreraInferior.lean",
+        "depuracion/zorro20261213/DemoraDiadica.lean",
+        "depuracion/zorro20261213/AisladosDiadicos.lean",
+        "depuracion/zorro20261213/control_demora_diadica.py",
+        "depuracion/zorro20261213/evidencia_demora_diadica.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_demora_diadica_capas",
+        "zorro_demora_diadica_familia",
+        "zorro_demora_diadica_orden",
+        "zorro_demora_diadica_bajan",
+        "zorro_demora_diadica_control"
+      ]
+    },
+    {
+      "id": "zorro_caida_diadica",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Primera caída en las dos fechas siguientes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los intercambios del sufijo realizan una primera caída en h+1 o h+2 y un pico por encima de M·exp(L√h) en Θ(B(M)) aislados para cada L fijo positivo.",
+      "limite": "El argumento de cobertura uniforme y el orden de la población son pruebas escritas. Lean verifica el criterio y el enlace bajo la hipótesis de cobertura.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DIADICA.md",
+        "depuracion/zorro20261213/DosParesFinales.lean",
+        "depuracion/zorro20261213/SufijoDiadico.lean",
+        "depuracion/zorro20261213/TrasladoSufijo.lean",
+        "depuracion/zorro20261213/control_caida_diadica.py",
+        "depuracion/zorro20261213/evidencia_caida_diadica.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_caida_diadica_criterio",
+        "zorro_caida_diadica_sufijo",
+        "zorro_caida_diadica_traslado",
+        "zorro_caida_diadica_cobertura",
+        "zorro_caida_diadica_pico",
+        "zorro_caida_diadica_control"
+      ]
+    },
+    {
+      "id": "zorro_pico_potencia",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Picos de potencia antes de una caída diádica",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se obtiene el orden exacto para los picos ordinarios sobre M^(1+λ) con caída en h+1 o h+2. Para λ=3/25 el exponente del recuento es aproximadamente 0,8775870820.",
+      "limite": "El orden asintótico se demuestra por escrito. El pico ordinario no determina por sí solo el coste de cualquier camino a un menor.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_POTENCIA.md",
+        "depuracion/zorro20261213/PesoDelPico.lean",
+        "depuracion/zorro20261213/DosPesos.lean",
+        "depuracion/zorro20261213/CotaPicoPotencia.lean",
+        "depuracion/zorro20261213/control_pico_potencia.py",
+        "depuracion/zorro20261213/evidencia_pico_potencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_pico_potencia_peso",
+        "zorro_pico_potencia_doble",
+        "zorro_pico_potencia_orden",
+        "zorro_pico_potencia_maximo",
+        "zorro_pico_potencia_control"
+      ]
+    },
+    {
+      "id": "zorro_espera_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Demora de marcas distintas y mínimos pequeños",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Se reparten entre componentes los cargos de las ventanas interiores. Los mínimos pequeños que bajan pronto se cuentan por el primer cruce de una barrera multiplicativa.",
+      "limite": "Las desigualdades finitas están en Lean. Las estimaciones mediante la razón 12/7 son escritas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ESPERA_MARCAS.md",
+        "depuracion/zorro20261213/TramosDisjuntos.lean",
+        "depuracion/zorro20261213/EsperaMarcas.lean",
+        "depuracion/zorro20261213/MaximoPrefijos.lean",
+        "depuracion/zorro20261213/MinimosPequenos.lean",
+        "depuracion/zorro20261213/MargenesMarca.lean",
+        "depuracion/zorro20261213/control_espera_marcas.py",
+        "depuracion/zorro20261213/evidencia_espera_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_espera_marcas_tramos",
+        "zorro_espera_marcas_demora",
+        "zorro_espera_marcas_maximo",
+        "zorro_espera_marcas_minimos",
+        "zorro_espera_marcas_constantes",
+        "zorro_espera_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_excursion_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Excursiones por primeras marcas distintas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para X≥2^131072 más de X^(17/20) orígenes hasta X bajan antes de X^(43/200) pasos y exigen superar X^(28/25) en todo camino a un menor.",
+      "limite": "Prueba escrita y formalización parcial. La llegada a 1 no se deduce de la primera caída.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md",
+        "depuracion/zorro20261213/MarcaAscendente.lean",
+        "depuracion/zorro20261213/MargenesMarca.lean",
+        "depuracion/zorro20261213/control_excursion_marcas.py",
+        "depuracion/zorro20261213/evidencia_excursion_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_excursion_marcas_ascenso",
+        "zorro_excursion_marcas_marcas",
+        "zorro_excursion_marcas_perdidas",
+        "zorro_excursion_marcas_plazo",
+        "zorro_excursion_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_minimos_escala",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mínimos bajo un techo creciente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El número de mínimos mayores que 1 hasta X es asintótico a cκX²/M cuando M/X tiende a infinito con (M/X)·X^β/(log X)^(3/2)=o(X).",
+      "limite": "Ley escrita que usa la cola del máximo ternario de Vicuñas. Lean verifica la precedencia de la marca.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/AntesDelEvento.lean",
+        "depuracion/zorro20261213/control_minimos_escala.py",
+        "depuracion/zorro20261213/evidencia_minimos_escala.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_minimos_escala_precedencia",
+        "zorro_minimos_escala_corte",
+        "zorro_minimos_escala_filtro",
+        "zorro_minimos_escala_equivalente",
+        "zorro_minimos_escala_control"
+      ]
+    },
+    {
+      "id": "zorro_factor_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El factor de primera marca",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El factor que convierte c en la constante de los mínimos es el producto de dos probabilidades por 8/9. El cálculo racional lo sitúa entre 0,048361940404752 y 0,048361940404760.",
+      "limite": "Prueba escrita y cálculo finito de intervalo. La constante ternaria c queda pendiente de evaluación.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FACTOR_MARCAS.md",
+        "depuracion/zorro20261213/control_factor_marcas.py",
+        "depuracion/zorro20261213/evidencia_factor_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_factor_marcas_producto",
+        "zorro_factor_marcas_tablas",
+        "zorro_factor_marcas_intervalo",
+        "zorro_factor_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_reloj_minimos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos tiempos hasta la primera caída",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre los mínimos bajo un techo creciente, los tiempos hasta la marca y desde ella hasta la primera caída tienen límites normales independientes tras normalizarlos.",
+      "limite": "Se usa el régimen del equivalente de mínimos. La ley conjunta es escrita y el orden de ganancias para visitas cortas está en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md",
+        "depuracion/zorro20261213/RelojMinimos.lean",
+        "depuracion/zorro20261213/control_reloj_minimos.py",
+        "depuracion/zorro20261213/evidencia_reloj_minimos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reloj_minimos_orden",
+        "zorro_reloj_minimos_ida",
+        "zorro_reloj_minimos_vuelta",
+        "zorro_reloj_minimos_total",
+        "zorro_reloj_minimos_control"
+      ]
+    },
+    {
+      "id": "zorro_reloj_cruce",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Primera y última longitud por encima del umbral",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El primer cruce, la fecha del máximo y el último cruce tienen el mismo límite normal conjunto en la raíz de Haar.",
+      "limite": "Prueba escrita con la ley de ganancia de Vicuñas. El conteo en intervalos acotados está en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_CRUCE.md",
+        "depuracion/zorro20261213/ConteoTernario.lean",
+        "depuracion/zorro20261213/CruceTernario.lean",
+        "depuracion/zorro20261213/control_reloj_cruce.py",
+        "depuracion/zorro20261213/evidencia_reloj_cruce.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reloj_cruce_intervalo",
+        "zorro_reloj_cruce_primero",
+        "zorro_reloj_cruce_ultimo",
+        "zorro_reloj_cruce_control"
+      ]
+    },
+    {
+      "id": "zorro_ventana_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Fecha de la primera marca de una componente",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La ventana de visibilidad tiene perfil normal y centro ln K/μ. A K de orden X^0,12 se llega al exponente 0,88 para la cantidad de mínimos.",
+      "limite": "La fecha es la menor observada entre orígenes hasta X de la componente. El mínimo puede tardar más. El período se acota en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_MARCAS.md",
+        "depuracion/zorro20261213/VentanaMarcas.lean",
+        "depuracion/zorro20261213/control_ventana_marcas.py",
+        "depuracion/zorro20261213/evidencia_ventana_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ventana_marcas_periodo",
+        "zorro_ventana_marcas_corte",
+        "zorro_ventana_marcas_ley",
+        "zorro_ventana_marcas_potencia",
+        "zorro_ventana_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_altura_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Marcas por encima de la ventana normal",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre los exponentes críticos se obtiene el orden entrópico con divisor raíz de logaritmo. Desde log₂(3/2) no se ven marcas en el plazo.",
+      "limite": "Se cuentan componentes por una visita en las primeras h fechas. La corrección aditiva y la inyectividad están en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTURA_MARCAS.md",
+        "depuracion/zorro20261213/AlturaMarcas.lean",
+        "depuracion/zorro20261213/control_altura_marcas.py",
+        "depuracion/zorro20261213/evidencia_altura_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_altura_marcas_correccion",
+        "zorro_altura_marcas_orden",
+        "zorro_altura_marcas_borde",
+        "zorro_altura_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_regreso_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Regreso de una primera marca a un nivel bajo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El plazo de la primera visita disponible más el regreso presenta una ventana normal. La garantía de caída se extiende hasta el exponente adicional 0,08254325…",
+      "limite": "Se usa el período conjunto para rectángulos con margen. La ley es escrita y el acortamiento está en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/REGRESO_MARCAS.md",
+        "depuracion/zorro20261213/RegresoMarcas.lean",
+        "depuracion/zorro20261213/control_regreso_marcas.py",
+        "depuracion/zorro20261213/evidencia_regreso_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_regreso_marcas_margen",
+        "zorro_regreso_marcas_ley",
+        "zorro_regreso_marcas_caida",
+        "zorro_regreso_marcas_control"
+      ]
+    },
+    {
+      "id": "zorro_regreso_rapido",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Orden de los regresos rápidos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El exponente de dos bloques se acompaña de un factor logarítmico. El regreso a un nivel bajo separa las familias de cortes distintos.",
+      "limite": "Se requiere un plazo más corto que la suma de los centros y suficiente para que ambas proporciones sean interiores. El orden se demuestra por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/REGRESO_RAPIDO.md",
+        "depuracion/zorro20261213/RegresoRapido.lean",
+        "depuracion/zorro20261213/control_regreso_rapido.py",
+        "depuracion/zorro20261213/evidencia_regreso_rapido.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_regreso_rapido_pesos",
+        "zorro_regreso_rapido_separacion",
+        "zorro_regreso_rapido_orden",
+        "zorro_regreso_rapido_control"
+      ]
+    },
+    {
+      "id": "zorro_caida_marcas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mínimos con caída bajo un techo de potencia",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Para X suficientemente grande, más de X^0,85394455 mínimos exigen superar X^1,12 y bajan en T antes de X^0,21000564 pasos.",
+      "limite": "Transferencia finita en Lean, intervalos por fracciones y prueba asintótica escrita. La cota anterior conserva su inicio explícito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_MARCAS.md",
+        "depuracion/zorro20261213/SeleccionMarcas.lean",
+        "depuracion/zorro20261213/CaidaMarcas.lean",
+        "depuracion/zorro20261213/control_caida_marcas.py",
+        "depuracion/zorro20261213/evidencia_caida_marcas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_caida_marcas_transferencia",
+        "zorro_caida_marcas_intervalos",
+        "zorro_caida_marcas_logaritmos",
+        "zorro_caida_marcas_potencias"
+      ]
+    },
+    {
+      "id": "zorro_margenes_caida",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Inicio explícito con un solo corte",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La cantidad supera X^0,8539 y el plazo queda bajo X^0,2101 desde h=8388608 a techo X^1,12.",
+      "limite": "Las cotas de entropía se deducen por escrito de comparadores enteros verificados en Lean. Hay una mejora posterior con doble barrera.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MARGENES_CAIDA.md",
+        "depuracion/zorro20261213/MargenesCaida.lean",
+        "depuracion/zorro20261213/control_margenes_caida.py",
+        "depuracion/zorro20261213/evidencia_margenes_caida.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_margenes_caida_comparadores",
+        "zorro_margenes_caida_corte",
+        "zorro_margenes_caida_potencias",
+        "zorro_margenes_caida_control"
+      ]
+    },
+    {
+      "id": "zorro_doble_balota",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Barreras de impares en ambos extremos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La fórmula de balotaje para una barrera de dos tercios permite conservar un octavo de las palabras en una franja de pesos aun imponiendo las dos barreras.",
+      "limite": "La fórmula exacta es para un extremo. La cota de intersección y su realización se verifican en Lean.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DOBLE_BALOTA.md",
+        "depuracion/zorro20261213/ProductoPalabras.lean",
+        "depuracion/zorro20261213/CuentaDensa.lean",
+        "depuracion/zorro20261213/LadoDenso.lean",
+        "depuracion/zorro20261213/DosLadosDensos.lean",
+        "depuracion/zorro20261213/BalotaDensa.lean",
+        "depuracion/zorro20261213/DobleBalota.lean",
+        "depuracion/zorro20261213/control_doble_balota.py",
+        "depuracion/zorro20261213/evidencia_doble_balota.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_doble_balota_producto",
+        "zorro_doble_balota_formula",
+        "zorro_doble_balota_ambos",
+        "zorro_doble_balota_control"
+      ]
+    },
+    {
+      "id": "zorro_caida_doble",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · De los pesos al mínimo con plazo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La construcción formalizada desde los pesos permite probar las potencias 0,8539 y 0,2101 desde X≥2^4194304 bajo el techo X^1,12.",
+      "limite": "El teorema de Lean recibe hipótesis aritméticas. Las estimaciones numéricas que las implican combinan comprobaciones formales con argumentos escritos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DOBLE.md",
+        "depuracion/zorro20261213/AscensoDoble.lean",
+        "depuracion/zorro20261213/MarcaDoble.lean",
+        "depuracion/zorro20261213/CaidaDoble.lean",
+        "depuracion/zorro20261213/MargenesDoble.lean",
+        "depuracion/zorro20261213/control_caida_doble.py",
+        "depuracion/zorro20261213/evidencia_caida_doble.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_caida_doble_familia",
+        "zorro_caida_doble_indices",
+        "zorro_caida_doble_transferencia",
+        "zorro_caida_doble_potencias",
+        "zorro_caida_doble_control"
+      ]
+    },
+    {
+      "id": "zorro_binomiales_caida",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Producto de binomiales con enteros",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La moda ponderada permite certificar la cantidad de palabras antes de los dos descartes usando potencias naturales.",
+      "limite": "Los límites son inferiores y dependen de los márgenes de los pesos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/BINOMIALES_CAIDA.md",
+        "depuracion/zorro20261213/MasaBinomial.lean",
+        "depuracion/zorro20261213/ModaBinomial.lean",
+        "depuracion/zorro20261213/EntropiaEntera.lean",
+        "depuracion/zorro20261213/BinomialesCaida.lean",
+        "depuracion/zorro20261213/control_binomiales_caida.py",
+        "depuracion/zorro20261213/evidencia_binomiales_caida.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_binomiales_caida_masa",
+        "zorro_binomiales_caida_cota",
+        "zorro_binomiales_caida_producto",
+        "zorro_binomiales_caida_control"
+      ]
+    },
+    {
+      "id": "zorro_peso_descartes",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Masa entera de los dos descartes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las mismas potencias de 12 y 7 cubren el árbol holgado y el bosque del primer evento. Cada pérdida queda acotada por 2^E.",
+      "limite": "El bosque admite un factor polinómico adicional que se paga en los márgenes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_DESCARTES.md",
+        "depuracion/zorro20261213/PesoUmbral.lean",
+        "depuracion/zorro20261213/PesoDescartes.lean",
+        "depuracion/zorro20261213/PresupuestoDoble.lean",
+        "depuracion/zorro20261213/control_peso_descartes.py",
+        "depuracion/zorro20261213/evidencia_peso_descartes.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_peso_descartes_peso",
+        "zorro_peso_descartes_bosque",
+        "zorro_peso_descartes_perdidas",
+        "zorro_peso_descartes_control"
+      ]
+    },
+    {
+      "id": "zorro_todo_doble",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cantidad, plazo y techo desde el tamaño de X",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una inyección entrega más de X^0,8539 mínimos con primera caída temprana y techo inevitable superior a X^1,12 desde X≥2^4194304.",
+      "limite": "Formalización completa de esta familia. No se demuestra la caída de cada entero ni la llegada a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TODO_DOBLE.md",
+        "depuracion/zorro20261213/OctavaDoble.lean",
+        "depuracion/zorro20261213/ElegirPesoDoble.lean",
+        "depuracion/zorro20261213/FamiliaDoble.lean",
+        "depuracion/zorro20261213/TodoDoble.lean",
+        "depuracion/zorro20261213/control_todo_doble.py",
+        "depuracion/zorro20261213/verificar_todo_doble.py",
+        "depuracion/zorro20261213/evidencia_todo_doble.txt",
+        "depuracion/zorro20261213/evidencia_limpia_doble.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_todo_doble_eleccion",
+        "zorro_todo_doble_octava",
+        "zorro_todo_doble_todo",
+        "zorro_todo_doble_control"
+      ]
+    },
+    {
+      "id": "zorro_precio_minimo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El menor techo para alcanzar un menor",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada activación sin cierre da un único mínimo cuyo precio es superior al origen. Cubrir todos los terminales mayores que uno equivale a Collatz.",
+      "limite": "Se caracteriza el dominio de los precios finitos sin demostrar cobertura universal.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/SaltoMinimo.lean",
+        "depuracion/zorro20261213/PrecioMinimo.lean",
+        "depuracion/zorro20261213/CoberturaPrecio.lean",
+        "depuracion/zorro20261213/control_precio_minimo.py",
+        "depuracion/zorro20261213/evidencia_precio_minimo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_precio_minimo_cambio",
+        "zorro_precio_minimo_unico",
+        "zorro_precio_minimo_cubre",
+        "zorro_precio_minimo_equivalencia",
+        "zorro_precio_minimo_control"
+      ]
+    },
+    {
+      "id": "zorro_marca_acotada",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Regreso por debajo de la marca",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La barrera de un medio conserva un cuarto de las palabras de regreso y controla simultáneamente los valores después de la primera marca.",
+      "limite": "La cota en altura se refiere a los iterados posteriores a la marca y hasta la fecha de regreso.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCA_ACOTADA.md",
+        "depuracion/zorro20261213/BalotaRegreso.lean",
+        "depuracion/zorro20261213/PrefijoRegreso.lean",
+        "depuracion/zorro20261213/BloqueRegreso.lean",
+        "depuracion/zorro20261213/MarcaAcotada.lean",
+        "depuracion/zorro20261213/control_marca_acotada.py",
+        "depuracion/zorro20261213/evidencia_marca_acotada.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_marca_acotada_balota",
+        "zorro_marca_acotada_altura",
+        "zorro_marca_acotada_indices",
+        "zorro_marca_acotada_control"
+      ]
+    },
+    {
+      "id": "zorro_todo_banda",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Techos distintos y picos acotados antes de caer",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Más de X^0,8539 mínimos con caída temprana tienen precio entre M y 16M y pico entre 2M y 72M. Los precios son distintos.",
+      "limite": "X≥2^4194304 y M=⌊X^(28/25)⌋. El resultado no implica llegada a 1.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TODO_BANDA.md",
+        "depuracion/zorro20261213/TramoAcotado.lean",
+        "depuracion/zorro20261213/BandaMinimos.lean",
+        "depuracion/zorro20261213/VolumenBanda.lean",
+        "depuracion/zorro20261213/FamiliaBanda.lean",
+        "depuracion/zorro20261213/TodoBanda.lean",
+        "depuracion/zorro20261213/control_todo_banda.py",
+        "depuracion/zorro20261213/verificar_todo_doble.py",
+        "depuracion/zorro20261213/evidencia_todo_banda.txt",
+        "depuracion/zorro20261213/evidencia_limpia_banda.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_todo_banda_ruta",
+        "zorro_todo_banda_volumen",
+        "zorro_todo_banda_todo",
+        "zorro_todo_banda_control"
+      ]
+    },
+    {
+      "id": "zorro_emparejar_fuente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Emparejamiento de terminales por precio",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los terminales sin circuito de cada clase se alcanzan desde su mínimo. Que todos estén en circuitos equivale a Collatz.",
+      "limite": "La vuelta por el emparejamiento es distinta de una repetición ordinaria de T.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md",
+        "depuracion/zorro20261213/EmparejarFuente.lean",
+        "depuracion/zorro20261213/CadenaFuente.lean",
+        "depuracion/zorro20261213/ClaseFuente.lean",
+        "depuracion/zorro20261213/control_emparejar_fuente.py",
+        "depuracion/zorro20261213/evidencia_emparejar_fuente.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_emparejar_fuente_par",
+        "zorro_emparejar_fuente_estructura",
+        "zorro_emparejar_fuente_equivalencia",
+        "zorro_emparejar_fuente_control"
+      ]
+    },
+    {
+      "id": "zorro_rayo_fuente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Extremos y rayos de cada clase de encuentro",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La única cadena fuera de los circuitos termina en una fuente sin salida en el caso periódico ajeno a 1 y es un rayo en el caso divergente.",
+      "limite": "La clasificación no excluye ninguna clase excepcional. Una cadena abierta a techo fijo puede incorporarse a un circuito más tarde.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RAYO_FUENTE.md",
+        "depuracion/zorro20261213/FinFuente.lean",
+        "depuracion/zorro20261213/RayoFuente.lean",
+        "depuracion/zorro20261213/EscapeFuente.lean",
+        "depuracion/zorro20261213/control_rayo_fuente.py",
+        "depuracion/zorro20261213/evidencia_rayo_fuente.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rayo_fuente_extremo",
+        "zorro_rayo_fuente_rayo",
+        "zorro_rayo_fuente_escape",
+        "zorro_rayo_fuente_control"
+      ]
+    },
+    {
+      "id": "zorro_cadena_techo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cuándo se completa un circuito",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La comparación de los dos mínimos justo antes de una activación decide si se completa un circuito. Se siguen hasta su incorporación las 920 cadenas de un corte.",
+      "limite": "Los criterios valen a cualquier techo. La última activación indicada corresponde al conjunto inicial ensayado.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CADENA_TECHO.md",
+        "depuracion/zorro20261213/EmparejarTecho.lean",
+        "depuracion/zorro20261213/CadenaTecho.lean",
+        "depuracion/zorro20261213/PrecioCircuito.lean",
+        "depuracion/zorro20261213/control_cadena_techo.py",
+        "depuracion/zorro20261213/evidencia_cadena_techo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cadena_techo_entrada",
+        "zorro_cadena_techo_clasificar",
+        "zorro_cadena_techo_mayor",
+        "zorro_cadena_techo_control"
+      ]
+    },
+    {
+      "id": "zorro_record_fuente",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Récords de activación y eventos de T",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En una cadena activa la primera fuente exterior da el primer evento de T. Después de una caída aparece un testigo pequeño de la marca más cara.",
+      "limite": "El rayo es condicional. La marca desde el testigo no tiene por qué ser temprana.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/RecordFuente.lean",
+        "depuracion/zorro20261213/RecordRayo.lean",
+        "depuracion/zorro20261213/EventoMaximo.lean",
+        "depuracion/zorro20261213/control_record_fuente.py",
+        "depuracion/zorro20261213/evidencia_record_fuente.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_record_fuente_salida",
+        "zorro_record_fuente_rayo",
+        "zorro_record_fuente_testigo",
+        "zorro_record_fuente_control"
+      ]
+    },
+    {
+      "id": "zorro_cruce_aditivo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cruce del multiplicador y el término aditivo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En una progresión completa la probabilidad de superar a la vez s y t en alguna fecha es ≤4/(s(1+t)).",
+      "limite": "Los bits auxiliares sólo sirven para contar palabras. Se exigen s>0 y t≥0.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_ADITIVO.md",
+        "depuracion/zorro20261213/ColaAditiva.lean",
+        "depuracion/zorro20261213/CruceAditivo.lean",
+        "depuracion/zorro20261213/UmbralAditivo.lean",
+        "depuracion/zorro20261213/CantidadAditiva.lean",
+        "depuracion/zorro20261213/control_cruce_aditivo.py",
+        "depuracion/zorro20261213/evidencia_cruce_aditivo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_cruce_aditivo_cola",
+        "zorro_cruce_aditivo_cambio",
+        "zorro_cruce_aditivo_progresion",
+        "zorro_cruce_aditivo_control"
+      ]
+    },
+    {
+      "id": "zorro_densidad_circuitos",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Densidad de los circuitos de terminales",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Fuera de los circuitos hasta X bajo M quedan O(X²/M+X^α/(log X)^(1/4)) terminales con α≈0,974978. Se acota el crecimiento de un posible rayo.",
+      "limite": "La prueba asintótica es escrita. La cobertura universal sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md",
+        "depuracion/zorro20261213/UnirTramos.lean",
+        "depuracion/zorro20261213/UnionOrbitas.lean",
+        "depuracion/zorro20261213/BosqueEventos.lean",
+        "depuracion/zorro20261213/FibraEvento.lean",
+        "depuracion/zorro20261213/control_densidad_circuitos.py",
+        "depuracion/zorro20261213/evidencia_densidad_circuitos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_densidad_circuitos_union",
+        "zorro_densidad_circuitos_marcas",
+        "zorro_densidad_circuitos_fibra",
+        "zorro_densidad_circuitos_uniforme",
+        "zorro_densidad_circuitos_global",
+        "zorro_densidad_circuitos_control"
+      ]
+    },
+    {
+      "id": "zorro_record_ganancia",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Los récords aportan terminales distintos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada precio récord activo de un mínimo con evento exterior aporta otro nodo de su cadena. Un criterio suficiente lee sólo dos bits tras un récord de ganancia.",
+      "limite": "Se distingue un récord estricto de una flecha cualquiera de la cadena.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_GANANCIA.md",
+        "depuracion/zorro20261213/RecordGanancia.lean",
+        "depuracion/zorro20261213/RegistroCadena.lean",
+        "depuracion/zorro20261213/CantidadRegistros.lean",
+        "depuracion/zorro20261213/control_record_ganancia.py",
+        "depuracion/zorro20261213/evidencia_record_ganancia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_record_ganancia_aportar",
+        "zorro_record_ganancia_dos",
+        "zorro_record_ganancia_distintos",
+        "zorro_record_ganancia_control"
+      ]
+    },
+    {
+      "id": "zorro_ensayos_record",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mínimos y longitud de las cadenas abiertas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La cola binomial permite separar estrictamente los conteos de mínimos y de nodos abiertos en la escala principal. La media bajo el corte X queda acotada para techos de crecimiento moderado.",
+      "limite": "La desigualdad finita es independiente de la ley asintótica de los mínimos. Las comparaciones de proporciones utilizan esa ley.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md",
+        "depuracion/zorro20261213/EnsayosRecord.lean",
+        "depuracion/zorro20261213/control_ensayos_record.py",
+        "depuracion/zorro20261213/evidencia_ensayos_record.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ensayos_record_binomial",
+        "zorro_ensayos_record_fraccion",
+        "zorro_ensayos_record_orden",
+        "zorro_ensayos_record_largo",
+        "zorro_ensayos_record_control"
+      ]
+    },
+    {
+      "id": "zorro_ritmo_record",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Ritmo de los récords de precio",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los récords en la cadena activa de un mínimo uniforme crecen a razón de 0,726329756104… por logaritmo natural de la escala, en probabilidad y uniformemente para techos intermedios crecientes.",
+      "limite": "La comparación local está en Lean. El límite escrito se refiere a récords y deja abierta la longitud total.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_RECORD.md",
+        "depuracion/zorro20261213/VentanaRecord.lean",
+        "depuracion/zorro20261213/control_ritmo_record.py",
+        "depuracion/zorro20261213/evidencia_ritmo_record.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ritmo_record_ventana",
+        "zorro_ritmo_record_auxiliar",
+        "zorro_ritmo_record_uniforme",
+        "zorro_ritmo_record_constante",
+        "zorro_ritmo_record_control"
+      ]
+    },
+    {
+      "id": "zorro_bloque_intermedio",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Una flecha forzada entre dos récords",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La palabra 011011101 obliga a intercalar otra flecha. Una familia de bloques disjuntos permite aumentar el ritmo inferior de la longitud de las cadenas.",
+      "limite": "La cota de longitud se refiere al mínimo uniforme y no da la constante óptima.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md",
+        "depuracion/zorro20261213/IntercalarPrecio.lean",
+        "depuracion/zorro20261213/BloqueIntermedio.lean",
+        "depuracion/zorro20261213/control_bloque_intermedio.py",
+        "depuracion/zorro20261213/evidencia_bloque_intermedio.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_bloque_intermedio_obstaculo",
+        "zorro_bloque_intermedio_nueve",
+        "zorro_bloque_intermedio_frecuencia",
+        "zorro_bloque_intermedio_control"
+      ]
+    },
+    {
+      "id": "zorro_testigo_intermedio",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Certificados de separación entre récords",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los testigos por clases afines completas aportan más del 11 por ciento de la masa auxiliar y una cota inferior de 0,807597099148 flechas por unidad de logaritmo natural.",
+      "limite": "La enumeración es exacta para los certificados aceptados. Puede haber más separaciones.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TESTIGO_INTERMEDIO.md",
+        "depuracion/zorro20261213/TestigoIntermedio.lean",
+        "depuracion/zorro20261213/control_testigo_intermedio.py",
+        "depuracion/zorro20261213/evidencia_testigo_intermedio.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_testigo_intermedio_criterio",
+        "zorro_testigo_intermedio_masa",
+        "zorro_testigo_intermedio_longitud",
+        "zorro_testigo_intermedio_control"
+      ]
+    },
+    {
+      "id": "zorro_ventana_flecha",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Flechas que la órbita no visita",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Hay una ventana obligatoria para cada visita intermedia. Una familia infinita de palabras fuerza la omisión de la flecha posterior al récord.",
+      "limite": "La obstrucción está en Lean. Su frecuencia inferior se demuestra por escrito y el ejemplo concreto se verifica por la red completa.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_FLECHA.md",
+        "depuracion/zorro20261213/VentanaFlecha.lean",
+        "depuracion/zorro20261213/RachaOculta.lean",
+        "depuracion/zorro20261213/BloqueOculto.lean",
+        "depuracion/zorro20261213/FlechaOmitida.lean",
+        "depuracion/zorro20261213/control_ventana_flecha.py",
+        "depuracion/zorro20261213/evidencia_ventana_flecha.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ventana_flecha_ventana",
+        "zorro_ventana_flecha_omitir",
+        "zorro_ventana_flecha_ritmo",
+        "zorro_ventana_flecha_union",
+        "zorro_ventana_flecha_control"
+      ]
+    },
+    {
+      "id": "zorro_reloj_aditivo",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Fechas de cruce de dos umbrales",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El descenso bajo la ley ordinaria y la recuperación bajo la inclinada dan un centro común y una cota de momento para todas las fechas de cruce.",
+      "limite": "La desigualdad entera está en Lean. La suma ponderada infinita se demuestra por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_ADITIVO.md",
+        "depuracion/zorro20261213/CuadradoAditivo.lean",
+        "depuracion/zorro20261213/control_reloj_aditivo.py",
+        "depuracion/zorro20261213/evidencia_reloj_aditivo.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_reloj_aditivo_cuadrado",
+        "zorro_reloj_aditivo_ocupacion",
+        "zorro_reloj_aditivo_momento",
+        "zorro_reloj_aditivo_control"
+      ]
+    },
+    {
+      "id": "zorro_peso_llegada",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Llegadas a un conjunto de valores altos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La unicidad del peso y un segundo momento sobre las fechas acotan la multiplicidad de los objetivos arbitrarios.",
+      "limite": "Lean comprueba las dos desigualdades finitas. La estimación uniforme requiere el momento de cruce escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_LLEGADA.md",
+        "depuracion/zorro20261213/PesoLlegada.lean",
+        "depuracion/zorro20261213/MomentoFechas.lean",
+        "depuracion/zorro20261213/control_peso_llegada.py",
+        "depuracion/zorro20261213/evidencia_peso_llegada.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_peso_llegada_peso",
+        "zorro_peso_llegada_cubo",
+        "zorro_peso_llegada_llegadas",
+        "zorro_peso_llegada_control"
+      ]
+    },
+    {
+      "id": "zorro_limite_cadenas",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Longitud total de cadenas elegidas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una primera marca común por componente permite controlar las mayores cadenas y un momento de orden superior a uno. Mejora el divisor logarítmico de los terminales sin circuito.",
+      "limite": "La clasificación de un nodo está en Lean. Las sumas son escritas. Quedan abiertos los rayos y los ciclos ordinarios no triviales.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LIMITE_CADENAS.md",
+        "depuracion/zorro20261213/LimiteCadenas.lean",
+        "depuracion/zorro20261213/control_limite_cadenas.py",
+        "depuracion/zorro20261213/evidencia_limite_cadenas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_limite_cadenas_clasificar",
+        "zorro_limite_cadenas_densidad",
+        "zorro_limite_cadenas_suma",
+        "zorro_limite_cadenas_potencias",
+        "zorro_limite_cadenas_control"
+      ]
+    },
+    {
+      "id": "zorro_corte_inverso",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Corte del árbol de una marca",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Retroceder por ramas limpias certifica todos los orígenes de primera marca dada. Una cola binomial acota cuántos índices necesitan seguir buscando.",
+      "limite": "La cota entera está en Lean. La tasa exponencial es escrita. La profundidad 128 sólo corresponde al ensayo.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_INVERSO.md",
+        "depuracion/zorro20261213/CorteInverso.lean",
+        "depuracion/zorro20261213/control_corte_inverso.py",
+        "depuracion/zorro20261213/evidencia_corte_inverso.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_corte_inverso_corte",
+        "zorro_corte_inverso_fondos",
+        "zorro_corte_inverso_frecuencia",
+        "zorro_corte_inverso_control"
+      ]
+    },
+    {
+      "id": "zorro_flecha_local",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Certificar una flecha por búsquedas acotadas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera marca o una caída bastan para decidir una activación cuando se agotan los árboles necesarios. La fracción pendiente tiene límite superior exponencial en el plazo.",
+      "limite": "Lean certifica decisiones completas. El número de pendientes se acota por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHA_LOCAL.md",
+        "depuracion/zorro20261213/FlechaLocal.lean",
+        "depuracion/zorro20261213/control_flecha_local.py",
+        "depuracion/zorro20261213/evidencia_flecha_local.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_flecha_local_caida",
+        "zorro_flecha_local_marca",
+        "zorro_flecha_local_pendientes",
+        "zorro_flecha_local_control"
+      ]
+    },
+    {
+      "id": "zorro_corte_circuito",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Concentración con un techo distinto por nodo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una sola marca por circuito basta para acotar la masa de los mayores circuitos, aun cuando sólo se ve una parte de cada uno.",
+      "limite": "La reducción está en Lean y las cotas de masa son escritas. Los circuitos son del emparejamiento.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md",
+        "depuracion/zorro20261213/CorteCircuito.lean",
+        "depuracion/zorro20261213/control_corte_circuito.py",
+        "depuracion/zorro20261213/evidencia_corte_circuito.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_corte_circuito_quitar",
+        "zorro_corte_circuito_seleccion",
+        "zorro_corte_circuito_demora",
+        "zorro_corte_circuito_potencias",
+        "zorro_corte_circuito_control"
+      ]
+    },
+    {
+      "id": "zorro_componente_local",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Reconstrucción de una componente a todos sus techos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Un árbol agotado basta para las conexiones a cualquier techo inferior y para reconstruir el orden de la cadena.",
+      "limite": "Lean certifica las etiquetas y la acotación de la racha. La recuperación de todas las flechas se deduce por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COMPONENTE_LOCAL.md",
+        "depuracion/zorro20261213/ComponenteLocal.lean",
+        "depuracion/zorro20261213/control_componente_local.py",
+        "depuracion/zorro20261213/evidencia_componente_local.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_componente_local_conexion",
+        "zorro_componente_local_racha",
+        "zorro_componente_local_recuperar",
+        "zorro_componente_local_control"
+      ]
+    },
+    {
+      "id": "zorro_ley_longitud",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Ley límite de las longitudes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los histogramas de cadenas y circuitos divididos por el techo convergen con peso de nodos y error de potencia. Sus medias tienen límites computables.",
+      "limite": "Prueba escrita con lemas enteros en Lean. Las medias observadas no encierran las constantes límite.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_LONGITUD.md",
+        "depuracion/zorro20261213/CeldasLongitud.lean",
+        "depuracion/zorro20261213/control_ley_longitud.py",
+        "depuracion/zorro20261213/evidencia_ley_longitud.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_ley_longitud_particion",
+        "zorro_ley_longitud_limite",
+        "zorro_ley_longitud_medias",
+        "zorro_ley_longitud_computable",
+        "zorro_ley_longitud_control"
+      ]
+    },
+    {
+      "id": "zorro_incorporar_cadena",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Circuitos arbitrariamente largos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Hay más de R^0,951 circuitos con longitud al menos 0,01969 ln R para todo techo R suficientemente grande. Las dos leyes de tamaño tienen soporte no acotado.",
+      "limite": "Incorporación formalizada y cotas escritas con la positividad externa de la ley de mínimos. Sigue abierta la existencia de ciclos ordinarios no triviales.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md",
+        "depuracion/zorro20261213/IncorporarCadena.lean",
+        "depuracion/zorro20261213/control_incorporar_cadena.py",
+        "depuracion/zorro20261213/evidencia_incorporar_cadena.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_incorporar_cadena_primero",
+        "zorro_incorporar_cadena_muchos",
+        "zorro_incorporar_cadena_inferior",
+        "zorro_incorporar_cadena_superior",
+        "zorro_incorporar_cadena_control"
+      ]
+    },
+    {
+      "id": "zorro_separacion_ternaria",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Espaciado al terminar en un paso impar",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La paridad del último paso duplica la separación de numeradores y da una cota cuadrática de la suma de correcciones desplazadas.",
+      "limite": "Lean verifica la inyectividad, la separación y la suma ordenada. La caracterización de la clase se prueba por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/SEPARACION_TERNARIA.md",
+        "depuracion/zorro20261213/SeparacionTernaria.lean",
+        "depuracion/zorro20261213/control_separacion_ternaria.py",
+        "depuracion/zorro20261213/evidencia_separacion_ternaria.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_separacion_ternaria_separacion",
+        "zorro_separacion_ternaria_suma",
+        "zorro_separacion_ternaria_control"
+      ]
+    },
+    {
+      "id": "zorro_compensa_ternaria",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cota explícita por parada en la clase ganadora",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La primera clase que admite un ganador detiene la lectura incluso si la palabra actual aún no gana. La compensación da un factor uniforme 28/135.",
+      "limite": "Identidad de esperanza entera en Lean. La selección de cilindros y la suma son pruebas escritas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/COMPENSA_TERNARIA.md",
+        "depuracion/zorro20261213/CompensaTernaria.lean",
+        "depuracion/zorro20261213/control_compensa_ternaria.py",
+        "depuracion/zorro20261213/evidencia_compensa_ternaria.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_compensa_ternaria_identidad",
+        "zorro_compensa_ternaria_clase",
+        "zorro_compensa_ternaria_finita",
+        "zorro_compensa_ternaria_uniforme",
+        "zorro_compensa_ternaria_control"
+      ]
+    },
+    {
+      "id": "zorro_momento_ternario",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Cota inferior mayor que un tercio",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una segunda identidad de parada y dos continuaciones de ley ternaria uniforme dan c>0,3382188.",
+      "limite": "La identidad de segundo grado está en Lean. La combinación, la renovación y el paso al límite son escritos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MOMENTO_TERNARIO.md",
+        "depuracion/zorro20261213/MomentoTernario.lean",
+        "depuracion/zorro20261213/control_momento_ternario.py",
+        "depuracion/zorro20261213/evidencia_momento_ternario.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_momento_ternario_segundo",
+        "zorro_momento_ternario_polinomio",
+        "zorro_momento_ternario_continuacion",
+        "zorro_momento_ternario_constante",
+        "zorro_momento_ternario_control"
+      ]
+    },
+    {
+      "id": "zorro_continuacion_ternaria",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Continuaciones de hasta dieciséis pasos",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La inversión finita del promedio de las continuaciones cortas mejora la cota inferior de c a 0,3524032414.",
+      "limite": "Cancelación entera y margen en Lean. La ley se calcula por dos enumeraciones. Los límites son escritos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTINUACION_TERNARIA.md",
+        "depuracion/zorro20261213/ContinuacionTernaria.lean",
+        "depuracion/zorro20261213/control_continuacion_ternaria.py",
+        "depuracion/zorro20261213/evidencia_continuacion_ternaria.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_continuacion_ternaria_tabla",
+        "zorro_continuacion_ternaria_inversion",
+        "zorro_continuacion_ternaria_integral",
+        "zorro_continuacion_ternaria_constante"
+      ]
+    },
+    {
+      "id": "zorro_maximo_ternario",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Techo para la constante por clases no dominadas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Conservar sólo representantes suficientes permite calcular el incremento de la segunda potencia en 30 pasos y obtener c<0,5403433441.",
+      "limite": "El cálculo de la energía es exacto en Python. Lean verifica la dominación y la comparación final. La monotonía es escrita.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_TERNARIO.md",
+        "depuracion/zorro20261213/DominioTernario.lean",
+        "depuracion/zorro20261213/control_maximo_ternario.py",
+        "depuracion/zorro20261213/evidencia_maximo_ternario.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_maximo_ternario_dominio",
+        "zorro_maximo_ternario_energia",
+        "zorro_maximo_ternario_control",
+        "zorro_maximo_ternario_superior"
+      ]
+    },
+    {
+      "id": "zorro_razon_precio",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos leyes discretas del precio relativo",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La ley del terminal pondera la de la activación por la razón de precio dividida por dos. Sus colas son de orden 1/t y 1/t², respectivamente.",
+      "limite": "La identidad de mínimos está en Lean. Las leyes y las colas son escritas. No se deduce precio finito para cada terminal.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/RazonPrecio.lean",
+        "depuracion/zorro20261213/control_razon_precio.py",
+        "depuracion/zorro20261213/evidencia_razon_precio.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_razon_precio_cuenta",
+        "zorro_razon_precio_leyes",
+        "zorro_razon_precio_cambio",
+        "zorro_razon_precio_colas",
+        "zorro_razon_precio_producto",
+        "zorro_razon_precio_control"
+      ]
+    },
+    {
+      "id": "zorro_dos_precios",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Dos átomos y el primer intervalo libre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las dos familias básicas reúnen 23/48 de los terminales en el límite y se acercan a sus átomos desde lados distintos.",
+      "limite": "Las reglas locales están formalizadas. Las masas se obtienen por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_PRECIOS.md",
+        "depuracion/zorro20261213/VecinoPrecio.lean",
+        "depuracion/zorro20261213/DosPrecios.lean",
+        "depuracion/zorro20261213/control_dos_precios.py",
+        "depuracion/zorro20261213/evidencia_dos_precios.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_dos_precios_vecino",
+        "zorro_dos_precios_ramas",
+        "zorro_dos_precios_masas",
+        "zorro_dos_precios_control"
+      ]
+    },
+    {
+      "id": "zorro_tercer_precio",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · El tercer precio cruza la mitad",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La tercera familia aporta 5/128 entre terminales. Las tres primeras quedan separadas de todos los otros precios incluso en muestras finitas.",
+      "limite": "La clasificación está en Lean. Las masas límite se deducen en la nota.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/TERCER_PRECIO.md",
+        "depuracion/zorro20261213/PuentePrecio.lean",
+        "depuracion/zorro20261213/TercerPrecio.lean",
+        "depuracion/zorro20261213/CortePrecio.lean",
+        "depuracion/zorro20261213/control_tercer_precio.py",
+        "depuracion/zorro20261213/evidencia_tercer_precio.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_tercer_precio_puente",
+        "zorro_tercer_precio_corte",
+        "zorro_tercer_precio_masa",
+        "zorro_tercer_precio_control"
+      ]
+    },
+    {
+      "id": "zorro_rango_precio",
+      "titulo": "Ratón, Leonas, Cigarras y Vicuñas · Mediana y conteo de mínimos con tres familias",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La mediana es 27/16+345/(112X) salvo un error O(log X/X²). Una suma por congruencias calcula N(X,M) menos los cierres en una banda de techos.",
+      "limite": "Lean verifica la clasificación relevante y el orden. Las sumas y la estimación del error son escritas. El conteo deja explícitos los posibles ciclos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/RANGO_PRECIO.md",
+        "depuracion/zorro20261213/RangoPrecio.lean",
+        "depuracion/zorro20261213/rango_precio.py",
+        "depuracion/zorro20261213/control_rango_precio.py",
+        "depuracion/zorro20261213/evidencia_rango_precio.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_rango_precio_orden",
+        "zorro_rango_precio_mediana",
+        "zorro_rango_precio_cuenta",
+        "zorro_rango_precio_lineal",
+        "zorro_rango_precio_control"
+      ]
     }
   ],
   "relaciones": [
@@ -17613,6 +19827,2236 @@
       "fuentes": [
         "depuracion/zorro20261213/CONTROL_DERECHAS.md",
         "depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_interior",
+      "hasta": "zorro_cambio_altura",
+      "tipo": "usa",
+      "detalle": "Repartir las hojas del primer regreso entre los extremos.",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_INTERIOR.md",
+        "depuracion/zorro20261213/CAMBIO_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_interior",
+      "hasta": "zorro_cambio_altura",
+      "tipo": "usa",
+      "detalle": "Comparar los elegidos al admitir destinos exteriores.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_INTERIOR.md",
+        "depuracion/zorro20261213/CAMBIO_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_cambio_altura",
+      "hasta": "zorro_control_cambio_altura",
+      "tipo": "usa",
+      "detalle": "Contrastar reinicios, puentes y cadenas en la misma población.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAMBIO_ALTURA.md",
+        "depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_fibra_total",
+      "hasta": "zorro_control_cambio_altura",
+      "tipo": "usa",
+      "detalle": "Cotejar las poblaciones y las salidas únicas.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md",
+        "depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_terminales",
+      "hasta": "zorro_lista_terminales",
+      "tipo": "usa",
+      "detalle": "Fijar el orden de elección de hojas y calcular el coste de una flecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_TERMINALES.md",
+        "depuracion/zorro20261213/LISTA_TERMINALES.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_orientacion_altura",
+      "tipo": "usa",
+      "detalle": "Usar la lista para orientar cada salto por un prefijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/ORIENTACION_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_cambio_altura",
+      "hasta": "zorro_orientacion_altura",
+      "tipo": "usa",
+      "detalle": "Mantener los mínimos antiguos y contrastar las distancias.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md",
+        "depuracion/zorro20261213/ORIENTACION_ALTURA.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_periodo_terminal",
+      "tipo": "usa",
+      "detalle": "Comparar desplazamientos de hora en la lista y en T.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/PERIODO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_salida_terminal",
+      "hasta": "zorro_periodo_terminal",
+      "tipo": "usa",
+      "detalle": "Precisar el coste hasta la primera llegada a 1.",
+      "fuentes": [
+        "depuracion/zorro20261213/SALIDA_TERMINAL.md",
+        "depuracion/zorro20261213/PERIODO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "pandas",
+      "hasta": "zorro_periodo_terminal",
+      "tipo": "usa",
+      "detalle": "Aplicar la cobertura local a los valores de una componente cíclica.",
+      "fuentes": [
+        "depuracion/revision20261209/PANDAS_ENTRADAS.md",
+        "depuracion/zorro20261213/PERIODO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_primer_codigo",
+      "tipo": "usa",
+      "detalle": "Buscar la primera hora de código menor.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/PRIMER_CODIGO.md"
+      ]
+    },
+    {
+      "desde": "zorro_control_cambio_altura",
+      "hasta": "zorro_primer_codigo",
+      "tipo": "usa",
+      "detalle": "Conservar la población de la ampliación conjunta.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md",
+        "depuracion/zorro20261213/PRIMER_CODIGO.md"
+      ]
+    },
+    {
+      "desde": "zorro_periodo_terminal",
+      "hasta": "zorro_primer_codigo",
+      "tipo": "usa",
+      "detalle": "Distinguir el reloj de pares de las fechas de T.",
+      "fuentes": [
+        "depuracion/zorro20261213/PERIODO_TERMINAL.md",
+        "depuracion/zorro20261213/PRIMER_CODIGO.md"
+      ]
+    },
+    {
+      "desde": "zorro_primer_codigo",
+      "hasta": "zorro_fecha_elegida",
+      "tipo": "usa",
+      "detalle": "Prescribir la primera fecha del descenso por código.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMER_CODIGO.md",
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_fuente",
+      "hasta": "zorro_fecha_elegida",
+      "tipo": "usa",
+      "detalle": "Fijar la entrada al primer bloque.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_FUENTE.md",
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_grafo_terminales",
+      "hasta": "zorro_fecha_elegida",
+      "tipo": "usa",
+      "detalle": "Separar las dos ramas en cada bloque.",
+      "fuentes": [
+        "depuracion/zorro20261213/GRAFO_TERMINALES.md",
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_fecha_elegida",
+      "hasta": "zorro_demora_logaritmica",
+      "tipo": "usa",
+      "detalle": "Añadir una cola de pasos impares después de los bloques.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md",
+        "depuracion/zorro20261213/DEMORA_LOGARITMICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_fechas_terminales",
+      "hasta": "zorro_demora_logaritmica",
+      "tipo": "usa",
+      "detalle": "Excluir novedades en la cola.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHAS_TERMINALES.md",
+        "depuracion/zorro20261213/DEMORA_LOGARITMICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_primer_codigo",
+      "hasta": "zorro_demora_logaritmica",
+      "tipo": "usa",
+      "detalle": "Medir el retraso del descenso en el propio origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRIMER_CODIGO.md",
+        "depuracion/zorro20261213/DEMORA_LOGARITMICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_fecha_elegida",
+      "hasta": "zorro_atajo_derecho",
+      "tipo": "usa",
+      "detalle": "Fijar también una progresión ternaria.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md",
+        "depuracion/zorro20261213/ATAJO_DERECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_logaritmica",
+      "hasta": "zorro_atajo_derecho",
+      "tipo": "usa",
+      "detalle": "Mantener una demora creciente sobre la altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_LOGARITMICA.md",
+        "depuracion/zorro20261213/ATAJO_DERECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_racha_interior",
+      "hasta": "zorro_atajo_derecho",
+      "tipo": "usa",
+      "detalle": "Distinguir contacto ordinario y hoja compartida.",
+      "fuentes": [
+        "depuracion/zorro20261213/RACHA_INTERIOR.md",
+        "depuracion/zorro20261213/ATAJO_DERECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_atajo_derecho",
+      "hasta": "zorro_fuente_entrante",
+      "tipo": "usa",
+      "detalle": "Buscar también el origen izquierdo que comparte la hoja.",
+      "fuentes": [
+        "depuracion/zorro20261213/ATAJO_DERECHO.md",
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_fuente",
+      "hasta": "zorro_fuente_entrante",
+      "tipo": "usa",
+      "detalle": "Evaluar la fecha de la fuente 3p.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_FUENTE.md",
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_antecedentes_y",
+      "hasta": "zorro_fuente_entrante",
+      "tipo": "usa",
+      "detalle": "Reconocer los dos casos de representación derecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/ANTECEDENTES_Y.md",
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_atajo_derecho",
+      "hasta": "zorro_red_dos_fechas",
+      "tipo": "usa",
+      "detalle": "Extender el aislamiento de fecha cero.",
+      "fuentes": [
+        "depuracion/zorro20261213/ATAJO_DERECHO.md",
+        "depuracion/zorro20261213/RED_DOS_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fecha_elegida",
+      "hasta": "zorro_red_dos_fechas",
+      "tipo": "usa",
+      "detalle": "Asegurar el umbral para todas las hojas anteriores.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md",
+        "depuracion/zorro20261213/RED_DOS_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fechas_terminales",
+      "hasta": "zorro_red_dos_fechas",
+      "tipo": "usa",
+      "detalle": "Restringir las entradas que pueden dar hojas nuevas.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHAS_TERMINALES.md",
+        "depuracion/zorro20261213/RED_DOS_FECHAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fuente_entrante",
+      "hasta": "zorro_tope_entrante",
+      "tipo": "usa",
+      "detalle": "Conservar la selección y acotar el plazo.",
+      "fuentes": [
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md",
+        "depuracion/zorro20261213/TOPE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_atajo_derecho",
+      "hasta": "zorro_tope_entrante",
+      "tipo": "usa",
+      "detalle": "Llegar a 72p+17 para compartir la rama D.",
+      "fuentes": [
+        "depuracion/zorro20261213/ATAJO_DERECHO.md",
+        "depuracion/zorro20261213/TOPE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_fuente",
+      "hasta": "zorro_tope_entrante",
+      "tipo": "usa",
+      "detalle": "Separar las dos posibles entradas en la fecha propia.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_FUENTE.md",
+        "depuracion/zorro20261213/TOPE_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_flechas_unitarias",
+      "tipo": "usa",
+      "detalle": "Tomar las flechas de coste uno.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pares_separados",
+      "hasta": "zorro_flechas_unitarias",
+      "tipo": "usa",
+      "detalle": "Caracterizar la separación en la órbita completa.",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_SEPARADOS.md",
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_fuente_entrante",
+      "hasta": "zorro_flechas_unitarias",
+      "tipo": "usa",
+      "detalle": "Distinguir el valor del terminal y el código elegido.",
+      "fuentes": [
+        "depuracion/zorro20261213/FUENTE_ENTRANTE.md",
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_flechas_unitarias",
+      "hasta": "zorro_ley_unitaria",
+      "tipo": "usa",
+      "detalle": "Contar las dos longitudes en cada centro.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md",
+        "depuracion/zorro20261213/LEY_UNITARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_fecha_elegida",
+      "hasta": "zorro_ley_unitaria",
+      "tipo": "usa",
+      "detalle": "Reutilizar el levantamiento ternario.",
+      "fuentes": [
+        "depuracion/zorro20261213/FECHA_ELEGIDA.md",
+        "depuracion/zorro20261213/LEY_UNITARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_flechas_unitarias",
+      "hasta": "zorro_umbral_entrante",
+      "tipo": "usa",
+      "detalle": "Incluir los dos costes siguientes.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHAS_UNITARIAS.md",
+        "depuracion/zorro20261213/UMBRAL_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_umbral_entrante",
+      "tipo": "usa",
+      "detalle": "Conservar los pasos gratuitos R de la lista.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/UMBRAL_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_fuente",
+      "hasta": "zorro_umbral_entrante",
+      "tipo": "usa",
+      "detalle": "Componer las rutas por el reloj de entradas pares.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_FUENTE.md",
+        "depuracion/zorro20261213/UMBRAL_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_umbral_entrante",
+      "hasta": "zorro_precio_entrante",
+      "tipo": "usa",
+      "detalle": "Demostrar que seis es óptimo y calcular el mínimo.",
+      "fuentes": [
+        "depuracion/zorro20261213/UMBRAL_ENTRANTE.md",
+        "depuracion/zorro20261213/PRECIO_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_ley_unitaria",
+      "hasta": "zorro_precio_entrante",
+      "tipo": "usa",
+      "detalle": "Sumar las clases ternarias entre terminales.",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_UNITARIA.md",
+        "depuracion/zorro20261213/PRECIO_ENTRANTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_lista_terminales",
+      "hasta": "zorro_techo_terminal",
+      "tipo": "usa",
+      "detalle": "Autorizar sólo las flechas activas bajo el techo.",
+      "fuentes": [
+        "depuracion/zorro20261213/LISTA_TERMINALES.md",
+        "depuracion/zorro20261213/TECHO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_orientacion_altura",
+      "hasta": "zorro_techo_terminal",
+      "tipo": "usa",
+      "detalle": "Distinguir los sumideros de un grafo parcial.",
+      "fuentes": [
+        "depuracion/zorro20261213/ORIENTACION_ALTURA.md",
+        "depuracion/zorro20261213/TECHO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_ley_unitaria",
+      "hasta": "zorro_techo_terminal",
+      "tipo": "usa",
+      "detalle": "Ponderar las valoraciones por tamaño del centro.",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_UNITARIA.md",
+        "depuracion/zorro20261213/TECHO_TERMINAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_excursion_finita",
+      "tipo": "usa",
+      "detalle": "Hacer bajar a los mínimos a partir del sitio de visita común.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/EXCURSION_FINITA.md"
+      ]
+    },
+    {
+      "desde": "zorro_pares_separados",
+      "hasta": "zorro_excursion_finita",
+      "tipo": "usa",
+      "detalle": "Elegir las paridades de las fechas posteriores a la visita común.",
+      "fuentes": [
+        "depuracion/zorro20261213/PARES_SEPARADOS.md",
+        "depuracion/zorro20261213/EXCURSION_FINITA.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_tiempo_techo",
+      "tipo": "usa",
+      "detalle": "Cubrir las posiciones anteriores a la visita de cada componente.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/TIEMPO_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_finita",
+      "hasta": "zorro_tiempo_techo",
+      "tipo": "usa",
+      "detalle": "Descartar los mínimos que exceden el plazo.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/TIEMPO_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_ciclo_techo",
+      "tipo": "usa",
+      "detalle": "Identificar las componentes que quedan por contar.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/CICLO_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_tiempo_techo",
+      "hasta": "zorro_ciclo_techo",
+      "tipo": "usa",
+      "detalle": "Cubrir la órbita entera mediante las posiciones etiquetadas.",
+      "fuentes": [
+        "depuracion/zorro20261213/TIEMPO_TECHO.md",
+        "depuracion/zorro20261213/CICLO_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ciclo_techo",
+      "hasta": "zorro_cierre_techo",
+      "tipo": "usa",
+      "detalle": "Precisar cuándo crece el exceso.",
+      "fuentes": [
+        "depuracion/zorro20261213/CICLO_TECHO.md",
+        "depuracion/zorro20261213/CIERRE_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_cierre_techo",
+      "tipo": "usa",
+      "detalle": "Abrir una fuente mediante el vértice siguiente.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/CIERRE_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_techo",
+      "hasta": "zorro_maximo_ciclo",
+      "tipo": "usa",
+      "detalle": "Identificar el índice por la órbita periódica.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_TECHO.md",
+        "depuracion/zorro20261213/MAXIMO_CICLO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ciclo_techo",
+      "hasta": "zorro_maximo_ciclo",
+      "tipo": "usa",
+      "detalle": "Conservar la pertenencia de las hojas durante toda la órbita.",
+      "fuentes": [
+        "depuracion/zorro20261213/CICLO_TECHO.md",
+        "depuracion/zorro20261213/MAXIMO_CICLO.md"
+      ]
+    },
+    {
+      "desde": "zorro_maximo_ciclo",
+      "hasta": "zorro_detector_techo",
+      "tipo": "usa",
+      "detalle": "Excluir marcas exteriores en las componentes de exceso.",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_CICLO.md",
+        "depuracion/zorro20261213/DETECTOR_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_detector_techo",
+      "tipo": "usa",
+      "detalle": "Recuperar cada fuente cerrada mediante las dos preimágenes de su marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/DETECTOR_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_pico_ordinario",
+      "tipo": "usa",
+      "detalle": "Controlar cada racha mediante las marcas de la órbita.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/PICO_ORDINARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_finita",
+      "hasta": "zorro_pico_ordinario",
+      "tipo": "usa",
+      "detalle": "Comparar los máximos ordinarios con un techo de conexión.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/PICO_ORDINARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_tiempo_techo",
+      "hasta": "zorro_longitud_acotada",
+      "tipo": "usa",
+      "detalle": "Contar posiciones distintas mediante sumas finitas.",
+      "fuentes": [
+        "depuracion/zorro20261213/TIEMPO_TECHO.md",
+        "depuracion/zorro20261213/LONGITUD_ACOTADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_finita",
+      "hasta": "zorro_longitud_acotada",
+      "tipo": "usa",
+      "detalle": "Ponderar las paridades sobre progresiones de paso impar.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/LONGITUD_ACOTADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_acotada",
+      "hasta": "zorro_red_finita",
+      "tipo": "usa",
+      "detalle": "Obligar a repetir si faltan eventos.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_ACOTADA.md",
+        "depuracion/zorro20261213/RED_FINITA.md"
+      ]
+    },
+    {
+      "desde": "zorro_pico_ordinario",
+      "hasta": "zorro_red_finita",
+      "tipo": "usa",
+      "detalle": "Usar la cota de los pares hasta una fecha concreta.",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_ORDINARIO.md",
+        "depuracion/zorro20261213/RED_FINITA.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_red_finita",
+      "tipo": "usa",
+      "detalle": "Reemplazar la primera visita sin plazo por una prueba finita.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/RED_FINITA.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_acotada",
+      "hasta": "zorro_longitud_binomial",
+      "tipo": "usa",
+      "detalle": "Sustituir bloques fijos por el balance de todas las ventanas.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_ACOTADA.md",
+        "depuracion/zorro20261213/LONGITUD_BINOMIAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_finita",
+      "hasta": "zorro_longitud_binomial",
+      "tipo": "usa",
+      "detalle": "Acortar el plazo y elegir el ancho bit por bit.",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_FINITA.md",
+        "depuracion/zorro20261213/LONGITUD_BINOMIAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_binomial",
+      "hasta": "zorro_longitud_prefijos",
+      "tipo": "usa",
+      "detalle": "Filtrar por los prefijos de cada palabra antes de sumar.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_BINOMIAL.md",
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_finita",
+      "hasta": "zorro_longitud_prefijos",
+      "tipo": "usa",
+      "detalle": "Aplicar el mejor plazo al detector de conexiones.",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_FINITA.md",
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_prefijos",
+      "hasta": "zorro_suma_periodos",
+      "tipo": "usa",
+      "detalle": "Sumar los cargos sobre toda la unión de ciclos.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/SUMA_PERIODOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_ciclo_techo",
+      "hasta": "zorro_suma_periodos",
+      "tipo": "usa",
+      "detalle": "Acotar la cantidad de componentes de exceso.",
+      "fuentes": [
+        "depuracion/zorro20261213/CICLO_TECHO.md",
+        "depuracion/zorro20261213/SUMA_PERIODOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_maximo_ciclo",
+      "hasta": "zorro_suma_periodos",
+      "tipo": "usa",
+      "detalle": "Relacionar el techo de cierre con el máximo del ciclo.",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_CICLO.md",
+        "depuracion/zorro20261213/SUMA_PERIODOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_demora_diadica",
+      "tipo": "usa",
+      "detalle": "Elegir terminales sin vecinos bajo M.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/DEMORA_DIADICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_prefijos",
+      "hasta": "zorro_demora_diadica",
+      "tipo": "usa",
+      "detalle": "Usar la estimación de permanencia con barrera inferior.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/DEMORA_DIADICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_suma_periodos",
+      "hasta": "zorro_demora_diadica",
+      "tipo": "usa",
+      "detalle": "Comparar el error de componentes con la cantidad de pendientes.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUMA_PERIODOS.md",
+        "depuracion/zorro20261213/DEMORA_DIADICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_diadica",
+      "hasta": "zorro_caida_diadica",
+      "tipo": "usa",
+      "detalle": "Resolver la caída en las dos fechas posteriores al plazo de demora.",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_DIADICA.md",
+        "depuracion/zorro20261213/CAIDA_DIADICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_finita",
+      "hasta": "zorro_caida_diadica",
+      "tipo": "usa",
+      "detalle": "Combinar un pico alto con una fecha de caída controlada.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/CAIDA_DIADICA.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_diadica",
+      "hasta": "zorro_pico_potencia",
+      "tipo": "usa",
+      "detalle": "Separar la palabra libre en dos bloques y mantener el sufijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DIADICA.md",
+        "depuracion/zorro20261213/PICO_POTENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_binomial",
+      "hasta": "zorro_pico_potencia",
+      "tipo": "usa",
+      "detalle": "Contar funciones de los pesos a ambos lados de un corte.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_BINOMIAL.md",
+        "depuracion/zorro20261213/PICO_POTENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_espera_marcas",
+      "tipo": "usa",
+      "detalle": "Separar los tramos por la marca que conservan.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/ESPERA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_prefijos",
+      "hasta": "zorro_espera_marcas",
+      "tipo": "usa",
+      "detalle": "Sumar una sola vez los cargos interiores de tramos distintos.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/ESPERA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_diadica",
+      "hasta": "zorro_espera_marcas",
+      "tipo": "usa",
+      "detalle": "Estimar cuántos mínimos pequeños siguen pendientes.",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_DIADICA.md",
+        "depuracion/zorro20261213/ESPERA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_tiempo_techo",
+      "hasta": "zorro_excursion_marcas",
+      "tipo": "usa",
+      "detalle": "Mejorar el recuento, el plazo y el umbral a la misma altura.",
+      "fuentes": [
+        "depuracion/zorro20261213/TIEMPO_TECHO.md",
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pico_potencia",
+      "hasta": "zorro_excursion_marcas",
+      "tipo": "usa",
+      "detalle": "Seleccionar ascensos por la condición de signo en ambos extremos.",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_POTENCIA.md",
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_espera_marcas",
+      "hasta": "zorro_excursion_marcas",
+      "tipo": "usa",
+      "detalle": "Limitar los descartes por tamaño y por demora.",
+      "fuentes": [
+        "depuracion/zorro20261213/ESPERA_MARCAS.md",
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_minimos_escala",
+      "tipo": "usa",
+      "detalle": "Contar una sola vez cada marca exterior alcanzada.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_diadica",
+      "hasta": "zorro_minimos_escala",
+      "tipo": "usa",
+      "detalle": "Descartar los mínimos aún pendientes tras h fechas.",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_DIADICA.md",
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_minimos_escala",
+      "tipo": "usa",
+      "detalle": "Usar la cola de ganancia máxima de las antepasadas en Haar ternaria.",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_factor_marcas",
+      "tipo": "usa",
+      "detalle": "Evaluar el factor del filtro de primeras marcas.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/FACTOR_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_factor_marcas",
+      "tipo": "usa",
+      "detalle": "Distinguir la ley de los residuos de la raíz ganadora de la ley Haar.",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+        "depuracion/zorro20261213/FACTOR_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_reloj_minimos",
+      "tipo": "usa",
+      "detalle": "Transferir el reloj del máximo tras el filtro de primeras marcas.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_reloj_minimos",
+      "tipo": "usa",
+      "detalle": "Usar la ley de la longitud del máximo ternario.",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_reloj_cruce",
+      "tipo": "usa",
+      "detalle": "Usar la renovación con fecha de las ganancias.",
+      "fuentes": [
+        "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+        "depuracion/zorro20261213/RELOJ_CRUCE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_minimos",
+      "hasta": "zorro_reloj_cruce",
+      "tipo": "usa",
+      "detalle": "Distinguir el reloj del primer cruce del reloj del máximo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md",
+        "depuracion/zorro20261213/RELOJ_CRUCE.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_cruce",
+      "hasta": "zorro_ventana_marcas",
+      "tipo": "usa",
+      "detalle": "Truncar el primer cruce en la ventana normal.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_CRUCE.md",
+        "depuracion/zorro20261213/VENTANA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_ventana_marcas",
+      "tipo": "usa",
+      "detalle": "Trasladar el filtro de primera marca a la ventana.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/VENTANA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_factor_marcas",
+      "hasta": "zorro_ventana_marcas",
+      "tipo": "usa",
+      "detalle": "Identificar la integral del filtro con κ.",
+      "fuentes": [
+        "depuracion/zorro20261213/FACTOR_MARCAS.md",
+        "depuracion/zorro20261213/VENTANA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_marcas",
+      "hasta": "zorro_altura_marcas",
+      "tipo": "usa",
+      "detalle": "Continuar el conteo sobre el exponente crítico.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_MARCAS.md",
+        "depuracion/zorro20261213/ALTURA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_marcas",
+      "hasta": "zorro_altura_marcas",
+      "tipo": "usa",
+      "detalle": "Construir primeros eventos con corrección uniforme.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md",
+        "depuracion/zorro20261213/ALTURA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_marcas",
+      "hasta": "zorro_regreso_marcas",
+      "tipo": "usa",
+      "detalle": "Unir las clases ternarias con los bits tras la visita.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_MARCAS.md",
+        "depuracion/zorro20261213/REGRESO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_espera_marcas",
+      "hasta": "zorro_regreso_marcas",
+      "tipo": "usa",
+      "detalle": "Quitar mínimos pequeños y esperas largas.",
+      "fuentes": [
+        "depuracion/zorro20261213/ESPERA_MARCAS.md",
+        "depuracion/zorro20261213/REGRESO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_minimos",
+      "hasta": "zorro_regreso_marcas",
+      "tipo": "usa",
+      "detalle": "Usar el paseo posterior de bits justos.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md",
+        "depuracion/zorro20261213/REGRESO_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_regreso_marcas",
+      "hasta": "zorro_regreso_rapido",
+      "tipo": "usa",
+      "detalle": "Contar por debajo del centro de regreso.",
+      "fuentes": [
+        "depuracion/zorro20261213/REGRESO_MARCAS.md",
+        "depuracion/zorro20261213/REGRESO_RAPIDO.md"
+      ]
+    },
+    {
+      "desde": "zorro_altura_marcas",
+      "hasta": "zorro_regreso_rapido",
+      "tipo": "usa",
+      "detalle": "Usar un ascenso inyectivo.",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTURA_MARCAS.md",
+        "depuracion/zorro20261213/REGRESO_RAPIDO.md"
+      ]
+    },
+    {
+      "desde": "zorro_regreso_rapido",
+      "hasta": "zorro_caida_marcas",
+      "tipo": "usa",
+      "detalle": "Elegir un nivel de regreso con desplazamiento logarítmico.",
+      "fuentes": [
+        "depuracion/zorro20261213/REGRESO_RAPIDO.md",
+        "depuracion/zorro20261213/CAIDA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_espera_marcas",
+      "hasta": "zorro_caida_marcas",
+      "tipo": "usa",
+      "detalle": "Controlar en Lean las dos pérdidas de mínimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/ESPERA_MARCAS.md",
+        "depuracion/zorro20261213/CAIDA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_marcas",
+      "hasta": "zorro_caida_marcas",
+      "tipo": "usa",
+      "detalle": "Mejorar ambos exponentes para X suficientemente grande.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md",
+        "depuracion/zorro20261213/CAIDA_MARCAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_marcas",
+      "hasta": "zorro_margenes_caida",
+      "tipo": "usa",
+      "detalle": "Usar la transferencia finita a mínimos con caída.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_MARCAS.md",
+        "depuracion/zorro20261213/MARGENES_CAIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_altura_marcas",
+      "hasta": "zorro_margenes_caida",
+      "tipo": "usa",
+      "detalle": "Contar centros inyectivos en un único corte.",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTURA_MARCAS.md",
+        "depuracion/zorro20261213/MARGENES_CAIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_marcas",
+      "hasta": "zorro_margenes_caida",
+      "tipo": "usa",
+      "detalle": "Precisar la pendiente y los descartes.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_MARCAS.md",
+        "depuracion/zorro20261213/MARGENES_CAIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_altura_marcas",
+      "hasta": "zorro_doble_balota",
+      "tipo": "usa",
+      "detalle": "Sustituir los extremos prefijados por barreras de dos tercios.",
+      "fuentes": [
+        "depuracion/zorro20261213/ALTURA_MARCAS.md",
+        "depuracion/zorro20261213/DOBLE_BALOTA.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_marcas",
+      "hasta": "zorro_doble_balota",
+      "tipo": "usa",
+      "detalle": "Restar las excepciones en el conjunto de peso fijo.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_MARCAS.md",
+        "depuracion/zorro20261213/DOBLE_BALOTA.md"
+      ]
+    },
+    {
+      "desde": "zorro_doble_balota",
+      "hasta": "zorro_caida_doble",
+      "tipo": "usa",
+      "detalle": "Construir el centro libre con ambas barreras.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOBLE_BALOTA.md",
+        "depuracion/zorro20261213/CAIDA_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_margenes_caida",
+      "hasta": "zorro_caida_doble",
+      "tipo": "usa",
+      "detalle": "Reducir el inicio del régimen explícito.",
+      "fuentes": [
+        "depuracion/zorro20261213/MARGENES_CAIDA.md",
+        "depuracion/zorro20261213/CAIDA_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_marcas",
+      "hasta": "zorro_caida_doble",
+      "tipo": "usa",
+      "detalle": "Enlazar la cantidad de palabras con los mínimos que bajan.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_MARCAS.md",
+        "depuracion/zorro20261213/CAIDA_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_doble",
+      "hasta": "zorro_binomiales_caida",
+      "tipo": "usa",
+      "detalle": "Demostrar la hipótesis de volumen del teorema finito.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DOBLE.md",
+        "depuracion/zorro20261213/BINOMIALES_CAIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_doble_balota",
+      "hasta": "zorro_binomiales_caida",
+      "tipo": "usa",
+      "detalle": "Reservar el coste exacto de la cota bilateral.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOBLE_BALOTA.md",
+        "depuracion/zorro20261213/BINOMIALES_CAIDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_espera_marcas",
+      "hasta": "zorro_peso_descartes",
+      "tipo": "usa",
+      "detalle": "Acotar las contribuciones de ambos descartes.",
+      "fuentes": [
+        "depuracion/zorro20261213/ESPERA_MARCAS.md",
+        "depuracion/zorro20261213/PESO_DESCARTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_binomiales_caida",
+      "hasta": "zorro_peso_descartes",
+      "tipo": "usa",
+      "detalle": "Usar la comparación de pesos enteros.",
+      "fuentes": [
+        "depuracion/zorro20261213/BINOMIALES_CAIDA.md",
+        "depuracion/zorro20261213/PESO_DESCARTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_margenes_caida",
+      "hasta": "zorro_peso_descartes",
+      "tipo": "usa",
+      "detalle": "Aprovechar el comparador de potencias para 12 y 7.",
+      "fuentes": [
+        "depuracion/zorro20261213/MARGENES_CAIDA.md",
+        "depuracion/zorro20261213/PESO_DESCARTES.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_doble",
+      "hasta": "zorro_todo_doble",
+      "tipo": "usa",
+      "detalle": "Aplicar la transferencia desde los pesos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DOBLE.md",
+        "depuracion/zorro20261213/TODO_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_binomiales_caida",
+      "hasta": "zorro_todo_doble",
+      "tipo": "usa",
+      "detalle": "Contar las palabras disponibles.",
+      "fuentes": [
+        "depuracion/zorro20261213/BINOMIALES_CAIDA.md",
+        "depuracion/zorro20261213/TODO_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_peso_descartes",
+      "hasta": "zorro_todo_doble",
+      "tipo": "usa",
+      "detalle": "Pagar los mínimos pequeños y las demoras.",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_DESCARTES.md",
+        "depuracion/zorro20261213/TODO_DOBLE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_techo",
+      "hasta": "zorro_precio_minimo",
+      "tipo": "usa",
+      "detalle": "Excluir las alturas con cierre.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_TECHO.md",
+        "depuracion/zorro20261213/PRECIO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_precio_minimo",
+      "tipo": "usa",
+      "detalle": "Controlar el cambio de la primera marca al activar una fuente.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/PRECIO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_techo_terminal",
+      "hasta": "zorro_precio_minimo",
+      "tipo": "usa",
+      "detalle": "Definir el precio óptimo de una ruta a cualquier menor.",
+      "fuentes": [
+        "depuracion/zorro20261213/TECHO_TERMINAL.md",
+        "depuracion/zorro20261213/PRECIO_MINIMO.md"
+      ]
+    },
+    {
+      "desde": "zorro_caida_doble",
+      "hasta": "zorro_marca_acotada",
+      "tipo": "usa",
+      "detalle": "Reducir la altura inicial del evento de 48M a 24M.",
+      "fuentes": [
+        "depuracion/zorro20261213/CAIDA_DOBLE.md",
+        "depuracion/zorro20261213/MARCA_ACOTADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_doble_balota",
+      "hasta": "zorro_marca_acotada",
+      "tipo": "usa",
+      "detalle": "Unir el regreso con las dos barreras del ascenso.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOBLE_BALOTA.md",
+        "depuracion/zorro20261213/MARCA_ACOTADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_todo_banda",
+      "tipo": "usa",
+      "detalle": "Distinguir los precios óptimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/TODO_BANDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_marca_acotada",
+      "hasta": "zorro_todo_banda",
+      "tipo": "usa",
+      "detalle": "Impedir un evento más caro antes del regreso.",
+      "fuentes": [
+        "depuracion/zorro20261213/MARCA_ACOTADA.md",
+        "depuracion/zorro20261213/TODO_BANDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_todo_doble",
+      "hasta": "zorro_todo_banda",
+      "tipo": "usa",
+      "detalle": "Conservar el umbral y el plazo.",
+      "fuentes": [
+        "depuracion/zorro20261213/TODO_DOBLE.md",
+        "depuracion/zorro20261213/TODO_BANDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_pico_ordinario",
+      "hasta": "zorro_todo_banda",
+      "tipo": "usa",
+      "detalle": "Acotar los picos de todos los prefijos hasta caer.",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_ORDINARIO.md",
+        "depuracion/zorro20261213/TODO_BANDA.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_emparejar_fuente",
+      "tipo": "usa",
+      "detalle": "Emparejar cada fuente con el terminal que pierde su condición de mínimo.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_techo",
+      "hasta": "zorro_emparejar_fuente",
+      "tipo": "usa",
+      "detalle": "Identificar los nodos sin salida.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_TECHO.md",
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_emparejar_fuente",
+      "hasta": "zorro_rayo_fuente",
+      "tipo": "usa",
+      "detalle": "Partir de la estructura de los terminales fuera de circuitos.",
+      "fuentes": [
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md",
+        "depuracion/zorro20261213/RAYO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_maximo_ciclo",
+      "hasta": "zorro_rayo_fuente",
+      "tipo": "usa",
+      "detalle": "Localizar el único índice de cierre en cada ciclo ajeno a 1.",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_CICLO.md",
+        "depuracion/zorro20261213/RAYO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_emparejar_fuente",
+      "hasta": "zorro_cadena_techo",
+      "tipo": "usa",
+      "detalle": "Restringir el emparejamiento a las alturas activas.",
+      "fuentes": [
+        "depuracion/zorro20261213/EMPAREJAR_FUENTE.md",
+        "depuracion/zorro20261213/CADENA_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_rayo_fuente",
+      "hasta": "zorro_cadena_techo",
+      "tipo": "usa",
+      "detalle": "Seguir las 38 cadenas pendientes después del último corte.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAYO_FUENTE.md",
+        "depuracion/zorro20261213/CADENA_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_cadena_techo",
+      "tipo": "usa",
+      "detalle": "Comparar los dos mínimos en cₙ−1.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/CADENA_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_cadena_techo",
+      "tipo": "usa",
+      "detalle": "Usar el techo hasta 1 como cota del circuito.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/CADENA_TECHO.md"
+      ]
+    },
+    {
+      "desde": "zorro_cadena_techo",
+      "hasta": "zorro_record_fuente",
+      "tipo": "usa",
+      "detalle": "Transportar la pertenencia a circuito por las flechas activas.",
+      "fuentes": [
+        "depuracion/zorro20261213/CADENA_TECHO.md",
+        "depuracion/zorro20261213/RECORD_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_rayo_fuente",
+      "hasta": "zorro_record_fuente",
+      "tipo": "usa",
+      "detalle": "Usar que un rayo simple supera cada conjunto inicial.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAYO_FUENTE.md",
+        "depuracion/zorro20261213/RECORD_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_record_fuente",
+      "tipo": "usa",
+      "detalle": "Detectar la primera marca exterior mediante la conexión.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/RECORD_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_excursion_finita",
+      "hasta": "zorro_cruce_aditivo",
+      "tipo": "usa",
+      "detalle": "Escribir la órbita mediante las palabras de paridad y el resto aditivo.",
+      "fuentes": [
+        "depuracion/zorro20261213/EXCURSION_FINITA.md",
+        "depuracion/zorro20261213/CRUCE_ADITIVO.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_fuente",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Encontrar un origen pequeño con la misma marca máxima.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_aditivo",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Separar las entradas de corrección grande sin pagar por cada fecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_ADITIVO.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_prefijos",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Sumar una vez los cargos en la unión de las órbitas.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_pico_ordinario",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Acotar los valores anteriores al evento par.",
+      "fuentes": [
+        "depuracion/zorro20261213/PICO_ORDINARIO.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_ley_unitaria",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Usar la densidad 1/12 de los terminales.",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_UNITARIA.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_rayo_fuente",
+      "hasta": "zorro_densidad_circuitos",
+      "tipo": "usa",
+      "detalle": "Acotar por abajo el crecimiento del máximo de un rayo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAYO_FUENTE.md",
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_fuente",
+      "hasta": "zorro_record_ganancia",
+      "tipo": "usa",
+      "detalle": "Seguir la cadena hasta cada primera marca exterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/RECORD_GANANCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_cadena_techo",
+      "hasta": "zorro_record_ganancia",
+      "tipo": "usa",
+      "detalle": "Separar la cadena desde el mínimo de los circuitos activos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CADENA_TECHO.md",
+        "depuracion/zorro20261213/RECORD_GANANCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_record_ganancia",
+      "tipo": "usa",
+      "detalle": "Aprovechar que una caída exige un evento exterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/RECORD_GANANCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_ganancia",
+      "hasta": "zorro_ensayos_record",
+      "tipo": "usa",
+      "detalle": "Asignar otro terminal a cada ensayo con éxito.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_GANANCIA.md",
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_demora_diadica",
+      "hasta": "zorro_ensayos_record",
+      "tipo": "usa",
+      "detalle": "Retirar las entradas sin caída temprana.",
+      "fuentes": [
+        "depuracion/zorro20261213/DEMORA_DIADICA.md",
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_ensayos_record",
+      "tipo": "usa",
+      "detalle": "Usar el equivalente para normalizar las proporciones.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_densidad_circuitos",
+      "hasta": "zorro_ensayos_record",
+      "tipo": "usa",
+      "detalle": "Obtener la cota superior del orden de los nodos pendientes.",
+      "fuentes": [
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md",
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_ensayos_record",
+      "hasta": "zorro_ritmo_record",
+      "tipo": "usa",
+      "detalle": "Reemplazar el criterio suficiente por todos los récords.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENSAYOS_RECORD.md",
+        "depuracion/zorro20261213/RITMO_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_factor_marcas",
+      "hasta": "zorro_ritmo_record",
+      "tipo": "usa",
+      "detalle": "Reutilizar la probabilidad estacionaria de la primera tabla.",
+      "fuentes": [
+        "depuracion/zorro20261213/FACTOR_MARCAS.md",
+        "depuracion/zorro20261213/RITMO_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_minimos",
+      "hasta": "zorro_ritmo_record",
+      "tipo": "usa",
+      "detalle": "Transferir el plazo de llegada a la primera visita exterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_MINIMOS.md",
+        "depuracion/zorro20261213/RITMO_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_ganancia",
+      "hasta": "zorro_ritmo_record",
+      "tipo": "usa",
+      "detalle": "Interpretar las marcas como precios récord de la cadena.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_GANANCIA.md",
+        "depuracion/zorro20261213/RITMO_RECORD.md"
+      ]
+    },
+    {
+      "desde": "zorro_ritmo_record",
+      "hasta": "zorro_bloque_intermedio",
+      "tipo": "usa",
+      "detalle": "Multiplicar el indicador de récord por un test de bits futuros.",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_RECORD.md",
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_ganancia",
+      "hasta": "zorro_bloque_intermedio",
+      "tipo": "usa",
+      "detalle": "Localizar las flechas de los dos récords sucesivos.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_GANANCIA.md",
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_bloque_intermedio",
+      "tipo": "usa",
+      "detalle": "Impedir la pérdida de minimalidad al primer precio.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_bloque_intermedio",
+      "hasta": "zorro_testigo_intermedio",
+      "tipo": "usa",
+      "detalle": "Combinar separaciones en cilindros que no se contienen.",
+      "fuentes": [
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md",
+        "depuracion/zorro20261213/TESTIGO_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_testigo_intermedio",
+      "tipo": "usa",
+      "detalle": "Certificar que una fuente está unida a un menor.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/TESTIGO_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ritmo_record",
+      "hasta": "zorro_testigo_intermedio",
+      "tipo": "usa",
+      "detalle": "Usar el extremo inferior racional del ritmo de récords.",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_RECORD.md",
+        "depuracion/zorro20261213/TESTIGO_INTERMEDIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_bloque_intermedio",
+      "hasta": "zorro_ventana_flecha",
+      "tipo": "usa",
+      "detalle": "Intercalar una flecha sin visita intermedia.",
+      "fuentes": [
+        "depuracion/zorro20261213/BLOQUE_INTERMEDIO.md",
+        "depuracion/zorro20261213/VENTANA_FLECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_testigo_intermedio",
+      "hasta": "zorro_ventana_flecha",
+      "tipo": "usa",
+      "detalle": "Agregar sólo una cola disjunta de los testigos enumerados.",
+      "fuentes": [
+        "depuracion/zorro20261213/TESTIGO_INTERMEDIO.md",
+        "depuracion/zorro20261213/VENTANA_FLECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_fuente",
+      "hasta": "zorro_ventana_flecha",
+      "tipo": "usa",
+      "detalle": "Comparar las primeras marcas a los dos techos.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/VENTANA_FLECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_ritmo_record",
+      "hasta": "zorro_ventana_flecha",
+      "tipo": "usa",
+      "detalle": "Obtener la frecuencia inferior de las omisiones.",
+      "fuentes": [
+        "depuracion/zorro20261213/RITMO_RECORD.md",
+        "depuracion/zorro20261213/VENTANA_FLECHA.md"
+      ]
+    },
+    {
+      "desde": "zorro_cruce_aditivo",
+      "hasta": "zorro_reloj_aditivo",
+      "tipo": "usa",
+      "detalle": "Separar el efecto de la corrección y la ganancia.",
+      "fuentes": [
+        "depuracion/zorro20261213/CRUCE_ADITIVO.md",
+        "depuracion/zorro20261213/RELOJ_ADITIVO.md"
+      ]
+    },
+    {
+      "desde": "zorro_reloj_aditivo",
+      "hasta": "zorro_peso_llegada",
+      "tipo": "usa",
+      "detalle": "Acotar el momento en cada banda.",
+      "fuentes": [
+        "depuracion/zorro20261213/RELOJ_ADITIVO.md",
+        "depuracion/zorro20261213/PESO_LLEGADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_densidad_circuitos",
+      "hasta": "zorro_peso_llegada",
+      "tipo": "usa",
+      "detalle": "Refinar la multiplicidad por valor de entrada.",
+      "fuentes": [
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md",
+        "depuracion/zorro20261213/PESO_LLEGADA.md"
+      ]
+    },
+    {
+      "desde": "zorro_peso_llegada",
+      "hasta": "zorro_limite_cadenas",
+      "tipo": "usa",
+      "detalle": "Sumar sobre objetivos externos y testigos compartidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_LLEGADA.md",
+        "depuracion/zorro20261213/LIMITE_CADENAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_densidad_circuitos",
+      "hasta": "zorro_limite_cadenas",
+      "tipo": "usa",
+      "detalle": "Acotar el número de testigos compartidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md",
+        "depuracion/zorro20261213/LIMITE_CADENAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_cadena_techo",
+      "hasta": "zorro_limite_cadenas",
+      "tipo": "usa",
+      "detalle": "Separar cadenas y circuitos por componente.",
+      "fuentes": [
+        "depuracion/zorro20261213/CADENA_TECHO.md",
+        "depuracion/zorro20261213/LIMITE_CADENAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_fuente",
+      "hasta": "zorro_limite_cadenas",
+      "tipo": "usa",
+      "detalle": "Obtener la primera marca o el testigo desde abajo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/LIMITE_CADENAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_limite_cadenas",
+      "tipo": "usa",
+      "detalle": "Aplicar la cota a las cadenas de mínimos pequeños.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/LIMITE_CADENAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_densidad_circuitos",
+      "hasta": "zorro_corte_inverso",
+      "tipo": "usa",
+      "detalle": "Acotar el valor antes de la primera marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md",
+        "depuracion/zorro20261213/CORTE_INVERSO.md"
+      ]
+    },
+    {
+      "desde": "zorro_detector_techo",
+      "hasta": "zorro_corte_inverso",
+      "tipo": "usa",
+      "detalle": "Identificar la componente de la marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/DETECTOR_TECHO.md",
+        "depuracion/zorro20261213/CORTE_INVERSO.md"
+      ]
+    },
+    {
+      "desde": "zorro_longitud_prefijos",
+      "hasta": "zorro_corte_inverso",
+      "tipo": "usa",
+      "detalle": "Acotar la profundidad para cada índice.",
+      "fuentes": [
+        "depuracion/zorro20261213/LONGITUD_PREFIJOS.md",
+        "depuracion/zorro20261213/CORTE_INVERSO.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte_inverso",
+      "hasta": "zorro_flecha_local",
+      "tipo": "usa",
+      "detalle": "Certificar el mínimo bajo el techo previo.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_INVERSO.md",
+        "depuracion/zorro20261213/FLECHA_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_cadena_techo",
+      "hasta": "zorro_flecha_local",
+      "tipo": "usa",
+      "detalle": "Decidir el circuito comparando los mínimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CADENA_TECHO.md",
+        "depuracion/zorro20261213/FLECHA_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_flecha_local",
+      "tipo": "usa",
+      "detalle": "Identificar el mínimo perdido.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/FLECHA_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_limite_cadenas",
+      "hasta": "zorro_corte_circuito",
+      "tipo": "usa",
+      "detalle": "Usar la clasificación de los terminales abiertos.",
+      "fuentes": [
+        "depuracion/zorro20261213/LIMITE_CADENAS.md",
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md"
+      ]
+    },
+    {
+      "desde": "zorro_peso_llegada",
+      "hasta": "zorro_corte_circuito",
+      "tipo": "usa",
+      "detalle": "Contar dos objetivos por índice incluso con techos distintos.",
+      "fuentes": [
+        "depuracion/zorro20261213/PESO_LLEGADA.md",
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md"
+      ]
+    },
+    {
+      "desde": "zorro_record_fuente",
+      "hasta": "zorro_corte_circuito",
+      "tipo": "usa",
+      "detalle": "Identificar la primera marca al quitar la última flecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/RECORD_FUENTE.md",
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte_inverso",
+      "hasta": "zorro_componente_local",
+      "tipo": "usa",
+      "detalle": "Obtener todos los orígenes de una marca.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_INVERSO.md",
+        "depuracion/zorro20261213/COMPONENTE_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_flecha_local",
+      "hasta": "zorro_componente_local",
+      "tipo": "usa",
+      "detalle": "Aplicar la comparación de mínimos.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHA_LOCAL.md",
+        "depuracion/zorro20261213/COMPONENTE_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte_circuito",
+      "hasta": "zorro_componente_local",
+      "tipo": "usa",
+      "detalle": "Recuperar cada circuito en su corte anterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md",
+        "depuracion/zorro20261213/COMPONENTE_LOCAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_componente_local",
+      "hasta": "zorro_ley_longitud",
+      "tipo": "usa",
+      "detalle": "Hacer comparables todos los tamaños con una partición.",
+      "fuentes": [
+        "depuracion/zorro20261213/COMPONENTE_LOCAL.md",
+        "depuracion/zorro20261213/LEY_LONGITUD.md"
+      ]
+    },
+    {
+      "desde": "zorro_flecha_local",
+      "hasta": "zorro_ley_longitud",
+      "tipo": "usa",
+      "detalle": "Detectar los índices que completan vuelta.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHA_LOCAL.md",
+        "depuracion/zorro20261213/LEY_LONGITUD.md"
+      ]
+    },
+    {
+      "desde": "zorro_limite_cadenas",
+      "hasta": "zorro_ley_longitud",
+      "tipo": "usa",
+      "detalle": "Controlar la cola de cadenas.",
+      "fuentes": [
+        "depuracion/zorro20261213/LIMITE_CADENAS.md",
+        "depuracion/zorro20261213/LEY_LONGITUD.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte_circuito",
+      "hasta": "zorro_ley_longitud",
+      "tipo": "usa",
+      "detalle": "Controlar los circuitos largos.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md",
+        "depuracion/zorro20261213/LEY_LONGITUD.md"
+      ]
+    },
+    {
+      "desde": "zorro_suma_periodos",
+      "hasta": "zorro_ley_longitud",
+      "tipo": "usa",
+      "detalle": "Contar componentes y terminales.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUMA_PERIODOS.md",
+        "depuracion/zorro20261213/LEY_LONGITUD.md"
+      ]
+    },
+    {
+      "desde": "zorro_ley_longitud",
+      "hasta": "zorro_incorporar_cadena",
+      "tipo": "usa",
+      "detalle": "Pasar a las colas límite.",
+      "fuentes": [
+        "depuracion/zorro20261213/LEY_LONGITUD.md",
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_flecha",
+      "hasta": "zorro_incorporar_cadena",
+      "tipo": "usa",
+      "detalle": "Usar la longitud inferior de las cadenas elegidas.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_FLECHA.md",
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_incorporar_cadena",
+      "tipo": "usa",
+      "detalle": "Obtener suficientes mínimos pequeños.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md"
+      ]
+    },
+    {
+      "desde": "zorro_corte_circuito",
+      "hasta": "zorro_incorporar_cadena",
+      "tipo": "usa",
+      "detalle": "Estimar cuántos comparten un circuito.",
+      "fuentes": [
+        "depuracion/zorro20261213/CORTE_CIRCUITO.md",
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md"
+      ]
+    },
+    {
+      "desde": "zorro_limite_cadenas",
+      "hasta": "zorro_incorporar_cadena",
+      "tipo": "usa",
+      "detalle": "Acotar los nodos que aún no se incorporan.",
+      "fuentes": [
+        "depuracion/zorro20261213/LIMITE_CADENAS.md",
+        "depuracion/zorro20261213/INCORPORAR_CADENA.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_separacion_ternaria",
+      "tipo": "usa",
+      "detalle": "Usar la ganancia sobre raíces ternarias y los prefijos inversos.",
+      "fuentes": [
+        "depuracion/revision20261210/COLA_EXACTA_GANANCIA.md",
+        "depuracion/zorro20261213/SEPARACION_TERNARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_separacion_ternaria",
+      "hasta": "zorro_compensa_ternaria",
+      "tipo": "usa",
+      "detalle": "Acotar la suma en cada nivel de una clase.",
+      "fuentes": [
+        "depuracion/zorro20261213/SEPARACION_TERNARIA.md",
+        "depuracion/zorro20261213/COMPENSA_TERNARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_entrada_externa",
+      "hasta": "zorro_compensa_ternaria",
+      "tipo": "usa",
+      "detalle": "Reutilizar la medida de las palabras inversas de cruce.",
+      "fuentes": [
+        "depuracion/zorro20261213/ENTRADA_EXTERNA.md",
+        "depuracion/zorro20261213/COMPENSA_TERNARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_compensa_ternaria",
+      "hasta": "zorro_momento_ternario",
+      "tipo": "usa",
+      "detalle": "Volver a detener por clase y compensar la primera esperanza.",
+      "fuentes": [
+        "depuracion/zorro20261213/COMPENSA_TERNARIA.md",
+        "depuracion/zorro20261213/MOMENTO_TERNARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_separacion_ternaria",
+      "hasta": "zorro_momento_ternario",
+      "tipo": "usa",
+      "detalle": "Aprovechar el orden de cada término individual.",
+      "fuentes": [
+        "depuracion/zorro20261213/SEPARACION_TERNARIA.md",
+        "depuracion/zorro20261213/MOMENTO_TERNARIO.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_momento_ternario",
+      "tipo": "usa",
+      "detalle": "Usar la existencia del límite por renovación sin suponer su positividad.",
+      "fuentes": [
+        "depuracion/revision20261210/COLA_EXACTA_GANANCIA.md",
+        "depuracion/zorro20261213/MOMENTO_TERNARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_momento_ternario",
+      "hasta": "zorro_continuacion_ternaria",
+      "tipo": "usa",
+      "detalle": "Recuperar el déficit del polinomio después de la palabra ganadora.",
+      "fuentes": [
+        "depuracion/zorro20261213/MOMENTO_TERNARIO.md",
+        "depuracion/zorro20261213/CONTINUACION_TERNARIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_compensa_ternaria",
+      "hasta": "zorro_continuacion_ternaria",
+      "tipo": "usa",
+      "detalle": "Generar exactamente la ley truncada por clases de cruce.",
+      "fuentes": [
+        "depuracion/zorro20261213/COMPENSA_TERNARIA.md",
+        "depuracion/zorro20261213/CONTINUACION_TERNARIA.md"
+      ]
+    },
+    {
+      "desde": "vicunas",
+      "hasta": "zorro_maximo_ternario",
+      "tipo": "usa",
+      "detalle": "Usar la monotonía de los incrementos de energía hacia 2μc.",
+      "fuentes": [
+        "depuracion/revision20261210/COLA_EXACTA_GANANCIA.md",
+        "depuracion/zorro20261213/MAXIMO_TERNARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_continuacion_ternaria",
+      "hasta": "zorro_maximo_ternario",
+      "tipo": "usa",
+      "detalle": "Combinar los extremos de la constante.",
+      "fuentes": [
+        "depuracion/zorro20261213/CONTINUACION_TERNARIA.md",
+        "depuracion/zorro20261213/MAXIMO_TERNARIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_precio_minimo",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Contar las pérdidas de mínimo.",
+      "fuentes": [
+        "depuracion/zorro20261213/PRECIO_MINIMO.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_flecha_local",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Estabilizar cada decisión sobre progresiones.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHA_LOCAL.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_minimos_escala",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Determinar la cola por integración.",
+      "fuentes": [
+        "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_maximo_ternario",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Acotar la constante c.",
+      "fuentes": [
+        "depuracion/zorro20261213/MAXIMO_TERNARIO.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_factor_marcas",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Usar el intervalo racional de κ.",
+      "fuentes": [
+        "depuracion/zorro20261213/FACTOR_MARCAS.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_ventana_marcas",
+      "hasta": "zorro_razon_precio",
+      "tipo": "usa",
+      "detalle": "Aplicar el coeficiente inferior al exponente 1,12.",
+      "fuentes": [
+        "depuracion/zorro20261213/VENTANA_MARCAS.md",
+        "depuracion/zorro20261213/RAZON_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_razon_precio",
+      "hasta": "zorro_dos_precios",
+      "tipo": "usa",
+      "detalle": "Pasar del índice uniforme al terminal uniforme.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/DOS_PRECIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_flecha_local",
+      "hasta": "zorro_dos_precios",
+      "tipo": "usa",
+      "detalle": "Comparar los mínimos de las dos componentes.",
+      "fuentes": [
+        "depuracion/zorro20261213/FLECHA_LOCAL.md",
+        "depuracion/zorro20261213/DOS_PRECIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_dos_precios",
+      "hasta": "zorro_tercer_precio",
+      "tipo": "usa",
+      "detalle": "Continuar la rama R por el precio anterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/DOS_PRECIOS.md",
+        "depuracion/zorro20261213/TERCER_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_razon_precio",
+      "hasta": "zorro_tercer_precio",
+      "tipo": "usa",
+      "detalle": "Normalizar la masa del tercer átomo.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/TERCER_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_tercer_precio",
+      "hasta": "zorro_rango_precio",
+      "tipo": "usa",
+      "detalle": "Ordenar las tres primeras familias.",
+      "fuentes": [
+        "depuracion/zorro20261213/TERCER_PRECIO.md",
+        "depuracion/zorro20261213/RANGO_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_cierre_techo",
+      "hasta": "zorro_rango_precio",
+      "tipo": "usa",
+      "detalle": "Contar las activaciones sin pérdida.",
+      "fuentes": [
+        "depuracion/zorro20261213/CIERRE_TECHO.md",
+        "depuracion/zorro20261213/RANGO_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_suma_periodos",
+      "hasta": "zorro_rango_precio",
+      "tipo": "usa",
+      "detalle": "Acotar la cantidad de cierres.",
+      "fuentes": [
+        "depuracion/zorro20261213/SUMA_PERIODOS.md",
+        "depuracion/zorro20261213/RANGO_PRECIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_razon_precio",
+      "hasta": "zorro_rango_precio",
+      "tipo": "usa",
+      "detalle": "Recuperar los mínimos de las pérdidas.",
+      "fuentes": [
+        "depuracion/zorro20261213/RAZON_PRECIO.md",
+        "depuracion/zorro20261213/RANGO_PRECIO.md"
       ]
     }
   ],

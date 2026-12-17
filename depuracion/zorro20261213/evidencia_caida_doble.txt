@@ -1,0 +1,31 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_doble_balota.txt y sus dependencias
+AscensoDoble MarcaDoble CaidaDoble MargenesDoble
+'AscensoDoble.inicio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AscensoDoble.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AscensoDoble.impares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AscensoDoble.racha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.cima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.ascenso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.alto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.evento' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.distingue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaDoble.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaidaDoble.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaidaDoble.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenesDoble.sube' does not depend on any axioms
+'MargenesDoble.baja' does not depend on any axioms
+'MargenesDoble.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenesDoble.cuenta' depends on axioms: [propext, Quot.sound]
+'MargenesDoble.perdidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_caida_doble.py --anchos 2097152 4194303 4194304 4194305 8388607 8388608 1099511627776 --trayectorias 1024 2048 4096 --centros 64
+h 2097152 i 817889 k 1279260 l 514525 márgenes 113247145861/781250 1321071/8432000 11803/4000 -989457/40000 -103863/25000 369432 298977/5000 pasa False
+h 4194303 i 1635778 k 2558522 l 1029051 márgenes 113277396277/390625 2354887/4216000 1355653/100000 5611/400 789351/50000 738866 7721833/50000 pasa True
+h 4194304 i 1635778 k 2558523 l 1029051 márgenes 453114198769/1562500 2035687/4216000 1443653/100000 485833/40000 183637/12500 738866 766703/5000 pasa True
+h 4194305 i 1635778 k 2558524 l 1029052 márgenes 45311881243/156250 1716487/4216000 318289/25000 245283/20000 777243/50000 738868 7662227/50000 pasa True
+h 8388607 i 3271556 k 5117048 l 2058103 márgenes 453174699601/781250 510519/421600 3652809/100000 11224/125 2723899/50000 1477734 17076353/50000 pasa True
+h 8388608 i 3271557 k 5117048 l 2058103 márgenes 453171230019/781250 11208907/8432000 3640809/100000 3504279/40000 333637/6250 1477734 4243513/12500 pasa True
+h 1099511627776 i 428809534832 k 670702092941 l 269759735292 márgenes 118812401745532211/1562500 52570322301/263500 149975949969/25000 813634547573/40000 259890488769/25000 193689968346 615725844387/12500 pasa True
+trayectorias h 1024 n 383 w 315 k 622 l 251 marcas distintas con regreso 19
+trayectorias h 2048 n 782 w 644 k 1247 l 502 marcas distintas con regreso 19
+trayectorias h 4096 n 1581 w 1304 k 2496 l 1004 marcas distintas con regreso 19

@@ -1,0 +1,17 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_dos_precios.txt y sus dependencias
+PuentePrecio TercerPrecio CortePrecio
+'PuentePrecio.estable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuentePrecio.conserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuentePrecio.llega' depends on axioms: [propext, Quot.sound]
+'PuentePrecio.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TercerPrecio.tercera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TercerPrecio.segundaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TercerPrecio.resto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CortePrecio.entra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CortePrecio.fuera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CortePrecio.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_tercer_precio.py --hasta 199999 --cotejo 16384
+200000 activaciones, cotejo hasta 16384 {'resto': 57408, 'tercera': 9260}
+primer valor fuera de las tres familias (Fraction(23, 13), 6, 91)
+residuos módulo 81 [8, 26, 35, 53, 62] masa de la tercera 5/108 5/128 acumulada 199/384

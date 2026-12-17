@@ -1,0 +1,24 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_todo_banda.txt y sus dependencias
+EmparejarFuente CadenaFuente ClaseFuente
+'EmparejarFuente.destino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarFuente.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarFuente.encuentro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarFuente.cierra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarFuente.previa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EmparejarFuente.raiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaFuente.quitar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaFuente.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaFuente.antecesores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaFuente.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaseFuente.inicio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaseFuente.estructura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaseFuente.circuito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClaseFuente.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_emparejar_fuente.py --hasta 200000 --cotejo 10000
+índices 200001 red completa hasta n 10000 cierres 0
+pares 200001 circuitos 144707 puntos fijos 120032 longitud máxima 14
+cadenas abiertas con aristas 18308 longitud máxima 9
+circuito desde el menor 27 31 91 103 175 111 283 159 303
+circuito desde el menor 123 139
+circuito desde el menor 231 391

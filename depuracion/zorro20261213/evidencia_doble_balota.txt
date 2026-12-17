@@ -1,0 +1,48 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_margenes_caida.txt y sus dependencias
+ProductoPalabras CuentaDensa LadoDenso DosLadosDensos BalotaDensa DobleBalota
+'ProductoPalabras.fibras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductoPalabras.producto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductoPalabras.letra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaDensa.combinacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaDensa.proporcion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaDensa.cuarto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadoDenso.estable' depends on axioms: [propext, Quot.sound]
+'LadoDenso.ampliar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LadoDenso.realizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosLadosDensos.cubrir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosLadosDensos.doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosLadosDensos.pegar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosLadosDensos.lleno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalotaDensa.combinar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalotaDensa.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalotaDensa.octavo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DobleBalota.maximo' depends on axioms: [propext, Quot.sound]
+'DobleBalota.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DobleBalota.bloque' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_doble_balota.py --enumerar 0 1 3 7 12 16 --tablas 0 1 12 40 64 200 1024
+n 0 inicio 0 paso 1 un extremo 1 ambos 1
+n 0 inicio 17 paso 27 un extremo 1 ambos 1
+n 0 inicio 1 paso 5 un extremo 1 ambos 1
+n 1 inicio 0 paso 1 un extremo 1 ambos 1
+n 1 inicio 17 paso 27 un extremo 1 ambos 1
+n 1 inicio 2 paso 5 un extremo 1 ambos 1
+n 3 inicio 0 paso 1 un extremo 2 ambos 1
+n 3 inicio 17 paso 27 un extremo 2 ambos 1
+n 3 inicio 8 paso 5 un extremo 2 ambos 1
+n 7 inicio 0 paso 1 un extremo 13 ambos 4
+n 7 inicio 17 paso 27 un extremo 13 ambos 4
+n 7 inicio 128 paso 5 un extremo 13 ambos 4
+n 12 inicio 0 paso 1 un extremo 196 ambos 39
+n 12 inicio 17 paso 27 un extremo 196 ambos 39
+n 12 inicio 4096 paso 5 un extremo 196 ambos 39
+n 16 inicio 0 paso 1 un extremo 1851 ambos 298
+n 16 inicio 17 paso 27 un extremo 1851 ambos 298
+n 16 inicio 65536 paso 5 un extremo 1851 ambos 298
+longitud 0 pesos con octavo 1 peso de ensayo 0 fracción bilateral en millonésimas 1000000
+longitud 1 pesos con octavo 1 peso de ensayo 1 fracción bilateral en millonésimas 1000000
+longitud 12 pesos con octavo 3 peso de ensayo 10 fracción bilateral en millonésimas 333333
+longitud 40 pesos con octavo 8 peso de ensayo 33 fracción bilateral en millonésimas 317647
+longitud 64 pesos con octavo 12 peso de ensayo 53 fracción bilateral en millonésimas 333333
+longitud 200 pesos con octavo 37 peso de ensayo 165 fracción bilateral en millonésimas 328331
+longitud 1024 pesos con octavo 184 peso de ensayo 845 fracción bilateral en millonésimas 331524

@@ -1,0 +1,38 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_longitud_prefijos.txt y sus dependencias
+ProductoInyectivo UnionCiclos SumaPeriodos PeriodoAltura PuntosCiclicos CantidadCiclos CotaExceso
+'ProductoInyectivo.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionCiclos.razon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionCiclos.vueltas' depends on axioms: [propext, Quot.sound]
+'UnionCiclos.interior' does not depend on any axioms
+'SumaPeriodos.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumaPeriodos.carga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumaPeriodos.sumaPeriodos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoAltura.peso' depends on axioms: [propext, Quot.sound]
+'PeriodoAltura.altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoAltura.todos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoAltura.grande' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuntosCiclicos.finitos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PuntosCiclicos.puntos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantidadCiclos.distintos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantidadCiclos.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantidadCiclos.cotaTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaExceso.representante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaExceso.exceso' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_suma_periodos.py --techos 1 2 7 16 17 41 1024 65536 262144 --anchos 4 8 16 32 64 128 256
+M 1 U 0 componentes 1 24C-M 23 exceso 0 puntos periódicos internos 0
+M 2 U 0 componentes 1 24C-M 22 exceso 0 puntos periódicos internos 2
+M 7 U 1 componentes 2 24C-M 41 exceso 0 puntos periódicos internos 2
+M 16 U 1 componentes 2 24C-M 32 exceso 0 puntos periódicos internos 2
+M 17 U 1 componentes 1 24C-M 7 exceso 0 puntos periódicos internos 2
+M 41 U 4 componentes 3 24C-M 31 exceso 0 puntos periódicos internos 2
+M 1024 U 85 componentes 44 24C-M 32 exceso 0 puntos periódicos internos 2
+M 65536 U 5461 componentes 2732 24C-M 32 exceso 0 puntos periódicos internos 2
+M 262144 U 21845 componentes 10924 24C-M 32 exceso 0 puntos periódicos internos 2
+h 4 bits de S 6 bits de la cota de ciclos 6 millonésimas de N 2312500
+h 8 bits de S 8 bits de la cota de ciclos 7 millonésimas de N 460937
+h 16 bits de S 15 bits de la cota de ciclos 13 millonésimas de N 100799
+h 32 bits de S 30 bits de la cota de ciclos 27 millonésimas de N 25355
+h 64 bits de S 60 bits de la cota de ciclos 56 millonésimas de N 3101
+h 128 bits de S 120 bits de la cota de ciclos 115 millonésimas de N 111
+h 256 bits de S 241 bits de la cota de ciclos 235 millonésimas de N 0

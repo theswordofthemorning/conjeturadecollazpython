@@ -1,0 +1,25 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_cierre_techo.txt y sus dependencias
+PicosTecho CotaCiclo MaximoCiclo
+'PicosTecho.fijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PicosTecho.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaCiclo.todos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaCiclo.marca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaCiclo.pico' depends on axioms: [propext, Quot.sound]
+'CotaCiclo.tope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximoCiclo.previo' depends on axioms: [propext, Quot.sound]
+'MaximoCiclo.mayor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximoCiclo.existeMarca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximoCiclo.caracteriza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaximoCiclo.unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_maximo_ciclo.py --hasta 65535 --fechas 0 1 2 4 8 16 32 64
+Antecedentes a dos pasos 131072 para 65536 marcas
+fecha, supera 4z, marca mayor, incumple regla, llega a 1, regla o llegada
+0 0 0 18432 0 18432
+1 0 0 20736 0 20736
+2 0 0 21056 0 21056
+4 4096 12288 22633 0 22633
+8 6144 19712 24931 2 24933
+16 10230 24943 26581 10 26591
+32 12416 27176 27496 673 28116
+64 13106 27793 27830 17240 40646

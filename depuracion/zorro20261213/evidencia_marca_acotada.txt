@@ -1,0 +1,33 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_precio_minimo.txt y sus dependencias
+BalotaRegreso PrefijoRegreso BloqueRegreso MarcaAcotada
+'BalotaRegreso.exacta' depends on axioms: [propext, Quot.sound]
+'BalotaRegreso.cuarto' depends on axioms: [propext, Quot.sound]
+'PrefijoRegreso.realizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefijoRegreso.margen' depends on axioms: [propext, Quot.sound]
+'PrefijoRegreso.bajo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueRegreso.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueRegreso.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueRegreso.altura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaAcotada.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_marca_acotada.py --hasta 16 --trayectorias 1024 2048 4096 --centros 64
+k 0 palabras en cada progresión 1
+k 1 palabras en cada progresión 1
+k 2 palabras en cada progresión 2
+k 3 palabras en cada progresión 3
+k 4 palabras en cada progresión 6
+k 5 palabras en cada progresión 10
+k 6 palabras en cada progresión 20
+k 7 palabras en cada progresión 35
+k 8 palabras en cada progresión 70
+k 9 palabras en cada progresión 126
+k 10 palabras en cada progresión 252
+k 11 palabras en cada progresión 462
+k 12 palabras en cada progresión 924
+k 13 palabras en cada progresión 1716
+k 14 palabras en cada progresión 3432
+k 15 palabras en cada progresión 6435
+k 16 palabras en cada progresión 12870
+h 1024 k 622 l 251 centros admitidos 19 orígenes y marcas distintos 19
+h 2048 k 1247 l 502 centros admitidos 19 orígenes y marcas distintos 5
+h 4096 k 2496 l 1004 centros admitidos 19 orígenes y marcas distintos 19

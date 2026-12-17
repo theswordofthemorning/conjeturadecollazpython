@@ -1,0 +1,42 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Módulos compilados desde cero 270
+SHA-256 de los nombres y fuentes en orden de compilación 5a4e26a54776c126568c12cef166e7af08c8a89c328ea3978d8b903cae78ded1
+TodoBanda.todo {X : Nat} (g : 2 ^ 4194304 ≤ X) :
+  ∃ M B,
+    M ^ 25 ≤ X ^ 28 ∧
+      X ^ 28 < (M + 1) ^ 25 ∧
+        X ^ 8539 < B ^ 10000 ∧
+          ∃ m n j,
+            (∀ (i : Nat), i < B → TodoBanda.Resultado X M (m i) (n i) (j i)) ∧
+              (∀ (a b : Nat), a < B → b < B → m a = m b → a = b) ∧ ∀ (a b : Nat), a < B → b < B → n a = n b → a = b
+def TodoBanda.Resultado : Nat → Nat → Nat → Nat → Nat → Prop :=
+fun X M m n j =>
+  1 < m ∧
+    m ≤ X ∧
+      M < 24 * n + 17 ∧
+        24 * n + 17 < 16 * M ∧
+          PrecioMinimo.Primero (24 * n + 17) m ∧
+            j ^ 10000 < X ^ 2101 ∧
+              DosParesFinales.Primera m j ∧
+                (∃ i, i < j ∧ 2 * M < Salidas.iterar i m) ∧ ∀ (i : Nat), i ≤ j → Salidas.iterar i m < 72 * M
+def PrecioMinimo.Primero : Nat → Nat → Prop :=
+fun H x => (∃ y, TechoTerminal.Red H x y ∧ y < x) ∧ ∀ (L y : Nat), TechoTerminal.Red L x y → y < x → H ≤ L
+def DosParesFinales.Primera : Nat → Nat → Prop :=
+fun x k => Salidas.iterar k x < x ∧ ∀ (i : Nat), i < k → x ≤ Salidas.iterar i x
+def Salidas.T : Nat → Nat :=
+fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+def Salidas.iterar : Nat → Nat → Nat :=
+fun x x_1 => Nat.brecOn (motive := fun x => Nat → Nat) x Salidas.iterar._f x_1
+inductive TechoTerminal.Red : Nat → Nat → Nat → Prop
+number of parameters: 1
+constructors:
+TechoTerminal.Red.base : ∀ {M x : Nat}, 0 < x → x ≤ M → TechoTerminal.Red M x x
+TechoTerminal.Red.baja : ∀ {M x y : Nat}, 0 < x → x ≤ M → VecinasPrefijo.Baja x y → TechoTerminal.Red M x y
+TechoTerminal.Red.vuelta : ∀ {M x y : Nat}, TechoTerminal.Red M x y → TechoTerminal.Red M y x
+TechoTerminal.Red.unir : ∀ {M x y z : Nat}, TechoTerminal.Red M x y → TechoTerminal.Red M y z → TechoTerminal.Red M x z
+def VecinasPrefijo.Baja : Nat → Nat → Prop :=
+fun a b =>
+  a % 2 = 0 ∧ b = a / 2 ∨
+    a > 1 ∧ a % 4 = 1 ∧ 4 * b = 3 * a + 1 ∨
+      a % 3 = 2 ∧ 3 * b + 1 = 2 * a ∨ a > 1 ∧ a % 2 = 1 ∧ b = a / 2 ∧ ∃ F, VecinasPrefijo.FinImpar a F ∧ F % 4 = 1
+'TodoBanda.todo' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,31 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_binomiales_caida.txt y sus dependencias
+PesoUmbral PesoDescartes PresupuestoDoble
+'PesoUmbral.comparar' depends on axioms: [propext]
+'PesoUmbral.ternaria' depends on axioms: [propext, Quot.sound]
+'PesoUmbral.fijo' depends on axioms: [propext]
+'PesoUmbral.ajustar' depends on axioms: [propext, Quot.sound]
+'PesoUmbral.diecinueve' depends on axioms: [propext, Quot.sound]
+'PesoDescartes.pendiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoDescartes.capa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoDescartes.lentas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoDescartes.presupuesto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresupuestoDoble.altura' depends on axioms: [propext, Quot.sound]
+'PresupuestoDoble.margenes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresupuestoDoble.menores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresupuestoDoble.tardias' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_peso_descartes.py --arboles 0 1 2 15 32 63 128 192 --anchos 2097152 4194303 4194304 4194305 8388608 1099511627776
+n 0 piso 0 cota 1 acumulada 1 bosque 0
+n 1 piso 0 cota 2 acumulada 2 bosque 3
+n 2 piso 1 cota 3 acumulada 4 bosque 5
+n 15 piso 9 cota 16 acumulada 7035 bosque 29554
+n 32 piso 20 cota 32 acumulada 243296905 bosque 972957626
+n 63 piso 39 cota 61 acumulada 81736296667595362 bosque 631258944854264614
+n 128 piso 80 cota 123 acumulada 132680061397348520145676083214092970 bosque 1216800371630013688878643915296471442
+n 192 piso 121 cota 184 acumulada 159790747697676386043480335975104508778753744806088911 bosque 940587599598946793207812991753744032734695416330059364
+h 2097152 H 22 E 1790759 L 1885067 W 2348815 A 440610 márgenes -4 369433 40 440561 1845489
+h 4194303 H 22 E 3581516 L 3770133 W 4697624 A 881222 márgenes 16 738867 135 881173 3690982
+h 4194304 H 23 E 3581517 L 3770134 W 4697625 A 881222 márgenes 15 738867 133 881171 3690983
+h 4194305 H 23 E 3581518 L 3770134 W 4697626 A 881222 márgenes 16 738869 133 881171 3690984
+h 8388608 H 24 E 7163033 L 7540268 W 9395246 A 1762445 márgenes 54 1477735 318 1762392 7381970
+h 1099511627776 H 41 E 938872978958 L 988318016859 W 1231453023114 A 231007392994 márgenes 10395619 193689968347 49258028 231007392907 967570232438

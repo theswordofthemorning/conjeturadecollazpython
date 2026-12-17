@@ -1,0 +1,27 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_pico_ordinario.txt y sus dependencias
+MasaParidades SumaParidades ContraccionParidades LongitudAcotada
+'MasaParidades.total' depends on axioms: [propext, Quot.sound]
+'MasaParidades.identidad' depends on axioms: [propext, Quot.sound]
+'MasaParidades.alto' depends on axioms: [propext, Quot.sound]
+'SumaParidades.inyectiva' depends on axioms: [propext, Quot.sound]
+'SumaParidades.ventanas' depends on axioms: [propext, Quot.sound]
+'ContraccionParidades.cota' depends on axioms: [propext, Quot.sound]
+'ContraccionParidades.bloques' depends on axioms: [propext, Quot.sound]
+'ContraccionParidades.tasa' depends on axioms: [propext]
+'ContraccionParidades.precisa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudAcotada.cubrir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudAcotada.presupuesto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudAcotada.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_longitud_acotada.py --hasta 16 --escalas 0 1 2 19 20 32 64 128
+Progresión 0 1 longitudes de 0 a 16 suma final 281474976710656
+Progresión 17 27 longitudes de 0 a 16 suma final 281474976710656
+Progresión 13 81 longitudes de 0 a 16 suma final 281474976710656
+k 0 bits de N y cota 1 8 cota < N False millonésimas de N 128000000
+k 1 bits de N y cota 9 19 cota < N False millonésimas de N 1127417968
+k 2 bits de N y cota 17 23 cota < N False millonésimas de N 85253463
+k 19 bits de N y cota 153 153 cota < N False millonésimas de N 1052608
+k 20 bits de N y cota 161 160 cota < N True millonésimas de N 817584
+k 32 bits de N y cota 257 252 cota < N True millonésimas de N 39420
+k 64 bits de N y cota 513 496 cota < N True millonésimas de N 12
+k 128 bits de N y cota 1025 985 cota < N True millonésimas de N 0

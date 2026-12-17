@@ -2868,6 +2868,248 @@
       "formula": "Hay visita a tiempo a la derecha desde otro código.",
       "copa": "Hay visita a tiempo a la izquierda desde otro código.",
       "evidencia": "depuracion/zorro20261213/evidencia_fibra_total.txt"
+    },
+    {
+      "serie": "cambio_unica",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_comparar",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Una única salida exterior.",
+      "copa": "Descenso en M.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_reloj",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_comparar",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso al ampliar sólo el plazo.",
+      "copa": "Descenso al ampliar sólo el límite de índices.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_ambos",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_comparar",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Desciende con al menos un cambio aislado.",
+      "copa": "Desciende con ambos cambios a la vez.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_primera",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_visita",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso con salidas E propias.",
+      "copa": "Descenso con E.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_visita",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_visita",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso con visitas V propias.",
+      "copa": "Descenso con V.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_repite",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_visita",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso con V.",
+      "copa": "Descenso con R.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_libre",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_libre",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso con F.",
+      "copa": "Descenso con M.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "cambio_restante",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_libre",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Descenso con F o R.",
+      "copa": "Descenso con M.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "puente_altura",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_puente",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Puente de un solo lado.",
+      "copa": "Descenso con M.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "puente_inicial",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_puente",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Puente con contacto inicial.",
+      "copa": "Puente visitado hasta 2H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "puente_restante",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_restante",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋. Sólo los éxitos con 2L que fallan con F y R por separado.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Puente con contacto inicial.",
+      "copa": "Puente de un solo lado.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "puente_tardio",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_restante",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋. Sólo los éxitos con 2L que fallan con F y R por separado.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Puente con contacto inicial visitado entre H+1 y 2H.",
+      "copa": "Puente visitado hasta 2H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "puente_lado",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_altura_restante",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido w en [L,2L) de la red inicial, h=13…18 y H=⌊6h/5⌋. Sólo los éxitos con 2L que fallan con F y R por separado.",
+      "reloj": "Plazo inicial H y siguiente K=⌊6(h+1)/5⌋. Las letras se definen en CONTROL_CAMBIO_ALTURA.md.",
+      "formula": "Puente izquierdo.",
+      "copa": "Puente derecho.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cambio_altura.txt"
+    },
+    {
+      "serie": "sentido_coste",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_lista_sentido",
+      "parametro": "Altura binaria h.",
+      "dominio": "Sólo los 10125 descensos al duplicar L=2^(h+1) con plazo fijo H=⌊6h/5⌋. Un mínimo elegido antiguo por componente en [L,2L), h=13…18.",
+      "reloj": "Se mantiene el plazo H al duplicar L. Selector P, D, R, V.",
+      "formula": "Hay descenso dirigido desde el pendiente.",
+      "copa": "Se alcanza el coste mínimo desde el pendiente siguiendo las flechas.",
+      "evidencia": "depuracion/zorro20261213/evidencia_orientacion.txt"
+    },
+    {
+      "serie": "sentido_longitud",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_lista_sentido",
+      "parametro": "Altura binaria h.",
+      "dominio": "Sólo los 10125 descensos al duplicar L=2^(h+1) con plazo fijo H=⌊6h/5⌋. Un mínimo elegido antiguo por componente en [L,2L), h=13…18.",
+      "reloj": "Se mantiene el plazo H al duplicar L. Selector P, D, R, V.",
+      "formula": "Se necesitan dos o más lados nuevos.",
+      "copa": "Desde el pendiente se alcanza el óptimo siguiendo las flechas.",
+      "evidencia": "depuracion/zorro20261213/evidencia_orientacion.txt"
+    },
+    {
+      "serie": "sentido_raiz",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_lista_sentido",
+      "parametro": "Altura binaria h.",
+      "dominio": "Sólo los 10125 descensos al duplicar L=2^(h+1) con plazo fijo H=⌊6h/5⌋. Un mínimo elegido antiguo por componente en [L,2L), h=13…18.",
+      "reloj": "Se mantiene el plazo H al duplicar L. Selector P, D, R, V.",
+      "formula": "La pieza de partida ya es la raíz ampliada.",
+      "copa": "No se obtiene descenso hacia delante desde ella.",
+      "evidencia": "depuracion/zorro20261213/evidencia_orientacion.txt"
+    },
+    {
+      "serie": "sentido_encuentro",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_lista_doble",
+      "parametro": "Altura binaria h.",
+      "dominio": "Sólo los 10125 descensos al duplicar L=2^(h+1) con plazo fijo H=⌊6h/5⌋. Un mínimo elegido antiguo por componente en [L,2L), h=13…18.",
+      "reloj": "Se mantiene el plazo H al duplicar L. Selector P, D, R, V.",
+      "formula": "Desde una marca menor se alcanza el óptimo.",
+      "copa": "La suma de los dos costes hasta una pieza común es óptima.",
+      "evidencia": "depuracion/zorro20261213/evidencia_orientacion.txt"
+    },
+    {
+      "serie": "sentido_prioridad",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_lista_inverso",
+      "parametro": "Altura binaria h.",
+      "dominio": "Sólo los 10125 descensos al duplicar L=2^(h+1) con plazo fijo H=⌊6h/5⌋. Un mínimo elegido antiguo por componente en [L,2L), h=13…18.",
+      "reloj": "Se mantiene el plazo H al duplicar L. Selector R, D, P, V.",
+      "formula": "Desde el pendiente se alcanza el óptimo.",
+      "copa": "Desde una marca menor se alcanza el óptimo.",
+      "evidencia": "depuracion/zorro20261213/evidencia_orientacion.txt"
+    },
+    {
+      "serie": "codigo_doble",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_primer_codigo_censo",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido en [L,2L), L=2^(h+1), h=13…18 y H=⌊6h/5⌋.",
+      "reloj": "Fecha del primer código menor desde el propio origen, comparada con múltiplos del plazo inicial H o con la primera caída ordinaria.",
+      "formula": "Descenso en la ampliación conjunta.",
+      "copa": "Hoja de código menor hasta 2H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_primer_codigo.txt"
+    },
+    {
+      "serie": "codigo_triple",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_primer_codigo_plazos",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido en [L,2L), L=2^(h+1), h=13…18 y H=⌊6h/5⌋. Sólo los que siguen pendientes al duplicar L y subir el plazo a ⌊6(h+1)/5⌋.",
+      "reloj": "Fecha del primer código menor desde el propio origen, comparada con múltiplos del plazo inicial H o con la primera caída ordinaria.",
+      "formula": "Primera caída ordinaria antes que el código menor.",
+      "copa": "Hoja de código menor hasta 3H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_primer_codigo.txt"
+    },
+    {
+      "serie": "codigo_largo",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_primer_codigo_plazos",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido en [L,2L), L=2^(h+1), h=13…18 y H=⌊6h/5⌋. Sólo los que siguen pendientes al duplicar L y subir el plazo a ⌊6(h+1)/5⌋.",
+      "reloj": "Fecha del primer código menor desde el propio origen, comparada con múltiplos del plazo inicial H o con la primera caída ordinaria.",
+      "formula": "Hoja de código menor hasta 5H.",
+      "copa": "Hoja de código menor hasta 10H.",
+      "evidencia": "depuracion/zorro20261213/evidencia_primer_codigo.txt"
+    },
+    {
+      "serie": "codigo_antes",
+      "familia": "Ratón y Leonas",
+      "clave": "zorro_primer_codigo_orden",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido en [L,2L), L=2^(h+1), h=13…18 y H=⌊6h/5⌋. Sólo los que siguen pendientes al duplicar L y subir el plazo a ⌊6(h+1)/5⌋.",
+      "reloj": "Fecha del primer código menor desde el propio origen, comparada con múltiplos del plazo inicial H o con la primera caída ordinaria.",
+      "formula": "El código menor se adelanta a la primera caída ordinaria.",
+      "copa": "Empatan ambas fechas.",
+      "evidencia": "depuracion/zorro20261213/evidencia_primer_codigo.txt"
     }
   ],
   "precision": [
@@ -2927,7 +3169,11 @@
     "cruce_regreso_total_20261216.jsonl",
     "cruce_derechas_20261216.jsonl",
     "cruce_giro_y_20261216.jsonl",
-    "cruce_fibra_total_20261216.jsonl"
+    "cruce_fibra_total_20261216.jsonl",
+    "cruce_cambio_altura_20261217.jsonl",
+    "cruce_puentes_altura_20261217.jsonl",
+    "cruce_orientacion_20261217.jsonl",
+    "cruce_primer_codigo_20261217.jsonl"
   ],
   "bandas": [
     "bandas_20261214.jsonl"

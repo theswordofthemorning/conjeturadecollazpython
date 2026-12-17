@@ -1,0 +1,29 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_demora_diadica.txt y sus dependencias
+DosParesFinales SufijoDiadico TrasladoSufijo
+'DosParesFinales.inicio' depends on axioms: [propext, Quot.sound]
+'DosParesFinales.correccion' depends on axioms: [propext, Quot.sound]
+'DosParesFinales.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosParesFinales.primera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosParesFinales.pico' depends on axioms: [propext, Quot.sound]
+'SufijoDiadico.leer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SufijoDiadico.realiza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SufijoDiadico.unir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SufijoDiadico.caer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoSufijo.trasladar' depends on axioms: [propext, Quot.sound]
+'TrasladoSufijo.previo' depends on axioms: [propext, Quot.sound]
+'TrasladoSufijo.elige' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrasladoSufijo.aislado' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_caida_diadica.py --anchos 112 128 157 192 256 512 --bloques 14 --muestras 16
+h 112 borde inferior m 14 salto en millonésimas de K 30788 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 20
+h 112 borde superior m 14 salto en millonésimas de K 30788 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 20
+h 128 borde inferior m 14 salto en millonésimas de K 22614 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 26
+h 128 borde superior m 14 salto en millonésimas de K 22614 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 26
+h 157 borde inferior m 14 salto en millonésimas de K 21091 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 37
+h 157 borde superior m 14 salto en millonésimas de K 21091 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 37
+h 192 borde inferior m 14 salto en millonésimas de K 26676 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 50
+h 192 borde superior m 14 salto en millonésimas de K 26676 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 50
+h 256 borde inferior m 14 salto en millonésimas de K 28032 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 73
+h 256 borde superior m 14 salto en millonésimas de K 28032 caídas en h+1 y h+2 16 0 pico mayor en bits de ⌊pico/M⌋ 73
+h 512 borde inferior m 14 salto en millonésimas de K 27627 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 168
+h 512 borde superior m 14 salto en millonésimas de K 27627 caídas en h+1 y h+2 0 16 pico mayor en bits de ⌊pico/M⌋ 168

@@ -1,0 +1,61 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras las dependencias de evidencia_cambio_altura.txt y los módulos de evidencia_orientacion.txt
+SalidaExacta RelojComun PeriodoTerminal CotaReloj UmbralVuelta PrimeraHora PlazoUno
+'SalidaExacta.reconocer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SalidaExacta.termina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SalidaExacta.fuera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SalidaExacta.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SalidaExacta.reduccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojComun.vecina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojComun.inicioComun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojComun.flecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelojComun.trasladar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoTerminal.avanzar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoTerminal.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoTerminal.comparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodoTerminal.espectro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaReloj.ultimaCota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaReloj.plazo' depends on axioms: [propext, Quot.sound]
+'CotaReloj.techo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaReloj.maximo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralVuelta.potencias' does not depend on any axioms
+'UmbralVuelta.ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralVuelta.filas' does not depend on any axioms
+'UmbralVuelta.limite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraHora.diferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraHora.coste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraHora.flecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeraHora.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoUno.construir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoUno.quitar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoUno.llega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlazoUno.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_periodo.py --alturas 26 27 30 35 40 50 60 100 128 256 512 1024 --maximo 2000 --origenes 1 2 3 4 5 7 8 16 17 27 97 3201023 12804095
+Extremos e/p 65049/111202 46408/79335
+Suma de numeradores y denominadores 111457 190537
+26 31 45 2477
+27 32 49 2275
+30 36 62 1798
+35 42 82 1360
+40 48 103 1083
+50 60 144 775
+60 72 185 603
+100 120 349 320
+128 153 463 241
+256 307 988 113
+512 614 2038 55
+1024 1228 4137 27
+x inicial hora_lista pares_hasta_uno primer_plazo_con_hoja_uno
+1 1 0 0 0
+2 1 0 1 0
+3 1 1 3 0
+4 1 1 2 0
+5 1 1 3 0
+7 7 4 6 2
+8 1 1 3 0
+16 1 2 4 0
+17 7 4 6 0
+27 27 27 29 60
+97 27 30 32 65
+3201023 1067007 48 50 89
+12804095 4268031 50 52 91

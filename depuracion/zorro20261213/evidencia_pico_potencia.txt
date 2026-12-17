@@ -1,0 +1,31 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_caida_diadica.txt y sus dependencias
+PesoDelPico DosPesos CotaPicoPotencia
+'PesoDelPico.gradual' depends on axioms: [propext, Quot.sound]
+'PesoDelPico.franja' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoDelPico.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoDelPico.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DosPesos.cruzar' depends on axioms: [propext, Quot.sound]
+'DosPesos.partir' depends on axioms: [propext, Quot.sound]
+'DosPesos.periodoDoble' depends on axioms: [propext, Quot.sound]
+'DosPesos.mitad' depends on axioms: [propext, Quot.sound]
+'CotaPicoPotencia.aporta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CotaPicoPotencia.todos' depends on axioms: [propext, Quot.sound]
+'CotaPicoPotencia.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_pico_potencia.py --techos 1 2 7 17 63 128 1024 16384 65535 65536 --anchos 112 128 157 192 256 --bloques 14 --fraccion 3 25
+λ 3 / 25 aproximaciones de t y F 0.5290053156 0.8775870820
+M 1 Y 2 altos 0 entre x>2h 0 cota sin 2h 0 máximo sin umbral 0
+M 2 Y 3 altos 0 entre x>2h 0 cota sin 2h 4 máximo sin umbral 0
+M 7 Y 9 altos 0 entre x>2h 0 cota sin 2h 16 máximo sin umbral 8
+M 17 Y 24 altos 1 entre x>2h 1 cota sin 2h 72 máximo sin umbral 26
+M 63 Y 104 altos 1 entre x>2h 1 cota sin 2h 134 máximo sin umbral 152
+M 128 Y 230 altos 3 entre x>2h 3 cota sin 2h 504 máximo sin umbral 728
+M 1024 Y 2353 altos 5 entre x>2h 5 cota sin 2h 2964 máximo sin umbral 6560
+M 16384 Y 52499 altos 121 entre x>2h 121 cota sin 2h 32548 máximo sin umbral 492074
+M 65535 Y 248000 altos 260 entre x>2h 260 cota sin 2h 54182 máximo sin umbral 2027348
+M 65536 Y 248004 altos 165 entre x>2h 165 cota sin 2h 118472 máximo sin umbral 3365792
+h 112 inferior 458841 superior 684545695181031771969000522618
+h 128 inferior 7907930735 superior 23211571892407612387289239647781680
+h 157 inferior 276694434517968662 superior 941184547276773044599823243984232070802014
+h 192 inferior 374635113805296249153885904 superior 1513071021078626337713158592888277592291592325825092
+h 256 inferior 26802715542356139074374549821191453029516427 superior 101414578772041349908688470032887988659268571299817589160675106474024

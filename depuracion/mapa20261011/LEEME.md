@@ -1,4 +1,4 @@
-# El arca del laboratorio — actualización del 16-12-2026
+# El arca del laboratorio — actualización del 17-12-2026
 
 [Abrir el mapa completo](MapaDependenciasComplex.html) · [Ver las tablas](MapaDependenciasComplex.html#base) · [Reconstrucción histórica](RECONSTRUCCION.md) · [Auditoría](auditoria_mapa.json) · [Navegación](navegacion.json)
 
@@ -14,7 +14,9 @@ Los datos se descomprimen por pestaña en el navegador con `DecompressionStream`
 
 ## Cobertura
 
-79 entradas, 349 piezas en nueve ramas, 709 relaciones, 1917 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
+79 entradas, 431 piezas en nueve ramas, 932 relaciones, 2324 afirmaciones y 87 correcciones. El inventario contiene 76 nombres de animales, Focas como alias de Queltehues, la subteoría Lurrus y la fase del Zorro.
+
+- [Balance del 17 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-17-de-diciembre). Los reinicios, el control entre alturas, la orientación, la lista, el peso de una vuelta, los primeros plazos, los retrasos, la fuente entrante, las cadenas unitarias, el coste mínimo, las excursiones finitas, el recuento de ciclos, el techo mínimo, la conexión finita, las cotas de longitud, la suma de períodos, la caída diádica, los picos de potencia, las excursiones por marcas, la ley de los mínimos, la visibilidad, los regresos rápidos, los precios, el emparejamiento, la densidad de circuitos, el ritmo de récords, las omisiones de visitas, las longitudes de cadenas, las búsquedas inversas, la concentración en circuitos, las leyes de tamaños, las estimaciones ternarias y la mediana del precio relativo aportan 323 afirmaciones demostradas y 84 medidas.
 
 - [Balance del 16 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-16-de-diciembre). Veintiséis fichas, setenta y cinco afirmaciones demostradas y veinticinco medidas sobre el exponente suficiente de 0,91, el cuarto adicional, el visitante mínimo, la inducción, los plazos de entrada, el grafo de reuniones anteriores, la inducción simultánea, las tres clases al plazo de 6h/5, las entradas en la racha de y y el corte por peso.
 - [Balance del 15 de diciembre](../zorro20261213/RECORRIDO.md#balance-del-15-de-diciembre). Se añadieron 68 fichas del Zorro, una de Gatas y Ratón y 67 de Ratón y Leonas con aportes de Cigarras. Las 175 afirmaciones nuevas se reparten entre 128 demostradas y 47 medidas. Se conservan los nombres del inventario.

@@ -1,0 +1,30 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_espera_marcas.txt y sus dependencias
+MarcaAscendente MargenesMarca
+'MarcaAscendente.estrecho' depends on axioms: [propext, Quot.sound]
+'MarcaAscendente.bajoFin' depends on axioms: [propext, Quot.sound]
+'MarcaAscendente.distingue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaAscendente.comparte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarcaAscendente.baja' depends on axioms: [propext]
+'MargenesMarca.pendiente' does not depend on any axioms
+'MargenesMarca.entropiaSuperior' does not depend on any axioms
+'MargenesMarca.entropiaInferior' does not depend on any axioms
+'MargenesMarca.mayorante' does not depend on any axioms
+'MargenesMarca.margenes' does not depend on any axioms
+'MargenesMarca.desde' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_excursion_marcas.py --anchos 1024 8192 65536 131071 131072 131073 262144 --trayectorias 1024 1201 2048 4096
+trayectoria 1024 extremo superior False fecha del evento 384 bits del índice 1147 bits al final 917 extra 2
+trayectoria 1024 extremo superior True fecha del evento 384 bits del índice 1147 bits al final 917 extra 2
+trayectoria 1201 extremo superior False fecha del evento 450 bits del índice 1345 bits al final 1074 extra 1
+trayectoria 1201 extremo superior True fecha del evento 450 bits del índice 1345 bits al final 1074 extra 1
+trayectoria 2048 extremo superior False fecha del evento 768 bits del índice 2294 bits al final 1830 extra 1
+trayectoria 2048 extremo superior True fecha del evento 768 bits del índice 2294 bits al final 1830 extra 1
+trayectoria 4096 extremo superior False fecha del evento 1536 bits del índice 4586 bits al final 3654 extra 0
+trayectoria 4096 extremo superior True fecha del evento 1536 bits del índice 4586 bits al final 3654 extra 0
+h 1024 i 384 r 323 bits extra 3 bits de marcas, pequeños, lentos, meta 826 884 888 873 margen en bits enteros sin margen
+h 8192 i 3072 r 2562 bits extra 0 bits de marcas, pequeños, lentos, meta 6920 6965 6977 6966 margen en bits enteros sin margen
+h 65536 i 24576 r 20471 bits extra 0 bits de marcas, pequeños, lentos, meta 55717 55615 55665 55708 margen en bits enteros 9
+h 131071 i 49151 r 40938 bits extra 0 bits de marcas, pequeños, lentos, meta 111487 111213 111305 111413 margen en bits enteros 74
+h 131072 i 49152 r 40938 bits extra 0 bits de marcas, pequeños, lentos, meta 111490 111214 111306 111414 margen en bits enteros 76
+h 131073 i 49152 r 40938 bits extra 0 bits de marcas, pequeños, lentos, meta 111490 111215 111307 111414 margen en bits enteros 76
+h 262144 i 98304 r 81873 bits extra 0 bits de marcas, pequeños, lentos, meta 223036 222410 222588 222825 margen en bits enteros 211

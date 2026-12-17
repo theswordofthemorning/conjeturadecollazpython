@@ -1,0 +1,32 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_reloj_cruce.txt y sus dependencias
+VentanaMarcas
+'VentanaMarcas.salto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VentanaMarcas.modulo' depends on axioms: [propext, Quot.sound]
+'VentanaMarcas.repeticion' depends on axioms: [propext, Quot.sound]
+'VentanaMarcas.intervalo' depends on axioms: [propext, Quot.sound]
+python3 -B control_ventana_marcas.py --origenes 1 4 31 256 2047 8192 16385 65536 --factores 2 3 6 --banda 3
+X 1 M 2 banda hasta 6 fechas 0 a 0 cuentas 0 cotas finales 0 0
+X 1 M 3 banda hasta 9 fechas 0 a 0 cuentas 0 cotas finales 0 0
+X 1 M 6 banda hasta 18 fechas 0 a 0 cuentas 0 cotas finales 0 0
+X 4 M 8 banda hasta 24 fechas 0 a 2 cuentas 0 0 0 cotas finales 0 0
+X 4 M 12 banda hasta 36 fechas 0 a 2 cuentas 0 0 0 cotas finales 0 0
+X 4 M 24 banda hasta 72 fechas 0 a 2 cuentas 0 0 0 cotas finales 0 0
+X 31 M 62 banda hasta 186 fechas 0 a 4 cuentas 0 0 0 0 0 cotas finales 0 1
+X 31 M 93 banda hasta 279 fechas 0 a 4 cuentas 0 0 0 0 0 cotas finales 0 0
+X 31 M 186 banda hasta 558 fechas 0 a 4 cuentas 0 0 0 0 0 cotas finales 0 0
+X 256 M 512 banda hasta 1536 fechas 0 a 8 cuentas 0 0 0 0 0 1 3 3 3 cotas finales 3 15
+X 256 M 768 banda hasta 2304 fechas 0 a 8 cuentas 0 0 0 0 0 0 1 1 2 cotas finales 2 9
+X 256 M 1536 banda hasta 4608 fechas 0 a 8 cuentas 0 0 0 0 0 0 0 0 0 cotas finales 0 3
+X 2047 M 4094 banda hasta 12282 fechas 0 a 10 cuentas 0 0 0 0 0 7 18 23 25 26 26 cotas finales 26 71
+X 2047 M 6141 banda hasta 18423 fechas 0 a 10 cuentas 0 0 0 0 0 0 4 9 12 14 15 cotas finales 15 39
+X 2047 M 12282 banda hasta 36846 fechas 0 a 10 cuentas 0 0 0 0 0 0 0 0 2 3 4 cotas finales 4 12
+X 8192 M 16384 banda hasta 49152 fechas 0 a 13 cuentas 0 0 0 0 0 28 71 92 99 104 106 107 108 109 cotas finales 109 501
+X 8192 M 24576 banda hasta 73728 fechas 0 a 13 cuentas 0 0 0 0 0 0 14 35 46 53 57 61 64 64 cotas finales 64 296
+X 8192 M 49152 banda hasta 147456 fechas 0 a 13 cuentas 0 0 0 0 0 0 0 0 7 12 14 19 21 21 cotas finales 21 126
+X 16385 M 32770 banda hasta 98310 fechas 0 a 14 cuentas 0 0 0 0 0 57 143 185 202 212 216 218 221 222 222 cotas finales 222 999
+X 16385 M 49155 banda hasta 147465 fechas 0 a 14 cuentas 0 0 0 0 0 0 29 71 93 107 116 120 124 126 128 cotas finales 128 594
+X 16385 M 98310 banda hasta 294930 fechas 0 a 14 cuentas 0 0 0 0 0 0 0 0 14 24 29 38 43 47 51 cotas finales 51 258
+X 65536 M 131072 banda hasta 393216 fechas 0 a 16 cuentas 0 0 0 0 0 227 569 739 802 845 862 871 876 878 879 879 879 cotas finales 879 3998
+X 65536 M 196608 banda hasta 589824 fechas 0 a 16 cuentas 0 0 0 0 0 0 114 284 370 428 470 489 509 518 522 524 528 cotas finales 528 2373
+X 65536 M 393216 banda hasta 1179648 fechas 0 a 16 cuentas 0 0 0 0 0 0 0 0 54 96 114 149 169 181 197 204 212 cotas finales 212 1055

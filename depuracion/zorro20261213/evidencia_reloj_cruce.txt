@@ -1,0 +1,41 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_reloj_minimos.txt y sus dependencias
+ConteoTernario CruceTernario
+'ConteoTernario.girar' depends on axioms: [propext, Quot.sound]
+'ConteoTernario.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConteoTernario.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruceTernario.binaria' depends on axioms: [propext, Quot.sound]
+'CruceTernario.periodo' depends on axioms: [propext, Quot.sound]
+'CruceTernario.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruceTernario.recurrencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_reloj_cruce.py --anchos 0 1 3 6 9 10 --umbrales 1/2 1 5/4 2 4
+h 0 D 1/2 raíces 1 en 1 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 0 D 1 raíces 0 en 1 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 0 D 5/4 raíces 0 en 1 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 0 D 2 raíces 0 en 1 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 0 D 4 raíces 0 en 1 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 1 D 1/2 raíces 3 en 3 sumas de fechas primera, máxima ganancia y última 0 1 1
+h 1 D 1 raíces 1 en 3 sumas de fechas primera, máxima ganancia y última 1 1 1
+h 1 D 5/4 raíces 1 en 3 sumas de fechas primera, máxima ganancia y última 1 1 1
+h 1 D 2 raíces 0 en 3 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 1 D 4 raíces 0 en 3 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 3 D 1/2 raíces 27 en 27 sumas de fechas primera, máxima ganancia y última 0 22 45
+h 3 D 1 raíces 12 en 27 sumas de fechas primera, máxima ganancia y última 18 22 30
+h 3 D 5/4 raíces 9 en 27 sumas de fechas primera, máxima ganancia y última 9 13 13
+h 3 D 2 raíces 3 en 27 sumas de fechas primera, máxima ganancia y última 6 7 7
+h 3 D 4 raíces 0 en 27 sumas de fechas primera, máxima ganancia y última 0 0 0
+h 6 D 1/2 raíces 729 en 729 sumas de fechas primera, máxima ganancia y última 0 859 1908
+h 6 D 1 raíces 333 en 729 sumas de fechas primera, máxima ganancia y última 540 859 1170
+h 6 D 5/4 raíces 288 en 729 sumas de fechas primera, máxima ganancia y última 459 724 918
+h 6 D 2 raíces 99 en 729 sumas de fechas primera, máxima ganancia y última 252 337 360
+h 6 D 4 raíces 9 en 729 sumas de fechas primera, máxima ganancia y última 36 40 40
+h 9 D 1/2 raíces 19683 en 19683 sumas de fechas primera, máxima ganancia y última 0 26221 64962
+h 9 D 1 raíces 9045 en 19683 sumas de fechas primera, máxima ganancia y última 15066 26221 37449
+h 9 D 5/4 raíces 7857 en 19683 sumas de fechas primera, máxima ganancia y última 13122 22657 30861
+h 9 D 2 raíces 2808 en 19683 sumas de fechas primera, máxima ganancia y última 7884 11128 12195
+h 9 D 4 raíces 477 en 19683 sumas de fechas primera, máxima ganancia y última 2862 3163 3429
+h 10 D 1/2 raíces 59049 en 59049 sumas de fechas primera, máxima ganancia y última 0 81007 216108
+h 10 D 1 raíces 27135 en 59049 sumas de fechas primera, máxima ganancia y última 45198 81007 114642
+h 10 D 5/4 raíces 23571 en 59049 sumas de fechas primera, máxima ganancia y última 39366 70315 94878
+h 10 D 2 raíces 8883 en 59049 sumas de fechas primera, máxima ganancia y última 28242 38320 45765
+h 10 D 4 raíces 1431 en 59049 sumas de fechas primera, máxima ganancia y última 8586 9835 10620

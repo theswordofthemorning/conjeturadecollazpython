@@ -1,0 +1,36 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_precio_mitad.txt y sus dependencias
+GiroIzquierdo GiroDerecho
+'GiroIzquierdo.origen' depends on axioms: [propext, Quot.sound]
+'GiroIzquierdo.sinEntrada' depends on axioms: [propext, Quot.sound]
+'GiroIzquierdo.arriba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiroIzquierdo.abajo' depends on axioms: [propext, Quot.sound]
+'GiroIzquierdo.pasoUnico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiroDerecho.origen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiroDerecho.directo' depends on axioms: [propext, Quot.sound]
+'GiroDerecho.parar' depends on axioms: [propext, Quot.sound]
+'GiroDerecho.intermedio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiroDerecho.doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiroDerecho.pararDoble' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_giros_mitad.py --pasos 74 --bits 10 --cifras 26
+I 0 q 3/2 n 244 m 3915
+I 2 q 27/16 n 6488 m 92283
+I 4 q 243/128 n 97604 m 1233915
+I 16 q 129140163/67108864 n 175815915740 m 2192744274939
+I 28 q 68630377364883/35184372088832 n 159388392198254876 m 1961107269311421435
+I 40 q 36472996377170786403/18446744073709551616 n 119702361712851799961948 m 1452988710026156649110523
+D 0 q 4/3 n 981 m 17671
+D 1 q 16/9 n 7758 m 104743
+D 4 q 4096/2187 n 4941510 m 63322759
+D 7 q 1048576/531441 n 2025082566 m 24632535655
+D 31 q 38685626227668133590597632/19383245667680019896796723 n 297472396549418080894414769862 m 3577130487321130601118925737031
+pasos 74 bits 10 unidades de 10^(-26)
+activaciones (73161562974173484661688191, 73161562974173484661688192)
+terminales (53509966739368295051837713, 53509966739368295051837714)
+q 4/3 activaciones 1/4 terminales 1/6
+q 3/2 activaciones 5/12 terminales 5/16
+q 27/16 activaciones 5/108 terminales 5/128
+q 16/9 activaciones 1147/82944 terminales 1147/93312
+q 4096/2187 activaciones 1147/21233664 terminales 1147/22674816
+q 243/128 activaciones 53824827419/11284439629824 terminales 53824827419/11888133931008
+q 129140163/67108864 activaciones 53824827419/5997013881313296384 terminales 53824827419/6232805962420322304

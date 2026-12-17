@@ -4,7 +4,13 @@
 
 **[Abrir la tabla dentro del mapa](../mapa20261011/MapaDependenciasComplex.html#base)**. En «Base de datos» se abre `fase3variaciones`. Elige `tres_cimas`, selecciona el campo `plazo` y escribe 9. En el índice 22 se cubren los ocho casos. En el 23 queda un hueco aunque F+C=5/4. En `fase3clases` se puede buscar el resto 324.
 
-Las 257 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 2207 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
+Las 279 series incluyen 9191 variaciones con 4179344 observaciones en `fase3clases`, 40471135 votos por longitud, 22319229 máscaras de banda, 5398 prefijos de 66 cifras, 39258 prefijos de longitud variable, 59859 nodos de paridades hasta un paso, 21403 hasta cuatro, 6222 clases con sus levantamientos, 437 cortes de precisión y 2339 conteos agregados. Cada fila fija la serie, fecha del lote en Santiago, índice y plazo. Se usa el atajo T con clases de igual peso dentro de cada población.
+
+Los [cambios de altura](cruce_cambio_altura_20261217.jsonl) y [puentes](cruce_puentes_altura_20261217.jsonl) usan `fase3conteos`. La [ficha de control](CONTROL_CAMBIO_ALTURA.md) define E, V, R, M, F y K. En las series puente_restante, puente_tardio y puente_lado se condiciona al descenso en M con fallos separados de F y R. En las demás de esos dos lotes se mantiene la población original de cada franja.
+
+[Primer código menor](cruce_primer_codigo_20261217.jsonl) usa los 22676 mínimos iniciales en codigo_doble y sólo los 11507 pendientes de la ampliación conjunta en codigo_triple, codigo_largo y codigo_antes. Los plazos son los de la [ficha](PRIMER_CODIGO.md).
+
+Las cinco series de [orientación](cruce_orientacion_20261217.jsonl) se condicionan a los 10125 descensos con M. Se usa el selector P, D, R, V salvo en sentido_prioridad, donde R va primero. Se compara el [coste de los dos recorridos](ORIENTACION_ALTURA.md) con el mínimo en lados nuevos.
 
 El [cruce del grafo](cruce_grafo_20261216.jsonl) conserva en fase3conteos dos poblaciones del [mismo cálculo](GRAFO_ANTERIORES.md). En grafo_anteriores se cruzan conexión y doble corte de las componentes sobre la franja completa. En contactos_grafo se cruzan la falta de contacto de x y la de y sobre los pendientes. En ambas series el índice es h y el plazo es H por extremo.
 

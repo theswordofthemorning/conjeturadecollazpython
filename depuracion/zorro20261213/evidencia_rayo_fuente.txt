@@ -1,0 +1,21 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_emparejar_fuente.txt y sus dependencias
+FinFuente RayoFuente EscapeFuente
+'FinFuente.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinFuente.noUno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinFuente.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinFuente.camino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayoFuente.corto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayoFuente.ordinaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayoFuente.construir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayoFuente.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscapeFuente.finitos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscapeFuente.ordinaria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EscapeFuente.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_rayo_fuente.py --inicio 10000 --cortes 20000 50000 100000 200000 --pasos 512
+corte inicial 10000 cadenas con aristas 920 cierres al final 0
+hasta 20000 incorporadas a circuitos 507 circuitos distintos 504 pendientes 413
+hasta 50000 incorporadas a circuitos 763 circuitos distintos 750 pendientes 157
+hasta 100000 incorporadas a circuitos 844 circuitos distintos 831 pendientes 76
+hasta 200000 incorporadas a circuitos 882 circuitos distintos 868 pendientes 38
+pendientes cuyo primer nodo llega a 1 en hasta 512 pasos 38

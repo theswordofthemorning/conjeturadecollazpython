@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_caida_doble.txt y sus dependencias
+MasaBinomial ModaBinomial EntropiaEntera BinomialesCaida
+'MasaBinomial.simetria' depends on axioms: [propext, Quot.sound]
+'MasaBinomial.total' depends on axioms: [propext, Quot.sound]
+'MasaBinomial.maximo' depends on axioms: [propext, Quot.sound]
+'ModaBinomial.vecino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModaBinomial.cima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModaBinomial.binomio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModaBinomial.posicion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropiaEntera.ajuste' depends on axioms: [propext, Quot.sound]
+'EntropiaEntera.trasladar' depends on axioms: [propext, Quot.sound]
+'EntropiaEntera.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialesCaida.centro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialesCaida.regreso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialesCaida.reserva' depends on axioms: [propext, Quot.sound]
+'BinomialesCaida.producto' depends on axioms: [propext, Quot.sound]
+'BinomialesCaida.volumen' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_binomiales_caida.py --hasta 80 --parametro 18 --anchos 2097152 4194303 4194304 4194305 8388608 1099511627776
+tablas completas 13851
+h 2097152 exponentes de los dos bloques 547055 1243729 reserva en bits -29
+h 4194303 exponentes de los dos bloques 1094120 2487460 reserva en bits 10
+h 4194304 exponentes de los dos bloques 1094120 2487460 reserva en bits 7
+h 4194305 exponentes de los dos bloques 1094120 2487461 reserva en bits 7
+h 8388608 exponentes de los dos bloques 2188252 4974922 reserva en bits 83
+h 1099511627776 exponentes de los dos bloques 286819977600 652073342310 reserva en bits 20340860

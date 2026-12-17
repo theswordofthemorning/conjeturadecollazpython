@@ -1,0 +1,29 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_momento_ternario.txt y sus dependencias
+ContinuacionTernaria
+'ContinuacionTernaria.telescopio' depends on axioms: [propext, Quot.sound]
+'ContinuacionTernaria.inversa' depends on axioms: [propext, Quot.sound]
+'ContinuacionTernaria.orden' depends on axioms: [propext, Quot.sound]
+'ContinuacionTernaria.margen' does not depend on any axioms
+'ContinuacionTernaria.extremo' does not depend on any axioms
+python3 -B control_continuacion_ternaria.py --alturas 1 4 8 12 16 --terminos 10 --precision 10
+h 1 potencia nula 1 productos 1
+Ganancia y masa 1=2/3 3/2=1/3
+Integral por 10000000000 entre 12090640179 y 12090640180
+c por 10000000000 mayor que 3302741944
+h 4 potencia nula 4 productos 4
+Ganancia y masa 1=5/9 9/8=2/27 3/2=10/27
+Integral por 10000000000 entre 13442830425 y 13442830426
+c por 10000000000 mayor que 3457135378
+h 8 potencia nula 4 productos 4
+Ganancia y masa 1=44/81 9/8=5/81 81/64=4/243 3/2=92/243
+Integral por 10000000000 entre 13798626726 y 13798626727
+c por 10000000000 mayor que 3500188961
+h 12 potencia nula 7 productos 16
+Ganancia y masa 1=1174/2187 2187/2048=16/6561 9/8=392/6561 81/64=86/6561 729/512=25/6561 3/2=280/729
+Integral por 10000000000 entre 13953266504 y 13953266505
+c por 10000000000 mayor que 3519237483
+h 16 potencia nula 7 productos 16
+Ganancia y masa 1=10538/19683 2187/2048=40/19683 9/8=1159/19683 19683/16384=106/59049 81/64=760/59049 729/512=215/59049 3/2=22757/59049
+Integral por 10000000000 entre 13991929350 y 13991929351
+c por 10000000000 mayor que 3524032414

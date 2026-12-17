@@ -1,0 +1,36 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_record_fuente.txt y sus dependencias
+ColaAditiva CruceAditivo UmbralAditivo CantidadAditiva
+'ColaAditiva.mezcla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColaAditiva.cola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruceAditivo.masa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruceAditivo.cambio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CruceAditivo.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralAditivo.par' depends on axioms: [propext, Quot.sound]
+'UmbralAditivo.impar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UmbralAditivo.exacta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CantidadAditiva.binaria' depends on axioms: [propext, Quot.sound]
+'CantidadAditiva.total' depends on axioms: [propext, Quot.sound]
+'CantidadAditiva.cruce' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_cruce_aditivo.py --hasta 12 --arbol 19
+h, suma de pesos y suma de conteos sobre 9 umbrales
+0 2 1
+1 11 4
+2 50 9
+3 242 21
+4 1022 46
+5 4238 93
+6 17897 190
+7 73712 396
+8 301376 806
+9 1236143 1635
+10 5058533 3380
+11 20630081 6937
+12 83856359 14058
+13 340002443 29135
+14 1377597971 58741
+15 5574677636 119275
+16 22517023061 242848
+17 90852065750 487998
+18 366240167363 990017
+19 1475300654165 1999950

@@ -1,0 +1,30 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_corte_circuito.txt y sus dependencias
+ComponenteLocal
+'ComponenteLocal.bajar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponenteLocal.completa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponenteLocal.conexion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponenteLocal.racha' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_componente_local.py --techos 1 7 16 17 25697 65536 262144 --profundidades 16 32 128
+M h abiertas faltan nodos vértices aristas circuitos pendientes nodos_circuito
+1 16 0 0 0 0 0 0 0 0
+1 32 0 0 0 0 0 0 0 0
+1 128 0 0 0 0 0 0 0 0
+7 16 1 0 1 1 0 0 0 0
+7 32 1 0 1 1 0 0 0 0
+7 128 1 0 1 1 0 0 0 0
+16 16 1 0 1 5 0 0 0 0
+16 32 1 0 1 5 0 0 0 0
+16 128 1 0 1 5 0 0 0 0
+17 16 0 0 0 0 0 1 0 1
+17 32 0 0 0 0 0 1 0 1
+17 128 0 0 0 0 0 1 0 1
+25697 16 1068 173 934 1746 45 773 75 787
+25697 32 1068 8 1169 3595 164 773 4 926
+25697 128 1068 0 1196 4915 237 773 0 943
+65536 16 2731 456 2368 4379 106 1978 179 2028
+65536 32 2731 23 2988 9107 429 1978 12 2360
+65536 128 2731 0 3051 11443 538 1978 0 2410
+262144 16 10923 1836 9452 17491 415 7898 718 8078
+262144 32 10923 103 11941 36378 1701 7898 67 9359
+262144 128 10923 0 12244 46609 2237 7898 0 9601

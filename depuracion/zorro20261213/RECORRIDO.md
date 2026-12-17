@@ -4,6 +4,72 @@
 
 [Consultar los cambios en SQLite](VARIACIONES.md) · [Ver los primeros resultados por clase](evidencia_tablero.txt)
 
+## Balance del 17 de diciembre
+
+[Ratón, Leonas, Cigarras y Vicuñas](CAMBIO_ALTURA.md) precisan lo que gana la copa al ampliar el índice. Con todas las primeras salidas se absorben dos pasos de reloj. Si una ampliación de índices a plazo fijo logra más, una fibra de primer destino ausente debe cruzar el corte. Se formaliza una progresión de descensos por una visita posterior. Sólo su primer miembro gana cobertura en su altura propia.
+
+En el [contraste](CONTROL_CAMBIO_ALTURA.md), de 22676 mínimos elegidos en h=13…18, pasan a tener descenso 10125 al duplicar el límite de índices y 11169 al aumentar también el plazo. Las seis cadenas que necesitan cuatro lados nuevos quedan fuera de las primeras salidas libres y de las visitas repetidas, consideradas por separado. Faltan una regla para todo mínimo y la exclusión de ciclos sin salida.
+
+La [lista de terminales](LISTA_TERMINALES.md) recupera las hojas y las bifurcaciones del prefijo mediante un único recorrido con reloj. En el [encuentro entre dos piezas](ORIENTACION_ALTURA.md), la prioridad R permite sumar los costes en lados nuevos. En los 10125 casos medidos basta partir de uno de los dos extremos. Para el caso general se admiten dos brazos.
+
+El [peso de una vuelta](PERIODO_TERMINAL.md) cuenta las entradas pares de T. La primera llegada de la lista se adelanta dos unidades para x>2 distinto de 4. Con la cobertura local de Pandas, en h=26 un ciclo de flechas a seis quintos exigiría al menos 2477 prefijos.
+
+Al [buscar una hoja de código distinguido menor](PRIMER_CODIGO.md) se resuelven los 11507 pendientes de la ampliación conjunta en esta muestra. Para 838855 se prueba en Lean que el primer plazo es 292. Con este criterio 2013 descienden antes de su primera caída ordinaria y 9494 después.
+
+Para cada fecha natural hay [infinitos elegidos derechos](FECHA_ELEGIDA.md) con su primera hoja de código menor en esa fecha. En [alturas arbitrariamente grandes](DEMORA_LOGARITMICA.md) falla incluso el plazo h+⌊log₂ h⌋−1. La exclusión se refiere al prefijo del propio origen.
+
+Una [subfamilia con descenso en un paso](ATAJO_DERECHO.md) separa las dos primeras fechas. Para cada N positivo se puede exigir primera fecha 1 en la red de límite p+1 y N en el propio origen. El [origen de la fuente 3p](FUENTE_ENTRANTE.md) da descenso en 502 de 6561 clases del índice derecho p. Falta ampliar la búsqueda a más fuentes y cuantificar el solapamiento.
+
+En [los dos primeros pasos](RED_DOS_FECHAS.md) se caracterizan los descensos cuando todas las hojas del lado derecho son al menos 54p+13. Se puede prescribir la primera fecha de la red en uno, dos o tres y la propia en cualquier fecha no anterior. En las 502 clases de la fuente 3p hay un [plazo uniforme](TOPE_ENTRANTE.md) de 27 para la red y de 30 para la visita ordinaria.
+
+Las [flechas de coste uno](FLECHAS_UNITARIAS.md) son crecientes y sus cadenas infinitas equivalen a la separación de pares que implica divergencia. En la [ley por tamaño del centro](LEY_UNITARIA.md) las longitudes hacia atrás y hacia delante son geométricas independientes. La densidad de inicios con futuro unitario infinito es cero. Su existencia queda abierta.
+
+Hay [unicidad del antecesor](UMBRAL_ENTRANTE.md) hasta coste tres y cobertura universal a coste seis. Este último tope es óptimo. El [mínimo exacto](PRECIO_ENTRANTE.md) vale seis en 61 y 142 módulo 243. Falta controlar el tamaño del antecesor.
+
+Al imponer un [techo a todos los valores](TECHO_TERMINAL.md), las fuentes cerradas dan componentes distintas. Cada una fuerza una visita a 27n+20. Se eligen las paridades posteriores para certificar [excursiones finitas](EXCURSION_FINITA.md). Para todo X suficientemente grande, más de X^(16/25) orígenes hasta X tienen caída por T y necesitan superar X^(28/25) para alcanzar un menor, incluso con bajadas e inversas. La [suma de máximos por componente](TIEMPO_TECHO.md) da caída antes de X^(12/25) pasos para una familia con los mismos exponentes. Las posiciones de los tramos previos cubren toda la órbita si la componente carece de 1 y de fuente cerrada. El [exceso de componentes](CICLO_TECHO.md) es no decreciente y su supremo cuenta los ciclos ajenos al 1.
+
+Un [cierre](CIERRE_TECHO.md) crea una componente de exceso al subir el techo. Cada ciclo ajeno al 1 se identifica por su [máximo en 20 módulo 27](MAXIMO_CICLO.md). La [primera marca exterior](DETECTOR_TECHO.md) desde la fecha 2 caracteriza las componentes con fuente cerrada. Si hay llegada a 1, las marcas dan el menor techo H de conexión con 1. Para el [pico ordinario P](PICO_ORDINARIO.md) se cumple 2(P+1)≤9(H+1), con igualdad para orígenes arbitrariamente grandes.
+
+La [longitud de un tramo acotado sin repeticiones](LONGITUD_ACOTADA.md) da un plazo sublineal para [decidir cualquier conexión](RED_FINITA.md) mirando dos prefijos de T. La implementación se contrasta con las particiones completas por uniones.
+
+La [cola binomial](LONGITUD_BINOMIAL.md) y una [barrera en cada prefijo](LONGITUD_PREFIJOS.md) dan O(X^β/(log X)^(3/2)) para la longitud de un tramo de valores distintos hasta X, con β=H₂(log₃ 2). Esto mejora el plazo de conexión y limita el período de cualquier ciclo bajo X.
+
+La [suma de períodos](SUMA_PERIODOS.md) limita el exceso de componentes y su error respecto al término principal M/24. Entre los mínimos mayores que 1 hay [Θ(M^β/(log M)^(3/2)) pendientes](DEMORA_DIADICA.md) en h=⌊log₂ M⌋. Ese mismo orden se alcanza con aislados cuya [primera caída](CAIDA_DIADICA.md) es h+1 o h+2 y cuyo pico ordinario supera M·exp(L√h) para L fijo positivo.
+
+Para los [picos de potencia](PICO_POTENCIA.md) con esa fecha de caída hay un exponente explícito en función de la altura. Para cualquier camino a un menor, los [tramos disjuntos](ESPERA_MARCAS.md) permiten mejorar la [excursión por marcas](EXCURSION_MARCAS.md). Desde X=2^131072 más de X^(17/20) mínimos hasta X bajan antes de X^(43/200) pasos y exigen superar X^(28/25). El ensamblaje se demuestra por escrito.
+
+Los [mínimos hasta X bajo M](MINIMOS_ESCALA.md) son asintóticamente cκX²/M si K=M/X→∞ y K X^β/(log X)^(3/2)=o(X). Se usa c de la ley de ganancia de Vicuñas y se encierra el [factor de primera marca](FACTOR_MARCAS.md) κ≈0,04836194040476. Bajo la elección uniforme de un mínimo mayor que 1, la [primera caída](RELOJ_MINIMOS.md) dividida por ln K converge en probabilidad a 1/μ+1/ν≈14,5966755. Los límites son escritos.
+
+La [primera y última longitud de ganancia alta](RELOJ_CRUCE.md) comparten una normal límite. Se cuenta cada [componente visible](VENTANA_MARCAS.md) por su primera visita disponible desde algún origen hasta X. Para M=⌊X^(1+λ)⌋ y plazo ⌊log₂ X⌋, el equivalente cambia en λ=(3/4)log₂ 3−1. Por encima se conoce el [orden de las marcas altas](ALTURA_MARCAS.md) y cuándo se anula la cuenta.
+
+El [regreso desde la primera marca](REGRESO_MARCAS.md) permite garantizar caídas en una franja más amplia de techos. En X^1,12 se usan [regresos rápidos](REGRESO_RAPIDO.md) para obtener [más de X^0,85394455 mínimos con caída antes de X^0,21000564 pasos](CAIDA_MARCAS.md) para X suficientemente grande.
+
+La [versión de un corte](MARGENES_CAIDA.md) da un inicio explícito. El recuento de [palabras con dos barreras](DOBLE_BALOTA.md) y la [construcción desde los pesos](CAIDA_DOBLE.md) lo reducen a X≥2^4194304 para cantidad mayor que X^0,8539 y plazo menor que X^0,2101 bajo techo X^1,12.
+
+La [cota binomial entera](BINOMIALES_CAIDA.md) y el [peso de los descartes](PESO_DESCARTES.md) completan la [prueba en Lean](TODO_DOBLE.md) desde X≥2^4194304. La reconstrucción limpia incluye el enunciado, las definiciones y los axiomas.
+
+El [precio mínimo](PRECIO_MINIMO.md) se atribuye a un solo terminal por altura sin cierre. La [barrera de regreso](MARCA_ACOTADA.md) permite certificar [precios distintos entre M y 16M y picos entre 2M y 72M](TODO_BANDA.md), manteniendo cantidad y plazo.
+
+Al [emparejar terminales por precio](EMPAREJAR_FUENTE.md), en cada clase ajena al 1 queda una cadena fuera de los circuitos. Es finita si la clase llega a un ciclo y es un [rayo](RAYO_FUENTE.md) si escapa. El [criterio a techo fijo](CADENA_TECHO.md) decide cuándo se completa un circuito.
+
+Los [récords comunes](RECORD_FUENTE.md) y el [cruce de dos umbrales](CRUCE_ADITIVO.md) dan [densidad relativa uno de los circuitos](DENSIDAD_CIRCUITOS.md) para M/X→∞. La cobertura universal de los terminales sigue abierta.
+
+Cada [récord activo](RECORD_GANANCIA.md) aporta otro terminal de la cadena desde un mínimo con marca exterior. Una [cola binomial](ENSAYOS_RECORD.md) separa estrictamente los conteos de mínimos y nodos abiertos en la escala principal. El [ritmo de récords](RITMO_RECORD.md) se deduce del factor de primera marca.
+
+Un [bloque de nueve pasos](BLOQUE_INTERMEDIO.md) fuerza una flecha entre récords. Los [testigos por clases enteras](TESTIGO_INTERMEDIO.md) y una [familia infinita de flechas sin visita](VENTANA_FLECHA.md) elevan el coeficiente inferior de longitud a 0,807609095740.
+
+El [momento de las fechas](RELOJ_ADITIVO.md) y el [peso por llegada](PESO_LLEGADA.md) dan un [límite de longitud](LIMITE_CADENAS.md) para las mayores cadenas elegidas. El divisor logarítmico del error en la densidad de circuitos pasa de potencia 1/4 a 1/2.
+
+El [árbol inverso](CORTE_INVERSO.md) y la [decisión de flecha](FLECHA_LOCAL.md) acotan la frecuencia de las búsquedas largas. Retirar el [máximo del circuito](CORTE_CIRCUITO.md) extiende la suma de potencias al conjunto de circuitos cortados por X.
+
+[Reconstruir una componente](COMPONENTE_LOCAL.md) a todos sus techos permite obtener las [leyes de las longitudes](LEY_LONGITUD.md), con medias computables. La [incorporación de cadenas](INCORPORAR_CADENA.md) produce más de R^0,951 circuitos del emparejamiento de tamaño ≥0,01969 ln R para R grande, usando la positividad de la ley de mínimos.
+
+El [espaciado de los numeradores](SEPARACION_TERNARIA.md) y una [parada por clase](COMPENSA_TERNARIA.md) dan una prueba directa de la positividad que usa la ley de mínimos. Un [segundo momento compensado](MOMENTO_TERNARIO.md) da c>0,3382188.
+
+Las [continuaciones ternarias](CONTINUACION_TERNARIA.md) y el [máximo hasta treinta](MAXIMO_TERNARIO.md) dan 0,3524032414<c<0,5403433441. El [precio relativo](RAZON_PRECIO.md) tiene dos leyes discretas con colas de exponente uno y dos según la unidad de muestreo.
+
+Los [dos primeros precios](DOS_PRECIOS.md) y el [tercero](TERCER_PRECIO.md) reúnen 199/384 de la ley del terminal. La [mediana](RANGO_PRECIO.md) vale 27/16+345/(112X)+O(log X/X²).
+
 ## Balance del 16 de diciembre
 
 Ratón y Leonas con Cigarras y Vicuñas añaden ochenta y tres fichas, trescientas veintisiete afirmaciones demostradas y ciento nueve medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.

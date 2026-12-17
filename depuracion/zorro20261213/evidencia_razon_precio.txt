@@ -1,0 +1,20 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_maximo_ternario.txt y sus dependencias
+RazonPrecio
+'RazonPrecio.cuenta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RazonPrecio.inyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RazonPrecio.ramas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RazonPrecio.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_razon_precio.py --hasta 99999 --plazo 512 --cortes 1 2 3 4 8 16 32 64
+activaciones 100000 techo 2399993 razones distintas 142
+más frecuentes 3/2=41666 4/3=25001 9/4=12842 27/16=4631 27/8=3772 81/32=2811 16/9=1385 243/64=1230 81/16=1185 8/3=682
+X M mínimos piso_de_1000X²/M
+2399993 2399993 100001 2399993000
+1199996 2399993 19653 599997750
+799997 2399993 7962 266665444
+599998 2399993 4272 149999437
+299999 2399993 1012 37499859
+149999 2399993 254 9374902
+74999 2399993 53 2343694
+37499 2399993 14 585907
+extremos exteriores de cκ 5325907674696322738479/312500000000000000000000 6533013151368231489479/250000000000000000000000 y de 24cκ 15977723024088968215437/39062500000000000000000 19599039454104694468437/31250000000000000000000

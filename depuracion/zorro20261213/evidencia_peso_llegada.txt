@@ -1,0 +1,21 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_reloj_aditivo.txt y sus dependencias
+PesoLlegada MomentoFechas
+'PesoLlegada.encerrar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoLlegada.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PesoLlegada.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentoFechas.recorte' depends on axioms: [propext, Quot.sound]
+'MomentoFechas.separar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentoFechas.interpolar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentoFechas.cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_peso_llegada.py --anchos 0 1 2 3 4 8 12 14 16
+h grupos_fecha_valor llegadas_repetidas máximo_por_banda listas_exteriores
+0 1 0 1 0
+1 4 0 1 0
+2 12 0 1 0
+3 31 1 2 1
+4 74 6 2 3
+8 1769 535 3 56
+12 35109 18139 9 1007
+14 151627 94133 16 4253
+16 646219 467893 25 17731

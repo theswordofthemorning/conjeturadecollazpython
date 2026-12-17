@@ -1,0 +1,20 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_corte_inverso.txt y sus dependencias
+FlechaLocal
+'FlechaLocal.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaLocal.fuente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaLocal.decidir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaLocal.caida' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaLocal.marca' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_flecha_local.py --hasta 50000 --plazos 0 1 2 4 8 16 32 64 128 256 --factor 2
+índices t h caida circuito union cierre origen destino espera aciertos
+50001 0 0 0 0 0 0 50001 0 0 0
+50001 1 2 0 0 0 0 50001 0 0 0
+50001 2 4 0 0 0 0 50001 0 0 0
+50001 4 8 11573 0 3472 0 31483 0 3473 15045
+50001 8 16 29540 1109 11340 0 5235 181 2596 41989
+50001 16 32 33559 1914 13575 0 500 2 451 49048
+50001 32 64 34140 1983 13814 0 35 0 29 49937
+50001 64 128 34183 1986 13831 0 0 0 1 50000
+50001 128 256 34184 1986 13831 0 0 0 0 50001
+50001 256 512 34184 1986 13831 0 0 0 0 50001

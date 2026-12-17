@@ -1,0 +1,17 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_atajo_derecho.txt y sus dependencias
+FuenteEntrante ClasesEntrantes
+'FuenteEntrante.existe' depends on axioms: [propext, Quot.sound]
+'FuenteEntrante.reloj' depends on axioms: [propext, Quot.sound]
+'FuenteEntrante.rama' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuenteEntrante.entrada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuenteEntrante.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasesEntrantes.grande' depends on axioms: [propext, Quot.sound]
+'ClasesEntrantes.clasificar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasesEntrantes.descenso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClasesEntrantes.franja' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_fuente_entrante.py --periodos 8
+índices cotejados 52488
+clases por mínimo de a y 6 [(0, 243), (1, 162), (2, 54), (3, 18), (4, 6), (5, 10), (6, 9)]
+fracción 502/6561
+entre elegidos [('cubiertos', 1506), ('derecha', 1457), ('elegidos', 19683), ('izquierda', 49)]

@@ -1,0 +1,27 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_marca_acotada.txt y sus dependencias
+TramoAcotado BandaMinimos VolumenBanda FamiliaBanda TodoBanda
+'TramoAcotado.siguiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoAcotado.limpio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoAcotado.pico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TramoAcotado.ruta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandaMinimos.cerrar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandaMinimos.transferir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumenBanda.reserva' depends on axioms: [propext, Quot.sound]
+'VolumenBanda.quitar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumenBanda.volumen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaBanda.completo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamiliaBanda.octava' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TodoBanda.pasar' depends on axioms: [propext, Quot.sound]
+'TodoBanda.mismoPrecio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TodoBanda.todo' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_todo_banda.py --limites 2 31 64 256 1024 4096 16384 32768 --pasos 256
+X 2 M 2 casos 0 precio menor que la marca 0 máximos de precio, plazo y pico 0 0 0
+X 31 M 46 casos 0 precio menor que la marca 0 máximos de precio, plazo y pico 0 0 0
+X 64 M 105 casos 0 precio menor que la marca 0 máximos de precio, plazo y pico 0 0 0
+X 256 M 497 casos 1 precio menor que la marca 0 máximos de precio, plazo y pico 1457 15 2186
+X 1024 M 2352 casos 3 precio menor que la marca 1 máximos de precio, plazo y pico 4049 18 19682
+X 4096 M 11113 casos 7 precio menor que la marca 0 máximos de precio, plazo y pico 48113 27 72170
+X 16384 M 52498 casos 26 precio menor que la marca 0 máximos de precio, plazo y pico 468017 43 741392
+X 32768 M 114104 casos 43 precio menor que la marca 1 máximos de precio, plazo y pico 1272833 34 2001104
+total 80

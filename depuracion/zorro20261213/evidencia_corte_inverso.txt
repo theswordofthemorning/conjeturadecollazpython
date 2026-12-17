@@ -1,0 +1,40 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_limite_cadenas.txt y sus dependencias
+CorteInverso
+'CorteInverso.fondo' does not depend on any axioms
+'CorteInverso.rastro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorteInverso.corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorteInverso.peso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorteInverso.bloques' depends on axioms: [propext, Quot.sound]
+'CorteInverso.cantidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_corte_inverso.py --limite 8192 --directo 16 --hasta 50000 --cortes 0 1 2 4 8 16 32 64 128 256 512
+L fecha fondos rastros cota
+8192 0 341 341 40961
+8192 1 341 341 40962
+8192 2 341 341 40964
+8192 3 341 341 40968
+8192 4 341 341 38416
+8192 5 341 303 33312
+8192 6 341 291 36544
+8192 7 341 223 31808
+8192 8 341 215 35296
+8192 9 328 149 31072
+8192 10 250 93 26544
+8192 11 329 88 31768
+8192 12 257 71 29196
+8192 13 178 43 28672
+8192 14 273 42 36200
+8192 15 190 38 49152
+8192 16 281 36 65536
+índices corte con_rastro sin_rastro
+50001 0 50001 0
+50001 1 50001 0
+50001 2 50001 0
+50001 4 50001 0
+50001 8 31483 18518
+50001 16 5235 44766
+50001 32 500 49501
+50001 64 35 49966
+50001 128 0 50001
+50001 256 0 50001
+50001 512 0 50001

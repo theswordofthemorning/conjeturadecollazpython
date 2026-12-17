@@ -1,0 +1,23 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_giros_mitad.txt y sus dependencias
+ErrorGiros MargenGiro
+'ErrorGiros.izquierda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorGiros.derecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorGiros.inversaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorGiros.inversaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorGiros.directaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorGiros.doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenGiro.izquierda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenGiro.derecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenGiro.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_margen_giro.py --techos 2 16 17 41 209 4096 65536 1048576 4800000 --pasos 90
+Y 2 pérdidas 0 error uniforme a lo sumo 65 milésimas
+Y 16 pérdidas 0 error uniforme a lo sumo 489 milésimas
+Y 17 pérdidas 0 error uniforme a lo sumo 520 milésimas
+Y 41 pérdidas 1 error uniforme a lo sumo 992 milésimas
+Y 209 pérdidas 7 error uniforme a lo sumo 1969 milésimas
+Y 4096 pérdidas 126 error uniforme a lo sumo 2476 milésimas
+Y 65536 pérdidas 2000 error uniforme a lo sumo 6275 milésimas
+Y 1048576 pérdidas 31972 error uniforme a lo sumo 11254 milésimas
+Y 4800000 pérdidas 146322 error uniforme a lo sumo 15210 milésimas
+f(2) en unidades de 10^(-30) (16376330195670991341542065490, 16376330195670991341542065491)

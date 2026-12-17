@@ -1,0 +1,29 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_fecha_elegida.txt y sus dependencias
+FlechaUnitaria CadenaUnitaria DivergenciaUnitaria LongitudUnitaria
+'FlechaUnitaria.coste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaUnitaria.paso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaUnitaria.crece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaUnitaria.anterior' depends on axioms: [propext, Quot.sound]
+'FlechaUnitaria.siguiente' depends on axioms: [propext, Quot.sound]
+'FlechaUnitaria.imagen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaUnitaria.llega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlechaUnitaria.bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaUnitaria.proxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaUnitaria.todos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaUnitaria.separada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CadenaUnitaria.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivergenciaUnitaria.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivergenciaUnitaria.diverge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivergenciaUnitaria.alcanza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivergenciaUnitaria.existencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudUnitaria.fuente' depends on axioms: [propext, Quot.sound]
+'LongitudUnitaria.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudUnitaria.completa' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_flechas_unitarias.py --hasta 65536 --largo 128 --muestras 8
+2 ≤ s ≤ 65536 terminales 5461
+entra 0 sale 0 cantidad 3409
+entra 0 sale 1 cantidad 1142
+entra 1 sale 0 cantidad 684
+entra 1 sale 1 cantidad 226
+0 ≤ k ≤ 128 0 ≤ m < 8 cadenas 1032 flechas 66048

@@ -1,0 +1,21 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_caida_marcas.txt y sus dependencias
+MargenesCaida
+'MargenesCaida.pendiente' does not depend on any axioms
+'MargenesCaida.costo' does not depend on any axioms
+'MargenesCaida.sube' does not depend on any axioms
+'MargenesCaida.baja' does not depend on any axioms
+'MargenesCaida.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MargenesCaida.cuenta' depends on axioms: [propext, Quot.sound]
+'MargenesCaida.perdidas' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_margenes_caida.py --anchos 131072 4194304 8388607 8388608 8388609 16777215 16777216 1099511627776
+entropía en 165013/200000 mayor que 66887/100000 exponente común 200000
+entropía en 2011/5000 mayor que 48611/50000 exponente común 50000
+h 131072 i 51118 k 79951 l 32157 L 117816 W 146805 H 18 márgenes en bits -864029/100000 -24327/250 -56583/3125 23088 -23497/1000 pasa False
+h 4194304 i 1635778 k 2558523 l 1029038 L 3770134 W 4697625 H 23 márgenes en bits 1752057/50000 -1307719/25000 183637/12500 738866 766703/5000 pasa False
+h 8388607 i 3271556 k 5117048 l 2058077 L 7540267 W 9395244 H 23 márgenes en bits 7773731/100000 43659/10000 2723899/50000 1477734 17076353/50000 pasa True
+h 8388608 i 3271557 k 5117048 l 2058077 L 7540268 W 9395246 H 24 márgenes en bits 7761731/100000 218087/100000 333637/6250 1477734 4243513/12500 pasa True
+h 8388609 i 3271557 k 5117049 l 2058078 L 7540268 W 9395247 H 24 márgenes en bits 3795617/50000 229919/100000 2711791/50000 1477737 16969249/50000 pasa True
+h 16777215 i 6543113 k 10234099 l 4116155 L 15080535 W 18790485 H 24 márgenes en bits 3277793/20000 11564851/100000 1328599/10000 2955471 7157579/10000 pasa True
+h 16777216 i 6543114 k 10234099 l 4116155 L 15080536 W 18790487 H 25 márgenes en bits 3275393/20000 2836587/25000 411762/3125 2955471 17867797/25000 pasa True
+h 1099511627776 i 428809534832 k 670702092941 l 269756381781 L 988318016859 W 1231453023114 H 41 márgenes en bits 1131425232843/100000 742163103369/50000 259890488769/25000 193689968346 615725844387/12500 pasa True

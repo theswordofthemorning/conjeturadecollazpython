@@ -1,0 +1,13 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_ritmo_record.txt y sus dependencias
+IntercalarPrecio BloqueIntermedio
+'IntercalarPrecio.previo' depends on axioms: [propext, Quot.sound]
+'IntercalarPrecio.intermedia' depends on axioms: [propext, Quot.sound]
+'IntercalarPrecio.fuente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntercalarPrecio.noJuntas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BloqueIntermedio.nueve' depends on axioms: [propext, Quot.sound]
+'BloqueIntermedio.heredar' depends on axioms: [propext, Quot.sound]
+python3 -B control_bloque_intermedio.py --hasta 20000 --grafo 150000
+Parámetros desde 0 hasta 20000 pares cotejados 206
+Índice final 150000 casos con ambos récords activos en cadenas 15
+Primeros casos por mínimo, índices y número de flechas intermedias [(60415, 96774, 137790, 1), (66495, 39942, 56871, 1), (187327, 67590, 96237, 1), (297799, 35334, 50310, 1), (339879, 35846, 51039, 1)]

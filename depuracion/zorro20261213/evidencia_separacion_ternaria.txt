@@ -1,0 +1,26 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_incorporar_cadena.txt y sus dependencias
+SeparacionTernaria
+'SeparacionTernaria.inyectiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparacionTernaria.inferior' depends on axioms: [propext, Quot.sound]
+'SeparacionTernaria.salto' depends on axioms: [propext, Quot.sound]
+'SeparacionTernaria.sumaCapa' depends on axioms: [propext, Quot.sound]
+python3 -B control_separacion_ternaria.py --hasta 17
+h palabras grupos máximo separaciones_mínimas sumas_ajustadas
+1 1 1 1 0 1
+2 2 2 1 0 1
+3 4 4 1 0 1
+4 8 8 1 0 1
+5 16 16 1 0 1
+6 32 32 1 0 1
+7 64 63 2 1 1
+8 128 121 2 4 1
+9 256 229 2 12 1
+10 512 432 3 31 1
+11 1024 813 4 76 1
+12 2048 1529 5 179 1
+13 4096 2877 6 407 1
+14 8192 5419 8 906 1
+15 16384 10212 11 1981 1
+16 32768 19269 14 4270 1
+17 65536 36397 18 9103 1

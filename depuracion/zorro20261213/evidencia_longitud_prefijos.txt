@@ -1,0 +1,28 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_longitud_binomial.txt y sus dependencias
+ArbolPrefijos CapasPrefijos LongitudPrefijos
+'ArbolPrefijos.aceptado' depends on axioms: [propext, Quot.sound]
+'ArbolPrefijos.total' depends on axioms: [propext, Quot.sound]
+'CapasPrefijos.multiplicador' depends on axioms: [propext, Quot.sound]
+'CapasPrefijos.prefijo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapasPrefijos.capa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapasPrefijos.todas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudPrefijos.final' depends on axioms: [propext, Quot.sound]
+'LongitudPrefijos.longitud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudPrefijos.repite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongitudPrefijos.detectar' depends on axioms: [propext, Classical.choice, Quot.sound]
+python3 -B control_longitud_prefijos.py --anchos 0 1 2 4 8 12 16 19 23 32 53 64 128 256 --exhaustivo-hasta 16
+h 0 q 0 binomial 1 prefijos 0 razón en millonésimas 0
+h 1 q 0 binomial 6 prefijos 8 razón en millonésimas 1333333
+h 2 q 1 binomial 16 prefijos 23 razón en millonésimas 1437500
+h 4 q 2 binomial 65 prefijos 102 razón en millonésimas 1569230
+h 8 q 5 binomial 332 prefijos 552 razón en millonésimas 1662650
+h 12 q 7 binomial 3204 prefijos 5586 razón en millonésimas 1743445
+h 16 q 10 binomial 25915 prefijos 40922 razón en millonésimas 1579085
+h 19 q 11 binomial 331901 prefijos 491679 razón en millonésimas 1481402
+h 23 q 14 binomial 3174677 prefijos 4392439 razón en millonésimas 1383586
+h 32 q 20 binomial 870696873 prefijos 972961754 razón en millonésimas 1117451
+h 53 q 33 binomial 902236553068643 prefijos 812785183110006 razón en millonésimas 900855
+h 64 q 40 binomial 1142962867436831045 prefijos 915318544754705053 razón en millonésimas 800829
+h 128 q 80 binomial 2239528306653799855648794137657170557 prefijos 1216800371630013688878643915296537106 razón en millonésimas 543328
+h 256 q 161 binomial 5875710579441481129148424647409339967940652361438356818330547425345012960 prefijos 1850905359033575752278780659357675749323885430508356843481400665413550222 razón en millonésimas 315009

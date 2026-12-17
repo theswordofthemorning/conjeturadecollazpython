@@ -229,3 +229,67 @@ Los [antecedentes derechos](depuracion/zorro20261213/ANTECEDENTES_Y.md) de un ap
 La [red comprimida](depuracion/zorro20261213/RED_GIRO_Y.md) mantiene todas las conexiones. A seis quintos desde h=13 se pueden [recortar apoyos intermedios alternos](depuracion/zorro20261213/PLAZO_PAR_Y.md). El [criterio local](depuracion/zorro20261213/CORTE_LOCAL_Y.md) explica los [cortes observados](depuracion/zorro20261213/CONTROL_GIRO_Y.md).
 
 Desde [h=13 a seis quintos](depuracion/zorro20261213/PLAZO_TOTAL.md), la [red interior](depuracion/zorro20261213/RED_INTERIOR.md) necesita un prefijo completo por destino exterior. El [paso entre alturas](depuracion/zorro20261213/SALIDA_INTERIOR.md) explicita qué falta para el descenso. El [control](depuracion/zorro20261213/CONTROL_FIBRA_TOTAL.md) distingue la medición de la prueba.
+
+Al [reiniciar en todas las primeras salidas](depuracion/zorro20261213/CAMBIO_ALTURA.md) se ganan al menos dos pasos de plazo. Una mejora a plazo fijo fuera de esa red exige una fibra de destino nuevo. Entre los [22676 mínimos](depuracion/zorro20261213/CONTROL_CAMBIO_ALTURA.md) de h=13…18, el límite doble da 10125 descensos. De ellos, 1052 requieren varios lados nuevos.
+
+La [lista de terminales](depuracion/zorro20261213/LISTA_TERMINALES.md) usa las dos rutas preferidas de bajada y la cuenta de pares para recuperar todas las hojas y bifurcaciones del prefijo, incluso si hubiera ciclos. La [conexión por dos recorridos](depuracion/zorro20261213/ORIENTACION_ALTURA.md) da el coste mínimo en lados nuevos con prioridad R.
+
+El [peso de un periodo](depuracion/zorro20261213/PERIODO_TERMINAL.md) enlaza el reloj de la lista con las entradas pares de T. Con la cobertura local de Pandas, un ciclo real en la red de h=26 y H=31 requeriría al menos 2477 prefijos.
+
+Entre los 11507 que seguían pendientes con ambos cambios, todos encuentran una [hoja de código menor](depuracion/zorro20261213/PRIMER_CODIGO.md) al prolongar el propio origen hasta 292 pasos. El máximo se certifica para el caso 838855. La cobertura de la muestra no da un plazo universal.
+
+Cada primera fecha se realiza en [infinitos elegidos derechos](depuracion/zorro20261213/FECHA_ELEGIDA.md). En alturas arbitrariamente grandes falla el plazo [h+⌊log₂ h⌋−1](depuracion/zorro20261213/DEMORA_LOGARITMICA.md). Esta obstrucción al descenso por el propio origen deja abierta la conexión a través de otros lados.
+
+Con límite p+1 se pueden fijar [las primeras fechas en 1 y N](depuracion/zorro20261213/ATAJO_DERECHO.md) respectivamente en la red y en el propio origen, para cualquier N positivo. La [fuente de la bifurcación 3p](depuracion/zorro20261213/FUENTE_ENTRANTE.md) permite un descenso en 502 de 6561 clases del índice derecho p. Desde la altura seis basta el plazo h en esas clases.
+
+La [clasificación de los dos primeros pasos](depuracion/zorro20261213/RED_DOS_FECHAS.md) bajo el umbral inferior de las hojas permite fijar también las primeras fechas en E y N para E=2,3 y N≥E. Las 502 clases tienen [cotas uniformes](depuracion/zorro20261213/TOPE_ENTRANTE.md) de 27 para el descenso en la red y 30 para una visita ordinaria.
+
+La [continuidad de flechas de coste uno](depuracion/zorro20261213/FLECHAS_UNITARIAS.md) equivale a tener al menos dos impares entre pares de T desde el terminal. Tal continuidad forzaría divergencia. La [densidad por tamaño](depuracion/zorro20261213/LEY_UNITARIA.md) de terminales con b flechas unitarias previas y j posteriores disponibles es 6^(−b)·4^(−j).
+
+El [antecesor](depuracion/zorro20261213/UMBRAL_ENTRANTE.md) es único hasta coste tres cuando existe. Todo terminal mayor que 1 admite una entrada de coste a lo sumo seis y el [mínimo](depuracion/zorro20261213/PRECIO_ENTRANTE.md) se determina módulo 243. Para usarlo en la inducción queda comparar el valor del antecesor y el del destino.
+
+Al limitar todos los valores del camino, [cada fuente cerrada](depuracion/zorro20261213/TECHO_TERMINAL.md) separa una componente y determina una visita ordinaria común en 27n+20. Esto da [excursiones superlineales con caída demostrada](depuracion/zorro20261213/EXCURSION_FINITA.md). Para X≥192·2^258048 hay más de X^(16/25) positivos hasta X que bajan por T y necesitan superar X^(28/25) antes de bajar. La barrera vale también para las cuatro bajadas y sus inversas.
+
+La [suma de tiempos hasta la visita](depuracion/zorro20261213/TIEMPO_TECHO.md) permite exigir a la vez caída antes de X^(12/25) pasos. Las componentes sin el 1 ni fuente cerrada [corresponden a ciclos](depuracion/zorro20261213/CICLO_TECHO.md) y permanecen separadas al subir el techo. Su supremo en número cuenta todas las órbitas periódicas ajenas al 1.
+
+Al añadir 24n+17 aparece una componente nueva de exceso exactamente si [sₙ y 18n+13 ya estaban conectados](depuracion/zorro20261213/CIERRE_TECHO.md). Cada ciclo ajeno al 1 corresponde a un cierre por su [máximo en 20 módulo 27](depuracion/zorro20261213/MAXIMO_CICLO.md). Para x que llega a 1, el [techo mínimo H](depuracion/zorro20261213/DETECTOR_TECHO.md) es el máximo entre x y los 24n+17 de las visitas a 27n+20 desde la fecha 2. El [pico ordinario P](depuracion/zorro20261213/PICO_ORDINARIO.md) satisface 2(P+1)≤9(H+1), con igualdad para orígenes arbitrariamente grandes.
+
+La [longitud de tramos sin repeticiones](depuracion/zorro20261213/LONGITUD_ACOTADA.md) y el control de las rachas impares permiten [decidir la conexión bajo M](depuracion/zorro20261213/RED_FINITA.md) en O(M^α) pasos de T por origen, α≈0,954434003. El programa recibe el techo y dos enteros.
+
+La mejora por [balance de impares](depuracion/zorro20261213/LONGITUD_BINOMIAL.md) y [barrera en cada prefijo](depuracion/zorro20261213/LONGITUD_PREFIJOS.md) acota los tramos sin repeticiones bajo X por O(X^β/(log X)^(3/2)), β=H₂(log₃ 2)≈0,949955527. La prueba asintótica es escrita y las desigualdades enteras están en Lean.
+
+La [suma de períodos](depuracion/zorro20261213/SUMA_PERIODOS.md) acota el exceso y precisa el número de componentes bajo M. Tras h=⌊log₂ M⌋ fechas quedan [Θ(M^β/(log M)^(3/2)) mínimos pendientes](depuracion/zorro20261213/DEMORA_DIADICA.md). La [primera caída en las dos fechas siguientes](depuracion/zorro20261213/CAIDA_DIADICA.md) admite ese mismo orden de aislados con pico ordinario mayor que M·exp(L√h) para cualquier L fijo positivo.
+
+El [conteo de picos de potencia](depuracion/zorro20261213/PICO_POTENCIA.md) separa subida y bajada. Al acotar [demora de marcas y mínimos pequeños](depuracion/zorro20261213/ESPERA_MARCAS.md), se obtienen [más de X^(17/20) mínimos](depuracion/zorro20261213/EXCURSION_MARCAS.md) con caída antes de X^(43/200) pasos que exigen superar X^(28/25) en todo camino a un menor para X≥2^131072. Prueba escrita y formalización parcial.
+
+Para K=M/X→∞ con K X^β/(log X)^(3/2)=o(X), los [mínimos hasta X bajo M](depuracion/zorro20261213/MINIMOS_ESCALA.md) son asintóticamente cκX²/M. Se combina la cola de ganancia de Vicuñas con el [factor κ](depuracion/zorro20261213/FACTOR_MARCAS.md). En un mínimo uniforme, los [tiempos de la marca y de la bajada](depuracion/zorro20261213/RELOJ_MINIMOS.md) tienen límites normales independientes tras normalización.
+
+La [ley de las dos longitudes](depuracion/zorro20261213/RELOJ_CRUCE.md) permite contar [primeras marcas visibles](depuracion/zorro20261213/VENTANA_MARCAS.md) hasta h=⌊log₂ X⌋. A M=⌊X^1,12⌋ resultan al menos (cκ−o(1))X^0,88 mínimos, sin exigir caída. Por encima de la ventana se obtiene el [orden de las marcas altas](depuracion/zorro20261213/ALTURA_MARCAS.md).
+
+El [plazo conjunto](depuracion/zorro20261213/REGRESO_MARCAS.md) incluye el regreso tras ver la marca. Para M=⌊X^1,12⌋ se cuentan los [regresos rápidos](depuracion/zorro20261213/REGRESO_RAPIDO.md) y se restan los mínimos pequeños y las esperas largas. Para todo X suficientemente grande, [más de X^0,85394455 mínimos](depuracion/zorro20261213/CAIDA_MARCAS.md) bajan antes de X^0,21000564 pasos. La transferencia finita está en Lean y los márgenes se certifican con fracciones.
+
+Para un inicio explícito se fija [una fecha de ascenso](depuracion/zorro20261213/MARGENES_CAIDA.md). La [fórmula de las dos barreras](depuracion/zorro20261213/DOBLE_BALOTA.md) permite liberar 68 entradas. Para todo X≥2^4194304, [más de X^0,8539 mínimos](depuracion/zorro20261213/CAIDA_DOBLE.md) bajan antes de X^0,2101 pasos y exigen superar X^1,12. El teorema finito en Lean enlaza las cotas de los dos binomiales y de los descartes con la conclusión.
+
+La [prueba completa en Lean](depuracion/zorro20261213/TODO_DOBLE.md) verifica también la [cota binomial](depuracion/zorro20261213/BINOMIALES_CAIDA.md) y los [dos descartes](depuracion/zorro20261213/PESO_DESCARTES.md). La [reconstrucción desde cero](depuracion/zorro20261213/evidencia_limpia_doble.txt) certifica el enunciado de TodoDoble.todo con la sola hipótesis de tamaño.
+
+Cada altura 24n+17 sin cierre es el [precio mínimo](depuracion/zorro20261213/PRECIO_MINIMO.md) de un único terminal. Al imponer una [barrera al regreso](depuracion/zorro20261213/MARCA_ACOTADA.md), la [familia con caída temprana](depuracion/zorro20261213/TODO_BANDA.md) tiene techos óptimos distintos en (M,16M) y picos en (2M,72M), con M=⌊X^(28/25)⌋. La cantidad y el plazo se conservan desde X≥2^4194304.
+
+El [emparejamiento por precio](depuracion/zorro20261213/EMPAREJAR_FUENTE.md) divide los terminales de una clase de encuentro en circuitos y, si la clase no llega a 1, una cadena desde el mínimo. La [clasificación en Lean](depuracion/zorro20261213/RAYO_FUENTE.md) distingue la cadena finita hasta un cierre del rayo asociado a divergencia. El [criterio a techo fijo](depuracion/zorro20261213/CADENA_TECHO.md) permite seguir las cadenas abiertas de un corte finito hasta su incorporación a circuitos en el ensayo.
+
+La [cobertura por circuitos](depuracion/zorro20261213/DENSIDAD_CIRCUITOS.md) alcanza densidad relativa uno para M/X→∞. La demostración comparte la [marca máxima](depuracion/zorro20261213/RECORD_FUENTE.md) con un origen pequeño y usa el [cruce simultáneo](depuracion/zorro20261213/CRUCE_ADITIVO.md) del multiplicador y el término aditivo. La cota deja posibles excepciones.
+
+En el régimen de la ley de mínimos, la [comparación de cadenas y componentes](depuracion/zorro20261213/ENSAYOS_RECORD.md) da liminf A/N>1. Los [récords de precio](depuracion/zorro20261213/RECORD_GANANCIA.md) aportan terminales distintos y su [ritmo](depuracion/zorro20261213/RITMO_RECORD.md) converge en probabilidad a 0,726329756104… por unidad de logaritmo natural.
+
+Los [bloques entre récords](depuracion/zorro20261213/BLOQUE_INTERMEDIO.md), los [certificados de separación](depuracion/zorro20261213/TESTIGO_INTERMEDIO.md) y las [flechas omitidas en las visitas](depuracion/zorro20261213/VENTANA_FLECHA.md) dan con alta probabilidad al menos 0,807609095740 ln K flechas de cadena para el mínimo uniforme en el régimen de escala. La omisión ocurre ya en la cadena de 176799 bajo 6451649.
+
+El [momento de cruce](depuracion/zorro20261213/RELOJ_ADITIVO.md) y las [llegadas a objetivos altos](depuracion/zorro20261213/PESO_LLEGADA.md) acotan la [suma de longitudes](depuracion/zorro20261213/LIMITE_CADENAS.md) de cualesquiera r cadenas por O(√(Mr)(1+ln(M/r))^(1/4)+M^α/√ln M) con α=(1+β)/2. La suma de potencias de orden 1/α es O(M).
+
+El [corte de la búsqueda inversa](depuracion/zorro20261213/CORTE_INVERSO.md) permite [decidir flechas](depuracion/zorro20261213/FLECHA_LOCAL.md) con error de truncamiento controlado. La [concentración con techos variables](depuracion/zorro20261213/CORTE_CIRCUITO.md) acota la suma de potencias 1/α de las intersecciones de todos los circuitos con [1,X] por O(X).
+
+La [reconstrucción local](depuracion/zorro20261213/COMPONENTE_LOCAL.md) da [leyes límite de longitudes](depuracion/zorro20261213/LEY_LONGITUD.md) para cadenas y circuitos con error de potencia y medias computables. Hay [más de R^0,951 circuitos con ≥0,01969 ln R nodos](depuracion/zorro20261213/INCORPORAR_CADENA.md) para todo R grande. La cota inferior usa la positividad de la ley de mínimos. Los circuitos son del emparejamiento de terminales.
+
+El [espaciado de numeradores](depuracion/zorro20261213/SEPARACION_TERNARIA.md) y la [parada por clase](depuracion/zorro20261213/COMPENSA_TERNARIA.md) proporcionan una prueba directa de c>0. Con [dos continuaciones y una segunda identidad](depuracion/zorro20261213/MOMENTO_TERNARIO.md) se obtiene c>0,3382188.
+
+Las [continuaciones de dieciséis pasos](depuracion/zorro20261213/CONTINUACION_TERNARIA.md) y las [clases no dominadas](depuracion/zorro20261213/MAXIMO_TERNARIO.md) dan 0,3524032414<c<0,5403433441. Las [leyes del precio relativo](depuracion/zorro20261213/RAZON_PRECIO.md) tienen colas equivalentes a 24cκ/t para terminales y 24cκ/t² para activaciones.
+
+Los [dos primeros precios](depuracion/zorro20261213/DOS_PRECIOS.md) y el [tercero](depuracion/zorro20261213/TERCER_PRECIO.md) suman 199/384 de la ley del terminal. La [mediana y los mínimos](depuracion/zorro20261213/RANGO_PRECIO.md) se calculan por congruencias en sus rangos, con término de cierre explícito para los mínimos.

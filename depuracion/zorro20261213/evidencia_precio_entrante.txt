@@ -1,0 +1,25 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Tras los módulos de evidencia_umbral_entrante.txt y sus dependencias
+TerceraEntrante OptimoEntrante RutasEntrantes PrecioEntrante MinimoEntrante
+'TerceraEntrante.forma' depends on axioms: [propext, Quot.sound]
+'TerceraEntrante.tercera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerceraEntrante.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimoEntrante.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimoEntrante.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimoEntrante.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimoEntrante.testigo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RutasEntrantes.ruta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RutasEntrantes.multiplo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RutasEntrantes.previo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioEntrante.seis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioEntrante.alcanza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrecioEntrante.periodo' depends on axioms: [propext, Quot.sound]
+'MinimoEntrante.tabla' depends on axioms: [propext, Quot.sound]
+'MinimoEntrante.menor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimoEntrante.minimoExacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinimoEntrante.clases' does not depend on any axioms
+python3 -B control_precio_entrante.py --hasta 262144
+clases por coste [(1, 27), (2, 36), (3, 48), (4, 39), (5, 10), (6, 2)]
+2 ≤ t ≤ 262144 0 ≤ n ≤ 699052 clases vistas 162
+terminales 21845 por coste mínimo [(1, 3641), (2, 4853), (3, 6472), (4, 5261), (5, 1349), (6, 269)]
+primeros pares (t,n) por coste [(1, (31, 1)), (2, (91, 6)), (3, (39, 8)), (4, (43, 12)), (5, (7, 2)), (6, (871, 458))]
