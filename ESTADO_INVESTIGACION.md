@@ -1,10 +1,10 @@
-# Estado para continuar — 17-12-2026
+# Estado para continuar — 18-12-2026
 
 [Premisa](PREMISA_DE_INVESTIGACION.md) · Collatz sin asumirla.
 
 ## Fase actual
 
-**[Prioridad de fase 3](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#prioridad-de-la-fase-3)**. En pausa. Quedan 6800 padres de 589824. Al retomar, [comparar ramas](depuracion/zorro20261213/TANDAS.md#comparar-padres) para retirar primero el de 212383 y dejar 6799. La [red](depuracion/zorro20261213/RED_BASE.md) conserva las identidades con 59 pasos por enlace desde T¹⁶. Falta conectar todo t al cero. [Prueba y límites](depuracion/zorro20261213/RedBase.lean) · [Piloto](depuracion/zorro20261213/DIEZ_PADRES.md) · [Bases](depuracion/zorro20261213/BASES_PADRES.md).
+**[Prioridad de fase 3](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#prioridad-de-la-fase-3)**. En pausa. Quedan 6800 de 589824 padres. La [revisión de HP Victus](depuracion/zorro20261213/victus_20261218/INFORME.md) verifica 467 posiciones en 1570 padres. Al retomar, [comparar](depuracion/zorro20261213/TANDAS.md#comparar-padres) la [progresión de 212383 sin descenso hasta 8192](depuracion/zorro20261213/victus_20261218/METODO.md#una-progresión-que-pasa-los-filtros) con otras ramas. Para llegar a 6799 falta cubrir todo t. [Red de 59 pasos por enlace](depuracion/zorro20261213/RED_BASE.md) · [Límites](depuracion/zorro20261213/RedBase.lean) · [Piloto](depuracion/zorro20261213/DIEZ_PADRES.md) · [Bases](depuracion/zorro20261213/BASES_PADRES.md).
 
 **[Vecinos](depuracion/zorro20261213/VECINAS_LAZO.md).** Collatz ⇔ 4q−2∼4q−1 con relojes libres para q≡19 mod 24. [Frontera](depuracion/zorro20261213/TECHO_LAZO.md) · [Sincronía](depuracion/zorro20261213/DOBLE_LAZO.md) · [Control](depuracion/zorro20261213/evidencia_vecinas_lazo.txt).
 
