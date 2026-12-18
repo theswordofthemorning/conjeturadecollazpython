@@ -1181,6 +1181,44 @@ Los [recorridos](PRECIO_MITAD.md) localizan las pérdidas por encima de la mitad
 
 [Un plazo por enlace dentro del padre 212383](RED_BASE.md). Con 59 pasos por lado desde X(t) se recuperan por cadenas finitas todas las igualdades identitarias del padre. Con 58 se pierde una igualdad concreta con la base. Hay 815 fichas en [tandas.json](tandas.json).
 
+## Tandas del 18 de diciembre
+
+| Tandas | Objeto y resultado | Lo que queda |
+|---|---|---|
+| C278, B269 y A268 | [Marcas y visitas](victus2_20261218/INFORME.md). Cada unidad >8 obliga a usar su paso en peso armónico infinito. | Sumabilidad de las discrepancias del padre. |
+| C279, B270 y A269 | [Masa de G59](victus3_20261218/MASA_G59.md). Se leen las masas de mínimos de todos los padres. Máximo pendiente tres a 2²⁴. | Crecimiento sublineal del máximo pendiente. |
+| C280, B271 y A270 | [Pendientes](victus3_20261218/PRECIOS.md). Se amplía la pareja de [Victus3](victus3_20261218/INFORME.md) y se cruza la regla con el perfil a 8192. | Cubrir el resto fuera de cada horizonte fijo. |
+| C281, B272 y A271 | [Plazos del origen](victus3_20261218/PLAZO.md) y [fecha 37](victus3_20261218/PILOTO37.md). En los 6800 padres se requieren fechas variables. | Cota para todos los orígenes, incluidos los de densidad nula. |
+| C282, B273 y A272 | [Perfil entre padres](victus3_20261218/PERFIL.md) y [saltos](victus3_20261218/SALTOS.md). Hay cociente límite pese a la oscilación. | Velocidad efectiva y reglas individuales. |
+| C283, B274 y A273 | [Representante de precio](victus3_20261218/PERMANENCIA.md). Lean prueba que hay uno por cada clase sin repetición. | Excluir los permanentes y los ciclos ajenos a 1. |
+| C284, B275 y A274 | [Veinte padres](victus3_20261218/CLASES.md) comparten una regla al paso 23. [Factores](victus3_20261218/FACTORES.md) de la criba estricta. | Dar testigos al resto de índices. |
+| C285, B276 y A275 | [Reloj del socio](victus3_20261218/RELOJ_SOCIO.md). Cota uniforme en densidad condicional. | Excepciones de reloj grande. |
+| C286, B277 y A276 | [Ventana](victus3_20261218/VENTANA.md) y [última salida](victus3_20261218/ULTIMA_SALIDA.md). Se acota el error en una octava. | Control individual tras la ventana. |
+| C287, B278 y A277 | [Bloques altos](victus3_20261218/BLOQUES_ALTOS.md) y [desfase](victus3_20261218/DESFASE.md). La frecuencia se transfiere más allá del largo binario. | Distancias de orden lineal. |
+| C288, B279 y A278 | [Exceso del visitante](victus3_20261218/EXCESO.md). Coste de orden F(t)F(L) si se permiten L pasos de más. | Convertir el coste agregado en identidades para cada resto. |
+| C289, B280 y A279 | [Catorce cifras en 30](victus3_20261218/CRUCE30.md). Se incorporan al filtro de largo plazo. | Atacar los índices que quedan. |
+| C290, B281 y A280 | [Cuatro reglas](victus3_20261218/SIETE.md). Tras descontar hasta seis cifras aportan clases en 628 padres. | Identificar reglas para las demás clases. |
+| C291, B282 y A281 | [Veinticuatro cifras en 16](victus3_20261218/CIFRAS.md). El piloto aventaja a los otros nueve a todo reloj con el perfil binario anterior. | Resolverlo por completo. |
+| C292, B283 y A282 | [Alturas](victus3_20261218/ALTURAS.md). La cola de la menor altura de reunión es equivalente a una constante positiva por 1/K en cada padre. | Un caso sin encuentro no queda descartado. |
+| C293, B284 y A283 | [Cilindros](victus3_20261218/CILINDROS.md). Multiplicidad del primer cruce y ley de las fuentes de precio bajo. | Pasar de la raíz de Haar a la física. |
+| C294, B285 y A284 | [Fragmentos](victus3_20261218/FRAGMENTOS.md). Orden N/g² de grupos con mínimo en cada padre aun con umbral creciente. | El coeficiente se calcula en C300. |
+| C295, B286 y A285 | [Fuente ganadora](victus3_20261218/FUENTE_GANADORA.md). Los 6800 padres contribuyen a la cola del máximo de precio. | Retener las llegadas de otras ramas. |
+| C296, B287 y A286 | [Rama lateral](victus3_20261218/RAMA_LATERAL.md). La demora finita bajo el sesgo 3/4 tiene cola O(exp(−c j/log₂(j+2))). | El sesgo no es la ley física. |
+| C297, B288 y A287 | [Peso de la fuente](victus3_20261218/PESO_FUENTE.md). Descomposición de la constante de cola de la densidad de Syracuse. | No es una cota puntual en un entero. |
+| C298, B289 y A288 | [Cifras adicionales](victus3_20261218/TRITS_EXTRA.md). Una identidad de huecos permite conservar la clase de fuente al fijar el reloj. | La mezcla se usa en una ventana central. |
+| C299, B290 y A289 | [Entradas por sitio](victus3_20261218/ENTRADAS.md). El recorte de la red aporta el factor κ al conteo normalizado. | Hacen falta las etiquetas de mínimo visible. |
+| C300, B291 y A290 | [Ley de grupos](victus3_20261218/LEY_GRUPOS.md). Se separa el término 2C₂₁₂₃₈₃/g del de los mínimos reales. [Controles](victus3_20261218/CONTROL_ALTURAS.md). | Anular la masa de mínimos reales en P. |
+| C301, B292 y A291 | [Primeras visitas](victus3_20261218/PRIMERAS.md). El mínimo de los visitantes controla la masa de las primeras visitas. | Estimación escrita e identidades en Lean. |
+| C302, B293 y A292 | [Ciclos y fugas](victus3_20261218/DESFASE_IMPAR.md). Tres límites para detectar clases por su mínimo. | Falta la anulación. |
+| C303, B294 y A293 | [Contraste de relojes](victus3_20261218/CONTROL_PRIMERAS.md). Cambian 322 de 1280 observaciones. | Finito. |
+| C304, B295 y A294 | [Primera fecha](victus3_20261218/FECHA_IMPAR.md). Once grupos y 43 fórmulas en el mapa impar. | Primera admisión en el padre. |
+| C305, B296 y A295 | [Adelanto](victus3_20261218/ADELANTO_IMPAR.md). Mínimo de impares adicionales y todos los índices que lo logran en 108800 pares. | Sitios T de 1 a 16. |
+| C306, B297 y A296 | [Redondeo](victus3_20261218/REDONDEO_CUATRO.md). Un candidato decide si cuatro impares aportan sobre dos. | Hasta 32 desde el origen y 62 desde el sitio. |
+| C307, B298 y A297 | [Dos padres](victus3_20261218/REDONDEO_CUATRO.md). El segundo resto de 248743 en 26 no se traslada al piloto ni en 116. | No se excluye después. |
+| C308, B299 y A298 | [Siete fórmulas](victus3_20261218/FORMULAS_CUATRO.md). 4811 progresiones en 262 padres. | Descuento frente a los tres sitios. |
+
+Se conservan 908 fichas y las 884 anteriores mantienen sus identificadores. Siguen abiertos los 6800 padres.
+
 ## Consultas y conservación
 
 En [tandas.json](tandas.json) hay una ficha por tanda. La fecha corresponde a la revisión. Los contrastes opcionales citan la fecha original de la serie. Añadir una ficha con identificador nuevo y conservar las anteriores. Cada caso enlaza una afirmación de referencia mediante su clave. Si se cambia de unidad, abrir una ficha distinta y anotar cómo se relaciona con la anterior.

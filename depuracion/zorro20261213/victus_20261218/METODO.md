@@ -14,7 +14,7 @@ En la [salida de Cota](evidencia/Cota.txt), `Cota.reduce` conserva esta obligaci
 
 ### B · Qué se traslada
 
-Para los padres compatibles, X = 3q−1 con q = q₀ + 531441t y 27q < 25n. El inverso de 531441 módulo 131072 es 95505. A cada posición i de la lista del ZIP corresponde un resto de t dado por 95505(i−q₀) módulo 131072. La equivalencia entre las dos coordenadas se comprueba en [Revision.lean](controles/Revision.lean). La clave de orden utilizada para probar que los padres son distintos sigue el recorrido del árbol de residuos del laboratorio.
+Para los padres compatibles, X = 3q−1 con q = q₀ + 531441t y 27q < 25n. El inverso de 531441 módulo 131072 es 95505. A cada posición i de la [lista de ramas](controles/Ramas.lean) corresponde un resto de t dado por 95505(i−q₀) módulo 131072. La equivalencia entre las dos coordenadas se comprueba en [Revision.lean](controles/Revision.lean). La clave de orden utilizada para probar que los padres son distintos sigue el recorrido del árbol de residuos del laboratorio.
 
 La regla IPP usa Y = T³⁰(n) = 8k+5. Se obtiene T³(Y) = 3k+2 = T(2k+1). En las clases certificadas m = 2k+1 es estrictamente menor que n. Para cada padre se compara la posición módulo 16384 con las etiquetas del piloto de ese mismo padre. Se comprueba la huella del perfil histórico. Si el piloto ya tenía el centro o el lado que se elige, se excluye esa posición al contar la ganancia. En el resto se descuenta la parte cubierta por la condición ternaria.
 
@@ -28,7 +28,7 @@ El [control por padre](controles/contraste_local.py) vuelve a comprobar las huel
 
 ## Cálculo del cruce a 8.192
 
-Fijamos el plazo H del mapa T. El peso w en el instante j es el número de entradas impares desde el tiempo 0 hasta j−1. El factor lineal de la rama es 3ʷ / 2ʲ. La nota `DESCENSOS.md` del ZIP justifica que el primer cruce por debajo de uno y la primera caída coinciden para estos padres hasta H = 8192. Al primer cruce todos los factores anteriores son al menos uno y la constante afín queda acotada por w/3. Para cada j se toma el mayor w con 3ʷ < 2ʲ. El máximo de la cota entera suficiente para n se alcanza en j = 7863 y vale 2.308.290. Se rehicieron los controles de los 26.607 inicios inferiores de la lista. El último primer descenso ocurre en 224. [Resultados](evidencia/descensos.txt) y [contraste](evidencia/contraste.txt).
+Fijamos el plazo H del mapa T. El peso w en el instante j es el número de entradas impares desde el tiempo 0 hasta j−1. El factor lineal de la rama es 3ʷ / 2ʲ. El [control de descensos](controles/descensos.py) verifica que el primer cruce por debajo de uno y la primera caída coinciden para estos padres hasta H = 8192. Al primer cruce todos los factores anteriores son al menos uno y la constante afín queda acotada por w/3. Para cada j se toma el mayor w con 3ʷ < 2ʲ. El máximo de la cota entera suficiente para n se alcanza en j = 7863 y vale 2.308.290. Se rehicieron los controles de los 26.607 inicios inferiores de la lista. El último primer descenso ocurre en 224. [Resultados](evidencia/descensos.txt) y [contraste](evidencia/contraste.txt).
 
 Tras el paso 16, el incremento de X al subir t en una unidad es impar. Agregar 2ⁱ al parámetro conserva i letras de paridad y cambia la siguiente. Por inducción, las palabras de longitud H−16 se corresponden biunívocamente con los residuos de t módulo 2^(H−16). Cada uno tiene el mismo peso.
 
@@ -40,7 +40,7 @@ Las 467 posiciones IPP tienen peso 21 al paso 33 y ningún cruce anterior. La ga
 
     467 × F₃₃(21) × 3791597 / (2^(H−16) × 3¹⁴).
 
-El [segundo cálculo](controles/cruce_directo.py) prolonga la función `marcha` del ZIP hasta 8192 y propaga hacia delante la fila de peso 21 desde 33. Se comparan fracciones exactas antes de redondear. Las [cuatro fracciones](evidencia/fracciones_8192.txt) tienen un numerador y un denominador por línea. En orden son los que no han bajado (V), los que además siguen sin certificar en el piloto (P), la ganancia adicional de IPP sobre P (E) y el resto R = P−E. El porcentaje 45,19715 se obtiene con 100(V−R)/V y 0,25201 con 100E/P.
+El [segundo cálculo](controles/cruce_directo.py) prolonga la función `marcha` del [piloto](controles/piloto.py) hasta 8192 y propaga hacia delante la fila de peso 21 desde 33. Se comparan fracciones exactas antes de redondear. Las [cuatro fracciones](evidencia/fracciones_8192.txt) tienen un numerador y un denominador por línea. En orden son los que no han bajado (V), los que además siguen sin certificar en el piloto (P), la ganancia adicional de IPP sobre P (E) y el resto R = P−E. El porcentaje 45,19715 se obtiene con 100(V−R)/V y 0,25201 con 100E/P.
 
 ## Una progresión que pasa los filtros
 
@@ -57,18 +57,17 @@ El ejemplo demuestra un límite de esta combinación concreta. No afirma que fal
 
 ## Alcance del certificado de visitas
 
-El archivo externo importado por `lean/Certificado.lean` se llama `Level.Descent.Thresholds.Visits`. El manifiesto de 1.579 rutas identifica las fuentes usadas por la otra máquina. El ZIP carece de sus contenidos. [El control aritmético](controles/control_numerico.py) reconstruye la caminata positiva, las nueve cotas numéricas y la cola binomial. La implicación entre el coste de esa caminata y las visitas depende de los lemas externos.
+[Certificado.lean](../victus2_20261218/lean/Certificado.lean) importa `Level.Descent.Thresholds.Visits`. La primera revisión identificó 1.579 fuentes en el manifiesto original. [El control aritmético](controles/control_numerico.py) reconstruye la caminata positiva, las nueve cotas numéricas y la cola binomial a partir de las [cotas registradas](../victus2_20261218/evidencia/cotas.txt). La implicación entre el coste de esa caminata y las visitas depende de los lemas externos verificados en la [segunda revisión](../victus2_20261218/INFORME.md).
 
 Si se da por válido el certificado de visitas en toda progresión fija, el mismo límite se aplica a las posiciones libres del piloto. Se trunca la decisión de lado, se usa el límite común en cada una de las progresiones finitas resultantes y se hace tender el error a cero. Para una fracción libre e = 10601305212 / (2 · 6¹⁴) y una densidad de visita p, la cota inferior de cobertura es 1−e(1−p). Los inicios inferiores al umbral que no aportan descenso por esa sola visita forman un conjunto finito. El cálculo da más de 99,99330351 % para R = 565 y más de 99,99777460 % para R = 640. Estas cotas condicionales no se suman a los filtros de plazo.
 
 ## Reproducción
 
-La revisión utilizó el [ZIP original](HP-Victus-212383.zip) de 207.814 bytes con SHA-256 `8405c73177b6e26fefd98d7a5ebbc4478bd38636701d636b202f7e077ba20291` y el commit `05ea14b3f9be9654ae2f544716d00a2327ede7ae`. Se necesitan Bash, Git, Python 3.10 o posterior sin desactivar los assert, y Lean 4.32.2 instalado. Desde esta carpeta se ejecuta
+La revisión inicial se hizo con el laboratorio en `05ea14b3f9be9654ae2f544716d00a2327ede7ae`. Para repetirla basta una copia de la versión actual con Bash, Python 3.10 o posterior, sha256sum y Lean 4.32.2. Ejecutar desde esta carpeta con las comprobaciones de Python activadas.
 
 ```bash
-export PATH="$HOME/.elan/bin:$PATH"
 sha256sum --quiet -c SHA256SUMS
 bash comprobar.sh
 ```
 
-El [control](comprobar.sh) verifica la huella antes de extraer. Lee las fuentes del laboratorio con `git show`, compila en un directorio temporal y compara las salidas. El repositorio debe contener el commit indicado. Opcionalmente se pueden pasar como argumentos la ruta del ZIP y la raíz del laboratorio, en ese orden. [Salida completa de la repetición local](evidencia/reproduccion.txt).
+El [control](comprobar.sh) lee la [lista de padres](../padres_tres_20261215.txt) y las fuentes locales, genera cinco tablas en un directorio temporal, comprueba sus [huellas](evidencia/tablas.sha256) y compara las salidas de Python y Lean. La [salida de referencia](evidencia/reproduccion.txt) corresponde al conjunto local.

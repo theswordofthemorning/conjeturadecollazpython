@@ -7,7 +7,7 @@ import sys
 
 
 def verificar(raiz,registro):
-    sys.path.insert(0,str((raiz/'control').resolve()))
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     import piloto
     h = 8192
     ternarios = 3**14

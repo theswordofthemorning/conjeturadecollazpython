@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17",
+  "version": "2026-12-18",
   "raiz": {
     "id": "collatz",
     "titulo": "El arca del laboratorio",
@@ -15085,6 +15085,756 @@
         "zorro_red_base_corte",
         "zorro_red_base_cobertura"
       ]
+    },
+    {
+      "id": "zorro_victus_serie",
+      "titulo": "Victus2 · Un paso que no se puede omitir",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La variación armónica de una marca distingue los padres retirados. Al cortar un solo paso a→T(a) para 3∤a, a>8, hay discrepancias de peso armónico infinito.",
+      "limite": "La disminución de Banthia hasta un umbral no resuelve el destino de todos los sitios bajo ese umbral.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+        "depuracion/zorro20261213/victus2_20261218/lean/PasoNecesario.lean",
+        "depuracion/zorro20261213/victus2_20261218/lean/Visita.lean",
+        "depuracion/zorro20261213/victus2_20261218/evidencia/axiomas.txt",
+        "depuracion/zorro20261213/victus2_20261218/comprobar.sh"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_serie",
+        "zorro_victus_visita",
+        "zorro_victus_umbral"
+      ]
+    },
+    {
+      "id": "zorro_victus_masa",
+      "titulo": "Victus3 · Masa de las clases en G59",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los votos de componentes crecientes de la red de un solo padre distinguen las masas de mínimos de todos los padres. A 2²⁴ índices el mayor grupo pendiente tiene tres votos.",
+      "limite": "La prueba escrita usa cobertura de unidades, densidad en progresiones y descenso controlado. Falta demostrar la pequeñez asintótica del máximo pendiente.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+        "depuracion/zorro20261213/victus3_20261218/INFORME.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Corte.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/sitios.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/G59_extendido.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/ramas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_masa",
+        "zorro_victus_corte",
+        "zorro_victus_red"
+      ]
+    },
+    {
+      "id": "zorro_victus_precio",
+      "titulo": "Victus3 · Un menor por comparación de pendientes",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las inversiones con hasta seis impares quitan más de la cuarta parte del resto previo del piloto a 8192. La comparación con tres mejora todos los estados de los padres.",
+      "limite": "Se cuentan densidades por separado, con y sin el perfil del piloto. Quedan 6800 padres abiertos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Precio.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/Pareja.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/inversas.py",
+        "depuracion/zorro20261213/victus3_20261218/control/adelante.cpp",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/revision.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_precio",
+        "zorro_victus_pareja",
+        "zorro_victus_ganancia"
+      ]
+    },
+    {
+      "id": "zorro_victus_plazo",
+      "titulo": "Victus3 · Demoras de la primera reunión en cada padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En cada padre hay reuniones tardías incluso con tiempo libre para los menores. Una identidad en la rama 62 módulo 2²¹ del piloto tiene relojes 37 y 2.",
+      "limite": "La estimación asintótica es escrita y usa un cálculo externo de niveles. Lean comprueba los nueve blancos, la identidad y las transferencias indicadas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/PUENTES.md",
+        "depuracion/zorro20261213/victus3_20261218/SESGO.md",
+        "depuracion/zorro20261213/victus3_20261218/ATOMOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/PILOTO37.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Anclas.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/Piloto37.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/llegada29.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_plazo",
+        "zorro_victus_paso37",
+        "zorro_victus_demora"
+      ]
+    },
+    {
+      "id": "zorro_victus_perfil",
+      "titulo": "Victus3 · El perfil del plazo común a todos los padres",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las demoras de cada padre conservan una amplitud propia y un factor compartido de fase. Este último oscila incluso al contar todos los visitantes.",
+      "limite": "Prueba escrita asintótica. Aún falta evaluar los factores de la criba completa.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+        "depuracion/zorro20261213/victus3_20261218/RENOVACION.md",
+        "depuracion/zorro20261213/victus3_20261218/SEPARACION.md",
+        "depuracion/zorro20261213/victus3_20261218/SALTOS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_perfil",
+        "zorro_victus_bordes",
+        "zorro_victus_saltos"
+      ]
+    },
+    {
+      "id": "zorro_victus_permanente",
+      "titulo": "Victus3 · El representante de cada clase sin repetición",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada clase sin repeticiones tiene exactamente un origen al que nadie mejora en pendiente, con desempate por entero. Su residuo está en la lista de los 6800.",
+      "limite": "La reducción formal incluye una obligación independiente para los ciclos. El representante de precio podría diferir del mínimo físico.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Permanencia.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/PesoPadres.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/perdices.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_permanencia.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_permanente",
+        "zorro_victus_unico",
+        "zorro_victus_peso_padres"
+      ]
+    },
+    {
+      "id": "zorro_victus_clases",
+      "titulo": "Victus3 · Las veinte familias que comparten el primer cambio del piloto",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El dato de seis cifras de T¹⁶n en peso once explica el grupo de veinte al permitir diez impares. Se verifica una identidad común en el paso 23.",
+      "limite": "Se comparan palabras de una criba central de precio estricto. El índice que representa una palabra cambia de un padre a otro.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CLASES.md",
+        "depuracion/zorro20261213/victus3_20261218/FACTORES.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Veinte.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/veinte.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/esquema.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/factores.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_palabras",
+        "zorro_victus_veinte",
+        "zorro_victus_factor"
+      ]
+    },
+    {
+      "id": "zorro_victus_socio",
+      "titulo": "Victus3 · El presupuesto del visitante en las primeras reuniones",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En densidad condicional a la fecha del primer encuentro, el visitante mínimo en impares tiene todos sus momentos uniformemente acotados a fechas grandes.",
+      "limite": "Constantes sin evaluar. Pueden existir visitantes imprescindibles de reloj grande.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+        "depuracion/zorro20261213/victus3_20261218/SEPARACION.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_socio",
+        "zorro_victus_tope_socio",
+        "zorro_victus_momentos"
+      ]
+    },
+    {
+      "id": "zorro_victus_ventana",
+      "titulo": "Victus3 · Del período completo a los enteros de una ventana",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La última salida de cada visitante tardío permite acotar el error relativo en función de la distancia al largo binario.",
+      "limite": "Lean formaliza la alternativa y la inyectividad. Las estimaciones de masa se demuestran por escrito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+        "depuracion/zorro20261213/victus3_20261218/ULTIMA_SALIDA.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/UltimaSalida.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/ventana.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/ventana.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_ventana",
+        "zorro_victus_etiqueta",
+        "zorro_victus_octava"
+      ]
+    },
+    {
+      "id": "zorro_victus_desfase",
+      "titulo": "Victus3 · Primeras reuniones más allá del largo binario",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El control de bloques altos deja libres los datos de los tramos bajos y transfiere las dos fechas a ventanas de enteros algo más cortas que el período binario.",
+      "limite": "Depende de los insumos indicados de Weaver y Wren y de separación de potencias. No es un plazo individual.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/DESFASE.md",
+        "depuracion/zorro20261213/victus3_20261218/BLOQUES_ALTOS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_desfase",
+        "zorro_victus_bloques",
+        "zorro_victus_primeras"
+      ]
+    },
+    {
+      "id": "zorro_victus_exceso",
+      "titulo": "Victus3 · Coste de limitar las cifras ternarias del origen",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Acotar el reloj del visitante por el del origen más L deja una pérdida de orden F(t)F(L), incluso en los 6800 padres por separado.",
+      "limite": "Cota escrita con dos variables. No suministra los coeficientes de cada nuevo dígito.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+        "depuracion/zorro20261213/victus3_20261218/PUENTES.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_exceso",
+        "zorro_victus_exceso16",
+        "zorro_victus_cifra_ley"
+      ]
+    },
+    {
+      "id": "zorro_victus_cruce",
+      "titulo": "Victus3 · Catorce cifras extra en la fecha 30",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Dos lecturas de los visitantes en 30 y su transferencia por paridades permiten descontar intersecciones con la criba a largo plazo.",
+      "limite": "La mejora en densidad deja un residuo positivo. D impares del visitante en la criba y q cifras de t son cortes distintos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+        "depuracion/zorro20261213/victus3_20261218/control/cruce30.cpp",
+        "depuracion/zorro20261213/victus3_20261218/control/contraste30.py",
+        "depuracion/zorro20261213/victus3_20261218/control/combinar30.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/combinacion.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_cruce30",
+        "zorro_victus_lados30",
+        "zorro_victus_gmp30"
+      ]
+    },
+    {
+      "id": "zorro_victus_siete",
+      "titulo": "Victus3 · Cuatro identidades de siete cifras compartidas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cuatro sitios explican todas las visitas centrales nuevas del piloto en la séptima cifra del corte 30. Las mismas identidades se trasladan a 631 padres.",
+      "limite": "Al descontar solapes previos hasta seis cifras del segundo corte, sigue habiendo aportes en 628 padres. Ninguno queda retirado.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/SIETE.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Siete.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/Directos.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/TrasladoSiete.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_siete.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/neto7.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_directos",
+        "zorro_victus_traslado",
+        "zorro_victus_neto"
+      ]
+    },
+    {
+      "id": "zorro_victus_cifras",
+      "titulo": "Victus3 · Ventaja del piloto para todo presupuesto del paso 16",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Entre los diez padres originales, con el mismo perfil binario de 30, el piloto deja estrictamente menos pendiente a todo plazo del visitante en 16. Se certifican además 214 progresiones.",
+      "limite": "La comparación es para esos diez. Cambiar el filtro del paso 30 también cambia la pregunta. En el piloto el cruce ampliado deja una fracción positiva.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CIFRAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Exceso.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/exceso.cpp",
+        "depuracion/zorro20261213/victus3_20261218/control/digito.cpp",
+        "depuracion/zorro20261213/victus3_20261218/control/comparar.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/comparacion24.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_exceso.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/combinado24.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_orden",
+        "zorro_victus_ejemplos",
+        "zorro_victus_combinado"
+      ]
+    },
+    {
+      "id": "zorro_victus_altura_padre",
+      "titulo": "Victus3 · Una subida grande antes de cualquier reunión",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Cada padre presenta una frecuencia equivalente a una constante positiva dividida por la altura relativa, incluso con visitante de reloj libre.",
+      "limite": "El factor propio de cada padre está caracterizado en una ley auxiliar. No implica la existencia de una fuga.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/INCLINACION.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/control/escalera.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/escalera.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_altura_padre",
+        "zorro_victus_inclinacion",
+        "zorro_victus_escalera"
+      ]
+    },
+    {
+      "id": "zorro_victus_cilindros",
+      "titulo": "Victus3 · Raíces con muchas inversiones legales",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Los momentos de los primeros cruces permiten contar inversiones sin fijar largo. Un cruce descendente se puede combinar con la prueba de supervivencia.",
+      "limite": "Para los conteos completos se usa una estimación externa de regularidad. Se trabaja con Haar, no con un entero fijado.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/control/cilindros.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/cilindros.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_cilindros",
+        "zorro_victus_multiplicidad",
+        "zorro_victus_cruce_bajo"
+      ]
+    },
+    {
+      "id": "zorro_victus_fragmentos",
+      "titulo": "Victus3 · Grupos pendientes creados por el corte de la red",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En cada etiqueta de padre hay grupos de tamaño comparable con g y mínimo visible comparable con N/g, del orden de N/g² en número.",
+      "limite": "La magnitud de los grupos transitorios no determina la masa límite de los mínimos verdaderos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Fragmentos.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/fragmentos.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/fragmentos.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_fragmentos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_fragmentos",
+        "zorro_victus_etiqueta_protegida",
+        "zorro_victus_cuenta_salidas"
+      ]
+    },
+    {
+      "id": "zorro_victus_fuente",
+      "titulo": "Victus3 · El padre del mejor antecesor",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La cola del mejor precio se reparte entre los 6800 padres. La marca de la fuente usa un desempate por origen menor.",
+      "limite": "La fuente procede del modelo de restos. No se fija un entero antes de medir la cola.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/control/cilindros.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/cilindros.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_fuente",
+        "zorro_victus_ley_origen",
+        "zorro_victus_contraste_fuente"
+      ]
+    },
+    {
+      "id": "zorro_victus_lateral",
+      "titulo": "Victus3 · Precio de la inversión que cambia el último paso",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una inversión que empieza por el paso alternativo tiene poca probabilidad de acercarse al precio de una trayectoria inclinada larga.",
+      "limite": "La inclinación es de tres cuartos. No se obtuvo esta cota para la densidad natural.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md",
+        "depuracion/zorro20261213/victus3_20261218/SESGO.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/RamaLateral.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_entradas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_lateral",
+        "zorro_victus_coste_lateral",
+        "zorro_victus_demora_lateral"
+      ]
+    },
+    {
+      "id": "zorro_victus_peso_fuente",
+      "titulo": "Victus3 · El peso límite que corresponde a cada padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La densidad de Syracuse a lo largo de la trayectoria, dividida por su precio, tiene en supervivencia un límite positivo con todos los momentos.",
+      "limite": "La probabilidad se obtiene en la ley inclinada y no excluye un entero excepcional.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+        "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md",
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_peso_fuente",
+        "zorro_victus_suma_lateral",
+        "zorro_victus_peso_momentos"
+      ]
+    },
+    {
+      "id": "zorro_victus_trits_extra",
+      "titulo": "Victus3 · Más cifras que pasos impares a reloj fijado",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Una inversión del último salto permite agregar un número logarítmico de trits y fijar el resto de la fuente a reloj central.",
+      "limite": "La estimación cuantitativa depende de la mezcla conjunta de Weaver 5. El uso en un solo origen queda fuera de este promedio.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/SaltoTernario.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/salto_ternario.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/salto_ternario.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_entradas.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_trits_extra",
+        "zorro_victus_deshace_hueco",
+        "zorro_victus_contraste_salto"
+      ]
+    },
+    {
+      "id": "zorro_victus_entradas",
+      "titulo": "Victus3 · Cuántas listas llegan a un sitio bajo de G59",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La cuenta local normalizada de fuentes X se aproxima a la densidad de Syracuse por el factor κ dividido por la deriva de bajada.",
+      "limite": "El límite de entradas desde un sitio bajo se toma en la ley de Haar. Para aplicar el ensayo a un mínimo se usa además la supervivencia inclinada.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md",
+        "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md",
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_entradas",
+        "zorro_victus_llegada_baja",
+        "zorro_victus_error_techo"
+      ]
+    },
+    {
+      "id": "zorro_victus_ley_grupos",
+      "titulo": "Victus3 · El coeficiente de los fragmentos de cada padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El número de grupos de tamaño ≥g tiene equivalente Cₐ N/g² por etiqueta. La fracción límite de votos pendientes a umbral fijo contiene un término 2C₂₁₂₃₈₃/g.",
+      "limite": "El término de masa de clases verdaderas queda separado y sin anular. No se retira ningún padre.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/LEY_GRUPOS.md",
+        "depuracion/zorro20261213/victus3_20261218/INTERVALO_GRUPOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/control/intervalos.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/intervalos.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_ley_grupos",
+        "zorro_victus_intervalo_grupos",
+        "zorro_victus_bordes_red"
+      ]
+    },
+    {
+      "id": "zorro_victus_peso_inicial",
+      "titulo": "Victus3 · Peso de las primeras visitas y mínimo local",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El peso de las primeras visitas a fecha d se controla por el menor origen que alcanza el sitio hasta d, incluso si hay un ciclo.",
+      "limite": "Cotas con constantes sin evaluar y leyes externas de las primeras entradas. Lean verifica las operaciones de órbitas.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Primeras.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_primeras.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_peso_inicial",
+        "zorro_victus_ultima_vuelta",
+        "zorro_victus_peso_alto"
+      ]
+    },
+    {
+      "id": "zorro_victus_relojes_impares",
+      "titulo": "Victus3 · Tres límites para cada marca",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Con la misma criba de mínimos locales los máximos de primeras visitas separan ciclos, fugas y la pregunta por el padre completo.",
+      "limite": "El paso al límite no tiene velocidad efectiva. La cancelación capa por capa sigue abierta.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/Primeras.lean"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_relojes_impares",
+        "zorro_victus_capa_impar",
+        "zorro_victus_signo_impar"
+      ]
+    },
+    {
+      "id": "zorro_victus_control_impar",
+      "titulo": "Victus3 · Contrastar el tiempo del visitante y el del origen",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "La ampliación del reloj adelanta 322 de 1280 primeras fechas. El máximo sin filtrar puede seguir a un número que sí llega a 1.",
+      "limite": "La prueba de la identidad vale en una subfamilia. Los recuentos físicos tienen fecha y rango finitos.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md",
+        "depuracion/zorro20261213/victus3_20261218/control/primeras.cpp",
+        "depuracion/zorro20261213/victus3_20261218/control/primeras.py",
+        "depuracion/zorro20261213/victus3_20261218/lean/SitioCero.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/primeras.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_control_impar",
+        "zorro_victus_origen_cero",
+        "zorro_victus_maximo_veintisiete"
+      ]
+    },
+    {
+      "id": "zorro_victus_fecha_impar",
+      "titulo": "Victus3 · Primera fecha en cada padre",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Once grupos y 59 progresiones describen el primer d con algún parámetro admitido en cada uno de los 6800 padres.",
+      "limite": "La clasificación del primer éxito no resuelve los parámetros restantes.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/control/fecha_impar.py",
+        "depuracion/zorro20261213/victus3_20261218/control/soporte_impar.py",
+        "depuracion/zorro20261213/victus3_20261218/lean/FechaImpar.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/ReglaImpar.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/SoporteImpar.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/soporte_impar.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_primeras.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_fecha_impar",
+        "zorro_victus_soporte_impar",
+        "zorro_victus_conteo_impar"
+      ]
+    },
+    {
+      "id": "zorro_victus_adelanto_impar",
+      "titulo": "Victus3 · El mínimo del padre en cada una de las primeras 16 fechas",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "El mínimo de entradas impares adicionales es 4, 6, 7 o 9. Una o dos progresiones exactas de parámetros lo realizan.",
+      "limite": "Se fija la fecha del origen y se minimiza también sobre los parámetros del padre.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/AdelantoImpar.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/IntervaloImpar.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/BandasImpares.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/adelanto_impar.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/adelanto_impar.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/tramos_impar.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/empates_impar.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_adelanto_impar.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_adelanto_impar",
+        "zorro_victus_bandas_impares",
+        "zorro_victus_empates_impares"
+      ]
+    },
+    {
+      "id": "zorro_victus_redondeo",
+      "titulo": "Victus3 · Un candidato para pasar de dos a cuatro impares",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Hasta el paso 32 basta un cálculo a partir de n. Hasta 62 basta uno a partir del sitio y su peso. Se prueban las dos equivalencias en todos los positivos.",
+      "limite": "La regla decide el aumento de cupo. Queda abierta la existencia de visita sin tope de fecha para el origen.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/CuatroImpares.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/CuentaPares.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/RedondeoCuatro.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/InicialCuatro.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/fichas_cuatro.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_cuatro.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_redondeo",
+        "zorro_victus_credito_pares",
+        "zorro_victus_redondeo_sitio"
+      ]
+    },
+    {
+      "id": "zorro_victus_piloto_cuatro",
+      "titulo": "Victus3 · Por qué el segundo resto no pasa al piloto",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "En 248743 un desplazamiento de seis unidades aporta un segundo resto en el paso 26. El piloto sólo añade la regla de t≡4 mod 9 hasta 116.",
+      "limite": "El piloto puede obtener visitas con otros cupos o en sitios posteriores.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/DesplazaCuatro.lean",
+        "depuracion/zorro20261213/victus3_20261218/lean/ContrasteCuatro.lean",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_cuatro.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_piloto_cuatro",
+        "zorro_victus_segunda_rama",
+        "zorro_victus_testigo_suma_seis"
+      ]
+    },
+    {
+      "id": "zorro_victus_formulas_cuatro",
+      "titulo": "Victus3 · Las siete fórmulas del censo de cuatro impares",
+      "animal": null,
+      "alias": [],
+      "rama": "otras",
+      "padre": "zorro",
+      "resumen": "Las 4811 incorporaciones en 262 padres se comprimen a siete fórmulas. Se calcula la unión exacta con los tres sitios en 16 y el centro de 30.",
+      "limite": "El núcleo verifica todos los testigos. La exhaustividad y las intersecciones se comprueban por cálculo exterior.",
+      "situacion": "vigente",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/lean/AltasCuatro.lean",
+        "depuracion/zorro20261213/victus3_20261218/control/cuatro.cpp",
+        "depuracion/zorro20261213/victus3_20261218/control/cuatro.py",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/cuatro.txt",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/fichas4.csv",
+        "depuracion/zorro20261213/victus3_20261218/evidencia/axiomas_cuatro.txt"
+      ],
+      "nodos": [],
+      "afirmaciones": [
+        "zorro_victus_formulas_cuatro",
+        "zorro_victus_testigos_cuatro",
+        "zorro_victus_union_cuatro"
+      ]
     }
   ],
   "relaciones": [
@@ -27631,6 +28381,616 @@
         "depuracion/zorro20261213/IDENTIDAD_BASE.md",
         "depuracion/zorro20261213/RED_BASE.md"
       ]
+    },
+    {
+      "desde": "zorro_vecinas_lazo",
+      "hasta": "zorro_victus_serie",
+      "tipo": "usa",
+      "detalle": "Se estudian las parejas 4q−2 y 4q−1 con q≡19 módulo 24.",
+      "fuentes": [
+        "depuracion/zorro20261213/VECINAS_LAZO.md",
+        "depuracion/zorro20261213/victus2_20261218/INFORME.md"
+      ]
+    },
+    {
+      "desde": "zorro_cola_lazos",
+      "hasta": "zorro_victus_serie",
+      "tipo": "contrasta",
+      "detalle": "La nueva condición pesa las separaciones permanentes por 1/q.",
+      "fuentes": [
+        "depuracion/zorro20261213/COLA_LAZOS.md",
+        "depuracion/zorro20261213/victus2_20261218/INFORME.md"
+      ]
+    },
+    {
+      "desde": "zorro_red_base",
+      "hasta": "zorro_victus_masa",
+      "tipo": "usa",
+      "detalle": "La cobertura en 58 hace visible toda unidad de altura suficientemente baja.",
+      "fuentes": [
+        "depuracion/zorro20261213/RED_BASE.md",
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_serie",
+      "hasta": "zorro_victus_masa",
+      "tipo": "usa",
+      "detalle": "La densidad de cada clase en progresiones y el control de las alturas permiten pasar al límite.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md"
+      ]
+    },
+    {
+      "desde": "zorro_diez_padres",
+      "hasta": "zorro_victus_precio",
+      "tipo": "usa",
+      "detalle": "Se cruza el perfil binario y ternario con las llegadas de mayor pendiente.",
+      "fuentes": [
+        "depuracion/zorro20261213/DIEZ_PADRES.md",
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_masa",
+      "hasta": "zorro_victus_precio",
+      "tipo": "antecedente",
+      "detalle": "Una pareja de G59 lleva a prolongar las listas y buscar inversas.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_tres_sitios",
+      "hasta": "zorro_victus_plazo",
+      "tipo": "usa",
+      "detalle": "Se exige ausencia de visita al centro y a uno de los dos lados.",
+      "fuentes": [
+        "depuracion/zorro20261213/TRES_SITIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_niveles_sin_tope",
+      "hasta": "zorro_victus_plazo",
+      "tipo": "usa",
+      "detalle": "Se protege el extremo por la cota de niveles con reloj libre.",
+      "fuentes": [
+        "depuracion/zorro20261213/NIVELES_SIN_TOPE.md",
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_plazo",
+      "tipo": "contrasta",
+      "detalle": "Incluso una búsqueda de todos los menores necesita plazos variables desde el origen.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_plazo",
+      "hasta": "zorro_victus_perfil",
+      "tipo": "usa",
+      "detalle": "La cota de ambos lados garantiza la positividad del producto.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_perfil",
+      "tipo": "usa",
+      "detalle": "Se comparan los sitios mediante pendientes y correcciones aditivas.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_permanente",
+      "tipo": "usa",
+      "detalle": "Se permiten precios iguales cuando el origen es menor.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_masa",
+      "hasta": "zorro_victus_permanente",
+      "tipo": "contrasta",
+      "detalle": "Se distinguen la representación por precio y por mínimo físico.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+        "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_clases",
+      "tipo": "usa",
+      "detalle": "Se clasifica la primera mejora de precio.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CLASES.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_perfil",
+      "hasta": "zorro_victus_clases",
+      "tipo": "usa",
+      "detalle": "Se acotan razones de amplitudes para cribas truncadas.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+        "depuracion/zorro20261213/victus3_20261218/CLASES.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_perfil",
+      "hasta": "zorro_victus_socio",
+      "tipo": "usa",
+      "detalle": "Se distingue el coste de perder una primera fecha del coste de perderla hasta un horizonte posterior.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+        "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_plazo",
+      "hasta": "zorro_victus_socio",
+      "tipo": "usa",
+      "detalle": "Se divide por la cota inferior de primera fecha.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_plazo",
+      "hasta": "zorro_victus_ventana",
+      "tipo": "usa",
+      "detalle": "Se controlan las palabras por encima de un piso.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_perfil",
+      "hasta": "zorro_victus_ventana",
+      "tipo": "usa",
+      "detalle": "Se transportan las razones de los residuos.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_ventana",
+      "hasta": "zorro_victus_desfase",
+      "tipo": "usa",
+      "detalle": "Se reutiliza la última salida para el visitante tardío.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+        "depuracion/zorro20261213/victus3_20261218/DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_socio",
+      "hasta": "zorro_victus_desfase",
+      "tipo": "usa",
+      "detalle": "El recorte por impares deja pocas decisiones que dependan de los bloques altos.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+        "depuracion/zorro20261213/victus3_20261218/DESFASE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_socio",
+      "hasta": "zorro_victus_exceso",
+      "tipo": "contrasta",
+      "detalle": "Ahora se controla el exceso de pasos en lugar del número de impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+        "depuracion/zorro20261213/victus3_20261218/EXCESO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_ventana",
+      "hasta": "zorro_victus_exceso",
+      "tipo": "usa",
+      "detalle": "La densidad a fecha fija admite el modelo por residuos.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+        "depuracion/zorro20261213/victus3_20261218/EXCESO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_cruce",
+      "tipo": "usa",
+      "detalle": "Se conserva el precio y el resto que pide cada continuación.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CRUCE30.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_exceso",
+      "hasta": "zorro_victus_cruce",
+      "tipo": "contrasta",
+      "detalle": "Se introducen más cifras sólo en una fecha concreta.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+        "depuracion/zorro20261213/victus3_20261218/CRUCE30.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_cruce",
+      "hasta": "zorro_victus_siete",
+      "tipo": "usa",
+      "detalle": "Se extraen los encuentros exactos del primer cambio de cobertura.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+        "depuracion/zorro20261213/victus3_20261218/SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_clases",
+      "hasta": "zorro_victus_siete",
+      "tipo": "contrasta",
+      "detalle": "Los prefijos se trasladan por el sitio físico y el residuo ternario.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CLASES.md",
+        "depuracion/zorro20261213/victus3_20261218/SIETE.md"
+      ]
+    },
+    {
+      "desde": "zorro_diez_padres",
+      "hasta": "zorro_victus_cifras",
+      "tipo": "usa",
+      "detalle": "Se conservan los pesos binarios de las diez familias.",
+      "fuentes": [
+        "depuracion/zorro20261213/DIEZ_PADRES.md",
+        "depuracion/zorro20261213/victus3_20261218/CIFRAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_exceso",
+      "hasta": "zorro_victus_cifras",
+      "tipo": "usa",
+      "detalle": "El exceso de reloj se cuenta en cifras del índice.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+        "depuracion/zorro20261213/victus3_20261218/CIFRAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_cruce",
+      "hasta": "zorro_victus_cifras",
+      "tipo": "usa",
+      "detalle": "La proyección conserva las ramas del paso 30.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+        "depuracion/zorro20261213/victus3_20261218/CIFRAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_plazo",
+      "hasta": "zorro_victus_altura_padre",
+      "tipo": "usa",
+      "detalle": "Se protegen los niveles iniciales de una racha impar.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_ventana",
+      "hasta": "zorro_victus_altura_padre",
+      "tipo": "usa",
+      "detalle": "Los relojes tardíos se comparan con las ventanas físicas.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_precio",
+      "hasta": "zorro_victus_cilindros",
+      "tipo": "usa",
+      "detalle": "Los pesos de las inversas se leen como precios.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_altura_padre",
+      "hasta": "zorro_victus_cilindros",
+      "tipo": "usa",
+      "detalle": "Se conserva un conjunto de orígenes protegidos.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_masa",
+      "hasta": "zorro_victus_fragmentos",
+      "tipo": "usa",
+      "detalle": "Se agrupa por la primera salida.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+        "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_cilindros",
+      "hasta": "zorro_victus_fragmentos",
+      "tipo": "usa",
+      "detalle": "Se controlan los votos tempranos y se aportan unidades distintas.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+        "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_altura_padre",
+      "hasta": "zorro_victus_fragmentos",
+      "tipo": "usa",
+      "detalle": "La primera salida protegida fuerza el mínimo visible.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_altura_padre",
+      "hasta": "zorro_victus_fuente",
+      "tipo": "usa",
+      "detalle": "El mismo factor pₐ interviene en ambas direcciones.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ALTURAS.md",
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_clases",
+      "hasta": "zorro_victus_fuente",
+      "tipo": "usa",
+      "detalle": "La clasificación exterior da los únicos restos posibles.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CLASES.md",
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_perfil",
+      "hasta": "zorro_victus_lateral",
+      "tipo": "usa",
+      "detalle": "Se utiliza la ley de desfases por paridad.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+        "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_fuente",
+      "hasta": "zorro_victus_lateral",
+      "tipo": "usa",
+      "detalle": "El ganador está descrito en la ley con deriva positiva.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+        "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_lateral",
+      "hasta": "zorro_victus_peso_fuente",
+      "tipo": "usa",
+      "detalle": "Se descarta el competidor casi ganador.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md",
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_cilindros",
+      "hasta": "zorro_victus_peso_fuente",
+      "tipo": "usa",
+      "detalle": "Se controla el momento sobre un máximo acotado.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_fuente",
+      "hasta": "zorro_victus_peso_fuente",
+      "tipo": "usa",
+      "detalle": "Se identifica la ley exacta del destino.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_cilindros",
+      "hasta": "zorro_victus_trits_extra",
+      "tipo": "usa",
+      "detalle": "La serie de Syracuse codifica la legalidad de la palabra.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+        "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_trits_extra",
+      "hasta": "zorro_victus_entradas",
+      "tipo": "usa",
+      "detalle": "Se fijan los trits de la fuente en la llegada.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md",
+        "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_peso_fuente",
+      "hasta": "zorro_victus_entradas",
+      "tipo": "usa",
+      "detalle": "Se suman las entradas por el paso no recorrido.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+        "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_masa",
+      "hasta": "zorro_victus_entradas",
+      "tipo": "usa",
+      "detalle": "La fracción de índices cubiertos da el factor κ.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+        "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_entradas",
+      "hasta": "zorro_victus_ley_grupos",
+      "tipo": "usa",
+      "detalle": "La llegada se convierte en una cuenta de índices.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md",
+        "depuracion/zorro20261213/victus3_20261218/LEY_GRUPOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_fragmentos",
+      "hasta": "zorro_victus_ley_grupos",
+      "tipo": "usa",
+      "detalle": "Se quitan los extremos de los mínimos visibles.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md",
+        "depuracion/zorro20261213/victus3_20261218/LEY_GRUPOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_ventana",
+      "hasta": "zorro_victus_ley_grupos",
+      "tipo": "usa",
+      "detalle": "Se elimina el plazo de los menores tanto en el centro como en la subida.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+        "depuracion/zorro20261213/victus3_20261218/LEY_GRUPOS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_serie",
+      "hasta": "zorro_victus_peso_inicial",
+      "tipo": "antecedente",
+      "detalle": "Se distingue visitar un sitio de pertenecer a una clase de reunión.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+        "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_peso_inicial",
+      "hasta": "zorro_victus_relojes_impares",
+      "tipo": "usa",
+      "detalle": "Se restringen los aportes grandes a órbitas de una lista finita.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+        "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_permanente",
+      "hasta": "zorro_victus_relojes_impares",
+      "tipo": "contrasta",
+      "detalle": "Aquí se marca el mínimo físico, independientemente del precio.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md",
+        "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_relojes_impares",
+      "hasta": "zorro_victus_control_impar",
+      "tipo": "usa",
+      "detalle": "Se mide en S el presupuesto que hace visible el mínimo.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_control_impar",
+      "hasta": "zorro_victus_fecha_impar",
+      "tipo": "usa",
+      "detalle": "Se conserva el presupuesto de la comparación más amplia.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md",
+        "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_fecha_impar",
+      "hasta": "zorro_victus_adelanto_impar",
+      "tipo": "contrasta",
+      "detalle": "Se fija el sitio y se varía el presupuesto de entradas impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_adelanto_impar",
+      "hasta": "zorro_victus_redondeo",
+      "tipo": "usa",
+      "detalle": "Se conserva el reloj libre del visitante con el cupo de impares.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_redondeo",
+      "hasta": "zorro_victus_piloto_cuatro",
+      "tipo": "usa",
+      "detalle": "Se usa la cuenta de entradas pares con el prefijo de cada padre.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_piloto_cuatro",
+      "hasta": "zorro_victus_formulas_cuatro",
+      "tipo": "usa",
+      "detalle": "Se extiende el contraste a los demás padres.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+        "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md"
+      ]
+    },
+    {
+      "desde": "zorro_victus_siete",
+      "hasta": "zorro_victus_formulas_cuatro",
+      "tipo": "contrasta",
+      "detalle": "Se separan las incorporaciones de menor presupuesto de los ensayos anteriores.",
+      "fuentes": [
+        "depuracion/zorro20261213/victus3_20261218/SIETE.md",
+        "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md"
+      ]
     }
   ],
   "inventario": [
@@ -28750,7 +30110,38 @@
         "zorro_diez_padres",
         "zorro_bases_padres",
         "zorro_identidad_base",
-        "zorro_red_base"
+        "zorro_red_base",
+        "zorro_victus_serie",
+        "zorro_victus_masa",
+        "zorro_victus_precio",
+        "zorro_victus_plazo",
+        "zorro_victus_perfil",
+        "zorro_victus_permanente",
+        "zorro_victus_clases",
+        "zorro_victus_socio",
+        "zorro_victus_ventana",
+        "zorro_victus_desfase",
+        "zorro_victus_exceso",
+        "zorro_victus_cruce",
+        "zorro_victus_siete",
+        "zorro_victus_cifras",
+        "zorro_victus_altura_padre",
+        "zorro_victus_cilindros",
+        "zorro_victus_fragmentos",
+        "zorro_victus_fuente",
+        "zorro_victus_lateral",
+        "zorro_victus_peso_fuente",
+        "zorro_victus_trits_extra",
+        "zorro_victus_entradas",
+        "zorro_victus_ley_grupos",
+        "zorro_victus_peso_inicial",
+        "zorro_victus_relojes_impares",
+        "zorro_victus_control_impar",
+        "zorro_victus_fecha_impar",
+        "zorro_victus_adelanto_impar",
+        "zorro_victus_redondeo",
+        "zorro_victus_piloto_cuatro",
+        "zorro_victus_formulas_cuatro"
       ],
       "fuente": "depuracion/zorro20261213/RECORRIDO.md"
     }

@@ -1,4 +1,4 @@
-"""Aritmética del ZIP a partir de sus fórmulas impresas. No importa sus programas.
+"""Aritmética de los nueve umbrales desde la tabla de cotas del laboratorio.
 Los lemas externos que relacionan la caminata con las órbitas son premisas.
 """
 from argparse import ArgumentParser
@@ -14,9 +14,9 @@ def decimal(x):
     return Decimal(x.numerator) / Decimal(x.denominator)
 
 
-def comprobar(pre):
+def comprobar(cotas):
     filas = {}
-    for linea in (pre/'cotas.txt').read_text().splitlines():
+    for linea in cotas.read_text().splitlines():
         if re.match(r'^[0-9]{3} ', linea):
             r, techo, ancho, lean, redondeada, exacta = linea.split()
             filas[int(r)] = (int(techo), int(ancho), Fraction(lean)/100,
@@ -53,13 +53,6 @@ def comprobar(pre):
     libre = Fraction(10601305212,2*6**14)
     for r in (565,640):
         print('Cota condicional en el piloto para R',r,decimal(100*(1-libre*(1-filas[r][2]))))
-    fuentes = (pre/'fuentes565.sha256').read_text().splitlines()
-    assert len(fuentes)==1579
-    assert all(re.fullmatch(r'[0-9a-f]{64}  [^ ]+\.lean',l) for l in fuentes)
-    nombres = [l.split()[1] for l in fuentes]
-    assert len(set(nombres))==1579
-    assert 'Level/Descent/Thresholds/Visits.lean' in nombres
-    print(len(nombres),'rutas de fuentes distintas en el manifiesto externo')
     h = 8176
     k = 5153
     assert 12289**5168 < 2**8192 * 4096**5168
@@ -80,5 +73,5 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar sin -O')
     p = ArgumentParser()
-    p.add_argument('--paquete',type=Path,required=True)
-    comprobar(p.parse_args().paquete/'pruebas')
+    p.add_argument('--cotas',type=Path,required=True)
+    comprobar(p.parse_args().cotas)

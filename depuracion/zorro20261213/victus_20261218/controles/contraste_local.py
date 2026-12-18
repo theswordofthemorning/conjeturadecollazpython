@@ -46,7 +46,7 @@ def revisar(datos, laboratorio):
     pilotos = lab.leer(laboratorio)
     perfiles = (laboratorio/'evidencia_diez_padres.txt').read_text().splitlines()
     esperado = {int(l.split()[0]):l.split() for l in perfiles if l.split()[0].isdigit()}
-    fuente = (datos.parent/'lean/Ramas.lean').read_text()
+    fuente = Path(__file__).with_name('Ramas.lean').read_text()
     ramas = ast.literal_eval(fuente.split('def lista : List Nat :=')[1].split('set_option')[0].strip())
     assert len(set(ramas)) == len(ramas) == 467
     perfil_t = (datos/'perfil_30.txt').read_text().strip()

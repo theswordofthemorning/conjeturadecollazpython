@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def verificar(raiz,archivo):
-    sys.path.insert(0,str((raiz/'control').resolve()))
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     import piloto
     from indice import caida, filtro
     binario = 2**8178

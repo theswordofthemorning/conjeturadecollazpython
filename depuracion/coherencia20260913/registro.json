@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17",
+  "version": "2026-12-18",
   "fase3_variaciones": "../zorro20261213/series.json",
   "mapa_investigacion": "mapa_investigacion.json",
   "huella_base": "6eccf92ffa65f015e8aaa62edb00851fe3f081e3383d21ef8e4cc0d5671db49c",
@@ -23924,6 +23924,843 @@
       "enunciado": "Con 58 pasos y hasta 16 impares se cubren todas las 45753584909922 clases unitarias de destino módulo 3²⁹. El sitio de B268 tiene dos entradas a fecha 58 y ninguna anterior.",
       "fuente": "evidencia_red_base.txt",
       "notas": "T en positivos, incluso tras 1. En n(t)=212383+589824t, t natural, usar X(t)=T¹⁶(n(t)). Unidades módulo 3²⁹ y entradas físicas hasta 58 en el sitio de B268. La longitud de la cadena sigue libre. Lean comprueba la transferencia bajo cobertura y el testigo positivo. El umbral usa además dos cálculos enteros externos. La conectividad global está abierta."
+    },
+    {
+      "clave": "zorro_victus_serie",
+      "fichero": "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Retirar el padre equivale a la convergencia de la suma de 1/q sobre las discrepancias de F en q≡19 mod 24.",
+      "fuente": "INFORME.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. F indica que el mínimo de la clase pertenece al padre fijado. Revisión de la prueba de Victus2 con Banthia 13d5a773. Falta demostrar la convergencia para un padre."
+    },
+    {
+      "clave": "zorro_victus_visita",
+      "fichero": "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si se conectan las parejas excepto para q de suma de recíprocos finita, en una sublista de peso armónico infinito toda conexión requiere el paso a→T(a).",
+      "fuente": "INFORME.md",
+      "notas": "T en positivos incluso tras 1. a>8 fijo, 3∤a. Parejas 4q−2,4q−1 con q≡19 mod 24. Lean 4.35.0-rc2 y Banthia 13d5a773. El entero a se fija antes de elegir la sublista. No se afirma que todas las parejas se conecten."
+    },
+    {
+      "clave": "zorro_victus_umbral",
+      "fichero": "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "En los positivos y en el padre P, las densidades de visitar un positivo menor que 2⁵⁶⁵ y menor que 2⁶⁴⁰ superan respectivamente el 99,901 % y el 99,9671 %.",
+      "fuente": "INFORME.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Umbrales 2⁵⁶⁵ y 2⁶⁴⁰. Resultado de Banthia aplicado en Victus2. Recompilación en Lean. Queda abierto el destino de los sitios menores que esos umbrales."
+    },
+    {
+      "clave": "zorro_victus_masa",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Bajo cobertura en 58 y los teoremas de densidad y descenso indicados, la ley de mínimos visibles ponderada por los votos grandes converge en variación total a la de mínimos de clases. Retirar P equivale a que el máximo pendiente sobre N tenga límite inferior cero.",
+      "fuente": "MASA_G59.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Votos en t<N. Una lista recorre desde X hasta la fecha 59. Umbral g→∞, g=o(N). Prueba escrita y formalización de los pasos finitos. Cobertura computacional. Se desconoce cuándo se hace visible cada mínimo."
+    },
+    {
+      "clave": "zorro_victus_corte",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/MASA_G59.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La conexión equivale a la reunión bajo el mapa detenido. Para una salida fija hay a lo sumo 2^(J+1)−1 índices que salen por ella en fecha ≤J.",
+      "fuente": "MASA_G59.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Índices <N y listas hasta h+1. E reúne los sitios hasta h. Lean 4.32.2 en Corte.lean. La cota depende de J y no de la longitud de la cadena."
+    },
+    {
+      "clave": "zorro_victus_red",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/INFORME.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "G59 deja 118653 componentes pendientes con 118675 votos y tamaño máximo tres. Cada uno de los 118676 casos individuales pendientes admite una regla en t+2ʲv con 60≤j≤327.",
+      "fuente": "ramas.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. 0≤t<2²⁴, fechas desde X. Se incluyen las inversas impares de los sitios. Cálculo entero. Las progresiones cubren sólo parte de P. No se infiere el límite del máximo."
+    },
+    {
+      "clave": "zorro_victus_precio",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el visitante positivo tiene pendiente estrictamente mayor que el origen, la clase del origen tiene un menor para todo origen ≥2²⁶ o que pertenece a P.",
+      "fuente": "PRECIOS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Relojes j,k≤8192. Pendiente 3ʷ/2ʲ para w impares en j pasos. Lean 4.32.2. Si el origen ya cayó puede usarse su caída. La igualdad de pendientes requiere otro criterio."
+    },
+    {
+      "clave": "zorro_victus_pareja",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/INFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "En toda esta progresión P(t) se reúne en 90 pasos con el menor 4323945631+2·3⁵⁸v que da un paso.",
+      "fuente": "INFORME.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. t=8670+2⁷⁴v con v natural. Lean 4.32.2 en Pareja.lean. La progresión está incluida en la regla inversa con un impar."
+    },
+    {
+      "clave": "zorro_victus_ganancia",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Seis impares inversos en P quitan el 25,924565 % del resto previo con IPP y caída por pendiente. Tres en todos los padres quitan el 20,71527 % de la media que dejaba la caída por pendiente sola.",
+      "fuente": "revision.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Horizonte 8192 desde n. En P se conserva además el perfil piloto. Cálculo entero con porcentajes redondeados. Denominadores distintos. No se retira un padre."
+    },
+    {
+      "clave": "zorro_victus_plazo",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PLAZO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Con el techo de niveles citado, existen A,L tales que cada padre tiene del orden de Nρʰ/(h+1)^(3/2) casos h<J₃≤J≤D≤h+L en (N/2,N], para 16≤h≤⌊log₂N⌋−A y N grande. Aquí ρ=2^(H₂(log₃ 2)−1).",
+      "fuente": "PLAZO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. J₃ es el primer certificado de tres sitios desde 16, J la primera reunión con menor y D la primera caída. Prueba escrita con certificado de niveles externo. El plazo es el del origen. Quedan abiertos los tiempos sin tope."
+    },
+    {
+      "clave": "zorro_victus_paso37",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PILOTO37.md",
+      "estado": "demostrado",
+      "cuantificador": "clase_residual",
+      "enunciado": "Para todo v, m=33592851+1129718145924v es positivo, menor que P(t) y se reúne tras dos pasos con P(t) tras 37.",
+      "fuente": "PILOTO37.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. t=62+2²¹v, v natural. Lean 4.32.2 en Piloto37.lean. La unicidad y primera fecha se acotan por separado en densidad. La identidad ya entra en el ensayo de dos impares inversos."
+    },
+    {
+      "clave": "zorro_victus_demora",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_PLAZO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Cada padre tiene al menos un caso con J₃>2⌊log₂n⌋. El menor J₃ de los 6800 testigos es 62.",
+      "fuente": "llegada29.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. 2¹⁶≤n<2²⁹, reloj libre de los menores. Dos cálculos finitos. No es una cota de la demora en cada padre."
+    },
+    {
+      "clave": "zorro_victus_perfil",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PERFIL.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para cada par a,b, la razón de supervivencias en t tiende a A(a)/A(b)>0, con la misma razón para las primeras fechas t+1 y ambos ensayos.",
+      "fuente": "PERFIL.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2.  Prueba escrita al tomar primero la densidad. Falta una velocidad efectiva."
+    },
+    {
+      "clave": "zorro_victus_bordes",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/SEPARACION.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La supervivencia normalizada se factoriza en el límite por los extremos, con el mismo factor inicial para los dos ensayos.",
+      "fuente": "SEPARACION.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2.  Se usa la ley de pasos inclinada y cifras ternarias uniformes. Queda el control de individuos."
+    },
+    {
+      "clave": "zorro_victus_saltos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/SALTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "El perfil de fase tiene saltos y la densidad de Jₑ>t dividida por F(t) no converge en ningún padre para e=1,3.",
+      "fuente": "SALTOS.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2.  Es una afirmación en densidad, compatible con la existencia del límite entre dos padres."
+    },
+    {
+      "clave": "zorro_victus_permanente",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Collatz equivale a excluir los permanentes en los 6800 padres y los ciclos sin paso por 1.",
+      "fuente": "axiomas_permanencia.txt",
+      "notas": "T en positivos incluso tras 1. Permanente designa al origen que nunca pierde por precio ni por desempate numérico. Lean comprueba la equivalencia. Las dos exclusiones siguen abiertas."
+    },
+    {
+      "clave": "zorro_victus_unico",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada clase sin repetición hay exactamente un permanente y en cada clase con repetición no hay ninguno.",
+      "fuente": "axiomas_permanencia.txt",
+      "notas": "T en positivos incluso tras 1. Clase por encuentro con relojes libres, incluso cero. Formalizado en Lean. No afirma que todo miembro de una clase inyectiva sea permanente."
+    },
+    {
+      "clave": "zorro_victus_peso_padres",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PERMANENCIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todo permanente tiene resto módulo 589824 en los 6800 padres. Su ausencia en la lista equivale al muro B.",
+      "fuente": "axiomas_permanencia.txt",
+      "notas": "T en positivos incluso tras 1. Comparación al mismo sitio por 3^w/2ʲ y luego por menor origen. Lean certifica el paso de conjunto. La ausencia en un padre solo no lo retira."
+    },
+    {
+      "clave": "zorro_victus_palabras",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CLASES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El grupo de 212383 tiene 1570 padres en D=1,…,9 y veinte en D=10,…,13. El número total de grupos en D=13 es 127.",
+      "fuente": "esquema.csv",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Criba de precio central estricto desde 16, D impares por visitante. Cálculo finito con reducción de las continuaciones por divisibilidad. Fuera de D≤13 no se afirma la partición."
+    },
+    {
+      "clave": "zorro_victus_veinte",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CLASES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Cada fila cumple T²³n=T¹⁵m y 0<m<n para n=a+589824(t₀+128v) y m=m₀+71663616v, con v≥0.",
+      "fuente": "axiomas_veinte.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Peso 11 con T¹⁶a≡362 módulo 729, parámetros de veinte.csv. Lean comprueba los veinte traslados. Faltan los demás índices."
+    },
+    {
+      "clave": "zorro_victus_factor",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FACTORES.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La razón límite de supervivencias de 212383 frente a 1695 queda entre 1,187248 y 1,193937.",
+      "fuente": "factores.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Criba central de precio estricto desde 16 con D=3. Prueba escrita con intervalos calculados. Falta comparar los factores para el visitante libre."
+    },
+    {
+      "clave": "zorro_victus_socio",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La densidad de Jₑ=j con Rₑ>D es a lo sumo C F(j) exp(−c D^(1/3)) uniformemente en padres y fechas.",
+      "fuente": "RELOJ_SOCIO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. Rₑ es el mínimo máximo de impares de los visitantes al certificar Jₑ. Cota escrita sin constantes numéricas. No determina Rₑ para una trayectoria concreta."
+    },
+    {
+      "clave": "zorro_victus_tope_socio",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Hasta el horizonte t la densidad de supervivencia aumenta como máximo C F(t) exp(−c D^(1/3)) por el recorte.",
+      "fuente": "RELOJ_SOCIO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. Tope de D impares en cada visitante usado. El tope rige en todas las fechas. No equivale a ensayar solamente el último sitio."
+    },
+    {
+      "clave": "zorro_victus_momentos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para cada orden fijo los momentos del mínimo presupuesto de impares están acotados uniformemente en j y el padre.",
+      "fuente": "RELOJ_SOCIO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. Condición Jₑ=j a fecha j grande. No prohíbe una sucesión excepcional de presupuestos sin cota."
+    },
+    {
+      "clave": "zorro_victus_ventana",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/VENTANA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "El error absoluto al estimar por X dₑ(a,t)/589824 los n≤X con Jₑ>t es a lo sumo C X(1+B)F(k).",
+      "fuente": "VENTANA.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. k=⌊log₂X⌋, B=k−t≥0. Estimación escrita. Para B fijo esta cota sola no da error relativo pequeño."
+    },
+    {
+      "clave": "zorro_victus_etiqueta",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ULTIMA_SALIDA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Fijados el lado y los parámetros, si el sitio sale en los L pasos siguientes, visitante, demora de salida y resto del centro identifican al origen superviviente.",
+      "fuente": "axiomas_salida.txt",
+      "notas": "T en positivos incluso tras 1. Fecha t, techo K≥t, piso N≤n. Primer visitante de un sitio con d>K. Formalizado con las hipótesis de UltimaSalida.etiqueta. No da la cota de palabras altas."
+    },
+    {
+      "clave": "zorro_victus_octava",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ULTIMA_SALIDA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 12091 orígenes sobreviven 9389 con techo d=20 y 8153 con reloj libre. Hay 1193 sitios altos y 43 salidas entre las pérdidas.",
+      "fuente": "ventana.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. En [2²⁰,2²¹), t=19, ensayo de tres sitios. Censo de una ventana. La inversión independiente para mínimos tardíos sólo se prolongó hasta 32."
+    },
+    {
+      "clave": "zorro_victus_desfase",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/DESFASE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para b>0 suficientemente pequeño, a t grande el error absoluto es O(X F(t) exp(−c f(t))) en cada ensayo y cada padre.",
+      "fuente": "DESFASE.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. f(t)=(log t)²/log log t y log₂X≥t−b f(t). Prueba escrita con constantes sin evaluar. No alcanza un múltiplo fijo mayor que uno de la longitud."
+    },
+    {
+      "clave": "zorro_victus_bloques",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/BLOQUES_ALTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La esperanza de la discrepancia en intervalos del origen binario normalizado dado ℛ es O(exp(−c (log l)²/log log l)).",
+      "fuente": "BLOQUES_ALTOS.md",
+      "notas": "T en positivos incluso tras 1. Palabras de l letras con altura estrictamente positiva en todos los prefijos bajo ley uniforme, registro ℛ de Bloques altos. Estimación media con dos insumos de Weaver y Wren 91 v1. No es uniforme en el registro."
+    },
+    {
+      "clave": "zorro_victus_primeras",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/DESFASE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La razón de los conteos de primera fecha t+1 en dos padres hasta X tiende a A(a)/A(b) en esta región para ambos ensayos.",
+      "fuente": "DESFASE.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. t grande, log₂X≥t−b (log t)²/log log t. No se transfiere aquí la unicidad de los visitantes."
+    },
+    {
+      "clave": "zorro_victus_exceso",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "El exceso de supervivencia al imponer el recorte es de orden F(t)F(L) uniformemente en padres y en ambos ensayos.",
+      "fuente": "EXCESO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. t≥16, L≥0 entero, visitas con d≤j+L. Prueba escrita sin constantes numéricas. La comparación es en medida."
+    },
+    {
+      "clave": "zorro_victus_exceso16",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La cota inferior de orden F(t)F(⌊Q log₂3⌋) se alcanza ya con orígenes visitados en el centro a fecha 16 que siguen vivos en el recorte hasta t.",
+      "fuente": "EXCESO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. Q cifras de n, d≤j+⌊Q log₂3⌋, t≥16. Construcción en el modelo de residuos. No se identifica un entero que evite todas las fechas."
+    },
+    {
+      "clave": "zorro_victus_cifra_ley",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/EXCESO.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Con d≤j+⌊(q+2) log₂3⌋ el error relativo de supervivencia es de orden (ρ^(log₂3))^q/(q+1)^(3/2) uniformemente en h.",
+      "fuente": "EXCESO.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Densidad relativa en cada padre, J₁ de visita al centro y J₃ desde 16 por tres sitios, con visitante menor. F(t)=ρᵗ/(t+1)^(3/2), ρ=2^(H₂(α)−1), α=log₃2. q≥0 cifras de t en n=a+589824t, horizonte h≥16. No implica un éxito nuevo en cada cifra."
+    },
+    {
+      "clave": "zorro_victus_cruce30",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "A q=14 se ganan 5042333 celdas por centro y 539370 por ambos lados sin centro, repartidas en 1309 ramas de las 1613.",
+      "fuente": "cruce30.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En 16 se mantienen 14 cifras ternarias. En 30 se permiten de 0 a 14. Cálculo exacto de dos programas. No son todas las celdas que alcanzan 1."
+    },
+    {
+      "clave": "zorro_victus_lados30",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En q=5 hay 97131 celdas nuevas de izquierda sola. En q=14 la ganancia al admitir la elección de lado alcanza 1419 ramas.",
+      "fuente": "combinacion.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Perfil de 16 previo y las 1613 ramas pendientes de 30. Cálculo de densidad. La elección depende de bits todavía no fijados."
+    },
+    {
+      "clave": "zorro_victus_gmp30",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CRUCE30.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Al pasar de 0 a 14 cifras adicionales en 30 la fracción pendiente baja de 1,96516537·10⁻¹²⁸ a 1,96400703·10⁻¹²⁸ aproximadamente.",
+      "fuente": "combinacion.csv",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. H=8192, D=6, corte 16 con q=14. Conteo entero con GMP. El resto sigue siendo positivo."
+    },
+    {
+      "clave": "zorro_victus_directos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para las 355 parejas de restos de las 335 ramas binarias se tiene 0<m′<P(t) y T³⁰P(t)=T⁴⁴m′ en toda la progresión.",
+      "fuente": "axiomas_siete.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. Filas de siete.csv, t con las congruencias indicadas y m′ de la fila correspondiente. Lean verifica las identidades. El recuento neto de 689300 celdas se hizo por programas."
+    },
+    {
+      "clave": "zorro_victus_traslado",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/SIETE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En toda progresión compatible, 0<m′<n y T^(16+h)n=T^(30+h)m′. Lean verifica 4175 filas de visita y 728 prefijos.",
+      "fuente": "axiomas_siete.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Fila de visita de transferencias.csv y prefijo compatible de prefijos7.csv para la misma forma. El emparejamiento de las tablas y el censo pertenecen a los controles externos."
+    },
+    {
+      "clave": "zorro_victus_neto",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/SIETE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las cuatro formas alcanzan 631 padres y tras el descuento aportan 776912751 celdas en 628 de ellos.",
+      "fuente": "neto7.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Filtro de centro o ambos lados en 16 con 14 cifras y en 30 con seis, antes de resolver lados solos. Cálculo en ambos sentidos. No sumar al cruce que ya incluye las visitas de siete cifras."
+    },
+    {
+      "clave": "zorro_victus_orden",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CIFRAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para cada rival y todo techo del visitante en el corte 16, la fracción pendiente combinada del rival excede la del piloto en más de 37/1000000.",
+      "fuente": "comparacion24.csv",
+      "notas": "T en positivos incluso tras 1. Diez padres de DIEZ_PADRES, perfil binario original de 30 y centro o ambos lados en 16. Prueba escrita con cotas racionales y contraste de sufijos. No compara a los otros 6790."
+    },
+    {
+      "clave": "zorro_victus_ejemplos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CIFRAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las 214 filas, para todo h natural, n+589824·3^q h tiene un menor con cola común.",
+      "fuente": "axiomas_exceso.txt",
+      "notas": "T en positivos incluso tras 1. Cada fila (a,q,s,t,n,m,j,v) de testigos24.csv para los diez padres. Lean verifica las progresiones. La primera posición del testigo se comprueba externamente."
+    },
+    {
+      "clave": "zorro_victus_combinado",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CIFRAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Mejoran las 1613 ramas. La fracción pendiente pasa de 1,96400703·10⁻¹²⁸ a 1,94008805·10⁻¹²⁸ aproximadamente.",
+      "fuente": "combinado24.csv",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. H=8192, D=6, 14 cifras adicionales en 30 y de 14 a 24 en 16. Cálculo exacto con dos censos hasta 24 y coeficientes de la criba. Cero padres retirados."
+    },
+    {
+      "clave": "zorro_victus_altura_padre",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ALTURAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La frecuencia relativa de altura mínima de reunión superior a Kn es equivalente a Λ pₐ c★/K en [N,2N). También vale para la altura del origen antes de J o de J₃.",
+      "fuente": "ALTURAS.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. k=⌊log₂ N⌋, δ=H₂(log₃2), F(k)=2^((δ−1)k)/(k+1)^(3/2). Se toma K→∞ con KF(k)→0.  Prueba escrita en las escalas dadas. No retira ningún padre."
+    },
+    {
+      "clave": "zorro_victus_inclinacion",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/INCLINACION.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "pₐ, probabilidad de no recibir visita afín a ninguna fecha, es estrictamente positiva en cada uno de los 6800 padres.",
+      "fuente": "INCLINACION.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Ensayo afín con letras posteriores a 16 de probabilidad impar 3/4 y trits uniformes independientes.  Prueba escrita con presupuesto de niveles. La probabilidad es cero en la ley de densidades de enteros."
+    },
+    {
+      "clave": "zorro_victus_escalera",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "El factor c★=(1−E★ exp(−Z))/E★Z está entre 0,831837568522166247 y 0,831837568522166248.",
+      "fuente": "escalera.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Ensayo afín con letras posteriores a 16 de probabilidad impar 3/4 y trits uniformes independientes. Z es el primer valor positivo de ln G en el paseo libre inclinado. Cotas racionales con resto analítico. Los factores pₐ no se evaluaron por esta cuenta."
+    },
+    {
+      "clave": "zorro_victus_cilindros",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Sin techo, π(D≥s)≪(us)^(−2). Con techo a≥1, ∫Dᵖ≪ₚu^(−p)a^(p−2) para cada p>2.",
+      "fuente": "CILINDROS.md",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. Se exige G final ≥u>0 y, en la variante limitada, máximo de prefijos ≤a. Prueba escrita por cilindros con entrada de Weaver 9 v2."
+    },
+    {
+      "clave": "zorro_victus_multiplicidad",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para todo p finito ≥1, ∫Lᵖ dπ es de orden A^(−2), uniformemente en A.",
+      "fuente": "CILINDROS.md",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. Se cuenta cada palabra detenida al primer precio ≥A, A≥1. Demostración escrita. Los cruces de precio no deciden el mínimo físico."
+    },
+    {
+      "clave": "zorro_victus_cruce_bajo",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CILINDROS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "S converge débilmente en L¹ a la densidad de Syracuse al crecer R. Cada cruce retenido da una unidad distinta si no hay retorno hasta el plazo.",
+      "fuente": "CILINDROS.md",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. En S se suman G al primer cruce ≤1/R en largo ≤6 log₂ R y con al menos un impar. Convergencia probada en la medida de referencia. La interpretación en enteros requiere controlar el módulo."
+    },
+    {
+      "clave": "zorro_victus_fragmentos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FRAGMENTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para constantes fijas c,C,A positivas apropiadas hay Θ(N/g²) componentes por padre con g≤|C|<Ag y cN/g≤v≤CN/g. En el piloto son pendientes.",
+      "fuente": "FRAGMENTOS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. k=⌊log₂ N⌋, δ=H₂(log₃2), F(k)=2^((δ−1)k)/(k+1)^(3/2). Con θ=α log₂(α/(1−α)), α=log₃2, se exige g entero creciente a infinito con (1+ln g)g^(1+θ)F(k)→0.  Escrito con resultados auxiliares externos. No cuantifica el inicio del régimen."
+    },
+    {
+      "clave": "zorro_victus_etiqueta_protegida",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para m impar con T(m) cubierto y un destino exterior posterior a T(m) sin fuente menor que m, el grupo de T(m) tiene mínimo visible m.",
+      "fuente": "axiomas_fragmentos.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente.  Lean 4.32.2. El resultado es condicional al destino protegido. La prueba analítica de abundancia queda fuera."
+    },
+    {
+      "clave": "zorro_victus_cuenta_salidas",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 8192 índices se cuentan 593 salidas posteriores al paso 59 y 1333 votos sin salida. Los 66 grupos pendientes son unitarios.",
+      "fuente": "fragmentos.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. Corte N=8192. Conteo finito sobre el recorte, sin atribuir el resultado a todos los N."
+    },
+    {
+      "clave": "zorro_victus_fuente",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La constante de cola para el resto a de la fuente es P★(A, Bₐ)/(2μ), μ=(3/4)ln 3−ln 2. Es positiva exactamente en los 6800.",
+      "fuente": "FUENTE_GANADORA.md",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. M es el máximo precio, con desempate por mayor desplazamiento Q. T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor.  Prueba escrita bajo Haar y renovación. No identifica un mínimo entero."
+    },
+    {
+      "clave": "zorro_victus_ley_origen",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FUENTE_GANADORA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La ley de la llegada en fecha h sin visita afín hasta h es exactamente M²1_{L=h} dπ y conserva la marca de la fuente.",
+      "fuente": "FUENTE_GANADORA.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. Se llama L al largo del ganador en la raíz de Haar y M a su precio. Se admiten todas las fechas del visitante. Para la versión recortada sólo se prueba el destino h."
+    },
+    {
+      "clave": "zorro_victus_contraste_fuente",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 19683 raíces se obtuvo el mismo ganador físico y por pendientes. La ley marcada coincide en los 108 pares positivos de fecha y resto.",
+      "fuente": "cilindros.txt",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. Plazo común 9, marcas módulo 144 a largo ≥4. Verificación hasta nueve letras. No controla las aproximaciones al límite."
+    },
+    {
+      "clave": "zorro_victus_lateral",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Para algún γ>0, la probabilidad de admitir esa inversión de precio ≥Gⱼ2^(−γ b(j)) es O(exp(−c b(j))) para algún c>0.",
+      "fuente": "RAMA_LATERAL.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. b(j)=j/log₂(j+2) y Gⱼ es el precio de origen. Prueba escrita. La probabilidad se toma antes de seleccionar el ganador."
+    },
+    {
+      "clave": "zorro_victus_coste_lateral",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si el tramo termina con V=M, se cumple 3ʷ≤2ⁱ6ʳ, con w impares de origen, i pasos y r costes.",
+      "fuente": "axiomas_entradas.txt",
+      "notas": "T en positivos incluso tras 1. Tramos con V/M≥1 inicial y factores por acuerdo a nivel cero o coste 6 definidos en RamaLateral.lean. Lean 4.32.2 certifica las desigualdades de actualización y el producto condicional. Queda escrita la selección de tramos."
+    },
+    {
+      "clave": "zorro_victus_demora_lateral",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/RAMA_LATERAL.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "P★(j<J<∞) es O(exp(−c j/log₂(j+2))) tanto en la ley global como en cada padre con sesgo 3/4.",
+      "fuente": "RAMA_LATERAL.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. J es la primera visita afín en el centro. Las constantes no son umbrales efectivos para un censo."
+    },
+    {
+      "clave": "zorro_victus_peso_fuente",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La constante de K²π(ρ>K) con fuente ganadora a es E★[1_A 1_{Bₐ} W²]/(2μ). Se reparte en 6800 términos positivos.",
+      "fuente": "PESO_FUENTE.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. Bₐ es la marca del padre, ρ la densidad de Syracuse y μ la deriva del logaritmo de la pendiente. Se recupera la existencia conocida de la constante global. Es una identidad de medida."
+    },
+    {
+      "clave": "zorro_victus_suma_lateral",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La contribución lateral ponderada Uᵢ es Oₚ(exp(−cₚ i/log₂(i+2))) en Lᵖ para todo p finito ≥1 y para un umbral positivo determinista por precio y letra.",
+      "fuente": "PESO_FUENTE.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. En cada fecha i se exige J>i. Se pondera como en Peso, §2. Prueba escrita bajo la ley de fuente y las cotas de momentos."
+    },
+    {
+      "clave": "zorro_victus_peso_momentos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Sobre A, Wᵢ crece en sentido amplio hasta W positivo y finito casi seguramente y converge en todos los Lᵖ finitos.",
+      "fuente": "PESO_FUENTE.md",
+      "notas": "T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. Wᵢ=ρ(ξᵢ)/Gᵢ en la trayectoria de trits de origen. Positividad casi segura, sin asignar un valor de W a cada entero."
+    },
+    {
+      "clave": "zorro_victus_trits_extra",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La densidad de B_r+3ʳx/2ᵈ a precisión r+m se aproxima a ρ en L¹ con error O_ε(r^(−1/2+ε)) uniforme en x.",
+      "fuente": "TRITS_EXTRA.md",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. r huecos geométricos justos de total d=2r+O(√r) y m=O(log r) trits prescritos de la fuente. Prueba escrita con estimación conjunta externa."
+    },
+    {
+      "clave": "zorro_victus_deshace_hueco",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/TRITS_EXTRA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "P_j(d)=2C_{j+1}(d+1)−C_{j+1}(d) para cualquier módulo ternario.",
+      "fuente": "axiomas_entradas.txt",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. Se calculan las masas P_j(d) de los huecos y las traducidas C_{j+1}(d) retirando el último término. Lean 4.32.2 comprueba la identidad de recuento sin denominadores."
+    },
+    {
+      "clave": "zorro_victus_contraste_salto",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Coinciden las dos vías en 32768 palabras por precisión y la identidad de relojes en 256 pares de longitud y peso por precisión.",
+      "fuente": "salto_ternario.txt",
+      "notas": "T en positivos incluso tras 1. Intervienen raíces de Haar en los enteros ternarios e inversiones afines legales, incluida la vacía. Totales d≤15, trits adicionales 0,1,3,13 y 71. Conteo finito sin aproximaciones en el módulo."
+    },
+    {
+      "clave": "zorro_victus_entradas",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Sobre A, el tamaño del grupo de la salida en el modelo por t converge en probabilidad a κW/ν₋ al bajar t a cero, ν₋=ln 2−(ln 3)/2.",
+      "fuente": "ENTRADAS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. T en positivos incluso tras 1. Desde cero, bits independientes de probabilidad impar 3/4 y trits de la fuente uniformes. A significa no recibir nunca visita afín de un menor. Altura de arranque relativa t y salida τ según el techo H. Prueba escrita. No representa la clase de encuentro completa."
+    },
+    {
+      "clave": "zorro_victus_llegada_baja",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "t B_t converge a κρ/ν₋ en L¹ de Haar al bajar t a cero. También en cada Lᵖ con 1≤p<2.",
+      "fuente": "ENTRADAS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. B_t es la cuenta en el modelo de posiciones y trits a altura t. Ley límite con entrada de mezcla conjunta. No se usa un valor puntual de ρ."
+    },
+    {
+      "clave": "zorro_victus_error_techo",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ENTRADAS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "El exceso en la masa de t B_t está acotado por una constante por la suma desde i>J de ((1+√3)/(2√2))ⁱ.",
+      "fuente": "ENTRADAS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. Se limita la comprobación del techo H a las fechas 0 a J desde la fuente en B_t. Cota uniforme en t en el modelo."
+    },
+    {
+      "clave": "zorro_victus_ley_grupos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/LEY_GRUPOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "La fracción límite de votos pendientes de tamaño ≥g es κ por la masa de clases de mínimo en P, más 2C₂₁₂₃₈₃/g+o(1/g), con C₂₁₂₃₈₃>0.",
+      "fuente": "LEY_GRUPOS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. Se toma N→∞ a g fijo y luego g→∞. Prueba escrita con límites ordenados y resultados de regularidad y descenso. La primera masa queda abierta."
+    },
+    {
+      "clave": "zorro_victus_intervalo_grupos",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/INTERVALO_GRUPOS.md",
+      "estado": "demostrado",
+      "cuantificador": "promedio",
+      "enunciado": "Los componentes de tamaño ≥g y mínimo visible en el padre a son asintóticos a Cₐ N/g², Cₐ=(d_E/2)(κ/ν₋)² E★[1_A 1_{Bₐ} W²] estrictamente positivo en los 6800.",
+      "fuente": "INTERVALO_GRUPOS.md",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. En G59(N) los índices 0≤t<N aportan las listas de 60 sitios desde X. v es el mínimo visible del componente. k=⌊log₂ N⌋, δ=H₂(log₃2), F(k)=2^((δ−1)k)/(k+1)^(3/2). Con θ=α log₂(α/(1−α)), α=log₃2, se exige g entero creciente a infinito con (1+ln g)g^(1+θ)F(k)→0.  La fórmula usa la ley de salidas y la prueba de límites de LEY_GRUPOS.md. No se incluye un umbral efectivo."
+    },
+    {
+      "clave": "zorro_victus_bordes_red",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_ALTURAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Las dos cuentas coinciden en las veinte redes con 68 sitios y 15 votos en la frontera de sus pruebas. Se excluyen 12402 inversiones por los umbrales.",
+      "fuente": "intervalos.txt",
+      "notas": "T en positivos incluso tras 1. Recortes de 0,1,3,6,9, cuatro progresiones y plazo de visitante 10 con peso ≤6. Cálculo de control sin extrapolación de esos veinte cortes."
+    },
+    {
+      "clave": "zorro_victus_peso_inicial",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con 0<η<1−H₂(log₃2)+1/351 hay c,C positivos tales que c/r_d≤U_d(z)≤C/r_d^η uniformemente en las unidades z y las fechas d.",
+      "fuente": "PRIMERAS.md",
+      "notas": "T en positivos incluso tras 1. S conserva sólo los sitios impares. Para una unidad impar z, r_d es el menor impar que llega en a lo sumo d pasos de S. U_d(z) suma f_d(x)/x en primeras visitas exactamente en d, con f producto de los factores 3x/(3x+1).  Prueba escrita con insumos externos. El mínimo de alcance local puede superar al de la clase."
+    },
+    {
+      "clave": "zorro_victus_ultima_vuelta",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si p es el período mínimo y p≤d se tiene z U_d(z)=W_d(z)−f_p(z)W_(d−p)(z). En ausencia de tal retorno queda W_d(z).",
+      "fuente": "PRIMERAS.md",
+      "notas": "T en positivos incluso tras 1. S conserva sólo los sitios impares. Para una unidad impar z, r_d es el menor impar que llega en a lo sumo d pasos de S. U_d(z) suma f_d(x)/x en primeras visitas exactamente en d, con f producto de los factores 3x/(3x+1). W_d es la masa ternaria escalada de la nota. No excluye otros ciclos. La identidad usa la ley ternaria escrita."
+    },
+    {
+      "clave": "zorro_victus_peso_alto",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/PRIMERAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El peso de cualquier sublista así restringida es ≤C/(B+1)^η con el mismo rango de η de la cota del mínimo.",
+      "fuente": "PRIMERAS.md",
+      "notas": "T en positivos incluso tras 1. S conserva sólo los sitios impares. Para una unidad impar z, r_d es el menor impar que llega en a lo sumo d pasos de S. U_d(z) suma f_d(x)/x en primeras visitas exactamente en d, con f producto de los factores 3x/(3x+1).  Se trata del peso ponderado de la sublista y no de su cardinal."
+    },
+    {
+      "clave": "zorro_victus_relojes_impares",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los máximos con cero de U_d, de U_d en retornos hasta d y de U_(d+1)−U_d tienen límites. Son positivos respectivamente si y sólo si la marca contiene un mínimo, un mínimo de clase con ciclo o un mínimo de clase sin repetición.",
+      "fuente": "DESFASE_IMPAR.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Se usa S en los impares y la marca del padre del mínimo de cada clase de reunión. U_d pesa las primeras visitas a fecha d. En las unidades z≤2·3^(d+1) se filtra por el padre de r_(3d+1)(S^d z). Prueba escrita. No se demuestra que el primer límite del piloto sea cero."
+    },
+    {
+      "clave": "zorro_victus_capa_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El supremo para k≥−i de la diferencia absoluta de U_(i+k)(y_i) y A(k) tiende a cero cuando i crece. A(k) tiende a cero a la izquierda y A(0)>0.",
+      "fuente": "DESFASE_IMPAR.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Se usa S en los impares y la marca del padre del mínimo de cada clase de reunión. U_d pesa las primeras visitas a fecha d. En una clase inyectiva, y_i=S^i m desde su mínimo. A(k) suma 1/H(x) para los impares x de desfase k respecto de m. Es una implicación bajo la hipótesis de una clase sin repetición."
+    },
+    {
+      "clave": "zorro_victus_signo_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/DESFASE_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En una clase sin repetición hay una capa en que los impares de resto 2 pesan más que los de resto 0. La diferencia es A(k+1)−A(k).",
+      "fuente": "DESFASE_IMPAR.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Se usa S en los impares y la marca del padre del mínimo de cada clase de reunión. U_d pesa las primeras visitas a fecha d. En cada capa k se pesa por 1/H(x). La densidad de la clase completa no da la cancelación en una capa."
+    },
+    {
+      "clave": "zorro_victus_control_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hubo 322 casos con L<C, 288 con C<B y 532 con L<B. En el piloto fueron 30, 26 y 52.",
+      "fuente": "primeras.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. E(n,d) pide una visita de un impar positivo menor a S^(d+1)n en hasta 3d+1 pasos del mapa de impares S. Diez padres, t de 0 a 127 y d desde 1. L permite 3d+1, C permite d+1 y B exige caída del origen. 1280 casos finitos."
+    },
+    {
+      "clave": "zorro_victus_origen_cero",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Se tiene T⁶(2031943+4194304v)=P(4+9v) con visitante positivo menor. La regla de n≡10 mod 81 explica 141 de los 322 adelantos del ensayo.",
+      "fuente": "axiomas_primeras.txt",
+      "notas": "T en positivos incluso tras 1. P(t)=212383+589824t, X(t)=T¹⁶P(t), t natural. t=4+9v, v natural. Identidad ya conocida. Los 141 son parte del recuento finito."
+    },
+    {
+      "clave": "zorro_victus_maximo_veintisiete",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/CONTROL_PRIMERAS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Para d de 6 a 14 el máximo positivo global se alcanza en S^d 27.",
+      "fuente": "primeras.txt",
+      "notas": "T en positivos incluso tras 1. S conserva sólo los sitios impares. Para una unidad impar z, r_d es el menor impar que llega en a lo sumo d pasos de S. U_d(z) suma f_d(x)/x en primeras visitas exactamente en d, con f producto de los factores 3x/(3x+1). Máximo sin filtrar de U_d−U_(d−1). El 27 llega a 1. La observación a estas fechas no da un límite positivo."
+    },
+    {
+      "clave": "zorro_victus_fecha_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las primeras fechas son 2, 3, 4 y 5 para 1624, 3512, 1094 y 570 padres respectivamente, según la ley de la tabla.",
+      "fuente": "FECHA_IMPAR.md",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. E(n,d) pide una visita de un impar positivo menor a S^(d+1)n en hasta 3d+1 pasos del mapa de impares S.  Los primeros d están verificados en Lean sobre la lista de los 6800."
+    },
+    {
+      "clave": "zorro_victus_soporte_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las 59 filas de los once grupos dan el soporte exacto en cada padre en su primera fecha. En el piloto d=2 y t≡4 mod 9.",
+      "fuente": "axiomas_primeras.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. E(n,d) pide una visita de un impar positivo menor a S^(d+1)n en hasta 3d+1 pasos del mapa de impares S. Se fija el primer d del padre. La comprobación formal no afirma que el siguiente resto llegue a 1."
+    },
+    {
+      "clave": "zorro_victus_conteo_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FECHA_IMPAR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El control de las once entradas de la tabla usa 43 fórmulas para las 59 progresiones ternarias.",
+      "fuente": "fecha_impar.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. E(n,d) pide una visita de un impar positivo menor a S^(d+1)n en hasta 3d+1 pasos del mapa de impares S.  Conteo exacto en la primera fecha."
+    },
+    {
+      "clave": "zorro_victus_adelanto_impar",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El mínimo es 4, 6, 7 o 9 según la tabla. En 51327 desde h=15 y 125055 en h=16 el valor 4 reemplaza al 6 de la regla común.",
+      "fuente": "ADELANTO_IMPAR.md",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. 1≤h≤16. Lean certifica los 108800 pares sobre QuinceMenos.pendientes."
+    },
+    {
+      "clave": "zorro_victus_bandas_impares",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los 9594 tramos el soporte de Rᵈ es exactamente el de los restos de la tabla de módulo 3^(d−2). Ningún t admite menos impares adicionales.",
+      "fuente": "axiomas_adelanto_impar.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. 1≤h≤16. Se toma el adelanto mínimo d del padre y la fecha. Prueba formal por tramos. El reloj del origen está acotado."
+    },
+    {
+      "clave": "zorro_victus_empates_impares",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Aparecen dos restos distintos en 181 pares de 76 padres. En el piloto se obtiene sólo 4 módulo nueve en todas las fechas.",
+      "fuente": "empates_impar.csv",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. 1≤h≤16. Conteo externo sobre soportes certificados."
+    },
+    {
+      "clave": "zorro_victus_redondeo",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "R⁴ equivale a R² o a que sirva 8⌊(8n+45)/81⌋−1.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. n≥1 y 0≤h≤32. Sirve m si 0<m<n y llega en h+6 pasos con w(h,n)+4 impares. En Lean con todos los bordes. No obliga a que el candidato sirva."
+    },
+    {
+      "clave": "zorro_victus_credito_pares",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El producto 2ʲ(Tʲx+1)/3^w(j,x) es x+1+D(x,j). Con 100(w+1)≤n, R⁴ sin R² y h≤62, el rival u de la apertura tiene 9 D(u,h+4)≤160,160.",
+      "fuente": "REDONDEO_CUATRO.md",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. Para Tⁱx par sumar 2ⁱ/3^w(i,x) en D(x,j), con 0≤i<j. Identidad escrita. Lean verifica directamente las desigualdades enteras necesarias."
+    },
+    {
+      "clave": "zorro_victus_redondeo_sitio",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "R⁴ equivale a R² o a que sirva 8⌊2^(h+4)(y+1)/(18·3^(w+2))⌋−1.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. n≥1 y 0≤h≤62. y=Tʰn y w=w(h,n). Sirve m si 0<m<n y llega en h+6 pasos con w+4 impares. Verificación formal para todos los positivos dentro del plazo."
+    },
+    {
+      "clave": "zorro_victus_piloto_cuatro",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/REDONDEO_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "R⁴(n,h) equivale a R²(n,h) o t≡4 mod 9.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. n=212383+589824t, t natural, 0≤h≤116. Prueba formal en todo el intervalo y para todo t."
+    },
+    {
+      "clave": "zorro_victus_segunda_rama",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Hasta 25, R⁴ equivale a u≡6 mod 9. En 26, R³ siempre falla y R⁴ equivale a u≡0 o 6 mod 9.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. n=229690279+603979776u, u natural, padre 248743. Comprobación universal de esta rama."
+    },
+    {
+      "clave": "zorro_victus_testigo_suma_seis",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Se tiene 0<m<n y T²⁶n=T³²m=442001828+10460353203v con pesos 17 y 21.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. v natural. n=229690279+5435817984v, m=181483679+4294967296v. Esta progresión está incluida en F₄ al paso 30."
+    },
+    {
+      "clave": "zorro_victus_formulas_cuatro",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Hay 4811 incorporaciones en 262 padres, 45 de ellas en padres que ya tenían un resto en 16. La primera de esas 45 es de 248743 en 26.",
+      "fuente": "cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Sea w(j,x) el número de entradas impares desde x en j pasos. Rᵈ(n,h) exige un menor positivo m con Tʲm=Tʰn y w(j,m)≤w(h,n)+d para algún j≥0. T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. 17≤h≤30. Incorporación significa R⁴ en h sin R² en h ni R⁴ en h−1. Censo entero en los cortes indicados."
+    },
+    {
+      "clave": "zorro_victus_testigos_cuatro",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En las 4811 filas, m=(64n+C)/81 con C de la lista −225, −169, −81, −33, 15, 111, 143 alcanza Tʰn en h+6 pasos con cuatro impares adicionales y 0<m<n.",
+      "fuente": "axiomas_cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Para cada fila, t=e+9·2^(h−16)v, n=a+589824t, v natural. Lean verifica cada fila para todo v. La exhaustividad del listado se controla aparte."
+    },
+    {
+      "clave": "zorro_victus_union_cuatro",
+      "fichero": "depuracion/zorro20261213/victus3_20261218/FORMULAS_CUATRO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Se agregan 13326152340 celdas al recuento de Tres sitios y la unión cubre 387021404936268 de 532876315852800.",
+      "fuente": "cuatro.txt",
+      "notas": "T en positivos incluso tras 1. Los 6800 padres a+589824t de la criba de tres sitios, t natural. Se unen los tres sitios en 16 con 14 cifras ternarias de t y el centro con R⁴ en 30. Cálculo exacto para esta comparación. Siguen pendientes los 6800 padres."
     }
   ],
   "nodos": [

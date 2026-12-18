@@ -4,6 +4,27 @@
 
 [Consultar los cambios en SQLite](VARIACIONES.md) · [Ver los primeros resultados por clase](evidencia_tablero.txt)
 
+## Balance del 18 de diciembre
+
+[Las tandas del día](TANDAS.md#tandas-del-18-de-diciembre) tratan la misma pregunta. Para retirar un padre basta excluir los mínimos de clase con su residuo. Reunir todo 212383+589824t con 212383 resolvería además el problema global.
+
+* [Primeras visitas](victus3_20261218/DESFASE_IMPAR.md) separa la contribución de ciclos y fugas a los mínimos de cada padre. Queda acotar los máximos de peso al crecer el reloj.
+* [Dos relojes](victus3_20261218/ADELANTO_IMPAR.md) da el mínimo coste adicional y todos los índices que lo alcanzan en 108800 pares. En el piloto, [cuatro impares](victus3_20261218/REDONDEO_CUATRO.md) sólo aportan t≡4 módulo 9 sobre dos hasta 116. En [248743](victus3_20261218/FORMULAS_CUATRO.md) aparece otra fórmula al paso 26.
+* [Victus](victus_20261218/INFORME.md) aporta la primera criba. [Victus2](victus2_20261218/INFORME.md) relaciona una marca armónica con el retiro. Incluso si un entero unitario fijo ya llega a 1, hay que tener en cuenta su paso en la estrategia por parejas.
+* [Victus3](victus3_20261218/INFORME.md) se prolonga hasta 2²⁴ índices. [Una sola red](victus3_20261218/MASA_G59.md) permite leer en el límite la masa de los mínimos de todos los padres. La densidad y el descenso controlado de Banthia sirven para separar componentes de clases fijas y fragmentos de salida temprana. Falta justificar el límite cero del máximo pendiente.
+* La [comparación de pendientes](victus3_20261218/PRECIOS.md) reduce el resto del piloto en un 25,924565 % a 8192. Se separan los aportes de IPP y del perfil anterior de los que ya cuentan las inversas. Tres impares inversos mejoran los 53 estados iniciales de los padres frente al descenso.
+* El [reloj del origen](victus3_20261218/PLAZO.md) necesita fechas arbitrariamente grandes en cada padre. [La primera reunión a fecha exacta](victus3_20261218/ATOMOS.md) tiene una propuesta de prueba con [controles y formalización parcial](victus3_20261218/CONTROL_PLAZO.md). En t=62+2²¹v la [identidad al paso 37](victus3_20261218/PILOTO37.md) vale para todo v, aunque no siempre tiene por qué ser la primera.
+
+* [Permanencia](victus3_20261218/PERMANENCIA.md) caracteriza en Lean cada clase sin repetición por un representante de precio en la lista. Falta excluir los permanentes y los ciclos no triviales. Para un padre aislado sigue siendo decisivo el mínimo físico.
+* El [perfil](victus3_20261218/PERFIL.md) separa la dependencia del padre y la del plazo. Se estudian los [saltos](victus3_20261218/SALTOS.md), el [reloj del visitante](victus3_20261218/RELOJ_SOCIO.md), las [cifras que exige](victus3_20261218/EXCESO.md) y el recuento en [ventanas de enteros](victus3_20261218/VENTANA.md), incluso [algo más allá del largo binario](victus3_20261218/DESFASE.md).
+* [Veinte padres](victus3_20261218/CLASES.md) comparten una identidad en el paso 23. [Cuatro fórmulas](victus3_20261218/SIETE.md) de la séptima cifra aportan progresiones en 628 padres tras descontar los filtros indicados.
+* La [comparación de los diez](victus3_20261218/CIFRAS.md) conserva la ventaja del piloto al variar el reloj del paso 16 y fijar el perfil binario de 30. En el [cruce ampliado](victus3_20261218/CRUCE30.md) con 24 cifras en 16 y 14 en 30 queda 1,94008805·10⁻¹²⁸ a 8192 y seis impares.
+
+* La [altura mínima de reunión](victus3_20261218/ALTURAS.md) tiene cola equivalente a una constante positiva dividida por la altura relativa en cada padre. El factor de selección del origen vuelve a aparecer al [clasificar las mejores inversiones](victus3_20261218/FUENTE_GANADORA.md).
+* En [G59](victus3_20261218/LEY_GRUPOS.md) se separa la parte transitoria de los votos pendientes, de orden 1/g para umbral g al tomar primero el límite en N. El número de grupos se estudia también con ambos parámetros crecientes. [Pruebas parciales en Lean y controles](victus3_20261218/CONTROL_ALTURAS.md).
+
+Las cotas de densidad no retiran padres. El siguiente objetivo es excluir un mínimo físico que conserve una fracción positiva de G59 en el piloto. El término transitorio no lo decide.
+
 ## Balance del 17 de diciembre
 
 [Ratón, Leonas, Cigarras y Vicuñas](CAMBIO_ALTURA.md) precisan lo que gana la copa al ampliar el índice. Con todas las primeras salidas se absorben dos pasos de reloj. Si una ampliación de índices a plazo fijo logra más, una fibra de primer destino ausente debe cruzar el corte. Se formaliza una progresión de descensos por una visita posterior. Sólo su primer miembro gana cobertura en su altura propia.
