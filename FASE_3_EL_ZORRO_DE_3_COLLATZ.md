@@ -6,6 +6,14 @@
 
 Omar propuso el nombre de la fase. Las [Zorras del laboratorio](retornoslambda.py) conservan su resultado sobre el pre-vórtice.
 
+## Prioridad de la fase 3
+
+**El objetivo de la investigación es eliminar de la lista de pendientes los 6800 padres que quedan para cerrar la copa por inducción.** Son los [restos abiertos de Quince menos](depuracion/zorro20261213/QUINCE_MENOS.md) entre las 589824 familias originales. Cada padre reúne a todos los positivos de la forma n = r + 589824t, con t entero no negativo.
+
+**El primer hito es pasar de 6800 a 6799.** Tomamos como primer objetivo el padre de 212383. Para descubrir la regla que le falta, [comparamos sus ramas pendientes con las de los demás padres](depuracion/zorro20261213/TANDAS.md#comparar-padres). Si en otro padre una rama comparable ya tiene un enlace, buscamos qué lo permite y demostramos en qué condiciones se puede trasladar.
+
+Retiramos un padre cuando se demuestra que **para todo t** su origen n comparte algún valor de su trayectoria con un positivo m < n, aunque lleguen en tiempos distintos. La [llegada a 1 del número base](depuracion/zorro20261213/BASES_PADRES.md) sólo resuelve t = 0. Si el menor pertenece a otro padre pendiente, se registra la dependencia. Probar la [igualdad identitaria con 212383](depuracion/zorro20261213/IDENTIDAD_BASE.md) para todos los miembros de su padre ya bastaría para cerrar la copa entera.
+
 ## La pregunta
 
 La fase 1 busca una fórmula que explique por qué cada positivo llega a 1. En la fase 2, Omar propuso [la copa del árbol](FASE_2_RATON_CON_COLLATZ.md#la-copa-y-las-uves) como el mapa que enlaza los vértices donde confluyen los caminos. La meta es demostrar que desde cada encuentro se sigue un camino que llega a 1 y que todo origen queda conectado. Reconocer una unión local deja abierta su conexión con la raíz. La pregunta sobre cuántos comportamientos hay que distinguir nació al buscar una descripción finita de ese mapa. Las dos investigaciones continúan.
@@ -237,6 +245,28 @@ Al [seguir los mismos mínimos](depuracion/zorro20261213/CONTROL_PERSISTENCIA.md
 [Las prolongaciones de una componente](depuracion/zorro20261213/ORDEN_HUELLAS.md) tienen una [secuencia común sin saltos](depuracion/zorro20261213/RITMO_HUELLAS.md). Por [traslado](depuracion/zorro20261213/TRASLADO_BAJADAS.md), [cualquier lado](depuracion/zorro20261213/PROLONGACION_TOTAL.md) acaba alcanzando la marca pendiente. [Un lado basta](depuracion/zorro20261213/CONTROL_PROLONGACIONES.md) en 41 265 descensos a cinco fechas más. A plazo corto puede hacer falta un [tercero sin elegido](depuracion/zorro20261213/TERCERO_EXTERIOR.md).
 
 [Comparar pares](depuracion/zorro20261213/PARES_RELATIVOS.md) permite detectar la repetición en [todas las trazas](depuracion/zorro20261213/ALTERNATIVA_TERMINAL.md). Esto equivale al [cierre](depuracion/zorro20261213/RANGO_RELATIVO.md) para algún plazo. Si hay salida, los lados coinciden en [un valor común](depuracion/zorro20261213/SINCRONIA_HUELLAS.md). [Dos lados fijos](depuracion/zorro20261213/DOS_REPRESENTANTES.md) bastan para todos los plazos y [a veces hacen falta ambos](depuracion/zorro20261213/CONTROL_SINCRONIA.md).
+
+Al fijar el umbral de código, [un lado para todos los plazos](depuracion/zorro20261213/RELOJ_RELEVO.md) basta para la primera hoja menor de la componente. El destino decide cuál de los tres relojes hay que minimizar. A H+5, en los mínimos derechos de las franjas 13 a 21, los compañeros ganan 2691 enlaces sobre el recorrido propio. El mínimo 1 424 583, fuera de la franja del corte 20, muestra por qué a veces hay que distinguir la primera salida de la primera visita al valor común.
+
+Con las mismas franjas y a H+5, [buscar el mínimo del destino](depuracion/zorro20261213/MINIMO_DESTINO.md) explica 39 984 de 40 478 descensos. En 8574 se necesita al menos un intermediario antiguo para justificar la salida hacia un menor. [La familia de 27 759](depuracion/zorro20261213/CUATRO_INTERMEDIOS.md) obliga a usar cuatro si sólo se prolonga el mínimo de 15 a 19. Para t positivo a su altura natural el reloj logarítmico ya cubre la visita directa.
+
+Entre todos los elegidos derechos de la franja, [las frecuencias a plazo y distancia fijos](depuracion/zorro20261213/RADIO_ENLACES.md) son racionales en el límite. [La primera hoja de código menor](depuracion/zorro20261213/COLA_CODIGO.md) tarda más de h en Θ(2^(βh)/h^(3/2)) casos, con β=H₂(log₃2). A ⌊6h/5⌋ permanece la cota superior. Esta pregunta admite otros lectores menores de las mismas hojas.
+
+Para excesos crecientes sobre h, [el cierre uniforme](depuracion/zorro20261213/CIERRE_UNIFORME.md) y [la separación por pesos](depuracion/zorro20261213/SEPARACION_CIERRE.md) dan 2^(βh+o(h)) índices derechos sin hoja de código inferior hasta h+C cuando C=o(h^(2/3)). Queda abierto el exceso ⌊h/5⌋.
+
+[La demora del código propio](depuracion/zorro20261213/RELOJ_SEIS_QUINTOS.md) alcanza seis quintos de la altura más cualquier número fijo de pasos. [Imponer una clase](depuracion/zorro20261213/FRANJA_TARDIA.md) permite combinarla con entradas tempranas o con [aislamiento hasta ⌊h/600⌋](depuracion/zorro20261213/PLAZOS_CONJUNTOS.md). Si sólo se exige [aislamiento](depuracion/zorro20261213/AISLAMIENTO_QUINTO.md), se garantiza hasta ⌊h/5⌋ para al menos 2^(3h/100) derechos por altura desde h=100000.
+
+En dos rachas prescritas, [todo lector de la segunda hoja](depuracion/zorro20261213/SEGUNDA_HOJA.md) ya lee la primera. [El encuentro en una hoja posterior](depuracion/zorro20261213/FECHA_RED.md) y [la inversión de las primeras 177 fechas](depuracion/zorro20261213/INTERVALO_RED.md) permiten imponer cada primera fecha de descenso entre 1 y ⌊h/5⌋ desde h=200000. [El contacto en cero](depuracion/zorro20261213/FECHA_CERO.md) se obtiene cambiando a la clase 5 módulo 8. [Con la demora propia simultánea](depuracion/zorro20261213/FECHA_CONJUNTA.md) se cuentan al menos 2^(h/5) índices por fecha entre 0 y ⌊h/700⌋ en cada altura suficientemente grande.
+
+La [reserva fija de 89 cifras ternarias](depuracion/zorro20261213/RESERVA_FIJA.md) y [el coste de los redondeos](depuracion/zorro20261213/CUATRO_NOVENOS.md) llevan la primera fecha de descenso a cualquier entero entre cero y ⌊4h/9⌋ desde h=200000. Los testigos mantienen el código propio hasta la fecha elegida. El aislamiento a seis quintos sigue abierto.
+
+La [alineación de los relojes entrantes](depuracion/zorro20261213/RELOJES_ENTRANTES.md) y [la suma de sus pesos](depuracion/zorro20261213/PESO_VISITANTES.md) dan un [exponente común](depuracion/zorro20261213/AISLAMIENTO_CASI_ALTURA.md) al aislamiento y a la falta de descenso en la red acotada hasta H=h−⌈h^(49/50)⌉. Queda abierta la reunión sin límite.
+
+El [piloto de diez padres](depuracion/zorro20261213/DIEZ_PADRES.md) parte del orden de tres sitios y obtiene la misma clasificación binaria en ocho de ellos. El primero, 212383, alcanza el 93,23587 % de reducción a menores.
+
+Tras certificar [las bases](depuracion/zorro20261213/BASES_PADRES.md), se fija el único padre 212383+589824t. La [igualdad identitaria con su base](depuracion/zorro20261213/IDENTIDAD_BASE.md) se obtiene en infinitos casos explícitos. Para todo t equivaldría a Collatz. Se mantienen las 6800 obligaciones.
+
+La [red dentro del padre](depuracion/zorro20261213/RED_BASE.md) conserva exactamente todas las identidades por cadenas de encuentros de plazo 59 por lado desde T¹⁶. El testigo del umbral pertenece a la componente de cero. Queda demostrar que ésta contiene todos los índices.
 
 [Los terminales](depuracion/zorro20261213/DICCIONARIO_FUENTE.md) corresponden a visitas físicas a 20 módulo 27. [La primera visita](depuracion/zorro20261213/PRIORIDAD_R.md) se calcula por descenso y un [segundo selector](depuracion/zorro20261213/SELECTOR_FINAL.md) da el extremo final. [La lectura en el corte](depuracion/zorro20261213/LECTURA_CORTE.md) se contrasta en [419 655 lados](depuracion/zorro20261213/CONTROL_EXTREMOS.md) y se compara con [el descenso de los mismos mínimos](depuracion/zorro20261213/ESTRATOS_VISITAS.md).
 

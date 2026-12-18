@@ -100,6 +100,42 @@ Los [dos recorridos](PRECIO_MITAD.md), las [rotaciones](GIROS_MITAD.md) y el [er
 
 [El coste en impares](PESO_PUENTE.md) usa la altura mínima para acotar cuántos t alcanzan el mismo sitio. En una subfamilia del mismo orden, la separación del par original llega a ⌊1,151h⌋. Con los plazos exteriores de base se excluyen cadenas de hasta once intermediarios de X a Y o Z cuando cada tramo tiene hasta r+1 impares, sin limitar el número de pares. [Lean parcial](evidencia_lean_peso_puente.txt) y [control](evidencia_peso_puente.txt).
 
+[El reloj del compañero](RELOJ_RELEVO.md) suma los pasos con signo por el camino al sumidero. Al fijar la pregunta por una hoja menor, las hojas de W y Z deciden qué reloj hay que minimizar. En 742 de los 2691 descensos adicionales a H+5 sólo sirven compañeros de código inferior sin elegir. Seguir los contactos con hojas cuyo código es grande y cuya componente tiene mínimo menor.
+
+[El mínimo del destino](MINIMO_DESTINO.md) permite bajar aunque la hoja nueva tenga código grande. A H+5 explica 10 525 descensos más que el código y deja 494 para entradas o combinaciones. El camino interior puede requerir un avance y un retroceso. [La familia de cuatro intermediarios](CUATRO_INTERMEDIOS.md) conserva la necesidad de un lado menor sin elegir si sólo avanza el mínimo. Hay ejemplos en toda franja desde h=121 al mantener los plazos fijos.
+
+[Las distancias acotadas](RADIO_ENLACES.md) tienen frecuencias racionales a plazos fijos. [La demora del primer código](COLA_CODIGO.md) deja Θ(2^(βh)/h^(3/2)) elegidos derechos sin hoja menor al plazo h, con β=H₂(log₃2). También vale a h+C con C fijo. Pueden existir otros lectores menores. [Lean parcial](evidencia_lean_cola_codigo.txt) y [control](evidencia_cola_codigo.txt).
+
+[El cierre para cualquier paso impar](CIERRE_UNIFORME.md) permite fijar el peso de la trayectoria central. Con [muchos intervalos](SEPARACION_CIERRE.md) cuesta O((1+C)^(3/2)) bits y se conserva el exponente β para C=o(h^(2/3)). [Lean parcial](evidencia_lean_separacion_cierre.txt) y [control de separación](evidencia_separacion_cierre.txt).
+
+[A seis quintos](RELOJ_SEIS_QUINTOS.md) quedan al menos 2^(h/5) elegidos derechos sin código propio menor en cada altura grande, aun añadiendo un número fijo de fechas. [La franja tardía](FRANJA_TARDIA.md) permite fijar una entrada a fecha 1, 2 o 3 en el corte hasta p, o exigir aislamiento hasta ⌊h/100000⌋ en el corte completo. [Testigos](evidencia_franja_tardia.txt) y [Lean parcial](evidencia_lean_franja_tardia.txt).
+
+[La órbita de 20](AISLAMIENTO_QUINTO.md) da aislamiento en toda la franja hasta ⌊h/5⌋ para al menos 2^(3h/100) elegidos desde h=100000. Al exigir además el fallo del código a seis quintos, [el plazo de aislamiento garantizado](PLAZOS_CONJUNTOS.md) es ⌊h/600⌋. Para el mero fallo del código se supera seis quintos. [Comprobaciones](evidencia_plazos_conjuntos.txt) y [Lean parcial](evidencia_lean_plazos_conjuntos.txt).
+
+[La segunda hoja](SEGUNDA_HOJA.md) en dos rachas prescritas sólo aporta lectores anteriores. [Las siguientes](FECHA_RED.md) permiten fijar cada primera fecha de descenso de 178 a ⌊h/5⌋ desde h=200000. [Si se exige además demora propia a seis quintos](FECHA_CONJUNTA.md), se cuentan al menos 2^(h/5) testigos por fecha de 178 a ⌊h/700⌋ en toda altura suficientemente grande. [Índices comprobados](evidencia_fecha_conjunta.txt) y [Lean parcial](evidencia_lean_fecha_conjunta.txt).
+
+[El intervalo completo](INTERVALO_RED.md) permite cada primera fecha de 1 a ⌊h/5⌋ con al menos 2^(3h/100) testigos por fecha desde h=200000. Si se exige además conservar el código propio hasta seis quintos más una constante, se alcanzan todas las fechas de 1 a ⌊h/700⌋ con al menos 2^(h/5) índices por fecha en toda altura grande. [Certificación de clases](evidencia_intervalo_red.txt) y [Lean parcial](evidencia_lean_intervalo_red.txt). Falta mejorar el plazo simultáneo o determinar cuántos elegidos quedan sin descenso en la red al plazo largo.
+
+[La fecha cero](FECHA_CERO.md) queda excluida en la clase 3 módulo 8 y se consigue en la clase 5. Para cada primera fecha d entre 0 y ⌊h/700⌋ se obtienen al menos 2^(h/5) elegidos con demora propia a seis quintos en cada altura suficientemente grande. [Axiomas](evidencia_lean_fecha_cero.txt) y [contraste](evidencia_fecha_cero.txt).
+
+La [reserva fija](RESERVA_FIJA.md) separa las entradas a la primera hoja con 89 cifras ternarias. Las que alcanzan la pendiente exigida se cubren por clases de peso total menor que un medio. Aún se deben pagar los redondeos. [Inversiones](evidencia_reserva_fija.txt) y [Lean parcial](evidencia_lean_reserva_fija.txt).
+
+[Cuatro novenos](CUATRO_NOVENOS.md) controla los redondeos con las palabras sin (VD)P. En h≥200000 se alcanza cada primer descenso de 0 a ⌊4h/9⌋ con ≥2^(5h/9−162) testigos por fecha. También se garantiza aislamiento hasta ese plazo. Queda el salto a seis quintos. [Clases](evidencia_cuatro_novenos.txt) y [Lean parcial](evidencia_lean_cuatro_novenos.txt).
+
+[Dos relojes entrantes](RELOJES_ENTRANTES.md) separa las coincidencias ordinarias según el signo de K−i. Una magnitud final uno sólo cuesta un sitio por desfase. [Control](evidencia_relojes_entrantes.txt).
+
+[El peso de los visitantes](PESO_VISITANTES.md) excluye en bloque los encuentros de los otros lados hasta el reloj extendido. [Panel de 128 palabras](evidencia_peso_visitantes.txt).
+
+[Aislamiento cerca de la altura](AISLAMIENTO_CASI_ALTURA.md) da el exponente de los dos conjuntos en la red acotada mientras H esté entre ⌈h^(24/25)⌉+8 y h−⌈h^(49/50)⌉. [Comparación local](evidencia_aislamiento_casi_altura.txt).
+
+[Diez padres](DIEZ_PADRES.md) comparten la prueba en q. Se mejora el alcance en los diez sin retirar padres. [Perfiles, cruces y tiempos](evidencia_diez_padres.txt).
+
+[Las 6800 bases](BASES_PADRES.md) llegan a 1 por [prueba en Lean](BasesPadres.lean). [Comparación de los dos mapas](evidencia_bases_padres.txt).
+
+[Igualdad con la base](IDENTIDAD_BASE.md) fija un solo padre. [Lean](IdentidadBase.lean) prueba una familia infinita y la equivalencia del objetivo universal con Collatz. [Mínimos distintos](evidencia_identidad_base.txt).
+
+[Red del padre 212383](RED_BASE.md). El mínimo plazo por lado para recuperar todas las identidades mediante cadenas es 59 desde X(t). [Cadena de 19 enlaces](enlaces_red_base_20261217.txt) y [control](evidencia_red_base.txt).
+
 ## Balance del 16 de diciembre
 
 Ratón y Leonas con Cigarras y Vicuñas añaden 133 fichas, 546 afirmaciones demostradas, incluidas implicaciones condicionales, y 191 medidas. [La inducción por visitantes](CONOS_UNIFORMES.md) y [la tabla de nivel 20](TABLAS_CONOS.md) elevan el [exponente suficiente a 0,91](UMBRAL_CONOS.md). Falta demostrar la cota de excepciones. La cobertura de los padres no cambia.
@@ -402,5 +438,9 @@ Se clasificaron las 78 entradas de partida del [inventario versionado](../cohere
 116. [Nuevo umbral](UMBRAL_CONOS.md). El crecimiento mínimo de cada posible identidad permite dejar más casos sin decidir.
 
 ## Siguiente prueba
+
+Al retomar la investigación, [comparar los padres pendientes](TANDAS.md#comparar-padres) para descubrir cómo cubrir las ramas que faltan en 212383. El primer hito es retirar un padre completo y dejar 6799.
+
+### Otras líneas registradas
 
 Aplicar las [tres preguntas](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md#tres-preguntas-para-cada-tanda) en [cada tanda](TANDAS.md). En Ratón, revisar el límite de los plazos con el nuevo objetivo y estudiar conexiones que sobrevivan a esa obstrucción. En Gatas y Ratón, cambiar el recuento o la cota de tamaño antes de extender la búsqueda de g=2371. Separar la libertad de variar el origen al fijar un patrón de las restricciones físicas sobre la palabra de un único origen. Estudiar si los bloques admiten inversas de ganancia suficiente cuando crece J y si el techo individual se extiende al prefijo completo. En Tritonas, la [primera salida fuera de S sin fusión corta](FUERA_MARCAS.md) no admite un plazo uniforme de fusión o vuelta a la forma afín, ni con relojes libres. El [descenso desde el origen](DESCENSO_MARCAS.md) permite eliminar preguntas fuera de la imagen. La [inducción simultánea](DOS_DESCENSOS.md) admite descenso de ambos lados en el interior de la inducción. Con [plazo individual](PLAZO_LOGARITMICO.md) se puede admitir la llegada a 1 en el corte. En [las potencias de dos](POTENCIAS.md) el corte tras un impar lleva a [tres progresiones](PROGRESION.md) que agotan d≤34. El [análisis por peso](PESO_POTENCIAS.md) excluye las mejoras hasta H=255 y clasifica todas las de g≤36 en 2396 progresiones. El [término intermedio](PREFIJO_PESO.md) completa la [reducción al orden cruzado](ORDEN_DIRECTO.md) hasta peso directo 38 y amplía la exclusión a H=269. El [cruce inverso](CRUCE_INVERSO.md) acota la cobertura incluso con d libre y plazo o peso logarítmicos. Estudiar los testigos que superan ambos ritmos.

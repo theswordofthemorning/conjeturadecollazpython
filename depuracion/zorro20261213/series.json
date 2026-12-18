@@ -3660,6 +3660,94 @@
       "formula": "El código menor se adelanta a la primera caída ordinaria.",
       "copa": "Empatan ambas fechas.",
       "evidencia": "depuracion/zorro20261213/evidencia_primer_codigo.txt"
+    },
+    {
+      "serie": "relevo_lados",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_reloj_relevo_alcance",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido derecho w de la franja [L,2L) en la red inicial de T, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Comparación de H+4 y H+5 sin alterar L.",
+      "reloj": "Plazo absoluto de T desde cada lado. Las bajadas no consumen fechas.",
+      "formula": "El propio w alcanza una hoja de código menor.",
+      "copa": "Algún lado distinto de w en la componente inicial alcanza una hoja de código menor.",
+      "evidencia": "depuracion/zorro20261213/evidencia_reloj_relevo.txt"
+    },
+    {
+      "serie": "relevo_reloj",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_reloj_relevo_seleccion",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido derecho w de la franja [L,2L) en la red inicial de T, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Comparación de H+4 y H+5 sin alterar L.",
+      "reloj": "Plazo absoluto de T desde cada lado. Las bajadas no consumen fechas.",
+      "formula": "El lado de K mínimo, con prioridad por w y luego por código, alcanza una hoja menor.",
+      "copa": "Algún lado de la componente inicial alcanza una hoja menor.",
+      "evidencia": "depuracion/zorro20261213/evidencia_reloj_relevo.txt"
+    },
+    {
+      "serie": "destino_codigo",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_minimo_destino_conteo",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido derecho w de [L,2L) en la red de T de lados 9k+2 y 81k+20 con k<L, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Fechas desde cero, plazos H+4 y H+5.",
+      "reloj": "Pasos de T desde cada origen. Destinos congelados en H.",
+      "formula": "Algún lado de la componente de w alcanza una hoja de código distinguido menor.",
+      "copa": "Algún lado de la componente de w alcanza una componente antigua de mínimo menor.",
+      "evidencia": "depuracion/zorro20261213/evidencia_minimo_destino.txt"
+    },
+    {
+      "serie": "destino_visitante",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_minimo_destino_conteo",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido derecho w de [L,2L) en la red de T de lados 9k+2 y 81k+20 con k<L, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Fechas desde cero, plazos H+4 y H+5.",
+      "reloj": "Pasos de T desde cada origen. Destinos congelados en H.",
+      "formula": "Algún lado de la componente de w alcanza una hoja con lector elegido antiguo menor.",
+      "copa": "Algún lado de la componente de w alcanza una componente antigua de mínimo menor.",
+      "evidencia": "depuracion/zorro20261213/evidencia_minimo_destino.txt"
+    },
+    {
+      "serie": "destino_sentido",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_minimo_destino_conteo",
+      "parametro": "Altura binaria h.",
+      "dominio": "Un voto por mínimo elegido derecho w de [L,2L) en la red de T de lados 9k+2 y 81k+20 con k<L, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Fechas desde cero, plazos H+4 y H+5.",
+      "reloj": "Pasos de T desde cada origen. Destinos congelados en H.",
+      "formula": "Algún lado de la componente de w alcanza una componente antigua de mínimo menor.",
+      "copa": "Algún lado de una componente antigua de mínimo menor alcanza la de w.",
+      "evidencia": "depuracion/zorro20261213/evidencia_minimo_destino.txt"
+    },
+    {
+      "serie": "radio_lector",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_radio_enlaces_control",
+      "parametro": "Altura binaria h.",
+      "dominio": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Comparación individual para p<131072 y plazos 0, 1 y 2.",
+      "reloj": "Pasos de T desde cada origen. Fechas 0…H, sin coste para las bajadas.",
+      "formula": "El propio lado lee un terminal de código inferior.",
+      "copa": "El propio lado comparte un terminal con un elegido inferior.",
+      "evidencia": "depuracion/zorro20261213/evidencia_radio_enlaces.txt"
+    },
+    {
+      "serie": "cola_codigo",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_cola_codigo_control",
+      "parametro": "Altura binaria h.",
+      "dominio": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). τ es la primera fecha con una hoja de código distinguido inferior a w o infinito. Se admiten P,D,R,V desde cada fecha. Alturas 8, 10, 12, 14 y 16. Plazos h−4 y h.",
+      "reloj": "Pasos de T desde cada origen. Fechas 0…H, sin coste para las bajadas.",
+      "formula": "La primera hoja de código inferior tarda más de H.",
+      "copa": "Para cada j≤H, si r es el peso hasta j se cumple 28·3^r>2^j.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cola_codigo.txt"
+    },
+    {
+      "serie": "cierre_uniforme",
+      "familia": "Ratón, Leonas, Cigarras y Vicuñas",
+      "clave": "zorro_cierre_uniforme_conteo",
+      "parametro": "Altura binaria h.",
+      "dominio": "T en positivos, inicio B positivo, paso d impar positivo y exceso C≥0 entero. Se busca 0≤i<2^k con T^(k+C)(B+di)≡11 módulo 16. Un voto por paso impar módulo 2^(k+C+4), k=4…10 y C=0,1,2.",
+      "reloj": "Pasos de T desde cada origen. Fechas 0…H, sin coste para las bajadas.",
+      "formula": "El paso d cumple el cierre para todo inicio.",
+      "copa": "Alguno de los pasos d y 3d cumple el cierre para todo inicio.",
+      "evidencia": "depuracion/zorro20261213/evidencia_cierre_uniforme.txt"
     }
   ],
   "precision": [
@@ -3731,7 +3819,12 @@
     "cruce_cambio_altura_20261217.jsonl",
     "cruce_puentes_altura_20261217.jsonl",
     "cruce_orientacion_20261217.jsonl",
-    "cruce_primer_codigo_20261217.jsonl"
+    "cruce_primer_codigo_20261217.jsonl",
+    "cruce_reloj_relevo_20261217.jsonl",
+    "cruce_minimo_destino_20261217.jsonl",
+    "cruce_radio_enlaces_20261217.jsonl",
+    "cruce_cola_codigo_20261217.jsonl",
+    "cruce_cierre_uniforme_20261217.jsonl"
   ],
   "bandas": [
     "bandas_20261214.jsonl"

@@ -4,6 +4,8 @@
 
 ## Fase actual
 
+**[Prioridad de fase 3](FASE_3_EL_ZORRO_DE_3_COLLATZ.md#prioridad-de-la-fase-3)**. En pausa. Quedan 6800 padres de 589824. Al retomar, [comparar ramas](depuracion/zorro20261213/TANDAS.md#comparar-padres) para retirar primero el de 212383 y dejar 6799. La [red](depuracion/zorro20261213/RED_BASE.md) conserva las identidades con 59 pasos por enlace desde T¹⁶. Falta conectar todo t al cero. [Prueba y límites](depuracion/zorro20261213/RedBase.lean) · [Piloto](depuracion/zorro20261213/DIEZ_PADRES.md) · [Bases](depuracion/zorro20261213/BASES_PADRES.md).
+
 **[Vecinos](depuracion/zorro20261213/VECINAS_LAZO.md).** Collatz ⇔ 4q−2∼4q−1 con relojes libres para q≡19 mod 24. [Frontera](depuracion/zorro20261213/TECHO_LAZO.md) · [Sincronía](depuracion/zorro20261213/DOBLE_LAZO.md) · [Control](depuracion/zorro20261213/evidencia_vecinas_lazo.txt).
 
 [Principia](depuracion/zorro20261213/MAPA_PRINCIPIA.md) compara u,9u+1 (u=9t+7). [Criterio por etiquetas](depuracion/zorro20261213/PUENTE_PRINCIPIA.md) en [Lean](depuracion/zorro20261213/evidencia_lean_principia.txt). Preimágenes conjuntas prescritas abiertas.
@@ -14,7 +16,7 @@
 
 **[Sin visitantes](depuracion/zorro20261213/SUFIJO_VISITANTE.md).** [Relojes](depuracion/zorro20261213/RELOJ_SESGADO.md) y [plazos](depuracion/zorro20261213/PLAZO_SESGADO.md). Con u=0, Θ(2^(E₀h)/√h), E₀≈0,9166387102, hasta r+1 impares.
 
-**[Coste de los intermediarios](depuracion/zorro20261213/PESO_PUENTE.md).** Par original separado hasta ⌊1,151h⌋. X frente a Y o Z, al menos doce tramos con ≤r+1 impares cada uno y [plazos exteriores de base](depuracion/zorro20261213/PUENTE_DESFASE.md). [Lean parcial](depuracion/zorro20261213/evidencia_lean_peso_puente.txt) · [Control](depuracion/zorro20261213/evidencia_peso_puente.txt). Estudiar reutilización entre rutas. Separación permanente abierta.
+**[Coste de los intermediarios](depuracion/zorro20261213/PESO_PUENTE.md).** Par original separado hasta ⌊1,151h⌋. X frente a Y o Z, al menos doce tramos con ≤r+1 impares cada uno y [plazos exteriores de base](depuracion/zorro20261213/PUENTE_DESFASE.md). [Lean parcial](depuracion/zorro20261213/evidencia_lean_peso_puente.txt) · [Control](depuracion/zorro20261213/evidencia_peso_puente.txt). Separación permanente abierta.
 
 **[El Zorro](FASE_3_EL_ZORRO_DE_3_COLLATZ.md)** · [Balance](depuracion/zorro20261213/RECORRIDO.md#balance-del-17-de-diciembre) · [Tablas](depuracion/mapa20261011/MapaDependenciasComplex.html#base).
 

@@ -23195,6 +23195,735 @@
       "enunciado": "Entre 65535 trayectorias iniciales de hasta 15 pasos hubo 21834 fibras por longitud, destino y peso. Se verificó el transporte de impares en 177790 cadenas de dos intermediarios, con exceso positivo de cobro en 13014.",
       "fuente": "evidencia_peso_puente.txt",
       "notas": "T en positivos, h=5n grande. Subfamilia del mismo orden de B242 con sus visitantes, u, F fijos y 0≤bₕ≤r+1. Se parte del grupo X y se termina en Y o Z, para todas las rutas admisibles. Los plazos de base son los de C251. Los costes positivo y negativo suman por separado las partes positiva y negativa del cambio de peso entre entrada y salida en cada intermediario. Prueba escrita basada en B242, su separación logarítmica y el cálculo externo de C249. Lean verifica la contabilidad de las cadenas y márgenes enteros. El filtrado asintótico y la rigidez logarítmica quedan fuera de Lean. No implica separación permanente."
+    },
+    {
+      "clave": "zorro_reloj_relevo_costes",
+      "fichero": "depuracion/zorro20261213/RELOJ_RELEVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera fecha K de Z desde cada lado es la suma de los costes de su recorrido hasta el sumidero y de ν₂(s+1)+2. P, D, R y V cuestan 1, 2, −1 y 1. Pasar del terminal activo t a su destino antes de bajar cuesta ν₂(t+1)+1.",
+      "fuente": "RELOJ_RELEVO.md",
+      "notas": "T en positivos, incluso tras 1. Red de lados 9k+2 y 81k+20 con k<L, fechas 0…H y mínimo elegido positivo w. Se supone una salida exterior con fuente n, W=18n+13 y Z=27n+20. El reloj no asegura que aparezca una hoja de código menor. La trayectoria completa y el margen aritmético tienen prueba escrita. Lean verifica el transporte de la primera visita por rutas admisibles y la desigualdad del margen."
+    },
+    {
+      "clave": "zorro_reloj_relevo_margen",
+      "fichero": "depuracion/zorro20261213/RELOJ_RELEVO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La primera hoja con código inferior a w se decide por I si sirve W, por J si sólo sirve Z entre ambos y por K más una demora común si hace falta la continuación. Una ventaja en K que cubra la amplitud del descuento garantiza un lado óptimo.",
+      "fuente": "RELOJ_RELEVO.md",
+      "notas": "T en positivos, incluso tras 1. Red de lados 9k+2 y 81k+20 con k<L, fechas 0…H y mínimo elegido positivo w. Se supone una salida exterior con fuente n, W=18n+13 y Z=27n+20. El reloj no asegura que aparezca una hoja de código menor. La trayectoria completa y el margen aritmético tienen prueba escrita. Lean verifica el transporte de la primera visita por rutas admisibles y la desigualdad del margen."
+    },
+    {
+      "clave": "zorro_reloj_relevo_borde",
+      "fichero": "depuracion/zorro20261213/RELOJ_RELEVO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El lado 3422859 visita Z antes que 1521271, en 30 frente a 32. El segundo obtiene antes la hoja 65127 de código 43418, en 25 frente a 26.",
+      "fuente": "evidencia_reloj_relevo.txt",
+      "notas": "T en positivos. Red de altura 20 con L=2097152 y H=24, sumidero 9880107. El mínimo derecho 1424583 está por debajo de la franja nueva. Control externo a la franja. Refuta la elección universal basada sólo en K."
+    },
+    {
+      "clave": "zorro_reloj_relevo_alcance",
+      "fichero": "depuracion/zorro20261213/RELOJ_RELEVO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 135111 mínimos, el recorrido propio y la componente dan 22191 y 24501 éxitos a H+4, 26768 y 29459 a H+5. De los 2691 adicionales, 1949 admiten un compañero mayor y 742 sólo compañeros de código menor sin elegir.",
+      "fuente": "evidencia_reloj_relevo.txt",
+      "notas": "Un voto por mínimo elegido derecho w de la franja [L,2L) en la red inicial de T, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Comparación de H+4 y H+5 sin alterar L. Conteo exacto sobre tablas históricas. La elección por K se contrasta con los recorridos individuales y la lista de terminales. Quedan abiertos 105652 votos para esta regla a H+5. El recuento no cubre otras alturas."
+    },
+    {
+      "clave": "zorro_reloj_relevo_seleccion",
+      "fichero": "depuracion/zorro20261213/RELOJ_RELEVO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El lado de menor K con prioridad por w y luego por código iguala el primer éxito de la componente hasta H+5 en el corte. El margen basta en 28099 de 28316 componentes con varios lados y en 2617 de los 2691 éxitos adicionales.",
+      "fuente": "evidencia_reloj_relevo.txt",
+      "notas": "Un voto por mínimo elegido derecho w de la franja [L,2L) en la red inicial de T, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Comparación de H+4 y H+5 sin alterar L. Conteo exacto sobre tablas históricas. La elección por K se contrasta con los recorridos individuales y la lista de terminales. Quedan abiertos 105652 votos para esta regla a H+5. El recuento no cubre otras alturas."
+    },
+    {
+      "clave": "zorro_minimo_destino_umbrales",
+      "fichero": "depuracion/zorro20261213/MINIMO_DESTINO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para t, tener código distinguido menor implica tener lector elegido antiguo menor, que implica tener mínimo antiguo menor. Al ampliar la condición sobre las hojas, el reloj aplicable sólo puede pasar de K a J o I, o de J a I.",
+      "fuente": "MINIMO_DESTINO.md",
+      "notas": "T en positivos incluso tras 1. Red antigua de índices k<L y plazo H, mínimo elegido positivo w. La componente inicial de w aporta una hoja exterior t. El enlace reduce al elegido inferior por inducción. Queda cubrir cada elegido positivo. La base 0 llega a 1 de inmediato."
+    },
+    {
+      "clave": "zorro_minimo_destino_giro",
+      "fichero": "depuracion/zorro20261213/MINIMO_DESTINO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Llegar desde t a un lector elegido inferior con a lo sumo j lados antiguos intermedios equivale a poder avanzar desde t y desde una hoja de tal lector hasta una hoja común con suma de saltos a lo sumo j.",
+      "fuente": "MINIMO_DESTINO.md",
+      "notas": "T en positivos incluso tras 1. Red antigua de índices k<L y plazo H, mínimo elegido positivo w. La componente inicial de w aporta una hoja exterior t. Lean verifica la equivalencia abstracta. La comparabilidad de las listas tiene prueba escrita."
+    },
+    {
+      "clave": "zorro_minimo_destino_conteo",
+      "fichero": "depuracion/zorro20261213/MINIMO_DESTINO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 135111 votos, el código, el lector elegido y el mínimo antiguos explican 24501, 26133 y 33372 descensos a H+4. A H+5 explican 29459, 31410 y 39984 de los 40478 descensos. Entran 494 veces desde una componente menor y hay 160 solapes con las salidas.",
+      "fuente": "evidencia_minimo_destino.txt",
+      "notas": "Un voto por mínimo elegido derecho w de [L,2L) en la red de T de lados 9k+2 y 81k+20 con k<L, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Fechas desde cero, plazos H+4 y H+5. Conteo finito de incidencias y caminos en los nueve cortes. Cuatro es el máximo observado de intermediarios antiguos. El enlace reduce al elegido inferior por inducción. Queda cubrir cada elegido positivo. La base 0 llega a 1 de inmediato."
+    },
+    {
+      "clave": "zorro_minimo_destino_caminos",
+      "fichero": "depuracion/zorro20261213/MINIMO_DESTINO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De los 1780 descensos pendientes en h=13…18 a H+5, 318 tienen lector antiguo menor, 1385 precisan intermediarios en el destino, 43 admiten una entrada y 34 requieren varias prolongaciones, en orden de prioridad. En las nueve alturas hay tres votos sin óptimo interior sólo por avances.",
+      "fuente": "evidencia_minimo_destino.txt",
+      "notas": "Un voto por mínimo elegido derecho w de [L,2L) en la red de T de lados 9k+2 y 81k+20 con k<L, L=2^(h+1), H=⌊6h/5⌋, h=13…21. Fechas desde cero, plazos H+4 y H+5. Conteo finito de incidencias y caminos en los nueve cortes. Cuatro es el máximo observado de intermediarios antiguos. El enlace reduce al elegido inferior por inducción. Queda cubrir cada elegido positivo. La base 0 llega a 1 de inmediato."
+    },
+    {
+      "clave": "zorro_cuatro_intermedios_visitas",
+      "fichero": "depuracion/zorro20261213/CUATRO_INTERMEDIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde 1124219+81u se alcanza en 22, 27, 41, 57 y 86 pasos de T a B,C,D,E y U de la misma fila paramétrica. U es un elegido izquierdo inferior, C es inferior sin elegir y los otros tres son superiores.",
+      "fuente": "CUATRO_INTERMEDIOS.md",
+      "notas": "T en positivos. M=2^94·3^13, u=Mt con t natural, A derecho de índice 13879+u. Red de índices k<L con 16043+3^26·u/2^41<L≤16384+7u/6. Plazos fijos. Lean verifica las visitas, el orden, el tamaño y el transporte de visitas. La exclusión de atajos usa además cálculo exacto. El elegido final es menor y para t=0 llega a 1 en 58 pasos. Para t positivo queda su llegada a 1."
+    },
+    {
+      "clave": "zorro_cuatro_intermedios_proyeccion",
+      "fichero": "depuracion/zorro20261213/CUATRO_INTERMEDIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Toda visita desde X a Q proyecta a una visita desde x a q con iguales longitudes, x≡X módulo 8 y 81 y (Q+1)(x+1)≤(q+1)(X+1).",
+      "fuente": "CUATRO_INTERMEDIOS.md",
+      "notas": "En T una visita consta de j pasos ordinarios y n bajadas libres. Sean Q≥q>1 con Q−q divisible por 2^(ν₂(q+1)+3)·3^(j+n+4). La admisión en un corte menor requiere además la condición de escala de la nota."
+    },
+    {
+      "clave": "zorro_cuatro_intermedios_distancia",
+      "fichero": "depuracion/zorro20261213/CUATRO_INTERMEDIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "A permanece aislado hasta 18. Si sólo A avanza de 15 a 19, la distancia a cualquier elegido inferior más cercano es cinco y requiere a C. Si todos avanzan a 19 es cuatro y se puede omitir C.",
+      "fuente": "CUATRO_INTERMEDIOS.md",
+      "notas": "T en positivos. M=2^94·3^13, u=Mt con t natural, A derecho de índice 13879+u. Red de índices k<L con 16043+3^26·u/2^41<L≤16384+7u/6. Plazos fijos. Lean verifica las visitas, el orden, el tamaño y el transporte de visitas. La exclusión de atajos usa además cálculo exacto. El elegido final es menor y para t=0 llega a 1 en 58 pasos. Para t positivo queda su llegada a 1."
+    },
+    {
+      "clave": "zorro_cuatro_intermedios_franjas",
+      "fichero": "depuracion/zorro20261213/CUATRO_INTERMEDIOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada L≥2^122 hay un parámetro admisible con el código de A en [L,2L). Para L=2^(h+1) la proporción de la familia entre elegidos derechos de la franja tiende a 16(2^41/3^26−6/7)/(3M).",
+      "fuente": "CUATRO_INTERMEDIOS.md",
+      "notas": "T en positivos. M=2^94·3^13, u=Mt con t natural, A derecho de índice 13879+u. Red de índices k<L con 16043+3^26·u/2^41<L≤16384+7u/6. La proporción cuenta sólo la familia con plazos fijos. En esas alturas el reloj logarítmico supera las 86 fechas de la visita directa."
+    },
+    {
+      "clave": "zorro_radio_enlaces_frecuencia",
+      "fichero": "depuracion/zorro20261213/RADIO_ENLACES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para plazos fijos del lado inicial y los demás, y presupuesto fijo de enlaces, alcanzar a un elegido inferior tiene frecuencia límite racional calculable con error O(h) en el numerador. Vale para combinaciones booleanas finitas de esos criterios y de la lectura de una hoja de código inferior.",
+      "fuente": "RADIO_ENLACES.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Distancia y plazos fijados antes de tomar el límite. La existencia y racionalidad tienen prueba escrita. Lean certifica el recorte, la profundidad y el producto de las partes impares. Una reducción necesita la inducción para heredar la llegada a 1."
+    },
+    {
+      "clave": "zorro_radio_enlaces_recorte",
+      "fichero": "depuracion/zorro20261213/RADIO_ENLACES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Desde la fecha j toda cadena libre que termine en un valor mayor que 3p tiene menos de 14+2j bajadas. Si llega a un valor a lo sumo 3p se obtiene en un enlace un elegido de código inferior.",
+      "fuente": "RADIO_ENLACES.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Distancia y plazos fijados antes de tomar el límite. La existencia y racionalidad tienen prueba escrita. Lean certifica el recorte, la profundidad y el producto de las partes impares. Una reducción necesita la inducción para heredar la llegada a 1."
+    },
+    {
+      "clave": "zorro_radio_enlaces_lector",
+      "fichero": "depuracion/zorro20261213/RADIO_ENLACES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La densidad relativa de conexión en un enlace a otro elegido inferior vale 2176505/14155776 a plazo cero, 148890299/509607936 a plazo uno y 18615945565/55037657088 a plazo dos. Las ganancias frente al código son 139/110592, 30598777/1019215872 y 10309403533/220150628352.",
+      "fuente": "RADIO_ENLACES.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Cálculo exacto de clases afines con signos. Las muestras por franja se registran aparte."
+    },
+    {
+      "clave": "zorro_radio_enlaces_control",
+      "fichero": "depuracion/zorro20261213/RADIO_ENLACES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=16 se cuentan 3778, 7184 y 8307 aciertos de un enlace en 24576 votos. Los primeros contrastes frente al código aparecen en p=509 para H=0 y p=39 para H=1 y 2.",
+      "fuente": "evidencia_radio_enlaces.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Comparación individual para p<131072 y plazos 0, 1 y 2. Verificación por el reloj de pares y por integración de las clases."
+    },
+    {
+      "clave": "zorro_cola_codigo_orden",
+      "fichero": "depuracion/zorro20261213/COLA_CODIGO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con β=H₂(log₃2), para cada C natural fijo y H≤h+C al crecer H la probabilidad de τ>H es Θ_C(2^((β−1)H)/(1+H)^(3/2)). Para H≥h hay a lo sumo O(2^(βh)/h^(3/2)) fallos en la franja.",
+      "fuente": "COLA_CODIGO.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). τ es la primera fecha con una hoja de código distinguido inferior a w o infinito. Se admiten P,D,R,V desde cada fecha. C es fijo. La cota inferior no llega al exceso creciente de ⌊6h/5⌋. Otros elegidos podrían leer las mismas hojas antes de τ. El argumento asintótico es escrito y Lean verifica tres lemas de palabras."
+    },
+    {
+      "clave": "zorro_cola_codigo_cierre",
+      "fichero": "depuracion/zorro20261213/COLA_CODIGO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Existe una potencia d de tres tal que para todo inicio B positivo algún 0≤j<2^k cumple T^(k+C)(B+dj)≡11 módulo 16.",
+      "fuente": "COLA_CODIGO.md",
+      "notas": "T en positivos, C≥0 y k≥C+13 enteros. El exponente elegido se conserva al fijar el peso de la palabra central. La prueba usa independencia por pares para un conteo auxiliar."
+    },
+    {
+      "clave": "zorro_cola_codigo_ventana",
+      "fichero": "depuracion/zorro20261213/COLA_CODIGO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "A peso fijo hay a lo sumo 4·2^(i−r) palabras con 3^r divisor de 4b+2^i. Nunca se cumple 4b+2^i=28·3^r.",
+      "fuente": "COLA_CODIGO.md",
+      "notas": "Palabras de paridades de longitud i con r impares y 2^i T^i(x)=3^r x+b. Lean verifica cota, inyección y exclusión de la igualdad. El paso al recuento y la suma sobre ventanas son escritos."
+    },
+    {
+      "clave": "zorro_cola_codigo_control",
+      "fichero": "depuracion/zorro20261213/COLA_CODIGO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=16 quedan 9362 fallos en h−4 y 6978 en h entre 24576 votos. Respetan la barrera necesaria 22608 y 18340 respectivamente.",
+      "fuente": "evidencia_cola_codigo.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). τ es la primera fecha con una hoja de código distinguido inferior a w o infinito. Se admiten P,D,R,V desde cada fecha. Alturas 8, 10, 12, 14 y 16. Plazos h−4 y h. Conteo finito del código y de los prefijos de la trayectoria."
+    },
+    {
+      "clave": "zorro_cierre_uniforme_cola",
+      "fichero": "depuracion/zorro20261213/CIERRE_UNIFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Existen constantes a,b,L positivas absolutas tales que, para h≥L·2^C, B(h,C) es al menos a·2^(βh−b·2^C)/h^(3/2), con β=H₂(log₃2). Si 2^C=o(h), log₂ B(h,C)/h tiende a β.",
+      "fuente": "CIERRE_UNIFORME.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). B(h,C) cuenta los índices sin hoja de código distinguido menor en el lado derecho hasta h+C inclusive, con todas las bajadas P,D,R,V desde cada fecha. La reducción por el código no excluye otras conexiones de la red. La inferior deja abierto el exceso proporcional a h. El argumento probabilístico cuenta palabras y es escrito."
+    },
+    {
+      "clave": "zorro_cierre_uniforme_paso",
+      "fichero": "depuracion/zorro20261213/CIERRE_UNIFORME.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para R=128·2^(C+4) bastan k=5R bits. En el tramo final de 4R bits un paso entre d·3^j con 0≤j<R sirve para todos los comienzos.",
+      "fuente": "CIERRE_UNIFORME.md",
+      "notas": "T en positivos, inicio B positivo, paso d impar positivo y exceso C≥0 entero. Se busca 0≤i<2^k con T^(k+C)(B+di)≡11 módulo 16. Lean comprueba desigualdades de pares y el levantamiento. La elección del paso usa una cota de varianza escrita."
+    },
+    {
+      "clave": "zorro_cierre_uniforme_conteo",
+      "fichero": "depuracion/zorro20261213/CIERRE_UNIFORME.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En k=10 quedan 0, 4 y 10 pasos impares con algún inicio fallido para C=0,1,2. Al permitir también el paso triplicado quedan 0, 0 y 6.",
+      "fuente": "evidencia_cierre_uniforme.txt",
+      "notas": "T en positivos, inicio B positivo, paso d impar positivo y exceso C≥0 entero. Se busca 0≤i<2^k con T^(k+C)(B+di)≡11 módulo 16. Un voto por paso impar módulo 2^(k+C+4), k=4…10 y C=0,1,2. Conteo exacto por máscaras con control por recorridos hasta k+C=7."
+    },
+    {
+      "clave": "zorro_separacion_cierre_cola",
+      "fichero": "depuracion/zorro20261213/SEPARACION_CIERRE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con β=H₂(log₃2) hay a,b,L positivos absolutos con B(h,C)≥a·2^(βh−b(1+C)^(3/2))/h^(3/2) cuando h≥L(1+C)^(3/2). Para C=o(h^(2/3)) se cumple B(h,C)=2^(βh+o(h)).",
+      "fuente": "SEPARACION_CIERRE.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). B(h,C) cuenta los índices sin hoja de código distinguido menor en el lado derecho hasta h+C inclusive, con todas las bajadas P,D,R,V desde cada fecha. Se obtiene el exponente para C=o(h^(2/3)). Queda el exceso ⌊h/5⌋. Lean verifica los cálculos locales de aproximaciones. La separación y la estimación del número de fallos son pruebas escritas."
+    },
+    {
+      "clave": "zorro_separacion_cierre_intervalos",
+      "fichero": "depuracion/zorro20261213/SEPARACION_CIERRE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada C existe k=O((1+C)^(3/2)) que sirve simultáneamente para todo B y d. Para C≥13 se obtienen grupos de intervalos disjuntos de proporción conjunta al menos 1/(6·2^16√C) por peso seleccionado.",
+      "fuente": "SEPARACION_CIERRE.md",
+      "notas": "T en positivos, inicio B positivo, paso d impar positivo y exceso C≥0 entero. Se busca 0≤i<2^k con T^(k+C)(B+di)≡11 módulo 16. Se obtiene el exponente para C=o(h^(2/3)). Queda el exceso ⌊h/5⌋. Lean verifica los cálculos locales de aproximaciones. La separación y la estimación del número de fallos son pruebas escritas."
+    },
+    {
+      "clave": "zorro_separacion_cierre_control",
+      "fichero": "depuracion/zorro20261213/SEPARACION_CIERRE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En cada uno de los veinte grupos de C=24 se construyen 924 intervalos disjuntos con separación circular entre inicios de al menos 2438 longitudes. En C=13,16,20 se obtienen 1, 6 y 70 intervalos por grupo.",
+      "fuente": "evidencia_separacion_cierre.txt",
+      "notas": "T en positivos, inicio B positivo, paso d impar positivo y exceso C≥0 entero. Se busca 0≤i<2^k con T^(k+C)(B+di)≡11 módulo 16. C en 13,16,20,24 y k=20(C+2), dos comienzos, cinco pasos y dos pesos extremos. Se controla sólo la separación. El tamaño elegido para esta prueba finita es menor que el suficiente para el segundo momento."
+    },
+    {
+      "clave": "zorro_reloj_seis_quintos_cola",
+      "fichero": "depuracion/zorro20261213/RELOJ_SEIS_QUINTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En toda altura suficientemente grande hay al menos 2^(h/5) índices p≡3 módulo 8 sin terminal propio de código distinguido inferior a w hasta H inclusive.",
+      "fuente": "RELOJ_SEIS_QUINTOS.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. La cota inferior es asintótica. No determina el exponente óptimo, ni la fecha de descenso por la red. Lean comprueba identidades y márgenes locales."
+    },
+    {
+      "clave": "zorro_reloj_seis_quintos_palabras",
+      "fichero": "depuracion/zorro20261213/RELOJ_SEIS_QUINTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con L=⌊h/5⌋+c+⌈(⌊h/5⌋+c)/1000⌉, para toda altura suficientemente grande la construcción produce al menos una constante positiva por 2^L/L índices distintos cuyas hojas propias hasta H son todas de tamaño ≥54p+13.",
+      "fuente": "RELOJ_SEIS_QUINTOS.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. La cota inferior es asintótica. No determina el exponente óptimo, ni la fecha de descenso por la red. Lean comprueba identidades y márgenes locales."
+    },
+    {
+      "clave": "zorro_reloj_seis_quintos_testigos",
+      "fichero": "depuracion/zorro20261213/RELOJ_SEIS_QUINTOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los doce testigos el mínimo propio a plazo H es w. El último lo conserva a 48009 pasos.",
+      "fuente": "evidencia_reloj_seis_quintos.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. Dos posiciones extremas en cada combinación de h=18000,20000,40000 y c=0,5. Selección por terminación. Contraste independiente por el reloj de pares."
+    },
+    {
+      "clave": "zorro_franja_tardia_clases",
+      "fichero": "depuracion/zorro20261213/FRANJA_TARDIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h suficientemente grande hay ≥2^(h/5) fallos del código propio hasta H en cada clase de todo módulo impar m(h) con log₂ m=o(h). En el corte de índices 0…p se puede prescribir por separado un primer descenso en red a fecha 1, 2 o 3 y obtener esa misma cota en cada caso.",
+      "fuente": "FRANJA_TARDIA.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. El aislamiento termina en el plazo corto de la garantía. La falta de código propio a plazo largo no determina el descenso en la red. Formalización parcial de la aritmética."
+    },
+    {
+      "clave": "zorro_franja_tardia_aislamiento",
+      "fichero": "depuracion/zorro20261213/FRANJA_TARDIA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h suficientemente grande al menos 2^(h/5) índices con fallo propio hasta H están aislados en la red completa de la franja hasta ⌊h/100000⌋. Sin exigir fallo largo, existe aislamiento hasta ⌊h/11⌋ en cada altura grande.",
+      "fuente": "FRANJA_TARDIA.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. El aislamiento termina en el plazo corto de la garantía. La falta de código propio a plazo largo no determina el descenso en la red. Formalización parcial de la aritmética."
+    },
+    {
+      "clave": "zorro_franja_tardia_testigos",
+      "fichero": "depuracion/zorro20261213/FRANJA_TARDIA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los ocho índices conservan w hasta 38405. En seis hay exactamente un lector adicional hasta E, elegido inferior a fechas 1, 2 y 3 por parejas. Dos quedan aislados. En el borde de altura 18000 un candidato pierde el código a 4630.",
+      "fuente": "evidencia_franja_tardia.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde cada fecha 0…H, con H=⌊6h/5⌋+c y c≥0 fijo. h=32000, c=5 y E=5, dos índices por cada una de cuatro clases. Borde h=18000. Selección condicionada. Inversión exhaustiva en la franja a plazo corto y contraste del lado propio con el reloj de pares."
+    },
+    {
+      "clave": "zorro_aislamiento_quinto_franjas",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h≥100000 hay al menos 2^(3h/100) índices p≡3 módulo 8 de la franja cuyo lado derecho queda aislado hasta E=⌊h/5⌋ inclusive.",
+      "fuente": "AISLAMIENTO_QUINTO.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Fechas 0…E con todas las bajadas P,D,R,V desde cada fecha. Una arista exige una hoja común. Se exige el aislamiento en la red completa hasta el plazo corto. No se deduce una demora a seis quintos. Lean comprueba el tramo de la órbita pequeña y la aritmética."
+    },
+    {
+      "clave": "zorro_aislamiento_quinto_proyeccion",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_QUINTO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si p es múltiplo de 3^(⌊(17E+30)/7⌋+1), r≥E+2 y 3^r u≡3 módulo 4, entonces el único lector de la hoja 54p+13 es el lado derecho de p, que queda aislado.",
+      "fuente": "AISLAMIENTO_QUINTO.md",
+      "notas": "T en positivos tras 1. Índices 0≤k<N con p<N≤2p, E≥0. Se permiten P,D,R,V desde cada fecha 0…E. Para x=81p+20 poner x+1=2^r u con u impar. Se exige el aislamiento en la red completa hasta el plazo corto. No se deduce una demora a seis quintos. Lean comprueba el tramo de la órbita pequeña y la aritmética."
+    },
+    {
+      "clave": "zorro_aislamiento_quinto_extremos",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_QUINTO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La inversión excluye vecinos en los 34 extremos contrastados. En los siete desplazados se encuentran tres casos con vecino, a fechas 3, 5 y 2 para E=9,11 y 13 respectivamente.",
+      "fuente": "evidencia_aislamiento_quinto.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Fechas 0…E con todas las bajadas P,D,R,V desde cada fecha. Una arista exige una hoja común. Extremos de la progresión de orden binario E+2 para h=5E+25, E=0…16. Comparación al desplazar el primer índice en 2^(E+4) para E=3,5,…,15. Se contrastan ambos extremos y se cuenta la progresión completa. No se recorre toda la red de cada altura."
+    },
+    {
+      "clave": "zorro_plazos_conjuntos_simultaneos",
+      "fichero": "depuracion/zorro20261213/PLAZOS_CONJUNTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada altura suficientemente grande al menos 2^(h/5) índices elegidos p≡3 módulo 8 quedan aislados hasta E=⌊h/600⌋ y no leen hoja propia de código inferior a w hasta H=⌊6h/5⌋+c.",
+      "fuente": "PLAZOS_CONJUNTOS.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Fechas 0…E con todas las bajadas P,D,R,V desde cada fecha. Una arista exige una hoja común. Para el código propio se admiten bajadas desde todas las fechas 0…H. Fijar c≥0 entero. La cota de población es asintótica. Sólo la primera familia exige aislamiento y sólo durante el plazo corto. Lean comprueba la separación y márgenes numéricos."
+    },
+    {
+      "clave": "zorro_plazos_conjuntos_largo",
+      "fichero": "depuracion/zorro20261213/PLAZOS_CONJUNTOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada altura suficientemente grande al menos 2^(5h/24) índices elegidos p≡3 módulo 8 tienen todas las hojas propias de tamaño ≥54p+13 hasta H=⌊29h/24⌋+c. Ninguna tiene código menor que w.",
+      "fuente": "PLAZOS_CONJUNTOS.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Fechas 0…E con todas las bajadas P,D,R,V desde cada fecha. Una arista exige una hoja común. Para el código propio se admiten bajadas desde todas las fechas 0…H. Fijar c≥0 entero. La cota de población es asintótica. Sólo la primera familia exige aislamiento y sólo durante el plazo corto. Lean comprueba la separación y márgenes numéricos."
+    },
+    {
+      "clave": "zorro_plazos_conjuntos_testigos",
+      "fichero": "depuracion/zorro20261213/PLAZOS_CONJUNTOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los ocho índices conservan el código mínimo hasta sus respectivos plazos 43205, 43505, 72005 y 72505. Los dos de 43205 y los dos de 72005 cumplen además la condición aritmética de aislamiento a 60 y 100 pasos respectivamente.",
+      "fuente": "evidencia_plazos_conjuntos.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Fechas 0…E con todas las bajadas P,D,R,V desde cada fecha. Una arista exige una hoja común. Para el código propio se admiten bajadas desde todas las fechas 0…H. Fijar c≥0 entero. h=36000 y 60000 con c=5, dos índices por altura y familia. Los índices se seleccionan por éxito. El reloj de pares comprueba los códigos y la proposición local permite verificar el aislamiento sin enumerar lectores."
+    },
+    {
+      "clave": "zorro_segunda_hoja_familias",
+      "fichero": "depuracion/zorro20261213/SEGUNDA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h≥100000 y cada entero 2≤B≤⌊(E−102)/25⌋ hay al menos 2^(3h/100) índices elegidos p≡3 módulo 8 aislados hasta E con exactamente dos hojas, la segunda desde E−B. Las familias son disjuntas.",
+      "fuente": "SEGUNDA_HOJA.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). E=⌊h/5⌋ y fechas 0…E con P,D,R,V gratuitas. Sólo se cubren las dos hojas de las rachas prescritas. Otras hojas pueden traer nuevos vecinos. Lean comprueba el numerador proyectado, cotas de índices y aritmética."
+    },
+    {
+      "clave": "zorro_segunda_hoja_visitas",
+      "fichero": "depuracion/zorro20261213/SEGUNDA_HOJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Con V=4B+5 un lado A lee t hasta E si y sólo si TⁱA=T^V x con i≤V+B o TⁱA=2T^(V+1)x+1 con i≤V+B+1. En ambos casos ya lee 54p+13 hasta 5B+6.",
+      "fuente": "SEGUNDA_HOJA.md",
+      "notas": "T en positivos, incluso tras 1. En la red de ambos lados 0≤k<N con p<N≤2p se admiten todas las bajadas P,D,R,V desde cada fecha 0…E. Para x=81p+20, R=ν₂(x+1), t=T^R(x)/2 y B=ν₂(t+1), pedir B≥2, R≥24B+103 y F(t)≡3 módulo 4. Poner E=R+B−1. Sólo se cubren las dos hojas de las rachas prescritas. Otras hojas pueden traer nuevos vecinos. Lean comprueba el numerador proyectado, cotas de índices y aritmética."
+    },
+    {
+      "clave": "zorro_segunda_hoja_contraste",
+      "fichero": "depuracion/zorro20261213/SEGUNDA_HOJA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 14 pruebas de aislamiento no hay otros lectores de t. En 14 de entrada hay doce incidencias entre diez índices. Con R=439, B=14 y el primer índice del contraste 4341 módulo 19683, el único otro lector exige la segunda visita y aparece a fecha 452.",
+      "fuente": "evidencia_segunda_hoja.txt",
+      "notas": "T en positivos, incluso tras 1. En la red de ambos lados 0≤k<N con p<N≤2p se admiten todas las bajadas P,D,R,V desde cada fecha 0…E. Para x=81p+20, R=ν₂(x+1), t=T^R(x)/2 y B=ν₂(t+1), pedir B≥2, R≥24B+103 y F(t)≡3 módulo 4. Poner E=R+B−1. R=24B+103, B=2,3,4,5,7,10,14. Dos extremos por clase de entrada y aislamiento y un contraste adicional. Inversión de las ramas de la hoja y búsqueda independiente de las dos visitas. No es una distribución de frecuencias."
+    },
+    {
+      "clave": "zorro_fecha_red_fechas",
+      "fichero": "depuracion/zorro20261213/FECHA_RED.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para toda h≥200000 y cada entero 178≤d≤⌊h/5⌋ hay al menos 2^(3h/100) índices p≡3 módulo 8 aislados hasta d−1 y con primer descenso en red en d. En esa fecha su código propio mínimo sigue siendo w.",
+      "fuente": "FECHA_RED.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. El umbral 178 es suficiente. No se caracteriza el conjunto de todos los índices con esa primera fecha. El enlace exige la inducción para deducir llegada a 1."
+    },
+    {
+      "clave": "zorro_fecha_red_lector",
+      "fichero": "depuracion/zorro20261213/FECHA_RED.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El izquierdo elegido de índice (9p−3)/16 comparte a fecha d el terminal T^(R+17)x con el derecho de p. Los orígenes se encuentran por pasos ordinarios en fechas R+14 del izquierdo y R+18 del derecho.",
+      "fuente": "FECHA_RED.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. R=d−3≥175, con 3^(⌊(17(d−1)+30)/7⌋+1) divisor de p, x+1=2^R u y 3^(R+7)u≡−5113563 módulo 2^21. El umbral 178 es suficiente. No se caracteriza el conjunto de todos los índices con esa primera fecha. El enlace exige la inducción para deducir llegada a 1."
+    },
+    {
+      "clave": "zorro_fecha_red_conteo",
+      "fichero": "depuracion/zorro20261213/FECHA_RED.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En h=200000 y d=40000 el número de miembros de la clase tiene 6011 cifras binarias. En los dos extremos del borde d=16 las dos hojas posteriores a la segunda son menores que 54p+13.",
+      "fuente": "evidencia_fecha_red.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. R=d−3≥175, con 3^(⌊(17(d−1)+30)/7⌋+1) divisor de p, x+1=2^R u y 3^(R+7)u≡−5113563 módulo 2^21. Fechas 178,179,180,256,500 y extremos de plazos ⌊h/5⌋. Se añaden bordes 16 y 177. Conteo por períodos y verificación directa de los extremos. En los casos grandes se usa el salto inicial por potencias."
+    },
+    {
+      "clave": "zorro_fecha_conjunta_fecha",
+      "fichero": "depuracion/zorro20261213/FECHA_CONJUNTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h suficientemente grande y cada entero 178≤d≤⌊h/700⌋ hay ≥2^(h/5) índices p≡3 módulo 8 aislados hasta d−1, con primer descenso en red en d y sin código propio inferior a w hasta H.",
+      "fuente": "FECHA_CONJUNTA.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. H=⌊6h/5⌋+c para c≥0 entero fijo. La cota de cardinalidad es asintótica y uniforme en el intervalo indicado. No se afirma llegada a 1, ni se determina la distribución de las primeras fechas. Lean verifica el presupuesto y el crecimiento."
+    },
+    {
+      "clave": "zorro_fecha_conjunta_continuacion",
+      "fichero": "depuracion/zorro20261213/FECHA_CONJUNTA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En el mismo intervalo de fechas la construcción deja al menos una constante absoluta positiva por 2^l/(l+1) índices con todas sus hojas de tamaño ≥54p+13 hasta H, para l=C+⌈C/1000⌉−28 y C=⌊h/5⌋+c+⌈log₂ M⌉ con M=3^(⌊(17(d−1)+30)/7⌋+1).",
+      "fuente": "FECHA_CONJUNTA.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. H=⌊6h/5⌋+c para c≥0 entero fijo. La cota de cardinalidad es asintótica y uniforme en el intervalo indicado. No se afirma llegada a 1, ni se determina la distribución de las primeras fechas. Lean verifica el presupuesto y el crecimiento."
+    },
+    {
+      "clave": "zorro_fecha_conjunta_testigos",
+      "fichero": "depuracion/zorro20261213/FECHA_CONJUNTA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Los dos índices cumplen el criterio local de primer descenso en sus fechas y mantienen el código propio hasta 50405 y 151213. El último reloj tiene 7499 posiciones a plazo 151213.",
+      "fuente": "evidencia_fecha_conjunta.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). Se permiten todas las bajadas P,D,R,V desde las fechas 0…H. Un descenso exige camino a un elegido inferior. H=⌊6h/5⌋+c para c≥0 entero fijo. Índices seleccionados en (h,d)=(42000,178),(126000,180) con c=5. Ejemplos individuales. Se comprueban las condiciones del aislamiento por enteros y los códigos por dos recorridos."
+    },
+    {
+      "clave": "zorro_intervalo_red_todas",
+      "fichero": "depuracion/zorro20261213/INTERVALO_RED.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h≥200000 y cada entero 1≤d≤⌊h/5⌋ hay al menos 2^(3h/100) índices aislados hasta d−1 y con un enlace a un elegido inferior en d. El código propio mínimo sigue siendo w en d.",
+      "fuente": "INTERVALO_RED.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). En cada fecha desde cero se permiten todas las bajadas P,D,R,V. Un descenso exige camino a un elegido inferior. Se toma p≡3 módulo 8. La cobertura de las clases 1…177 usa un certificado finito por inversión afín externo a Lean. Son cotas inferiores de familias, no la distribución completa ni la llegada a 1."
+    },
+    {
+      "clave": "zorro_intervalo_red_plazo",
+      "fichero": "depuracion/zorro20261213/INTERVALO_RED.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada c≥0 entero fijo, toda altura suficientemente grande y cada entero 1≤d≤⌊h/700⌋ hay al menos 2^(h/5) índices aislados hasta d−1 y con un primer descenso en red en d, cuyo código propio mínimo sigue siendo w hasta ⌊6h/5⌋+c.",
+      "fuente": "INTERVALO_RED.md",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). En cada fecha desde cero se permiten todas las bajadas P,D,R,V. Un descenso exige camino a un elegido inferior. Se toma p≡3 módulo 8. La cobertura de las clases 1…177 usa un certificado finito por inversión afín externo a Lean. Son cotas inferiores de familias, no la distribución completa ni la llegada a 1."
+    },
+    {
+      "clave": "zorro_intervalo_red_contraste",
+      "fichero": "depuracion/zorro20261213/INTERVALO_RED.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La inversión afín visitó 91329 y 239538 estados respectivamente. Los 84 y 312 contrastes por enteros confirmaron las primeras entradas y la exclusión de lectores de la segunda hoja de cada tramo.",
+      "fuente": "evidencia_intervalo_red.txt",
+      "notas": "T en positivos, incluso tras 1. Un voto por p en [2^h,2^(h+1)) con p≡3,5,7 módulo 8. Origen 81p+20 de código w=2p+1. Red de lados de índices k<2^(h+1). En cada fecha desde cero se permiten todas las bajadas P,D,R,V. Un descenso exige camino a un elegido inferior. Se toma p≡3 módulo 8. Inversión de clases y contraste por enteros en 1…21 y 22…177 con dos órdenes binarios en el primer tramo y dos extremos en ambos. En el primer tramo se contrasta el lector de la primera hoja. En el segundo se invierte la segunda y se comprueba el enlace posterior."
+    },
+    {
+      "clave": "zorro_fecha_cero_contacto",
+      "fichero": "depuracion/zorro20261213/FECHA_CERO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En cada altura suficientemente grande hay al menos 2^(5h/24) índices p≡5 módulo 8 enlazados en cero con un derecho elegido inferior y con código propio mínimo w hasta ⌊29h/24⌋+c. Junto con la clase 3 se tiene cada primera fecha de 0 a ⌊h/700⌋ con ≥2^(h/5) testigos por fecha y demora propia hasta ⌊6h/5⌋+c.",
+      "fuente": "FECHA_CERO.md",
+      "notas": "T en positivos, incluso tras 1. En la red de ambos lados 0≤k<N se permiten las bajadas P,D,R,V en las fechas 0…H. Se toma un voto por índice p del lado derecho de origen x=81p+20 y código w=2p+1. N=2^(h+1), 2^h≤p<N y c≥0 entero fijo. Para la fecha cero se usa la clase 5. El intervalo positivo tiene testigos de clase 3. Lean comprueba el árbol finito de coeficientes y los márgenes locales. La construcción asintótica es escrita."
+    },
+    {
+      "clave": "zorro_fecha_cero_aislamiento",
+      "fichero": "depuracion/zorro20261213/FECHA_CERO.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la fecha cero la única hoja es 54p+13 o 27p+6. En ambos casos el único lector admitido es el propio lado de p.",
+      "fuente": "FECHA_CERO.md",
+      "notas": "T en positivos, incluso tras 1. En la red de ambos lados 0≤k<N se permiten las bajadas P,D,R,V en las fechas 0…H. Se toma un voto por índice p del lado derecho de origen x=81p+20 y código w=2p+1. p<N≤2p y p≡3 módulo 8. Para la fecha cero se usa la clase 5. El intervalo positivo tiene testigos de clase 3. Lean comprueba el árbol finito de coeficientes y los márgenes locales. La construcción asintótica es escrita."
+    },
+    {
+      "clave": "zorro_fecha_cero_contraste",
+      "fichero": "depuracion/zorro20261213/FECHA_CERO.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La inversión confirma 8192 aislados de cada tipo de hoja. Los dos testigos de clase 5 tienen enlace a un elegido inferior en cero y conservan el código propio mínimo en 58005.",
+      "fuente": "evidencia_fecha_cero.txt",
+      "notas": "T en positivos, incluso tras 1. En la red de ambos lados 0≤k<N se permiten las bajadas P,D,R,V en las fechas 0…H. Se toma un voto por índice p del lado derecho de origen x=81p+20 y código w=2p+1. En la franja completa para cada p≡3 módulo 8 menor que 131072 y dos testigos de la clase 5 a h=48000. Barrido de la primera clase hasta el límite citado y selección por cierre en la segunda."
+    },
+    {
+      "clave": "zorro_reserva_fija_clases",
+      "fichero": "depuracion/zorro20261213/RESERVA_FIJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Las visitas desde otro lado con Λ=2^(I−R)·3^(R+δ−v)≤33/16 se cubren por clases de n módulo potencias de tres de suma de densidades <1/2. Cada visita admite una clase que contiene todos los n′ con A+3^93 Λ(n′−n) entero.",
+      "fuente": "RESERVA_FIJA.md",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. p<N≤2p, p=3^89 n, R=ν₂(x+1)≥1, F(x)≡3 módulo 4. Visita T^I A=3^δ(T^R x+1)−1 con δ=0,1 y v impares en las I entradas de A.  Una unión infinita de clases aún necesita control de los redondeos en una franja finita. Lean comprueba los 4096 enteros, el peso de los cortes y las constantes. La asignación de clases es escrita."
+    },
+    {
+      "clave": "zorro_reserva_fija_frontera",
+      "fichero": "depuracion/zorro20261213/RESERVA_FIJA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Al gastar las 93 cifras de 81p por primera vez queda a+2^d n con a>4096, d≥156 y a+1≤21·2^d/3^93. Para Λ final ≤33/16 las continuaciones que alcanzan el umbral por primera vez tienen suma de pesos de clases ≤(33·3^93/(16·2^d))² por par.",
+      "fuente": "RESERVA_FIJA.md",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. p<N≤2p, p=3^89 n, R=ν₂(x+1)≥1, F(x)≡3 módulo 4. Visita T^I A=3^δ(T^R x+1)−1 con δ=0,1 y v impares en las I entradas de A.  Una unión infinita de clases aún necesita control de los redondeos en una franja finita. Lean comprueba los 4096 enteros, el peso de los cortes y las constantes. La asignación de clases es escrita."
+    },
+    {
+      "clave": "zorro_reserva_fija_contraste",
+      "fichero": "depuracion/zorro20261213/RESERVA_FIJA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En 789183 estados de inversión física de 512 índices hay 512 lecturas propias y 146 visitas de otro lado. Para las dos partidas artificiales hay 14 y 16 primeras entradas hasta 18, respectivamente.",
+      "fuente": "evidencia_reserva_fija.txt",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. p≡3 módulo 8 con p<8192 y F(x)≡3 módulo 4, N=2p. Visitas físicas hasta R+11. Prueba aparte con a=4097, d=156 y 157. Una unión infinita de clases aún necesita control de los redondeos en una franja finita. Lean comprueba los 4096 enteros, el peso de los cortes y las constantes. La asignación de clases es escrita."
+    },
+    {
+      "clave": "zorro_cuatro_novenos_intervalo",
+      "fichero": "depuracion/zorro20261213/CUATRO_NOVENOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para cada 1≤E≤⌊4h/9⌋ hay al menos 2^(h−E−148) índices aislados hasta E con única hoja 54p+13. Para cada 0≤d≤⌊4h/9⌋ hay al menos 2^(h−max(220,d+162)) índices con primer descenso en red en d, enlace directo a un elegido menor y mínimo propio 2p+1 hasta d.",
+      "fuente": "CUATRO_NOVENOS.md",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. Red completa con P,D,R,V desde cada fecha de 0 al plazo común. h≥200000, N=2^(h+1), 2^h≤p<N.  El plazo de aislamiento no alcanza los seis quintos. Para las fechas intermedias se usa una exclusión finita externa. Lean comprueba los pesos y las desigualdades, la construcción es escrita."
+    },
+    {
+      "clave": "zorro_cuatro_novenos_palabras",
+      "fichero": "depuracion/zorro20261213/CUATRO_NOVENOS.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Los lectores de s=54p+13 hasta E admiten menos de 2^15(19/8)^E expresiones afines. Desde la semilla b+1=2^ε(3/2)^l(s+1) bastan las inversas de P,D,VD, con VD nunca seguido de P en sentido de bajada.",
+      "fuente": "CUATRO_NOVENOS.md",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. Red completa con P,D,R,V desde cada fecha de 0 al plazo común. h≥200000, N=2^(h+1), 2^h≤p<N. p=3^89 n, F(x)≡3 módulo 4 y p impar, 1≤E≤⌊4h/9⌋. El plazo de aislamiento no alcanza los seis quintos. Para las fechas intermedias se usa una exclusión finita externa. Lean comprueba los pesos y las desigualdades, la construcción es escrita."
+    },
+    {
+      "clave": "zorro_cuatro_novenos_contraste",
+      "fichero": "depuracion/zorro20261213/CUATRO_NOVENOS.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "De 80723 estados libres, 10578 usan VD. La segunda hoja en las 156 clases nuevas exige 239538 estados y no admite otro lector hasta d−1. Se contrastan 312 índices por inversión entera.",
+      "fuente": "evidencia_cuatro_novenos.txt",
+      "notas": "T en positivos, incluso tras 1. Lados 9k+2 y 81k+20, 0≤k<N. Partida derecha x=81p+20 de código 2p+1. p≡3 módulo 8 menor que 8192 con F(x)≡3 módulo 4. Inversión de s hasta 64s, otros lectores hasta 16 y clases de la segunda hoja de 22 a 177. El plazo de aislamiento no alcanza los seis quintos. Para las fechas intermedias se usa una exclusión finita externa. Lean comprueba los pesos y las desigualdades, la construcción es escrita."
+    },
+    {
+      "clave": "zorro_relojes_entrantes_alineacion",
+      "fichero": "depuracion/zorro20261213/RELOJES_ENTRANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para d=K−i≥0 el sitio B sincronizado se escribe 3^g(x+1)−M con |M|≤4h·3^g. Si d<0, C+1 está a distancia ≤4h de (Xₐ+1)/3^j para a=−d y el j de la ficha.",
+      "fuente": "RELOJES_ENTRANTES.md",
+      "notas": "T sobre positivos continuado tras 1. Arranque x, R=ν₂(x+1)≥1, R≤i≤h, J≤h, T^i x=T^J A. Hipótesis (2) de la ficha.  Las fórmulas se aplican bajo las condiciones de talla y pendiente del cruce. Lean comprueba los pasos de la proyección y varias cotas. El recuento general es escrito."
+    },
+    {
+      "clave": "zorro_relojes_entrantes_magnitudes",
+      "fichero": "depuracion/zorro20261213/RELOJES_ENTRANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si la magnitud final de (4) vale uno, el desfase j es positivo y a cada j le corresponde sólo el sitio (X_R+1)/3^j−1.",
+      "fuente": "RELOJES_ENTRANTES.md",
+      "notas": "T sobre positivos continuado tras 1. Arranque x, R=ν₂(x+1)≥1, R≤i≤h, J≤h, T^i x=T^J A. Hipótesis (2) de la ficha. Caso de magnitud positiva en (4). Las fórmulas se aplican bajo las condiciones de talla y pendiente del cruce. Lean comprueba los pasos de la proyección y varias cotas. El recuento general es escrito."
+    },
+    {
+      "clave": "zorro_relojes_entrantes_inversiones",
+      "fichero": "depuracion/zorro20261213/RELOJES_ENTRANTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El cotejo de A261 registra 45160 coincidencias, 550 con lados. Un ejemplo en h=20 da desfase −5 para R=10.",
+      "fuente": "evidencia_relojes_entrantes.txt",
+      "notas": "T sobre positivos continuado tras 1. Cinco paneles de la zona 7N/8≤p<N de A261. Las fórmulas se aplican bajo las condiciones de talla y pendiente del cruce. Lean comprueba los pasos de la proyección y varias cotas. El recuento general es escrito."
+    },
+    {
+      "clave": "zorro_peso_visitantes_sitios",
+      "fichero": "depuracion/zorro20261213/PESO_VISITANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para h grande al menos 2^(h−(1−β)H−O(R)) índices p≡3 módulo 8 satisfacen T^i x≠T^J A para R≤i≤H+2, J≤H+⌊G/2⌋ y todo otro lado A con índice menor que N.",
+      "fuente": "PESO_VISITANTES.md",
+      "notas": "T sobre positivos continuado tras 1. N=2^(h+1), 7N/8≤p<N, x=81p+20, R=⌈h^(24/25)⌉, R+8≤H≤h−⌈h^(49/50)⌉, G=h−H. β=H₂(log₃ 2).  La exclusión de reuniones ordinarias aún deja las bajadas que se adelantan en la red. Lean comprueba los costes locales. La suma y la estimación asintótica están en la nota."
+    },
+    {
+      "clave": "zorro_peso_visitantes_riesgo",
+      "fichero": "depuracion/zorro20261213/PESO_VISITANTES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la familia proyectada al terminar en −1 el coste de los ocho primeros niveles y de los restantes es a lo sumo 3880467/19531250, menor que 1/5.",
+      "fuente": "PESO_VISITANTES.md",
+      "notas": "T sobre positivos continuado tras 1. N=2^(h+1), 7N/8≤p<N, x=81p+20, R=⌈h^(24/25)⌉, R+8≤H≤h−⌈h^(49/50)⌉, G=h−H. β=H₂(log₃ 2). Ley del tramo libre con probabilidad impar log₃ 2. La exclusión de reuniones ordinarias aún deja las bajadas que se adelantan en la red. Lean comprueba los costes locales. La suma y la estimación asintótica están en la nota."
+    },
+    {
+      "clave": "zorro_peso_visitantes_panel",
+      "fichero": "depuracion/zorro20261213/PESO_VISITANTES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Entre 128 palabras a h=180 hay 26 con visita de otro lado al tomar el primer p binario y ninguna imponiendo además 3^89 divisor de p.",
+      "fuente": "evidencia_peso_visitantes.txt",
+      "notas": "T sobre positivos continuado tras 1. h=180, R=4, H=19, reloj visitante hasta 25. La exclusión de reuniones ordinarias aún deja las bajadas que se adelantan en la red. Lean comprueba los costes locales. La suma y la estimación asintótica están en la nota."
+    },
+    {
+      "clave": "zorro_aislamiento_casi_altura_exponente",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_CASI_ALTURA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si H/h→c en la franja indicada, tanto el logaritmo binario del número de derechos aislados como el de los derechos sin descenso en red, divididos por h, tienden a 1−(1−β)c.",
+      "fuente": "AISLAMIENTO_CASI_ALTURA.md",
+      "notas": "T sobre positivos continuado tras 1. N=2^(h+1), 2^h≤p<N, x=81p+20, R=⌈h^(24/25)⌉, R+8≤H≤h−⌈h^(49/50)⌉, G=h−H. β=H₂(log₃ 2). Zona de elegidos y red de C273. Se requiere h−H≥⌈h^(49/50)⌉ y se trabaja en la red acotada. No se concluye separación de órbitas. Lean comprueba parte de las desigualdades."
+    },
+    {
+      "clave": "zorro_aislamiento_casi_altura_extension",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_CASI_ALTURA.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En la extensión de C272 hasta H+4 la suma de riesgos de los casos proyectados se acota por (5/3)·3880467/19531250, menor que 1/3.",
+      "fuente": "AISLAMIENTO_CASI_ALTURA.md",
+      "notas": "T sobre positivos continuado tras 1. N=2^(h+1), 7N/8≤p<N, x=81p+20, R=⌈h^(24/25)⌉, R+8≤H≤h−⌈h^(49/50)⌉, G=h−H. β=H₂(log₃ 2). Ley de C272 con el ajuste de B264. Se requiere h−H≥⌈h^(49/50)⌉ y se trabaja en la red acotada. No se concluye separación de órbitas. Lean comprueba parte de las desigualdades."
+    },
+    {
+      "clave": "zorro_aislamiento_casi_altura_control",
+      "fichero": "depuracion/zorro20261213/AISLAMIENTO_CASI_ALTURA.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "En los paneles de A263 se observan 10, 14 y 75 sitios altos para las dos ventanas en las tres alturas respectivas.",
+      "fuente": "evidencia_aislamiento_casi_altura.txt",
+      "notas": "T sobre positivos continuado tras 1. h=11,13,15 y H=⌊2h/3⌋. Se requiere h−H≥⌈h^(49/50)⌉ y se trabaja en la red acotada. No se concluye separación de órbitas. Lean comprueba parte de las desigualdades."
+    },
+    {
+      "clave": "zorro_diez_padres_entrada",
+      "fichero": "depuracion/zorro20261213/DIEZ_PADRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "En los diez padres de C274 se tiene T¹⁶(n)+1=3q, q=q₀+531441t y 27q<25n. Toda reunión de 3q−1 con un positivo b de 25b≤27q da una reducción a un menor.",
+      "fuente": "DIEZ_PADRES.md",
+      "notas": "T sobre positivos continuado tras 1. n=r+589824t, t natural. Diez padres en el orden congelado de C274.  Ninguno de los diez queda cubierto entero. Los tiempos son de reglas parciales. Lean comprueba la entrada de los diez y tres hojas comunes. Los perfiles se verifican por enteros."
+    },
+    {
+      "clave": "zorro_diez_padres_hojas",
+      "fichero": "depuracion/zorro20261213/DIEZ_PADRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si q es 3392, 6400 o 11584 módulo 16384 bajo la hipótesis de B265, n se reúne con un positivo menor para todo el parámetro.",
+      "fuente": "DIEZ_PADRES.md",
+      "notas": "T sobre positivos continuado tras 1. T¹⁶(n)=3q−1 con 0<27q<25n. Ninguno de los diez queda cubierto entero. Los tiempos son de reglas parciales. Lean comprueba la entrada de los diez y tres hojas comunes. Los perfiles se verifican por enteros."
+    },
+    {
+      "clave": "zorro_diez_padres_alcance",
+      "fichero": "depuracion/zorro20261213/DIEZ_PADRES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Ocho perfiles de A264 coinciden en las 16384 entradas. La proporción certificada en 212383 alcanza 1−10601305212/(2·6^14). Los otros nueve superan el 93,14 %.",
+      "fuente": "evidencia_diez_padres.txt",
+      "notas": "T sobre positivos continuado tras 1. n=r+589824t, t natural. Diez padres en el orden congelado de C274. Densidad natural relativa en t y recuentos ternarios de tres sitios. Ninguno de los diez queda cubierto entero. Los tiempos son de reglas parciales. Lean comprueba la entrada de los diez y tres hojas comunes. Los perfiles se verifican por enteros."
+    },
+    {
+      "clave": "zorro_bases_padres_llegada",
+      "fichero": "depuracion/zorro20261213/BASES_PADRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Todas las bases de los 6800 padres y todo positivo menor que 589824 llegan a 1. El núcleo de Lean comprueba una bajada en como máximo 167 pasos de T por base.",
+      "fuente": "BASES_PADRES.md",
+      "notas": "T sobre positivos continuado tras 1. Reloj final en el mapa clásico. Pendientes de QuinceMenos. La extensión por bits da una reducción al menor, cuya llegada a 1 exige controlar el destino. Las ramas se solapan con reglas previas."
+    },
+    {
+      "clave": "zorro_bases_padres_prolongar",
+      "fichero": "depuracion/zorro20261213/BASES_PADRES.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si Tᵈ(r)<r entonces Tᵈ(r+2ᵈb)<r+2ᵈb para todo b natural. En 212383 se obtiene T²⁰(212383+9437184u)=107641+4782969u.",
+      "fuente": "BASES_PADRES.md",
+      "notas": "T sobre positivos continuado tras 1. r positivo y d con Tᵈ(r)<r. La extensión por bits da una reducción al menor, cuya llegada a 1 exige controlar el destino. Las ramas se solapan con reglas previas."
+    },
+    {
+      "clave": "zorro_bases_padres_relojes",
+      "fichero": "depuracion/zorro20261213/BASES_PADRES.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "La mayor primera llegada a 1 de las bases es la de 230631, 278 pasos de T y 442 clásicos. La mayor primera bajada es 167 pasos de T desde 401151.",
+      "fuente": "evidencia_bases_padres.txt",
+      "notas": "T sobre positivos continuado tras 1. 6800 bases de QuinceMenos, t=0. La extensión por bits da una reducción al menor, cuya llegada a 1 exige controlar el destino. Las ramas se solapan con reglas previas."
+    },
+    {
+      "clave": "zorro_identidad_base_equivalencia",
+      "fichero": "depuracion/zorro20261213/IDENTIDAD_BASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "La igualdad identitaria de n(t) con 212383 para todo t equivale a Collatz. Cada entero positivo y coprimo con 3 se alcanza desde algún n(t) en 16+j pasos de T, 0≤j<1062882.",
+      "fuente": "IDENTIDAD_BASE.md",
+      "notas": "T sobre positivos continuado tras 1. n(t)=212383+589824t, t natural. La igualdad identitaria admite dos relojes.  Quedan sin controlar los parámetros fuera de las construcciones. Los mínimos se verifican por recuento. Lean prueba las igualdades, la suficiencia y la equivalencia."
+    },
+    {
+      "clave": "zorro_identidad_base_infinita",
+      "fichero": "depuracion/zorro20261213/IDENTIDAD_BASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Para k=130837+1062882u, u natural, t=(212383·2ᵏ−574085)/1594323 es natural, crece estrictamente con u y T^(16+k)(n(t))=212383.",
+      "fuente": "IDENTIDAD_BASE.md",
+      "notas": "T sobre positivos continuado tras 1. n(t)=212383+589824t, t natural. La igualdad identitaria admite dos relojes.  Quedan sin controlar los parámetros fuera de las construcciones. Los mínimos se verifican por recuento. Lean prueba las igualdades, la suficiencia y la equivalencia."
+    },
+    {
+      "clave": "zorro_identidad_base_minimos",
+      "fichero": "depuracion/zorro20261213/IDENTIDAD_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "El primer t>0 con impacto directo en 212383 es 88024 y lo hace en 197 pasos. El menor plazo de impacto es 60 y lo alcanza t=13229067.",
+      "fuente": "evidencia_identidad_base.txt",
+      "notas": "T sobre positivos continuado tras 1. n(t)=212383+589824t, t natural. La igualdad identitaria admite dos relojes. t>0, visita a 212383 sin mover el destino. Quedan sin controlar los parámetros fuera de las construcciones. Los mínimos se verifican por recuento. Lean prueba las igualdades, la suficiencia y la equivalencia."
+    },
+    {
+      "clave": "zorro_red_base_cadena",
+      "fichero": "depuracion/zorro20261213/RED_BASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "Si toda unidad positiva módulo tres se alcanza desde algún X(t) en ≤H pasos de T, dos miembros n(a) y n(b) son idénticos si y sólo si sus índices admiten cadena de plazo H+1.",
+      "fuente": "RED_BASE.md",
+      "notas": "T en positivos, incluso tras 1. En n(t)=212383+589824t, t natural, usar X(t)=T¹⁶(n(t)). Los relojes se acotan por separado en cada arista. La longitud de la cadena sigue libre. Lean comprueba la transferencia bajo cobertura y el testigo positivo. El umbral usa además dos cálculos enteros externos. La conectividad global está abierta."
+    },
+    {
+      "clave": "zorro_red_base_corte",
+      "fichero": "depuracion/zorro20261213/RED_BASE.md",
+      "estado": "demostrado",
+      "cuantificador": "todo_n",
+      "enunciado": "El menor plazo uniforme por lado desde X que conserva todas las identidades del padre es 59. Los parámetros a y 0 se enlazan en 19 aristas con ese plazo y no admiten cadena con plazo 58.",
+      "fuente": "RED_BASE.md",
+      "notas": "T en positivos, incluso tras 1. En n(t)=212383+589824t, t natural, usar X(t)=T¹⁶(n(t)). y=756994904050345, a=85838097159831338724. La longitud de la cadena sigue libre. Lean comprueba la transferencia bajo cobertura y el testigo positivo. El umbral usa además dos cálculos enteros externos. La conectividad global está abierta."
+    },
+    {
+      "clave": "zorro_red_base_cobertura",
+      "fichero": "depuracion/zorro20261213/RED_BASE.md",
+      "estado": "medido",
+      "cuantificador": "verificado_hasta",
+      "enunciado": "Con 58 pasos y hasta 16 impares se cubren todas las 45753584909922 clases unitarias de destino módulo 3²⁹. El sitio de B268 tiene dos entradas a fecha 58 y ninguna anterior.",
+      "fuente": "evidencia_red_base.txt",
+      "notas": "T en positivos, incluso tras 1. En n(t)=212383+589824t, t natural, usar X(t)=T¹⁶(n(t)). Unidades módulo 3²⁹ y entradas físicas hasta 58 en el sitio de B268. La longitud de la cadena sigue libre. Lean comprueba la transferencia bajo cobertura y el testigo positivo. El umbral usa además dos cálculos enteros externos. La conectividad global está abierta."
     }
   ],
   "nodos": [

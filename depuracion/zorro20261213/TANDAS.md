@@ -4,6 +4,16 @@
 
 La copa es el mapa de los puntos donde se juntan las trayectorias. Nos interesa explicar cómo quedan conectados con el 1. Para cada cambio de fórmula registramos qué encuentros explica, qué ramas permite reunir y cuáles quedan por enlazar. Una rama puede crecer en altura sin requerir una regla nueva.
 
+## Comparar padres
+
+La [prioridad de la fase 3](../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md#prioridad-de-la-fase-3) es retirar los 6800 padres pendientes. En cada tanda se usa el conjunto para descubrir reglas y se intenta cerrar un padre completo. El primero es 212383.
+
+1. **C · Fijar qué falta.** Elegir una rama pendiente del padre objetivo y escribir qué enlace bastaría para cubrirla. Indicar qué otras ramas seguirían abiertas en ese padre.
+2. **B · Buscar la diferencia que permite el enlace.** Localizar en los demás padres una rama comparable que ya tenga testigo. Explicar qué dato cambia y comprobar que todas las condiciones del testigo se cumplen para el mismo origen en el padre objetivo. Si el traslado falla, conservar el caso que lo impide.
+3. **A · Medir qué se gana.** Contrastar la regla con las demás familias donde sea aplicable. Registrar por separado las ramas nuevas sin solapes, los padres retirados con prueba y el total que sigue pendiente. Si sólo mejora una cobertura parcial, el contador de padres queda igual.
+
+El [piloto de diez padres](DIEZ_PADRES.md) muestra cómo elegir el contraste. Al ordenar las ramas por la misma coordenada q, ocho perfiles coinciden. El de 325567 difiere en una posición y el de 212383 en 148. Esas diferencias permiten preguntar qué condición hace posible el enlace en un padre y si también se cumple en otro.
+
 ## Una tanda
 
 Al empezar, escribir la conclusión buscada y retroceder desde ella. ¿Qué quedaría resuelto si la tuviéramos? Elegir una familia, una pregunta y un criterio para decidir si continuar o cambiar de método. Al terminar, conservar las tres respuestas, también cuando una siga abierta.
@@ -1070,6 +1080,106 @@ Los [recorridos](PRECIO_MITAD.md) localizan las pérdidas por encima de la mitad
 ## C252, B243 y A242 · Cuánto pesa conectar dos grupos
 
 [Los impares de los dos tramos](PESO_PUENTE.md) prolongan la separación del par original hasta ⌊1,151h⌋. Desde X hacia Y o Z, con contactos exteriores dentro de los plazos de base y a lo sumo 1,2h impares por sentido, se necesitan más de 0,0205h y 0,1375h impares respectivamente. Si cada aparición intermedia aporta hasta r+1, hacen falta al menos doce. Hay 740 fichas en [tandas.json](tandas.json).
+
+## C253, B244 y A243 · Elegir al compañero para un umbral
+
+[El reloj del compañero](RELOJ_RELEVO.md) calcula la primera visita común desde la red inicial. La primera hoja de código menor determina qué reloj comparar. El margen basta en 2617 de los 2691 descensos que añaden los compañeros al recorrido propio a H+5. El mínimo 1 424 583 muestra fuera de la franja por qué la visita común puede dar un orden incorrecto. Quedan 105 652 votos sin hoja menor a ese plazo. Hay 743 fichas en [tandas.json](tandas.json).
+
+## C254, B245 y A244 · El mínimo detrás de una hoja
+
+[El destino antiguo](MINIMO_DESTINO.md) explica 1703 de los 1780 descensos pendientes de las seis primeras alturas. En 1385 hacen falta intermediarios. Los caminos óptimos admiten a lo sumo un giro. A H+5 se recuperan 39 984 de 40 478 descensos derechos en las nueve alturas, dejando fijos los destinos.
+
+## C255, B246 y A245 · Cuatro intermediarios
+
+[La familia del 27 759](CUATRO_INTERMEDIOS.md) exige cuatro intermediarios si el mínimo avanza solo de 15 a 19. Al ampliar todos bastan tres y se omite un lado menor sin elegir. La inversión de las visitas excluye atajos. Los plazos son fijos. Hay 749 fichas en [tandas.json](tandas.json).
+
+## C256, B247 y A246 · Frecuencias a distancia acotada
+
+[El recorte en 3p](RADIO_ENLACES.md) deja menos de 14+2j bajadas por fecha j para toda hoja alta. Se obtienen frecuencias límite racionales para distancias y plazos fijos. A plazo 2 la lectura de un elegido menor añade 4,683 puntos porcentuales frente al código.
+
+## C257, B248 y A247 · Cuánto tarda la primera hoja menor
+
+[La cola del primer código](COLA_CODIGO.md) tiene orden 2^((β−1)H)/(1+H)^(3/2) para H≤h+C con C fijo. El cierre de la ventana usa las últimas cifras del índice. Para el reloj ⌊6h/5⌋ se conserva la superior con H sustituido por h. Hay 755 fichas en [tandas.json](tandas.json).
+
+## C258, B249 y A248 · Cierre para todo paso impar
+
+[El paso se conserva](CIERRE_UNIFORME.md) al contar intervalos vacíos por potencias de tres. Se obtiene una pérdida O(2^C) en el exponente de la cota inferior para la cola del primer código.
+
+## C259, B250 y A249 · Muchos intervalos para un mismo paso
+
+[Las palabras de peso común](SEPARACION_CIERRE.md) producen intervalos disjuntos. Con C=o(h^(2/3)) se conservan 2^(βh+o(h)) fallos del código propio tras h+C fechas. El control en C=24 alcanza 924 intervalos por grupo. Hay 761 fichas en [tandas.json](tandas.json).
+
+## C260, B251 y A250 · Seis quintos
+
+[El plazo ⌊6h/5⌋+c](RELOJ_SEIS_QUINTOS.md) deja al menos 2^(h/5) derechos elegidos sin código propio menor por altura suficientemente grande para todo c≥0 fijo. Se contrastan doce índices por dos recorridos.
+
+## C261, B252 y A251 · Clases y aislamiento
+
+[La misma demora](FRANJA_TARDIA.md) admite clases con descenso por la red en 1, 2 o 3 y una familia aislada hasta ⌊h/100000⌋ en el corte completo. Se contrastan ocho índices y un borde que pierde la demora. Hay 767 fichas en [tandas.json](tandas.json).
+
+## C262, B253 y A252 · Aislamiento en toda la franja
+
+[El primer entero proyectado](AISLAMIENTO_QUINTO.md) vale al menos 11. Las órbitas de 2 y 20 no pueden recuperarlo después del primer paso. Se cuentan al menos 2^(3h/100) aislados a ⌊h/5⌋ por altura desde 100000. Se invierten 34 extremos.
+
+## C263, B254 y A253 · Dos plazos en el mismo índice
+
+[El filtro en la terminación](PLAZOS_CONJUNTOS.md) da aislamiento hasta ⌊h/600⌋ junto con la demora propia a seis quintos. Sin exigir aislamiento se llega a ⌊29h/24⌋+c y se cuentan al menos 2^(5h/24) testigos por altura grande. Hay 773 fichas en [tandas.json](tandas.json).
+
+## C264, B255 y A254 · Lectores de la segunda hoja
+
+[Dos visitas tempranas](SEGUNDA_HOJA.md) deciden los lectores de la segunda hoja en la familia de dos rachas. Todos habían leído la primera. Se puede prescribir la fecha de la segunda en familias aisladas.
+
+## C265, B256 y A255 · Elegir la entrada en red
+
+[Dos palabras de peso distinto](FECHA_RED.md) permiten fijar cada primera fecha de 178 a ⌊h/5⌋ en h≥200000. Se cuentan al menos 2^(3h/100) índices por fecha y se exhibe el elegido izquierdo que comparte una hoja.
+
+## C266, B257 y A256 · Prescribir el descenso y demorar el código propio
+
+[La continuación tras el encuentro](FECHA_CONJUNTA.md) admite cada fecha de 178 a ⌊h/700⌋ y conserva el código propio hasta seis quintos más cualquier constante fija. Se cuentan al menos 2^(h/5) testigos por fecha y altura suficientemente grande. Hay 782 fichas en [tandas.json](tandas.json).
+
+## C267, B258 y A257 · Todas las primeras fechas
+
+[La inversión por clases](INTERVALO_RED.md) completa 1…177 y extiende los dos intervalos hasta la unidad. Se han contrastado 396 índices por inversión entera. Hay 785 fichas en [tandas.json](tandas.json).
+
+## C268, B259 y A258 · El extremo de fecha cero
+
+[La clase 3](FECHA_CERO.md) siempre está aislada al inicio para p<N≤2p. La pareja de 509 se prolonga en la clase 5 con demora propia hasta ⌊29h/24⌋+c. Uniendo las clases se admite cada fecha desde cero. Hay 788 fichas en [tandas.json](tandas.json).
+
+## C269, B260 y A259 · Una reserva ternaria fija
+
+[Una reserva ternaria fija](RESERVA_FIJA.md). Para la primera hoja basta reservar 89 cifras y cubrir a los lectores de pendiente ≤33/16 con clases de peso total menor que 1/2. Hay 791 fichas en [tandas.json](tandas.json).
+
+## C270, B261 y A260 · Cuatro novenos de la altura
+
+[Cuatro novenos de la altura](CUATRO_NOVENOS.md). Cada primera fecha d de 0 a ⌊4h/9⌋ admite ≥2^(h−max(220,d+162)) índices desde h=200000. También hay ≥2^(h−E−148) aislados a cada plazo positivo E de ese intervalo. Hay 794 fichas en [tandas.json](tandas.json).
+
+## C271, B262 y A261 · Alinear los dos relojes entrantes
+
+[Alinear los dos relojes entrantes](RELOJES_ENTRANTES.md). La primera inversión que cruza 6/5 divide los visitantes ordinarios según el signo del desfase. La racha inicial permite proyectar las coincidencias con magnitud final uno. Hay 797 fichas en [tandas.json](tandas.json).
+
+## C272, B263 y A262 · Excluir visitantes a lo largo de la palabra
+
+[Excluir visitantes a lo largo de la palabra](PESO_VISITANTES.md). La racha, la reserva ternaria y las entradas libres sesgadas protegen simultáneamente los sitios R a H+2 frente a otros lados hasta H+⌊G/2⌋. Hay 800 fichas en [tandas.json](tandas.json).
+
+## C273, B264 y A263 · Aislamiento cerca de la altura
+
+[Aislamiento cerca de la altura](AISLAMIENTO_CASI_ALTURA.md). Los índices aislados y los que no logran descenso en la red tienen el mismo exponente 1−(1−β)c cuando H/h tiende a c en el intervalo estudiado. Hay 803 fichas en [tandas.json](tandas.json).
+
+## C274, B265 y A264 · Diez padres y una misma coordenada
+
+[Diez padres y una misma coordenada](DIEZ_PADRES.md). Los diez se comparan en q=(T¹⁶(n)+1)/3. Ocho perfiles coinciden rama por rama. En 212383 se pasa de 92,06497 % a 93,23587 % de reducción a un menor. Hay 806 fichas en [tandas.json](tandas.json).
+
+## C275, B266 y A265 · El camino de cada número base
+
+[El camino de cada número base](BASES_PADRES.md). Lean comprueba la llegada a 1 de los 6800 representantes y de los positivos menores que 589824. Cada primer descenso de una base se extiende a una rama infinita. Hay 809 fichas en [tandas.json](tandas.json).
+
+## C276, B267 y A266 · Reunirse con 212383
+
+[Reunirse con 212383](IDENTIDAD_BASE.md). Una familia explícita de exponentes produce infinitos t con impacto exacto en la base 212383. La igualdad de todos los miembros con esa base equivale a Collatz. Hay 812 fichas en [tandas.json](tandas.json).
+
+## C277, B268 y A267 · Un plazo por enlace dentro del padre 212383
+
+[Un plazo por enlace dentro del padre 212383](RED_BASE.md). Con 59 pasos por lado desde X(t) se recuperan por cadenas finitas todas las igualdades identitarias del padre. Con 58 se pierde una igualdad concreta con la base. Hay 815 fichas en [tandas.json](tandas.json).
 
 ## Consultas y conservación
 
