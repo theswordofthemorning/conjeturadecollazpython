@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>El salón de Omar · Piloto 212383</title>
+<style>
+:root{--tinta:#172e35;--gris:#51646a;--linea:#d2dcd7;--papel:#f4f4ed;--a:#00735b;--b:#b74812;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:system-ui,sans-serif;font-size:16px;line-height:1.52}
+main{max-width:1152px;margin:auto;padding:26px clamp(14px,4vw,56px) 42px}
+header{display:flex;justify-content:space-between;gap:5px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--linea);padding-bottom:14px;letter-spacing:.11em;font-size:.77rem;font-weight:700}
+a{color:var(--a);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,5vw,4.4rem);margin:22px 0 10px}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:34px 0 10px}
+p{margin:.6rem 0 1.05rem;max-width:84ch}
+.lead{font-size:1.1rem;color:var(--gris);max-width:82ch}
+.verde{color:var(--a)}.cobre{color:var(--b)}.ley{color:var(--gris);font-size:.88rem}
+.lienzo{border-radius:12px;border:1px solid var(--linea);padding:clamp(9px,2.3vw,24px);background:var(--card)}
+.barra{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+#lectura{font-variant-numeric:tabular-nums;font-size:1rem;font-weight:680}
+button,select{border:1px solid #a7b6b4;border-radius:7px;background:transparent;color:var(--tinta);font:inherit;font-size:.92rem;font-weight:500;min-height:39px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{background:#e4ede8}
+button[aria-pressed=true]{background:var(--tinta);color:white;border-color:var(--tinta)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd730c;outline-offset:3px}
+#plano{display:block;width:100%;height:clamp(224px,31vh,340px);touch-action:pan-y;cursor:crosshair}
+input{display:block;width:100%;margin:4px 0 7px;height:26px;accent-color:var(--tinta)}
+.pasos{display:flex;flex-wrap:wrap;gap:6px}
+#explica{background:#edf1ec;border-left:3px solid var(--tinta);padding:.7rem 1rem;margin:16px 0;max-width:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linea);text-align:right;width:30%}
+th:first-child,td:first-child{width:40%;text-align:left}
+tbody th{font-weight:500}thead th{font-size:.93rem}
+tbody td{font-weight:620}
+#detalle{padding-top:12px;font-size:.94rem}
+summary{cursor:pointer;color:var(--a);font-weight:550}
+#detalle p{margin:.7rem 0;max-width:none}
+code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+#valores code{display:block;max-height:9rem;overflow:auto;line-height:1.5;background:#f5f5ef;padding:9px}
+.datos{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--gris);font-size:.84rem}
+.datos b{font-weight:740}
+#partitura{display:block;width:100%;height:100px}
+footer{border-top:1px solid var(--linea);padding-top:15px;font-size:.9rem;color:var(--gris)}
+.destacar{color:var(--tinta);font-weight:660}
+@media(max-width:580px){header{font-size:.68rem}#lectura{font-size:.94rem}button,select{font-size:.83rem;padding:6px 9px}.lead{font-size:1rem}body{font-size:15px}th,td{font-size:.87rem}#explica{padding:.55rem .7rem}.barra{align-items:flex-start}.datos{gap:4px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>RATÓN Y LEONAS · FASE 3</span><a href="SALON.md">NOTA Y PRUEBAS</a></header>
+<h1>El salón de Omar</h1>
+<p class="lead">Dos vecinos de 2.472 cifras entran juntos. Tras 8.211 pasos, A lleva 99 pasos impares más que B. Los dos llegan a 1. En su primera uve, sus relojes difieren en 406 canciones.</p>
+<noscript>El explorador requiere JavaScript. Los valores y las pruebas también están en la nota.</noscript>
+<section class="lienzo" aria-label="Recorrido de dos vecinos positivos">
+<div class="barra">
+<div class="datos"><b class="verde">━ A · vecino n−1</b><b class="cobre">┄ B · piloto n</b><span>Altura en cifras binarias</span></div>
+<label class="ley">Vista <select id="vista"><option value="todo">Recorrido completo</option><option value="inicio">Hasta el corte</option><option value="detalle">48 pasos cercanos</option><option value="fin">Últimos 18 pasos</option></select></label>
+</div>
+<canvas id="plano" aria-label="Altura de las dos ramas. Usa el control de pasos para recorrerlas."></canvas>
+<div class="barra">
+  <output id="lectura">Calculando los dos recorridos…</output>
+  <div class="pasos"><button id="comun" type="button" aria-pressed="true">Mismo reloj</button><button id="libre" type="button" aria-pressed="false">Alinear en el 8</button></div>
+</div>
+<input id="tiempo" type="range" min="0" max="39713" value="8211" step="1" aria-label="Paso de T en el reloj de A">
+<div class="pasos" id="marcas">
+<button data-t="0" data-v="detalle">Entrada</button>
+<button data-t="3" data-v="detalle">Copia de −5</button>
+<button data-t="21" data-v="detalle">B ya bajó</button>
+<button data-t="8211" data-v="todo">Corte en 8.211</button>
+<button data-t="39709" data-v="fin" data-f="1">5 y 16</button>
+<button data-t="39710" data-v="fin" data-f="1">Reunión en 8</button>
+<button data-t="39713" data-v="fin" data-f="1">Llegada al 1</button>
+</div>
+<p id="explica" aria-live="polite"></p>
+<table>
+<thead><tr><th>Desde la entrada</th><th class="verde">A · n−1</th><th class="cobre">B · n</th></tr></thead>
+<tbody>
+<tr><th>Paso de T</th><td id="t0"></td><td id="t1"></td></tr>
+<tr id="corto" hidden><th>Valor exacto</th><td id="n0"></td><td id="n1"></td></tr>
+<tr><th>Cifras binarias</th><td id="h0"></td><td id="h1"></td></tr>
+<tr><th>Pasos impares</th><td id="p0"></td><td id="p1"></td></tr>
+<tr><th>Mínimo de tramos</th><td id="m0"></td><td id="m1"></td></tr>
+<tr><th>Copia más larga</th><td id="l0"></td><td id="l1"></td></tr>
+</tbody></table>
+<details id="detalle"><summary>Ver los dos valores decimales completos</summary>
+<div id="valores"><p class="verde">A · n−1</p><code id="v0"></code><p class="cobre">B · n</p><code id="v1"></code></div>
+</details>
+</section>
+<h2>Los primeros 32 pasos</h2>
+<p>Cada casilla oscura es una entrada impar. La clara corresponde a una entrada par. Las líneas muestran dos secuencias de paridades que se copian de los negativos y se rompen en la entrada 15.</p>
+<section class="lienzo">
+<canvas id="partitura" aria-label="Paridades iniciales. A copia a menos uno del paso 7 al 14. B copia a menos cinco del paso 3 al 14."></canvas>
+<div class="datos"><b class="verde">A · 8 pasos desde −1</b><b class="cobre">B · 12 pasos desde −5</b><span>El índice 0 es el origen.</span></div>
+</section>
+<h2>Qué ve el cantinero</h2>
+<p>La primera vez que A baja de su origen es el paso 1. B tarda 21. A las 8.211 canciones ambos están muy por debajo de su altura inicial, y todavía viajan por separado. En ese corte, las imitaciones más largas ocupan 15 y 21 pasos. Hacen falta más de dos mil tramos para cubrir los primeros 8.211 pasos de cada uno con los tres fantasmas.</p>
+<p><span class="destacar">La primera uve está en 8.</span> A pasa de 5 a 8 en su paso 39.710. B pasa de 16 a 8 en el 39.304. Después comparten 4, 2 y 1. Al alinear los relojes se ve ese final. En el reloj común cada rama se detiene al llegar a 1.</p>
+<p>Este caso da un socio menor al miembro elegido del padre 212383. Quedan infinitos parámetros por estudiar. La prueba general de frecuencias cubre el comienzo del baile y deja abierta la existencia de una uve para todos los parámetros.</p>
+<footer>
+<p id="control">Comprobando los valores de referencia.</p>
+<p>Se toma <code>t = ⌊(√19 − 3) 2⁸¹⁹²⌋</code> y <code>n = 212383 + 589824t</code>. Cada paso de T divide por dos al par y lleva el impar a (3x+1)/2. El navegador calcula las trayectorias con enteros exactos, sin conexión. En la vista completa se dibuja una selección de puntos. La tabla conserva cada paso.</p>
+<p><a href="lean/DosMilCifras.lean">Origen</a> · <a href="lean/CosteDosMil.lean">Costes</a> · <a href="lean/MaximasDosMil.lean">Imitaciones</a> · <a href="lean/EncuentroDosMil.lean">Encuentro</a> · <a href="evidencia/ejemplos_largos.csv">Otros tres ejemplos</a></p>
+</footer>
+</main>
+<script>
+"use strict"
+const id = nombre => document.getElementById(nombre)
+const fmt = n => n.toLocaleString("es-CL")
+const tonos = ["#00735b","#b74812"]
+const inicial = [1,5,7,10,17,25,37,55,82,41,61,91,136,68,34]
+const corte = 8211
+function raiz(n){
+  let x=1n << BigInt(Math.ceil(n.toString(2).length/2))
+  for(;;){
+    const y=(x+n/x)/2n
+    if(y>=x)return x
+    x=y
+  }
+}
+function valuacion(n){
+  let d=0
+  while((n&65535n)===0n){d+=16;n>>=16n}
+  return d+31-Math.clz32(Number(n&(-n)))
+}
+const tabla=Array.from({length:256},(_,i)=>{
+  let l=0
+  for(const g of inicial){
+    if((i+g)%256===0)return -g
+    l=Math.max(l,valuacion(BigInt(i+g)))
+  }
+  return l
+})
+function recorrido(x){
+  const v=[], h=[], p=[0], m=[0], l=[0]
+  let bits=x.toString(2).length
+  let techo=1n<<BigInt(bits)
+  let sig=0, piezas=0
+  for(let i=0;i<=42000;i++){
+    v.push(x)
+    h.push(bits)
+    if(x===1n){
+      for(let j=1;j<=i;j++)l[j]=Math.max(l[j]||0,l[j-1])
+      return {v,h,p,m,l,fin:i}
+    }
+    const r=tabla[Number(x&255n)]
+    const d=r<0?valuacion(x-BigInt(r)):r
+    if(i===sig){sig+=d;piezas++}
+    m.push(piezas)
+    for(let j=1;j<=d;j++)l[i+j]=Math.max(l[i+j]||0,j)
+    if(x&1n){
+      p.push(p[i]+1)
+      x=(3n*x+1n)/2n
+      if(x>=techo){bits++;techo<<=1n}
+    }else{
+      p.push(p[i])
+      x/=2n
+      techo>>=1n
+      bits--
+    }
+  }
+  throw Error("El recorrido supera la comprobación")
+}
+const t=raiz(19n<<16384n)-(3n<<8192n)
+const n=212383n+589824n*t
+const ramas=[recorrido(n-1n),recorrido(n)]
+const [A,B]=ramas
+const desfase=A.fin-B.fin
+const valen = A.fin===39713 && B.fin===39307 && A.v[39709]===5n && B.v[39303]===16n &&
+  A.v[39710]===8n && B.v[39304]===8n && A.h[corte]===6523 && B.h[corte]===6366 &&
+  A.p[corte]===4115 && B.p[corte]===4016 && A.m[corte]===2032 && B.m[corte]===2038 &&
+  A.l[corte]===15 && B.l[corte]===21 && A.v.findIndex(z=>z<A.v[0])===1 &&
+  B.v.findIndex(z=>z<B.v[0])===21 && A.v[0].toString().length===2472 && B.v[0].toString().length===2472
+id("control").textContent=valen?"El navegador reprodujo los valores de referencia certificados en Lean.":"Hay una discrepancia en el recorrido. Consulte las pruebas antes de usar el gráfico."
+if(!valen)throw Error("Fallo de comprobación")
+let libre=false, instante=corte, escala
+function lienzo(nombre){
+  const el=id(nombre), w=el.clientWidth, h=el.clientHeight
+  const d=window.devicePixelRatio||1
+  el.width=Math.round(w*d)
+  el.height=Math.round(h*d)
+  const g=el.getContext("2d")
+  g.scale(d,d)
+  g.lineJoin="round"
+  g.font='12px system-ui,sans-serif'
+  return {g,w,h}
+}
+function partitura(){
+  const {g,w}=lienzo("partitura")
+  const a=22,d=(w-a-3)/32
+  g.textAlign="center"
+  for(let i=0;i<32;i+=w<520?4:2){
+    g.fillStyle="#51646a"
+    g.fillText(String(i),a+(i+.5)*d,12)
+  }
+  ramas.forEach((r,j)=>{
+    const y=21+42*j
+    g.fillStyle=tonos[j]
+    g.fillText(j?"B":"A",8,y+15)
+    for(let i=0;i<32;i++){
+      g.fillStyle=r.v[i]&1n?tonos[j]:"#e1e6e1"
+      g.fillRect(a+i*d,y,d-1.6,22)
+    }
+    const s=j?3:7
+    g.strokeStyle=tonos[j]
+    g.lineWidth=2
+    g.beginPath()
+    g.moveTo(a+s*d+1,y+26)
+    g.lineTo(a+s*d+1,y+30)
+    g.lineTo(a+15*d-2,y+30)
+    g.lineTo(a+15*d-2,y+26)
+    g.stroke()
+  })
+}
+function reloj(j,i){
+  return Math.max(0,Math.min(i-(libre&&j?desfase:0),ramas[j].fin))
+}
+function limites(){
+  const v=id("vista").value
+  let lo=libre?desfase:0,hi=A.fin
+  if(v==="inicio")hi=corte
+  if(v==="fin")lo=hi-18
+  if(v==="detalle"){
+    const centro=Number(id("vista").dataset.centro??instante)
+    lo=Math.max(lo,Math.min(hi-48,centro-24))
+    hi=lo+48
+  }
+  return [lo,hi]
+}
+function dibuja(){
+  const {g,w,h}=lienzo("plano")
+  const [lo,hi]=limites()
+  const iz=w<460?41:55,de=w-15,arr=16,ab=h-31
+  let inf=Infinity,sup=0
+  for(let i=lo;i<=hi;i++){
+    for(let j=0;j<2;j++){
+      const altura=ramas[j].h[reloj(j,i)]
+      inf=Math.min(inf,altura)
+      sup=Math.max(sup,altura)
+    }
+  }
+  inf=Math.max(0,inf-1)
+  sup=Math.max(sup+1,inf+5)
+  const X=i=>iz+(de-iz)*(i-lo)/(hi-lo)
+  const Y=x=>ab-(ab-arr)*(x-inf)/(sup-inf)
+  escala={iz,de,lo,hi}
+  function linea(x,y,xx,yy,color){
+    g.lineWidth=1;g.strokeStyle=color
+    g.beginPath();g.moveTo(x,y);g.lineTo(xx,yy);g.stroke()
+  }
+  g.fillStyle="#51646a";g.textAlign="right"
+  for(let i=0;i<=4;i++){
+    const z=Math.round(inf+(sup-inf)*i/4)
+    linea(iz,Y(z),de,Y(z),"#dce2dc")
+    g.fillText(fmt(z),iz-8,Y(z)+4)
+  }
+  const marcas = w<520?3:6
+  for(let i=0;i<=marcas;i++){
+    const z=Math.round(lo+(hi-lo)*i/marcas)
+    g.textAlign=i===marcas?"right":i===0?"left":"center"
+    g.fillText(fmt(z),X(z),h-8)
+  }
+  if(lo<corte&&hi>corte){
+    g.setLineDash([3,3])
+    linea(X(corte),arr,X(corte),ab,"#98a9a6")
+    g.setLineDash([])
+  }
+  ramas.forEach((r,j)=>{
+    g.strokeStyle=tonos[j]
+    g.lineWidth=j?2:2.3
+    g.setLineDash(j?[6,3]:[])
+    g.beginPath()
+    const paso=Math.max(1,Math.floor((hi-lo)/(3*w)))
+    const fin=Math.min(hi,r.fin+(j&&libre?desfase:0))
+    for(let i=lo;i<fin;i+=paso)g.lineTo(X(i),Y(r.h[reloj(j,i)]))
+    if(fin>=lo)g.lineTo(X(fin),Y(r.h[reloj(j,fin)]))
+    g.stroke()
+    g.setLineDash([])
+  })
+  linea(X(instante),arr-3,X(instante),ab+2,"#294348")
+  ramas.forEach((r,j)=>{
+    const i=reloj(j,instante),u=i+(libre&&j?desfase:0)
+    if(u<lo||u>hi)return
+    g.fillStyle=tonos[j];g.strokeStyle="#fffefa";g.lineWidth=1.7
+    g.beginPath();g.arc(X(u),Y(r.h[i]),j?4.4:6.5,0,Math.PI*2);g.fill();g.stroke()
+  })
+}
+function texto(){
+  if(libre){
+    if(instante<39710)return "B se muestra 406 pasos antes que A. En el último paso previo a su reunión, una rama está en 5 y la otra en 16. Ambas llegan a 8 en un solo paso."
+    return "A y B ya comparten el camino. El reloj de A marca "+fmt(instante)+" y el de B marca "+fmt(instante-desfase)+". Ambos están en "+A.v[instante]+"."
+  }
+  if(instante===0)return "Los números son consecutivos. Su diferencia inicial es 1. Los dos empiezan con 8.212 cifras binarias."
+  if(instante===3)return "Empieza la copia de −5 en B. Sus siguientes doce paridades coinciden con las de −5, −7 y −10, cuatro vueltas seguidas."
+  if(instante===21)return "B acaba de bajar de su valor de partida por primera vez. A ya lo consiguió en el primer paso. Todavía falta casi todo el recorrido."
+  if(instante===corte)return "En el corte, A mide 6.523 cifras binarias y B mide 6.366. Ambas bajaron. La diferencia de 99 pasos impares deja a A a más de 3⁹⁸ veces la altura de B."
+  if(instante>=B.fin)return "B se detuvo en 1 en el paso 39.307. Activa «Alinear en el 8» para ver la primera reunión con los relojes libres."
+  const dif=A.p[instante]-B.p[instante]
+  return (dif===0?"Hay empate en pasos impares.":(dif>0?"A":"B")+" lleva "+fmt(Math.abs(dif))+" pasos impares más.")+" Las dos ramas aún están en valores distintos con este reloj."
+}
+function actualizar(){
+  const [lo,hi]=limites()
+  instante=Math.max(lo,Math.min(hi,instante))
+  const control=id("tiempo")
+  control.min=lo;control.max=hi;control.value=instante
+  id("comun").setAttribute("aria-pressed",String(!libre))
+  id("libre").setAttribute("aria-pressed",String(libre))
+  id("lectura").textContent=(libre?"Paso de A · ":"Reloj común · ")+fmt(instante)
+  id("explica").textContent=texto()
+  id("corto").hidden=ramas.some((r,j)=>r.h[reloj(j,instante)]>20)
+  ramas.forEach((r,j)=>{
+    const i=reloj(j,instante)
+    id("n"+j).textContent=id("corto").hidden?"":fmt(Number(r.v[i]))
+    id("t"+j).textContent=fmt(i)+(i===r.fin?" · en 1":"")
+    for(const c of ["h","p","m","l"])id(c+j).textContent=fmt(r[c][i])
+    if(id("detalle").open)id("v"+j).textContent=r.v[i].toString()
+  })
+  dibuja()
+}
+id("tiempo").oninput=ev=>{instante=Number(ev.target.value);actualizar()}
+id("vista").onchange=()=>{id("vista").dataset.centro=instante;actualizar()}
+id("detalle").ontoggle=actualizar
+id("comun").onclick=()=>{libre=false;actualizar()}
+id("libre").onclick=()=>{
+  libre=true
+  if(instante<desfase||instante===corte){instante=39710;id("vista").value="fin"}
+  actualizar()
+}
+for(const btn of id("marcas").querySelectorAll("button")){
+  btn.onclick=()=>{
+    libre=btn.dataset.f==="1"
+    instante=Number(btn.dataset.t)
+    id("vista").value=btn.dataset.v
+    id("vista").dataset.centro=instante
+    actualizar()
+  }
+}
+id("plano").onclick=e=>{
+  const {iz,de,lo,hi}=escala
+  instante=Math.round(lo+(hi-lo)*(e.offsetX-iz)/(de-iz))
+  actualizar()
+}
+window.addEventListener("resize",()=>{partitura();actualizar()})
+partitura()
+actualizar()
+</script>
+</body>
+</html>
