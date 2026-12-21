@@ -1,5 +1,8 @@
 # Artículos: Gao, Garner y Wu
 
+20-12-2026. Fase 4. [Patrones y mínimos en el árbol de los padres](fase4_20261220/PATRONES.md).
+Nota de trabajo local, en reserva y sin publicar.
+
 17-12-2026. Fase 3 del Zorro. [Dos rotaciones y la primera conexión a un menor](https://doi.org/10.5281/zenodo.25330581). [PDF, fuentes, suplemento y verificaciones](fase3_20261217/LEEME.md).
 
 La cosecha de diciembre añadió dos preprints de Vicuñas con PDF, fuentes y certificados reproducibles. [Tres vecinos](https://doi.org/10.5281/zenodo.25075274) · [Cota óptima](https://doi.org/10.5281/zenodo.25075358) · [estado de las secuencias](../mineria.md) Los dos preprints sobre las sucesiones también están publicados. [Bloque inicial](https://doi.org/10.5281/zenodo.25075500) · [Intervalos trasladados](https://doi.org/10.5281/zenodo.25075511)

@@ -1,5 +1,7 @@
 # Cómo comprobar las tandas
 
+[Cierre verificado](CIERRE.md) · [Axiomas de las dos raíces y del laboratorio](evidencia/axiomas.txt)
+
 [Resultados y alcance](README.md) · [Guion de reproducción](comprobar.sh) · [Evaluador de Lean](control/formal.py)
 
 ## Qué se comprueba

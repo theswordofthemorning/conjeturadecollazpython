@@ -1,0 +1,1898 @@
+[
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "Paridades y fórmula afín",
+    "estado": "Demostrado",
+    "resultado": "Convierte una palabra física en un resto binario, una pendiente y una constante.",
+    "hipotesis": "Declarar T o C, la fecha de partida y si se sigue después del 1.",
+    "fuente": "clasesfusion.py",
+    "piezas": [
+      "definiciones",
+      "lema_identidad",
+      "lema_v2",
+      "primeros"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "Ciervas y Comadrejas",
+    "estado": "Demostrado",
+    "resultado": "Miden el vórtice del primer encuentro y actualizan la distancia entre dos caminos.",
+    "hipotesis": "El reloj común y los pasos mixtos se definen para la pareja elegida.",
+    "fuente": "nuevasfusion.py",
+    "piezas": [
+      "ciervas",
+      "comadrejas",
+      "ratas",
+      "libelulas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "Leonas y Hormigas",
+    "estado": "Demostrado",
+    "resultado": "Seis reglas actualizan el par y una palabra favorable produce fusión.",
+    "hipotesis": "La paridad la aporta el ancla. La existencia de una palabra no determina la de un entero.",
+    "fuente": "cadenakc.lean",
+    "piezas": [
+      "leonas",
+      "palomas",
+      "hormigas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "Jirafas y Komodo",
+    "estado": "Demostrado",
+    "resultado": "Comprueban cuándo una uve se conserva al levantar el origen y qué restos elimina la última entrada.",
+    "hipotesis": "Comprobar pesos y extremos en los dos relojes antes de levantar.",
+    "fuente": "depuracion/coherencia20260913/Matematica.md",
+    "piezas": [
+      "jirafas",
+      "komodo"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "La Casa y Corzas",
+    "estado": "Criterio demostrado",
+    "resultado": "Distinguen falta de cruce, cruce sin descenso y circuito. Retratan la órbita que evadiría la prueba.",
+    "hipotesis": "Quedan abiertos el muro B y la exclusión de circuitos ajenos.",
+    "fuente": "depuracion/casa20261004/LEEME.md",
+    "piezas": [
+      "casa",
+      "corzas",
+      "casa_plano",
+      "casa_cohete",
+      "casa_planeador",
+      "casa_grieta",
+      "muro_b",
+      "sin_circuitos"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 0,
+    "metodo": "Colisiones y mínimos de Perdices",
+    "estado": "Demostrado",
+    "resultado": "Controlan la suma de recíprocos en órbitas inyectivas y excluyen el planeador.",
+    "hipotesis": "Para una fuga pura todavía se necesitan restricciones adicionales.",
+    "fuente": "depuracion/perdices20261007/MINIMOS.md",
+    "piezas": [
+      "perdices_colisiones"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 0,
+    "metodo": "Copa y uves de Omar",
+    "estado": "Método",
+    "resultado": "Sigue los dos recorridos hasta la unión y, desde ella, el camino común.",
+    "hipotesis": "Una uve decide el destino relativo. Llegar a la raíz exige conocer el de una rama.",
+    "fuente": "FASE_2_RATON_CON_COLLATZ.md#la-copa-y-las-uves",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 0,
+    "metodo": "Prueba de Mersenne de Omar",
+    "estado": "Demostrado",
+    "resultado": "Construye un vértice común de 27·2ᴬ−88 y 2ᴬ⁻⁴−1 con relojes 8 y 4.",
+    "hipotesis": "Se exige A≥8. El ejemplo no resuelve todos los exponentes.",
+    "fuente": "depuracion/raton20261212/PRUEBA_MERSENNE.md",
+    "piezas": [],
+    "dentro_de": "murcielagas"
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Reinicios e intercambios",
+    "estado": "Demostrado",
+    "resultado": "Permutan la cronología de dos caminos y construyen empalmes que retrasan el primer encuentro.",
+    "hipotesis": "Mantener paridades legales, orden de los orígenes y condición de primer retorno.",
+    "fuente": "depuracion/zorro20261213/REINICIOS.md",
+    "piezas": [
+      "zorro_reinicios",
+      "zorro_intercambios",
+      "zorro_orden",
+      "zorro_empalmes",
+      "zorro_permutaciones"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Altura de vecinas y franjas",
+    "estado": "Demostrado",
+    "resultado": "Restringen entradas iniciales y finales de una primera fusión equilibrada mediante la altura.",
+    "hipotesis": "Verificar el techo y que el recorrido izquierdo permanezca por encima de su origen.",
+    "fuente": "depuracion/zorro20261213/ALTURA_VECINAS.md",
+    "piezas": [
+      "zorro_altura_vecinas",
+      "zorro_franjas",
+      "zorro_final_vecinas",
+      "zorro_margen",
+      "zorro_un_paso"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Primeras visitas y adelantos",
+    "estado": "Demostrado",
+    "resultado": "Acotan la primera fecha posible y separan visita física de visita afín.",
+    "hipotesis": "Respetar las restricciones de reloj, peso y amplitud de la familia.",
+    "fuente": "depuracion/zorro20261213/PRIMERAS_VISITAS.md",
+    "piezas": [
+      "zorro_primeras_visitas",
+      "zorro_cinco_pasos",
+      "zorro_plazos_fusion",
+      "zorro_escala_prefijo",
+      "zorro_elevaciones",
+      "zorro_adelanto_quinto",
+      "zorro_adelanto_cuatro",
+      "zorro_tamano_visitante",
+      "zorro_rotacion_visita"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Ventanas de visita",
+    "estado": "Demostrado",
+    "resultado": "Reconstruyen hojas y marcas anidadas, y separan visitas sucesivas a 20 módulo 27.",
+    "hipotesis": "Usar la ventana de la trayectoria considerada y el primer índice permitido.",
+    "fuente": "depuracion/zorro20261213/VENTANA_EXACTA.md",
+    "piezas": [
+      "zorro_ventana_exacta",
+      "zorro_estratos_visitas",
+      "zorro_plazo_hojas",
+      "zorro_prefijo_exacto",
+      "zorro_reconstruccion_hojas",
+      "zorro_longitud_ventana",
+      "zorro_marcas_anidadas",
+      "zorro_control_ventana",
+      "zorro_entradas_base",
+      "zorro_visitas_salida",
+      "zorro_demora_visitas",
+      "zorro_entrada_forzada"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Techos y máximos de ciclos",
+    "estado": "Criterio demostrado",
+    "resultado": "Detectan la primera marca exterior o una repetición y codifican el máximo de un ciclo ajeno.",
+    "hipotesis": "En red finita se decide bajo el techo señalado. Descartar todos los máximos sigue abierto.",
+    "fuente": "depuracion/zorro20261213/MAXIMO_CICLO.md",
+    "piezas": [
+      "zorro_maximo_ciclo",
+      "zorro_techo_terminal",
+      "zorro_excursion_finita",
+      "zorro_tiempo_techo",
+      "zorro_ciclo_techo",
+      "zorro_cierre_techo",
+      "zorro_detector_techo",
+      "zorro_pico_ordinario",
+      "zorro_longitud_acotada",
+      "zorro_red_finita"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 0,
+    "metodo": "Salón de Omar",
+    "estado": "Medido",
+    "resultado": "Sigue una pareja durante la separación, la primera reunión y los pasos comunes hasta 1.",
+    "hipotesis": "El ejemplo largo del piloto es un solo par con dos relojes.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/SALON.md",
+    "piezas": [
+      "zorro_cruce_salon"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "Conejas y Yeguas",
+    "estado": "Demostrado",
+    "resultado": "Dan familias infinitas de encuentros y la clase nueva de dos pasos mixtos.",
+    "hipotesis": "Verificar el cofactor, el nivel y la paridad pedidos por cada fórmula.",
+    "fuente": "conejas.lean",
+    "piezas": [
+      "conejas",
+      "lema_general",
+      "yeguas",
+      "familia_M4"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "Gatas y Panteras",
+    "estado": "Demostrado",
+    "resultado": "Contraen dos pasos, reinician en otro par y transportan la reunión.",
+    "hipotesis": "Usar el estrato y los restos de entrada de la contracción concreta.",
+    "fuente": "teoremadegatas.txt",
+    "piezas": [
+      "gatas",
+      "panteras",
+      "perras"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "Pandas, Marmotas y Ocelotas",
+    "estado": "Criterio demostrado",
+    "resultado": "Separan el cruce del coeficiente y el descenso del entero. Comparan el residuo entre escalas.",
+    "hipotesis": "Se necesita que haya primer cruce. Revisar cotas externas y límites por rachas.",
+    "fuente": "depuracion/pandas20260930/LEEME.md",
+    "piezas": [
+      "cst_inicio",
+      "pandas",
+      "marmotas",
+      "ocelotas",
+      "lmn",
+      "rozier",
+      "rhin"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "Jinetas",
+    "estado": "Refutado",
+    "resultado": "Ponen a prueba la monotonía al intercambiar pasos y reiniciar prefijos.",
+    "hipotesis": "La palabra modificada debe proceder de la misma semilla. Hay contraejemplos a la monotonía.",
+    "fuente": "depuracion/jinetas20261010/LEEME.md",
+    "piezas": [
+      "jinetas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "Vicuñas",
+    "estado": "Demostrado",
+    "resultado": "Buscan visitas de menores, subprogresiones, semillas y costes con relojes flexibles.",
+    "hipotesis": "Verificar las unidades módulo tres y los dos órdenes, del viajero y del destino.",
+    "fuente": "depuracion/revision20261209/VECINDADES_Y_TRIANGULOS.md",
+    "piezas": [
+      "vicunas",
+      "vicunas_cobertura",
+      "vicunas_progresiones",
+      "vicunas_coste",
+      "vicunas_semillas",
+      "vicunas_ventanas",
+      "vicunas_altura",
+      "schlickewei"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 1,
+    "metodo": "El cuarto camino de Omar",
+    "estado": "Programa de investigación",
+    "resultado": "Buscar reglas que reconozcan destinos sin desplegar toda la secuencia.",
+    "hipotesis": "La premisa de trabajo no se admite como hipótesis para probar la conjetura.",
+    "fuente": "PREMISA_DE_INVESTIGACION.md",
+    "piezas": [],
+    "dentro_de": "definiciones"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Ratón",
+    "estado": "Criterio demostrado",
+    "resultado": "Sustituye la llegada global por reunión con un positivo menor. El primer certificado deja 6815 restos.",
+    "hipotesis": "El menor tiene que existir para cada origen. En fase 3 se eliminan quince restos más.",
+    "fuente": "depuracion/raton20261212/RATON.md",
+    "piezas": [
+      "raton"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Tritonas",
+    "estado": "Criterio demostrado",
+    "resultado": "Reduce el objetivo a citas con 3n o a encuentros con 729t en una progresión indicada.",
+    "hipotesis": "La equivalencia exige todas las citas del conjunto elegido.",
+    "fuente": "depuracion/raton20261212/TRITONAS.md",
+    "piezas": [
+      "tritonas"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Murciélagas",
+    "estado": "Criterio demostrado",
+    "resultado": "Reduce la búsqueda a índices principales de las marcas de Mersenne y prueba finitud de cada clase.",
+    "hipotesis": "Se necesita una cita con un principal anterior para cada principal mayor que uno.",
+    "fuente": "depuracion/raton20261212/MURCIELAGAS.md",
+    "piezas": [
+      "murcielagas"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Bajada, visita y antepasado",
+    "estado": "Demostrado",
+    "resultado": "Invierte desde la imagen o desde el origen y divide la clase si las reglas fallan.",
+    "hipotesis": "Comprobar que la constante y la pendiente conservan el orden para todo t.",
+    "fuente": "depuracion/raton20261212/METODOS_PARA_X.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Siete candidatos",
+    "estado": "Criterio demostrado",
+    "resultado": "Sustituye la búsqueda libre por siete saltos y dos relojes.",
+    "hipotesis": "Para cada x≡2 módulo 3 se requiere una cita con algún candidato.",
+    "fuente": "depuracion/raton20261212/SIETE_RELOJES.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Inventario de visitantes",
+    "estado": "Demostrado",
+    "resultado": "Tras seis vueltas de −5 y una racha de −1, localiza las clases con primera visita en la salida.",
+    "hipotesis": "Fijar residuo ternario, altura y ventana antes de extrapolar el 1/64.",
+    "fuente": "depuracion/raton20261212/SALIDA_DOCE.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Tritonas y un bit",
+    "estado": "Criterio demostrado",
+    "resultado": "Sustituye el triple por una relación multiplicativa en una progresión más estrecha.",
+    "hipotesis": "Elegir el exponente antes de exigir la reunión de todos los índices.",
+    "fuente": "depuracion/raton20261212/LEY_POSITIVA.md",
+    "piezas": [],
+    "dentro_de": "tritonas"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Trasladar un encuentro a vecinos",
+    "estado": "Criterio demostrado",
+    "resultado": "Compara un encuentro con relojes independientes y una reunión equilibrada que se transfiere a vecinos.",
+    "hipotesis": "Con R(x)=9x+2 se admiten de uno a siete saltos. Verificar el peso además del tiempo.",
+    "fuente": "depuracion/raton20261212/VECINDAD_P.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 1,
+    "metodo": "Cambio de familia",
+    "estado": "Demostrado",
+    "resultado": "Un visitante de otra fila puede ahorrar la espera impuesta por la propia familia.",
+    "hipotesis": "Verificar m<x para usarlo en inducción. La base mixta sólo promete m≤x en general.",
+    "fuente": "FASE_2_RATON_CON_COLLATZ.md#cuando-conviene-cambiar-de-familia",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Tres Cimas",
+    "estado": "Demostrado",
+    "resultado": "Elige entre dos visitantes según la primera cifra tras la valoración en dos.",
+    "hipotesis": "Para n=8ᵏu−5 exige k≥4 y 9ᵏu≡9 módulo 64 en la familia demostrada.",
+    "fuente": "depuracion/zorro20261213/TRES_CIMAS.md",
+    "piezas": [
+      "zorro_cimas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Marcas, empates y potencias",
+    "estado": "Demostrado",
+    "resultado": "Comparan plazos de fórmulas con prefijos, peso y magnitud del visitante.",
+    "hipotesis": "Declarar el coste del prefijo y si la fecha admite igualdad.",
+    "fuente": "depuracion/zorro20261213/TRES_MARCAS.md",
+    "piezas": [
+      "zorro_tres_marcas",
+      "zorro_descenso_marcas",
+      "zorro_empates",
+      "zorro_potencias",
+      "zorro_peso_potencias",
+      "zorro_prefijo_peso",
+      "zorro_orden_directo"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Calendarios y retorno estrecho",
+    "estado": "Criterio demostrado",
+    "resultado": "Transforman una visita en un certificado para los levantamientos admisibles y miden sus demoras.",
+    "hipotesis": "Se exigen cotas de presupuesto, reservas de altura o fases del tramo. Consultar la versión aplicable.",
+    "fuente": "depuracion/zorro20261213/RETORNO_ESTRECHO.md",
+    "piezas": [
+      "zorro_retorno_estrecho",
+      "zorro_calendario_uno",
+      "zorro_reloj_cuatro",
+      "zorro_cupo_resto",
+      "zorro_fechas_juntas",
+      "zorro_intermedias",
+      "zorro_patron_uno",
+      "zorro_sitios_uno",
+      "zorro_frecuencia_cuatro",
+      "zorro_orden_cuatro",
+      "zorro_parejas_locales",
+      "zorro_margen_cortes",
+      "zorro_enlace_cortes",
+      "zorro_ventanas_interiores",
+      "zorro_itinerarios",
+      "zorro_fase_constante",
+      "zorro_continuaciones",
+      "zorro_terminal"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Rama impar y meseta",
+    "estado": "Demostrado",
+    "resultado": "Dejan una rama a toda profundidad fija. Retroceden una racha larga hasta un árbol finito de visitantes.",
+    "hipotesis": "La obstrucción concierne a F, C₁ y C₂ desde 16. Un positivo acaba saliendo de la racha.",
+    "fuente": "depuracion/zorro20261213/RAMA_IMPAR.md",
+    "piezas": [
+      "zorro_rama_impar",
+      "zorro_salida_ocho",
+      "zorro_rigidez_salida",
+      "zorro_corte29",
+      "zorro_umbral35",
+      "zorro_barrera_salida",
+      "zorro_copa17",
+      "zorro_diferencia_salida",
+      "zorro_meseta_universal",
+      "zorro_arbol_finito",
+      "zorro_bloques_sin_tope"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Salidas con rachas sin tope",
+    "estado": "Demostrado",
+    "resultado": "Reducen ciertas búsquedas tras muchos impares a un conjunto finito de sitios.",
+    "hipotesis": "Los umbrales dependen de los pares anteriores y del tramo elegido.",
+    "fuente": "depuracion/zorro20261213/SALIDA_UNIVERSAL.md",
+    "piezas": [
+      "zorro_salida_universal",
+      "zorro_plazo_quinto",
+      "zorro_rachas_sin_tope"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Entradas externas y triángulos",
+    "estado": "Criterio demostrado",
+    "resultado": "Buscan el primer visitante previo mediante consultas de índice menor y reuniones intermedias.",
+    "hipotesis": "Las entradas por una tercera rama deben justificar la disminución del índice.",
+    "fuente": "depuracion/zorro20261213/ENTRADA_EXTERNA.md",
+    "piezas": [
+      "zorro_entrada_externa",
+      "zorro_consulta_anterior",
+      "zorro_consultas_cortas",
+      "zorro_triangulo",
+      "zorro_entrada_menor",
+      "zorro_coste_acceso"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Criba izquierda y salida interior",
+    "estado": "Demostrado",
+    "resultado": "Reducen los contactos de varios sitios al estudio del extremo izquierdo y la racha contigua.",
+    "hipotesis": "Comprobar el residuo de entrada y la fecha del primer contacto.",
+    "fuente": "depuracion/zorro20261213/RACHA_INTERIOR.md",
+    "piezas": [
+      "zorro_racha_interior",
+      "zorro_criba_izquierda",
+      "zorro_visitante_tres",
+      "zorro_tres_clases_izquierda",
+      "zorro_corte_derecha",
+      "zorro_salida_racha",
+      "zorro_consulta_salida",
+      "zorro_umbral_tercero",
+      "zorro_primera_tercero"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Primera vuelta a la fuente",
+    "estado": "Demostrado",
+    "resultado": "Codifican los antecedentes de primer regreso y la hoja que comparten.",
+    "hipotesis": "Exigir que el retorno elegido sea el primero.",
+    "fuente": "depuracion/zorro20261213/BIYECCION_RETORNO.md",
+    "piezas": [
+      "zorro_biyeccion_retorno",
+      "zorro_reloj_fuente",
+      "zorro_plazo_fuente",
+      "zorro_apoyo_omitido",
+      "zorro_etiquetas_regreso",
+      "zorro_regreso_total",
+      "zorro_orden_regreso",
+      "zorro_plazos_exteriores"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Fuentes y últimas hojas",
+    "estado": "Criterio demostrado",
+    "resultado": "Relacionan el retorno de fuente con un ciclo ajeno y localizan su última hoja.",
+    "hipotesis": "Un circuito del grafo sólo tiene el significado probado bajo esa correspondencia.",
+    "fuente": "depuracion/zorro20261213/RETORNO_FUENTE.md",
+    "piezas": [
+      "zorro_retorno_fuente",
+      "zorro_diccionario_fuente",
+      "zorro_prioridad_r",
+      "zorro_ultima_hoja",
+      "zorro_intervalo_visitas",
+      "zorro_selector_final",
+      "zorro_lectura_corte",
+      "zorro_control_extremos"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Vecinas y lazos",
+    "estado": "Criterio demostrado",
+    "resultado": "Reducen la conjetura a reuniones de progresiones de vecinos y estudian sus semillas.",
+    "hipotesis": "Falta justificar los enlaces para todos los parámetros de una progresión suficiente.",
+    "fuente": "depuracion/zorro20261213/VECINAS_LAZO.md",
+    "piezas": [
+      "zorro_vecinas_lazo",
+      "zorro_techo_lazo",
+      "zorro_doble_lazo",
+      "zorro_semillas_lazo",
+      "zorro_cola_lazos"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Visita por siete y rectángulo",
+    "estado": "Demostrado",
+    "resultado": "Conservan el menor visitante al prolongar una racha y comparan fases de salida.",
+    "hipotesis": "Retener las condiciones de primer contacto y los dos márgenes.",
+    "fuente": "depuracion/zorro20261213/VISITA_SIETE.md",
+    "piezas": [
+      "zorro_visita_siete",
+      "zorro_relevo_siete",
+      "zorro_cruce_siete",
+      "zorro_salida_cruce",
+      "zorro_rectangulo_siete",
+      "zorro_fases_derecha"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Diez padres y red de la base",
+    "estado": "Criterio demostrado",
+    "resultado": "Transportan la igualdad de la base por enlaces de plazo acotado.",
+    "hipotesis": "La cadena puede ser arbitraria. Pedir reunión con la base para todos equivale a Collatz.",
+    "fuente": "depuracion/zorro20261213/IDENTIDAD_BASE.md",
+    "piezas": [
+      "zorro_identidad_base",
+      "zorro_diez_padres",
+      "zorro_bases_padres",
+      "zorro_red_base"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Victus y Victus 2",
+    "estado": "Criterio demostrado",
+    "resultado": "Usan peso armónico, masa de la componente y mínimos permanentes para decidir un padre.",
+    "hipotesis": "La equivalencia requiere comprobar la condición de retiro. Continúa abierta para los 6800.",
+    "fuente": "depuracion/zorro20261213/victus2_20261218/INFORME.md",
+    "piezas": [
+      "zorro_victus_serie",
+      "zorro_victus_masa",
+      "zorro_victus_permanente"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Citas tempranas y reservas",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Levanta un acuerdo de altura y exponentes a toda una familia binaria.",
+    "hipotesis": "Verificar el margen de altura. Las estimaciones de perfil admiten una excepción de peso finito.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/LIBRES.md",
+    "piezas": [
+      "zorro_cruce_libres",
+      "zorro_cruce_ritmo"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Desacuerdo de la capa siguiente",
+    "estado": "Criterio demostrado",
+    "resultado": "Reduce el retiro a finitud de una serie de desacuerdos permanentes con traslación 3j+2.",
+    "hipotesis": "El desacuerdo debe ser permanente. Un corte que aún separa los dos caminos es insuficiente.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/CAPAS_ALTAS.md",
+    "piezas": [
+      "zorro_cruce_capas_altas",
+      "zorro_cruce_bloques",
+      "zorro_cruce_frontera"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 1,
+    "metodo": "Retiro finito y cuatro quintos",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Usa una cota inferior de masa para excluir mínimos hasta X mediante el recuento de respuestas.",
+    "hipotesis": "El tamaño de muestra y la desigualdad de frecuencia dependen de X.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/RETIRO_FINITO.md",
+    "piezas": [
+      "zorro_cruce_retiro_finito",
+      "zorro_cruce_cuatro_quintos"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 2,
+    "metodo": "Estratos, rutas y Chanchitos",
+    "estado": "Medido",
+    "resultado": "Descomponen clases por nivel, prefijo y pasos mixtos y comparan las sucesiones de recuentos.",
+    "hipotesis": "Distinguir identidades de estrato y ajustes en rangos finitos. La clasificación total está abierta.",
+    "fuente": "depuracion/oeis20260924/LEEME.md",
+    "piezas": [
+      "estratos_medidos",
+      "unicidad_M4",
+      "clasificacion_rutas",
+      "cuadratica_M6",
+      "recursion_bk",
+      "chanchitos",
+      "nutrias"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 2,
+    "metodo": "Vacas, Osas y Ardillas",
+    "estado": "Medido",
+    "resultado": "Organizan una renovación por pisos y retornos. Hay que contar también el término directo.",
+    "hipotesis": "Respetar la ventana de la identidad verificada y el conjunto de primeros retornos.",
+    "fuente": "identidadexacta.py",
+    "piezas": [
+      "vacas",
+      "osas",
+      "ardillas",
+      "zorras",
+      "ovejas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 2,
+    "metodo": "Lobas, Pumas y Langostas",
+    "estado": "Demostrado",
+    "resultado": "Acotan el crecimiento con cajas de transferencia y radios espectrales.",
+    "hipotesis": "Conservar fronteras y truncamiento. Cada certificado concierne a su caja.",
+    "fuente": "certificadocw.py",
+    "piezas": [
+      "pumas",
+      "lobas",
+      "langostas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 2,
+    "metodo": "Alpacas y clases fusionadas",
+    "estado": "Demostrado",
+    "resultado": "Construyen intervalos de consecutivos que llegan a 1 y cotas mediante fusiones.",
+    "hipotesis": "La existencia de rachas largas no cubre todos los comienzos.",
+    "fuente": "depuracion/garner20260926/Alpacas.md",
+    "piezas": [
+      "alpacas",
+      "fusion_clases"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 2,
+    "metodo": "Las 96 filas",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Permite limitar a 68 los pasos del menor en la lista de su propia familia.",
+    "hipotesis": "Se supone que el mayor llega a 1 y su reloj queda libre.",
+    "fuente": "depuracion/raton20261212/RELOJ_MENOR.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 2,
+    "metodo": "Lista por familia",
+    "estado": "Criterio demostrado",
+    "resultado": "Concentra las obligaciones restantes en una lista computable por cada fila.",
+    "hipotesis": "Es suficiente conectar una lista completa. Su proporción decreciente no la elimina.",
+    "fuente": "depuracion/raton20261212/LISTA_FAMILIAS.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 2,
+    "metodo": "Familias P y Q",
+    "estado": "Criterio demostrado",
+    "resultado": "Pasa a P(k)=27k+20 y a la segunda imagen Q(k)=81k+20 con un recorte de parámetros.",
+    "hipotesis": "Hace falta el enlace para cada índice que queda.",
+    "fuente": "depuracion/raton20261212/CUATRO_PUENTES.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "El Zorro de 3 Collatz",
+    "estado": "Método",
+    "resultado": "Compara la fórmula de fase 1 con las uves de fase 2 al cambiar una sola condición.",
+    "hipotesis": "Responder por el mismo origen, la suficiencia y las familias añadidas tras descontar solapes.",
+    "fuente": "FASE_3_EL_ZORRO_DE_3_COLLATZ.md",
+    "piezas": [
+      "zorro"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Quince menos",
+    "estado": "Demostrado",
+    "resultado": "Tres clases binarias reciben visitas y reducen de 6815 a 6800 los restos pendientes.",
+    "hipotesis": "Módulo 589824. Retirar una clase exige la visita para todos sus parámetros.",
+    "fuente": "depuracion/zorro20261213/QUINCE_MENOS.md",
+    "piezas": [
+      "zorro_pendientes"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Precisión, hojas y cajas",
+    "estado": "Demostrado",
+    "resultado": "Comparan una selección al fijar o liberar una cifra de dos o tres.",
+    "hipotesis": "Las hojas que pasan y las que fallan deben referirse a la misma población.",
+    "fuente": "depuracion/zorro20261213/PRECISION.md",
+    "piezas": [
+      "zorro_precision",
+      "zorro_vigentes",
+      "zorro_ruptura",
+      "zorro_hojas",
+      "zorro_cajas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Pares separados y vecino anterior",
+    "estado": "Demostrado",
+    "resultado": "Conservan altura y coste al deshacer los impares y construyen primeras visitas a una unidad.",
+    "hipotesis": "Retener las exclusiones de PP y PIP y el permiso de cada transición.",
+    "fuente": "depuracion/zorro20261213/PARES_SEPARADOS.md",
+    "piezas": [
+      "zorro_pares_separados",
+      "zorro_ruptura_pares",
+      "zorro_vecino_anterior"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Copa por radios y desplazamientos",
+    "estado": "Demostrado",
+    "resultado": "Buscan encuentros de igual peso fuera de los enlaces previos del padre.",
+    "hipotesis": "Fijar el radio y exigir novedad sobre la progresión completa al mismo plazo.",
+    "fuente": "depuracion/zorro20261213/COPA_RADIOS.md",
+    "piezas": [
+      "zorro_copa_radios",
+      "zorro_desplazados",
+      "zorro_dos_cifras",
+      "zorro_radios_minimos",
+      "zorro_primer_plazo",
+      "zorro_cifras_plazo",
+      "zorro_antes_bajar"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Prefijos PIP y calendarios",
+    "estado": "Demostrado",
+    "resultado": "Distinguen clases por el primer par, el lado de la copa y la orientación del visitante.",
+    "hipotesis": "Fijar el peso en 16 y los bits físicos. La etiqueta de un padre no es una paridad.",
+    "fuente": "depuracion/zorro20261213/PREFIJOS_PIP.md",
+    "piezas": [
+      "zorro_prefijos_pip",
+      "zorro_prefijo_pip",
+      "zorro_tercera_entrada_pip",
+      "zorro_cuatro_entradas_pip",
+      "zorro_cuatro_calendarios",
+      "zorro_dos_lados_pip",
+      "zorro_niveles_pip",
+      "zorro_cinco_extremos",
+      "zorro_cota_termino",
+      "zorro_minimos_extremos",
+      "zorro_treinta_calendarios"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Conos uniformes",
+    "estado": "Demostrado",
+    "resultado": "Organizan una inducción con menos visitantes y tablas enteras de excepciones.",
+    "hipotesis": "Verificar los máximos de cada fila y el rango de exponentes antes de aplicarla.",
+    "fuente": "depuracion/zorro20261213/CONOS_UNIFORMES.md",
+    "piezas": [
+      "zorro_conos_uniformes",
+      "zorro_tablas_conos",
+      "zorro_umbral_conos",
+      "zorro_continuacion_real",
+      "zorro_fallo_menor",
+      "zorro_prefijo_impar"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Entrada por 80 y grafo de anteriores",
+    "estado": "Demostrado",
+    "resultado": "Reutilizan contactos de la rama derecha y estudian el plazo mínimo de la entrada.",
+    "hipotesis": "Fijar la clase y ambos relojes. Los barridos de componentes tienen un corte.",
+    "fuente": "depuracion/zorro20261213/ENTRADA_OCHENTA.md",
+    "piezas": [
+      "zorro_entrada_ochenta",
+      "zorro_plazo_ocho",
+      "zorro_minimo_entrada",
+      "zorro_grafo_anteriores",
+      "zorro_racha_derecha",
+      "zorro_plazo_treinta_cuatro",
+      "zorro_fechas_grafo",
+      "zorro_cinco_contactos",
+      "zorro_induccion_aisladas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Huellas, sincronía y levantamientos",
+    "estado": "Demostrado",
+    "resultado": "Usan palabras compartidas para transferir visitas y controlar sus posibles fechas.",
+    "hipotesis": "Se necesita preservar el apoyo de la misma huella al levantarla.",
+    "fuente": "depuracion/zorro20261213/INDUCCION_HUELLAS.md",
+    "piezas": [
+      "zorro_induccion_huellas",
+      "zorro_huellas_prefijo",
+      "zorro_borde_huellas",
+      "zorro_peso_interior",
+      "zorro_nueve_enlaces",
+      "zorro_ocho_enlaces",
+      "zorro_entrada_cuarto",
+      "zorro_sincronia_doble",
+      "zorro_quince_doble",
+      "zorro_levantamiento_quince",
+      "zorro_peso_uniforme",
+      "zorro_cincuenta_peso"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Red de huellas y terminales",
+    "estado": "Criterio demostrado",
+    "resultado": "Reemplazan cadenas por visitas a terminales, aíslan sumideros y seleccionan índices impares.",
+    "hipotesis": "Controlar el origen del descenso incluso si se atraviesan índices mayores.",
+    "fuente": "depuracion/zorro20261213/RED_HUELLAS.md",
+    "piezas": [
+      "zorro_red_huellas",
+      "zorro_ventanas_huella",
+      "zorro_retorno_ventanas",
+      "zorro_plazos_retorno",
+      "zorro_origenes_residuos",
+      "zorro_origenes_huella",
+      "zorro_familia_ocho",
+      "zorro_terminales_huella",
+      "zorro_fechas_terminales",
+      "zorro_distancias_huella",
+      "zorro_ventana_red",
+      "zorro_grafo_terminales",
+      "zorro_salida_terminal",
+      "zorro_control_sumideros",
+      "zorro_aislamiento_red",
+      "zorro_induccion_impares"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Giro, relevo y fibras",
+    "estado": "Demostrado",
+    "resultado": "Reconstruyen una flecha de la red mediante la rama entrante y una salida interior.",
+    "hipotesis": "Separar las flechas cíclicas y comprobar la dirección del enlace.",
+    "fuente": "depuracion/zorro20261213/GIRO_Y.md",
+    "piezas": [
+      "zorro_giro_y",
+      "zorro_antecedentes_y",
+      "zorro_seis_clases_y",
+      "zorro_internos_y",
+      "zorro_cadenas_y",
+      "zorro_control_derechas",
+      "zorro_relevo_y",
+      "zorro_red_giro_y",
+      "zorro_plazo_par_y",
+      "zorro_corte_local_y",
+      "zorro_control_giro_y",
+      "zorro_escala_total",
+      "zorro_plazo_total",
+      "zorro_red_interior",
+      "zorro_salida_interior",
+      "zorro_recorte_total_y",
+      "zorro_control_fibra_total"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Traslado de bajadas",
+    "estado": "Demostrado",
+    "resultado": "Prolongan una conexión y comparan representantes en distintas alturas de la red.",
+    "hipotesis": "El traslado exige las relaciones de orden y los índices del enunciado.",
+    "fuente": "depuracion/zorro20261213/TRASLADO_BAJADAS.md",
+    "piezas": [
+      "zorro_traslado_bajadas",
+      "zorro_entrada_nueva",
+      "zorro_coste_encuentro",
+      "zorro_control_transicion",
+      "zorro_orden_huellas",
+      "zorro_ritmo_huellas",
+      "zorro_prolongacion_total",
+      "zorro_control_prolongaciones",
+      "zorro_tercero_exterior",
+      "zorro_pares_relativos",
+      "zorro_alternativa_terminal",
+      "zorro_rango_relativo",
+      "zorro_sincronia_huellas",
+      "zorro_dos_representantes",
+      "zorro_control_sincronia"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Orientación de terminales",
+    "estado": "Demostrado",
+    "resultado": "Ordenan la lista por altura y comparan fecha elegida, código y precio entrante.",
+    "hipotesis": "La red y su techo deben ser los del criterio que se esté invirtiendo.",
+    "fuente": "depuracion/zorro20261213/LISTA_TERMINALES.md",
+    "piezas": [
+      "zorro_lista_terminales",
+      "zorro_cambio_altura",
+      "zorro_control_cambio_altura",
+      "zorro_orientacion_altura",
+      "zorro_periodo_terminal",
+      "zorro_primer_codigo",
+      "zorro_fecha_elegida",
+      "zorro_demora_logaritmica",
+      "zorro_atajo_derecho",
+      "zorro_fuente_entrante",
+      "zorro_red_dos_fechas",
+      "zorro_tope_entrante",
+      "zorro_flechas_unitarias",
+      "zorro_ley_unitaria",
+      "zorro_umbral_entrante",
+      "zorro_precio_entrante"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Precio mínimo y fuentes",
+    "estado": "Criterio demostrado",
+    "resultado": "Emparejan alturas de activación con pérdidas de mínimos y distinguen circuitos de cadenas.",
+    "hipotesis": "El precio de conectar un origen puede diferir de la altura de su activación.",
+    "fuente": "depuracion/zorro20261213/PRECIO_MINIMO.md",
+    "piezas": [
+      "zorro_precio_minimo",
+      "zorro_marca_acotada",
+      "zorro_todo_banda",
+      "zorro_emparejar_fuente",
+      "zorro_rayo_fuente",
+      "zorro_cadena_techo",
+      "zorro_record_fuente",
+      "zorro_cruce_aditivo",
+      "zorro_densidad_circuitos"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Razones de precio y giros",
+    "estado": "Demostrado",
+    "resultado": "Comparan familias básicas según el coste relativo de un mínimo o una activación.",
+    "hipotesis": "Fijar el método de selección del origen y la razón de altura.",
+    "fuente": "depuracion/zorro20261213/RAZON_PRECIO.md",
+    "piezas": [
+      "zorro_razon_precio",
+      "zorro_dos_precios",
+      "zorro_tercer_precio",
+      "zorro_rango_precio",
+      "zorro_precio_mitad",
+      "zorro_giros_mitad",
+      "zorro_margen_giro"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Puente de Principia",
+    "estado": "Criterio demostrado",
+    "resultado": "Contrasta un par de otra reducción con tres ramas y cuantifica desfase y coste del visitante.",
+    "hipotesis": "Probar la correspondencia de los dos mapas para el mismo origen y residuo.",
+    "fuente": "depuracion/zorro20261213/PUENTE_PRINCIPIA.md",
+    "piezas": [
+      "zorro_puente_principia",
+      "zorro_tres_ramas",
+      "zorro_umbral_visitante",
+      "zorro_sufijo_visitante",
+      "zorro_reloj_sesgado",
+      "zorro_plazo_sesgado",
+      "zorro_puente_desfase",
+      "zorro_peso_puente",
+      "zorro_reloj_relevo",
+      "zorro_minimo_destino",
+      "zorro_cuatro_intermedios",
+      "zorro_radio_enlaces"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Victus 3, precios y perfiles",
+    "estado": "Demostrado",
+    "resultado": "Compara aperturas de la misma rama, precios de visitantes y agrupaciones por cifras ternarias.",
+    "hipotesis": "Dos padres pueden compartir un perfil sin compartir los visitantes. Mantener la precisión declarada.",
+    "fuente": "depuracion/zorro20261213/victus3_20261218/PRECIOS.md",
+    "piezas": [
+      "zorro_victus_precio",
+      "zorro_victus_plazo",
+      "zorro_victus_perfil",
+      "zorro_victus_clases",
+      "zorro_victus_cruce",
+      "zorro_victus_siete",
+      "zorro_victus_cifras"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Victus 3, relojes impares",
+    "estado": "Demostrado",
+    "resultado": "Organiza el coste adicional y las primeras visitas por grupos y progresiones.",
+    "hipotesis": "Comparar ambas fechas para el mismo parámetro y comprobar el redondeo en los bordes.",
+    "fuente": "depuracion/zorro20261213/victus3_20261218/ADELANTO_IMPAR.md",
+    "piezas": [
+      "zorro_victus_adelanto_impar",
+      "zorro_victus_relojes_impares",
+      "zorro_victus_control_impar",
+      "zorro_victus_fecha_impar",
+      "zorro_victus_redondeo",
+      "zorro_victus_piloto_cuatro",
+      "zorro_victus_formulas_cuatro"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 2,
+    "metodo": "Códigos físicos y laterales",
+    "estado": "Demostrado",
+    "resultado": "Agrupa por estado y reconstruye las paridades y el signo final. Cada padre admite demoras arbitrarias.",
+    "hipotesis": "Fijar peso inicial y profundidad ternaria. Un código puede leerse con distintas paridades.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/CODIGOS.md",
+    "piezas": [
+      "zorro_cruce_codigos",
+      "zorro_cruce_fechas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Korec, Terras y Chinchillas",
+    "estado": "Demostrado",
+    "resultado": "Controlan el descenso para casi todos y la magnitud de los conjuntos excepcionales.",
+    "hipotesis": "Mantener la noción de densidad y el exponente del enunciado.",
+    "fuente": "depuracion/casa20261004/LEEME.md",
+    "piezas": [
+      "korec_terras",
+      "chinchillas",
+      "cribas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Lagartijas, Martas, Tejonas e Hienas",
+    "estado": "Demostrado",
+    "resultado": "Acumulan ensayos, cierran la fusión casi segura y la transfieren a densidad de pares.",
+    "hipotesis": "El objeto es la coincidencia de vecinos. No se deduce la llegada a 1 de cada órbita.",
+    "fuente": "depuracion/gao20260920/Lagartijas.md",
+    "piezas": [
+      "lagartijas",
+      "martas",
+      "tejonas",
+      "gao_densidad",
+      "hienas",
+      "ensayos_guardados"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Cóndoras, Wu y Nashida",
+    "estado": "Criterio demostrado",
+    "resultado": "Distinguen la conclusión de Wu 2 y una condición suficiente para pasar a densidad de llegada.",
+    "hipotesis": "Wu 1 sigue abierta. El puente usa el control de excepciones indicado.",
+    "fuente": "depuracion/gao20260920/formal/WuEnunciado.lean",
+    "piezas": [
+      "condoras",
+      "condoras_barrera",
+      "nashida"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Ciclos y recuento inverso",
+    "estado": "En estudio",
+    "resultado": "Restringen candidatos y estudian funciones de conteo de preimágenes.",
+    "hipotesis": "Comprobar el dominio y la cota del catálogo antes de excluir un ciclo.",
+    "fuente": "verificar_ciclos.py",
+    "piezas": [
+      "ciclos",
+      "wirsching"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Auditorías y ensamblajes",
+    "estado": "Método",
+    "resultado": "Permiten rastrear sustituciones, hipótesis omitidas y candidatos anteriores a la prueba de fusión.",
+    "hipotesis": "Usar el estado de la afirmación concreta en el registro actual.",
+    "fuente": "depuracion/mapa20261011/LEEME.md",
+    "piezas": [
+      "auditorias",
+      "gao_candidatos"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Cigarras",
+    "estado": "Demostrado",
+    "resultado": "Cuantifican la cola de supervivencia para parejas equilibradas y la escala de la estimación.",
+    "hipotesis": "Fijar los pesos y el horizonte. La fase de mediciones antiguas se conserva aparte.",
+    "fuente": "depuracion/revision20261210/CIGARRAS_ORDEN_DE_LA_COLA.md",
+    "piezas": [
+      "cigarras"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Pingüinas y Flamencas",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Analizan extremos y reapariciones de la carga de primera llegada.",
+    "hipotesis": "Bajo las leyes de Leen especificadas en cada ficha y la hipótesis de masa correspondiente.",
+    "fuente": "depuracion/revision20261209/FRONTERA_CARGA.md",
+    "piezas": [
+      "pinguinas",
+      "flamencas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 3,
+    "metodo": "Luciérnagas",
+    "estado": "Medido",
+    "resultado": "Reevalúan medias de parejas y familias en muestras externas.",
+    "hipotesis": "Conservar el muestreo y el nivel de confianza conjunto.",
+    "fuente": "depuracion/revision20261209/MUESTREO_CAPACIDADES.md",
+    "piezas": [
+      "luciernagas"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 3,
+    "metodo": "Tramos necesarios para bajar",
+    "estado": "Demostrado",
+    "resultado": "Copiar j pasos exige más de j/352 tramos cuando se termina a la altura inicial o por debajo.",
+    "hipotesis": "j positivo y tramos legales de las quince fases con los cortes de la ficha.",
+    "fuente": "depuracion/raton20261212/CUENTA_CAMALEONAS.md",
+    "piezas": [],
+    "dentro_de": "camaleonas"
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Colas, ternas y tablero de ángulos",
+    "estado": "Medido",
+    "resultado": "Miden qué gana un reloj al permitir más pares o pasos del visitante.",
+    "hipotesis": "Fijar la primera cita y restar las clases que ya pasaban la otra consulta.",
+    "fuente": "depuracion/zorro20261213/COLAS.md",
+    "piezas": [
+      "zorro_colas",
+      "zorro_coste",
+      "zorro_siete",
+      "zorro_ternas",
+      "zorro_tasa_siete",
+      "zorro_tabla_fase3"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Cruce inverso",
+    "estado": "Demostrado",
+    "resultado": "Pasa de presupuestos acotados a una ley límite para el lector inverso.",
+    "hipotesis": "No cambiar el orden de los límites sin control de la cola.",
+    "fuente": "depuracion/zorro20261213/CRUCE_INVERSO.md",
+    "piezas": [
+      "zorro_cruce_inverso"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Ramas en pie y F",
+    "estado": "Demostrado",
+    "resultado": "Separan descensos, visitas afines y primeras fechas en las clases que aún siguen altas.",
+    "hipotesis": "En cada H usar el mismo denominador y comprobar el menor representante y la pendiente.",
+    "fuente": "depuracion/zorro20261213/COCIENTE_VIVAS.md",
+    "piezas": [
+      "zorro_cociente_vivas",
+      "zorro_niveles_en_pie",
+      "zorro_prefijo_en_pie",
+      "zorro_enlace_previo",
+      "zorro_fraccion_en_pie",
+      "zorro_recupera_fraccion",
+      "zorro_fecha_de_un_paso",
+      "zorro_veintiocho_un_paso",
+      "zorro_reloj_minimo",
+      "zorro_tres_pasos_mas",
+      "zorro_cierre_fechas",
+      "zorro_una_clase",
+      "zorro_enlaces_posteriores"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Dos destinos y tres sitios",
+    "estado": "Demostrado",
+    "resultado": "Invierten visitas al centro y a los dos lados. Cobran las cifras ternarias nuevas.",
+    "hipotesis": "Usar el mismo índice t en todas las consultas. El recuento de cobertura es externo.",
+    "fuente": "depuracion/zorro20261213/TRES_SITIOS.md",
+    "piezas": [
+      "zorro_tres_sitios",
+      "zorro_consultas_nueve",
+      "zorro_banda_once",
+      "zorro_paso_ternario",
+      "zorro_dos_destinos"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Arcos y multiplicidad de fallos",
+    "estado": "Demostrado",
+    "resultado": "Traducen la ausencia de reunión en obstrucciones repetidas en distintas escalas.",
+    "hipotesis": "Cada fallo debe conservar la marca de su componente.",
+    "fuente": "depuracion/zorro20261213/MULTIPLICIDAD_BANDA.md",
+    "piezas": [
+      "zorro_multiplicidad_banda",
+      "zorro_arcos",
+      "zorro_dos_hijas",
+      "zorro_escalas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Cigarras y términos de salida",
+    "estado": "Demostrado",
+    "resultado": "Cuantifican la cola de parejas y el número de términos de una composición formal.",
+    "hipotesis": "Conservar la semilla y el peso. El orden de la cola usa el dominio del plazo indicado.",
+    "fuente": "depuracion/zorro20261213/SALIDAS_LARGAS.md",
+    "piezas": [
+      "zorro_salidas_largas",
+      "zorro_cuarto_salida",
+      "zorro_niveles_sin_tope",
+      "zorro_terminos_salidas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Ventanas de escalas y ley común",
+    "estado": "Demostrado",
+    "resultado": "Comparan saltos simultáneos, dos relojes y barreras causadas por sesgo compartido.",
+    "hipotesis": "Condicionar en la misma rama. No sumar estimaciones marginales como si fueran independientes.",
+    "fuente": "depuracion/zorro20261213/VENTANA_ESCALAS.md",
+    "piezas": [
+      "zorro_ventana_escalas",
+      "zorro_dos_relojes_cuarto",
+      "zorro_saltos_simultaneos",
+      "zorro_espera_rama",
+      "zorro_tres_desde_once",
+      "zorro_ley_comun"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Marcas y persistencia",
+    "estado": "Criterio demostrado",
+    "resultado": "Expresan conexiones mediante dos prefijos hacia un terminal y reparten las masas persistentes.",
+    "hipotesis": "Una frecuencia observada en la red finita no decide la persistencia infinita.",
+    "fuente": "depuracion/zorro20261213/ENCUENTRO_MARCAS.md",
+    "piezas": [
+      "zorro_encuentro_marcas",
+      "zorro_masa_persistente",
+      "zorro_visita_veintisiete",
+      "zorro_control_persistencia",
+      "zorro_control_alturas",
+      "zorro_mitad_nueva",
+      "zorro_progresiones_conos"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Mínimos, literatura y masa límite",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Relacionan la frecuencia de mínimos con el problema de llegada y controlan los bordes del lector.",
+    "hipotesis": "Distinguir el contraste finito de la equivalencia que supone los resultados externos indicados.",
+    "fuente": "depuracion/zorro20261213/MASA_LIMITE.md",
+    "piezas": [
+      "zorro_masa_limite",
+      "zorro_piso_minimo",
+      "zorro_ramas_minimo",
+      "zorro_hojas_minimo",
+      "zorro_control_barrera",
+      "zorro_control_entrada",
+      "zorro_contraste_fase_tres",
+      "zorro_control_literatura"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Longitud, períodos y caídas diádicas",
+    "estado": "Demostrado",
+    "resultado": "Acotan uniones de prefijos, tamaños periódicos y tiempos de excursión.",
+    "hipotesis": "Conservar la cota de repeticiones y la medida de prefijos.",
+    "fuente": "depuracion/zorro20261213/LONGITUD_BINOMIAL.md",
+    "piezas": [
+      "zorro_longitud_binomial",
+      "zorro_longitud_prefijos",
+      "zorro_suma_periodos",
+      "zorro_demora_diadica",
+      "zorro_caida_diadica",
+      "zorro_pico_potencia",
+      "zorro_espera_marcas",
+      "zorro_excursion_marcas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Mínimos y balotaje",
+    "estado": "Demostrado",
+    "resultado": "Controlan los primeros cruces con barreras enteras y recuentos binomiales.",
+    "hipotesis": "Cada exponente se refiere a la población y a la escala de su ficha.",
+    "fuente": "depuracion/zorro20261213/MINIMOS_ESCALA.md",
+    "piezas": [
+      "zorro_minimos_escala",
+      "zorro_factor_marcas",
+      "zorro_reloj_minimos",
+      "zorro_reloj_cruce",
+      "zorro_ventana_marcas",
+      "zorro_altura_marcas",
+      "zorro_regreso_marcas",
+      "zorro_regreso_rapido",
+      "zorro_caida_marcas",
+      "zorro_margenes_caida",
+      "zorro_doble_balota",
+      "zorro_caida_doble",
+      "zorro_binomiales_caida",
+      "zorro_peso_descartes",
+      "zorro_todo_doble"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Récords y decisión local de flechas",
+    "estado": "Demostrado",
+    "resultado": "Acotan visitas intermedias y longitudes de circuitos mediante cortes directos e inversos.",
+    "hipotesis": "Declarar la primera marca exterior y el presupuesto de ambos cortes.",
+    "fuente": "depuracion/zorro20261213/RITMO_RECORD.md",
+    "piezas": [
+      "zorro_ritmo_record",
+      "zorro_record_ganancia",
+      "zorro_ensayos_record",
+      "zorro_bloque_intermedio",
+      "zorro_testigo_intermedio",
+      "zorro_ventana_flecha",
+      "zorro_reloj_aditivo",
+      "zorro_peso_llegada",
+      "zorro_limite_cadenas",
+      "zorro_corte_inverso",
+      "zorro_flecha_local",
+      "zorro_corte_circuito",
+      "zorro_componente_local",
+      "zorro_ley_longitud",
+      "zorro_incorporar_cadena"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Cierre uniforme y aislamiento",
+    "estado": "Demostrado",
+    "resultado": "Comparan cobertura por códigos, relojes entrantes y calendarios de aislamiento.",
+    "hipotesis": "Una cota de bits para el código no entrega una fecha uniforme de reunión.",
+    "fuente": "depuracion/zorro20261213/CIERRE_UNIFORME.md",
+    "piezas": [
+      "zorro_cierre_uniforme",
+      "zorro_cola_codigo",
+      "zorro_separacion_cierre",
+      "zorro_reloj_seis_quintos",
+      "zorro_franja_tardia",
+      "zorro_aislamiento_quinto",
+      "zorro_plazos_conjuntos",
+      "zorro_segunda_hoja",
+      "zorro_fecha_red",
+      "zorro_fecha_conjunta",
+      "zorro_intervalo_red",
+      "zorro_fecha_cero",
+      "zorro_reserva_fija",
+      "zorro_cuatro_novenos",
+      "zorro_relojes_entrantes",
+      "zorro_peso_visitantes",
+      "zorro_aislamiento_casi_altura"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Victus 3, demora y altura",
+    "estado": "Demostrado",
+    "resultado": "Estudia colas condicionales de los visitantes y tamaños de los grupos por padre.",
+    "hipotesis": "Fijar la ley del primer encuentro, el corte y el orden del límite.",
+    "fuente": "depuracion/zorro20261213/victus3_20261218/RELOJ_SOCIO.md",
+    "piezas": [
+      "zorro_victus_socio",
+      "zorro_victus_ventana",
+      "zorro_victus_desfase",
+      "zorro_victus_exceso",
+      "zorro_victus_altura_padre",
+      "zorro_victus_cilindros",
+      "zorro_victus_fragmentos",
+      "zorro_victus_fuente"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Victus 3, fuentes y ley de grupos",
+    "estado": "Demostrado",
+    "resultado": "Relaciona precios, trits adicionales y densidad de las fuentes de Syracuse.",
+    "hipotesis": "Distinguir la normalización por origen de la normalización por fuente.",
+    "fuente": "depuracion/zorro20261213/victus3_20261218/PESO_FUENTE.md",
+    "piezas": [
+      "zorro_victus_peso_fuente",
+      "zorro_victus_lateral",
+      "zorro_victus_trits_extra",
+      "zorro_victus_entradas",
+      "zorro_victus_ley_grupos",
+      "zorro_victus_peso_inicial"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Lectura de Banthia y reflexión",
+    "estado": "Recuento y prueba",
+    "resultado": "Reconstruye la prueba de subfamilias por bits y acota la frecuencia de visitas a altura acotada.",
+    "hipotesis": "Reunión, descenso hasta una cota y llegada a 1 son sucesos distintos.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/SUBFAMILIAS.md",
+    "piezas": [
+      "zorro_cruce_lectura",
+      "zorro_cruce_subfamilias",
+      "zorro_cruce_visitas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Ley de mínimos por progresión",
+    "estado": "Demostrado",
+    "resultado": "Extiende el lector de mínimos y sus errores a progresiones y elecciones adaptadas.",
+    "hipotesis": "Comprobar crecimiento permitido del módulo, inicio, conjunto de prueba y relojes.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/LEY.md",
+    "piezas": [
+      "zorro_cruce_ley",
+      "zorro_cruce_velocidad",
+      "zorro_cruce_progresiones",
+      "zorro_cruce_muestras"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Criba conjunta de dos lados",
+    "estado": "Control finito",
+    "resultado": "Descuenta coincidencias en el mismo t y propaga el resto hasta la fecha elegida.",
+    "hipotesis": "H≥30 y profundidad 6 tras el corte. La reunión puede ser posterior.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/LATERALES.md",
+    "piezas": [
+      "zorro_cruce_laterales"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Parejas, ternas y listas",
+    "estado": "Demostrado",
+    "resultado": "Compara la espera de la primera fusión y la de la última pareja. El promedio de la pareja diverge.",
+    "hipotesis": "Se trata de la distribución de palabras y del corte de lectura. No implica espera infinita de un origen.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/PAREJAS.md",
+    "piezas": [
+      "zorro_cruce_parejas",
+      "zorro_cruce_ternas",
+      "zorro_cruce_listas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Cuenta inversa y transporte por padre",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Transfiere la cota de dos plazos a otros destinos y a cada casa con coste explícito.",
+    "hipotesis": "Verificar tablas externas, coprimalidad y umbral. El piso puede ser cero para N pequeño.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/CUENTA.md",
+    "piezas": [
+      "zorro_cruce_cuenta",
+      "zorro_cruce_tronco",
+      "zorro_cruce_directa"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 3,
+    "metodo": "Ciclos, fugas y carga de mínimos",
+    "estado": "Criterio demostrado",
+    "resultado": "Separa repetición y escape por la serie de mínimos visitados y la carga de cada padre.",
+    "hipotesis": "Para resolver Collatz se deben anular las dos contribuciones ajenas al 1.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/DESFASE.md",
+    "piezas": [
+      "zorro_cruce_desfase",
+      "zorro_cruce_futuro"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Tigresas, Arañas y Moscas",
+    "estado": "Demostrado",
+    "resultado": "Calculan multiplicadores, reescalan la distancia y acotan momentos fraccionarios y colas.",
+    "hipotesis": "Usar la distribución de bits del enunciado. Una media crítica no decide una trayectoria.",
+    "fuente": "subrenovacionc.py",
+    "piezas": [
+      "tigresas",
+      "aranas",
+      "moscas",
+      "familias_E",
+      "dispersion"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Abejas, Halconas y Golondrinas",
+    "estado": "Demostrado",
+    "resultado": "Acotan la ocupación de bandas y obtienen regresos de la cadena modificada.",
+    "hipotesis": "Una visita al fondo no implica visitar una coordenada concreta.",
+    "fuente": "minorizacion.py",
+    "piezas": [
+      "abejas",
+      "halconas",
+      "derivas_k",
+      "lema_mixtos",
+      "golondrinas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Liebres y Queltehues",
+    "estado": "Criterio demostrado",
+    "resultado": "Reformulan la absorción por excursiones, ventanas y pisos de probabilidad.",
+    "hipotesis": "Declarar qué cadena se reinicia y qué información se condiciona. Hay pasos históricos superados.",
+    "fuente": "liebres.py",
+    "piezas": [
+      "liebres",
+      "criterio_recurrencia",
+      "empalme_por_visita",
+      "markov_fuerte",
+      "queltehues",
+      "lema_LA_piso",
+      "lema_LB_ritmo",
+      "arranques_polinomiales",
+      "phi_uno",
+      "control_W_salida"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Urracas, Cebras, Cabras, Tórtolas y Gaviotas",
+    "estado": "Demostrado",
+    "resultado": "Siguen sesgo, restricción ternaria y separación de bits de dos copias acopladas.",
+    "hipotesis": "Distinguir ley libre, moneda condicionada y prefijos compatibles.",
+    "fuente": "urracas.lean",
+    "piezas": [
+      "urracas",
+      "cebras",
+      "cabras",
+      "tortolas",
+      "gaviotas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Mangostas, Gacelas, Víboras y Avispas",
+    "estado": "Demostrado",
+    "resultado": "Enlazan duración de rachas, recargas de bits y reloj de pasos mixtos.",
+    "hipotesis": "Los modelos auxiliares y las cotas del proceso real tienen hipótesis distintas.",
+    "fuente": "depuracion/frente20260910/Mangostas.md",
+    "piezas": [
+      "mangostas",
+      "gacelas",
+      "reloj_excursion",
+      "viboras",
+      "avispas",
+      "tortugas",
+      "loras"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Garzas, Efímeras, Pirañas, Ballenas y Grullas",
+    "estado": "Medido",
+    "resultado": "Miden sesgo, colisión y reversión a diferentes alturas y escalas.",
+    "hipotesis": "La mezcla medida en ventanas no asegura contracción uniforme.",
+    "fuente": "depuracion/oeis20260924/Garzas.md",
+    "piezas": [
+      "garzas",
+      "efimeras",
+      "piranas",
+      "ballenas",
+      "grullas",
+      "lurrus",
+      "cofre"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Truchas",
+    "estado": "Demostrado bajo hipótesis",
+    "resultado": "Dan un piso de probabilidad por excursión en el modelo autónomo.",
+    "hipotesis": "Para transportarlo hay que conservar la ley del modelo al volver a la cadena real.",
+    "fuente": "teoremav2.txt",
+    "piezas": [
+      "truchas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Suricatas, Castoras y Erizas",
+    "estado": "Refutado",
+    "resultado": "Usan rigidez, corrientes y contraejemplos para descartar una contracción uniforme.",
+    "hipotesis": "El descarte atañe a la simultaneidad en tiempo y escalas para cada semilla.",
+    "fuente": "depuracion/frente20260910/Erizas.md",
+    "piezas": [
+      "erizas",
+      "suricatas",
+      "castoras"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 4,
+    "metodo": "Perdices",
+    "estado": "Demostrado",
+    "resultado": "Estudian la memoria módulo potencias de tres, los regresos, el mapa H y las representaciones matriciales.",
+    "hipotesis": "Los descartes de matrices sólo comprenden los soportes y proyecciones probados.",
+    "fuente": "depuracion/perdices20261007/LEEME.md",
+    "piezas": [
+      "perdices",
+      "perdices_acoplamiento",
+      "perdices_regresos",
+      "perdices_palabras",
+      "perdices_h",
+      "perdices_matrices",
+      "perdices_soportes"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 4,
+    "metodo": "Camaleonas",
+    "estado": "Demostrado",
+    "resultado": "Cobran la longitud de las imitaciones de ciclos negativos en función del tamaño de la entrada.",
+    "hipotesis": "Fijar el número de tramos y el margen. Quedan abiertos los cambios ilimitados.",
+    "fuente": "depuracion/raton20261212/CAMALEONAS.md",
+    "piezas": [
+      "camaleonas"
+    ]
+  },
+  {
+    "fase": 2,
+    "nivel": 4,
+    "metodo": "Prueba de fuego",
+    "estado": "Demostrado",
+    "resultado": "Comprueba cómo resisten los siete saltos en las quince fases de los ciclos negativos.",
+    "hipotesis": "En trece fases hay que superar la longitud imitada. Ver las excepciones −37 y −82.",
+    "fuente": "depuracion/raton20261212/PRUEBA_POR_FASES.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 4,
+    "metodo": "Salidas de la fase −7",
+    "estado": "Demostrado",
+    "resultado": "Construye entradas favorables en un prefijo y distingue hallar alguna de cubrir una proporción.",
+    "hipotesis": "Fijar la altura exacta A y el margen de ambos relojes.",
+    "fuente": "depuracion/raton20261212/DIRIGIR_SIETE.md",
+    "piezas": [],
+    "dentro_de": "raton"
+  },
+  {
+    "fase": 2,
+    "nivel": 4,
+    "metodo": "Coste de cambiar de disfraz",
+    "estado": "Demostrado",
+    "resultado": "Acota cuánta imitación permite el tamaño de un entero con una cantidad fija de cambios.",
+    "hipotesis": "La constante depende del número de tramos y del margen.",
+    "fuente": "depuracion/raton20261212/PRECIO_DE_LAS_IMITACIONES.md",
+    "piezas": [],
+    "dentro_de": "camaleonas"
+  },
+  {
+    "fase": 3,
+    "nivel": 4,
+    "metodo": "Quinta salida",
+    "estado": "Demostrado",
+    "resultado": "Calcula el precio de un bit y el cambio de la primera caída al abandonar una imitación.",
+    "hipotesis": "Fijar el ciclo, el número de vueltas y el residuo de salida.",
+    "fuente": "depuracion/zorro20261213/QUINTA_SALIDA.md",
+    "piezas": [
+      "zorro_salidas"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 4,
+    "metodo": "Separación y compensación ternaria",
+    "estado": "Demostrado",
+    "resultado": "Analizan el efecto de dos continuaciones de una misma ley ternaria en la identidad de parada.",
+    "hipotesis": "Mantener el condicionamiento y el orden de los momentos.",
+    "fuente": "depuracion/zorro20261213/SEPARACION_TERNARIA.md",
+    "piezas": [
+      "zorro_separacion_ternaria",
+      "zorro_compensa_ternaria",
+      "zorro_momento_ternario",
+      "zorro_continuacion_ternaria",
+      "zorro_maximo_ternario"
+    ]
+  },
+  {
+    "fase": 3,
+    "nivel": 4,
+    "metodo": "Imitaciones durante el baile",
+    "estado": "Demostrado",
+    "resultado": "Descuenta las coincidencias de copias y separa tramos continuos y cambios de fase.",
+    "hipotesis": "Los controles de imitación indicados no vuelven finita la suma de parejas separadas.",
+    "fuente": "depuracion/zorro20261213/cruce20261218/SALON_LARGO.md",
+    "piezas": [
+      "zorro_cruce_salon_largo",
+      "zorro_cruce_separadas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 5,
+    "metodo": "Águilas y Lechuzas",
+    "estado": "Demostrado",
+    "resultado": "Comparan la criticidad de qx+r y las obstrucciones modulares a la fusión.",
+    "hipotesis": "Conservar las condiciones del primo, los parámetros y la ley del multiplicador.",
+    "fuente": "cadenaqnr.py",
+    "piezas": [
+      "aguilas",
+      "lechuzas"
+    ]
+  },
+  {
+    "fase": 1,
+    "nivel": 5,
+    "metodo": "Primo de Mahler",
+    "estado": "En estudio",
+    "resultado": "Compara el crecimiento del posible fugitivo con una restricción aritmética en otra dinámica.",
+    "hipotesis": "La traducción propuesta debe demostrarse antes de trasladar una exclusión.",
+    "fuente": "depuracion/mahler20261007/LEEME.md",
+    "piezas": [
+      "mahler"
+    ]
+  }
+]

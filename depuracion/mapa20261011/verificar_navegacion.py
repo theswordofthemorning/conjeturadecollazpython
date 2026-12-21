@@ -43,9 +43,10 @@ def verificar_base(pagina):
     objetos = pagina.evaluate('Object.keys(D.tablas)')
     assert pagina.locator('#db-pestanas [role=tab]').count() == len(objetos)
     for nombre in objetos:
+        # Al materializar fase3clases en móvil se han medido más de 10 s.
         pagina.locator('#tab-' + nombre).click()
         pagina.wait_for_function("""n => document.querySelector('#db-nombre').textContent === n &&
-            !document.querySelector('#db-panel').inert""", arg=nombre, timeout=5000)
+            !document.querySelector('#db-panel').inert""", arg=nombre, timeout=30000)
         assert pagina.locator('#db-datos th').count() == pagina.evaluate('n => D.tablas[n].columnas.length', nombre)
         assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), nombre
         if nombre == 'fase3abcd':
@@ -77,10 +78,41 @@ def verificar_base(pagina):
     return len(objetos)
 
 
-def verificar():
+def verificar_fase4(pagina):
+    def abrir(ancla, nombre):
+        pagina.locator(f'#db-atajos a[href="#{ancla}"]').click()
+        pagina.wait_for_function("""n => document.querySelector('#db-nombre').textContent === n &&
+            !document.querySelector('#db-panel').inert""", arg=nombre, timeout=10000)
+        total = pagina.evaluate('n => D.tablas[n].total', nombre)
+        assert pagina.locator('#db-cuenta').inner_text() == f'{total} de {total} filas'
+        assert pagina.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+        return total
+
+    total = abrir('fase4', 'fase4tandas')
+    assert total >= 20
+    for campo, filtro in [('nivel', '5'), ('marcha', '1'), ('salida', 'estructural')]:
+        pagina.locator('#db-' + campo).select_option(filtro)
+    pagina.locator('#db-campo').select_option('clave')
+    pagina.locator('#db-buscar').fill('fase4_entre_mapas')
+    assert pagina.locator('#db-cuenta').inner_text() == f'1 de {total} filas'
+    assert pagina.locator('#db-datos tbody td').first.inner_text() == 'F4-08'
+    pagina.locator('#db-limpiar').click()
+    assert pagina.locator('#db-cuenta').inner_text() == f'{total} de {total} filas'
+    assert abrir('metodos', 'fase4metodos') >= 1
+    assert pagina.locator('#db-marcha').is_hidden()
+    pagina.locator('#db-nivel').select_option('0')
+    assert pagina.locator('#db-datos tbody a[href$="clasesfusion.py"]').count() > 0
+    assert abrir('balance', 'fase4balance') == 6
+    pagina.locator('#db-salida').select_option('estructural')
+    assert pagina.locator('#db-datos tbody tr').count() == 2
+    assert sorted(pagina.locator('#db-datos tbody tr td:last-child').all_inner_texts()) == ['4', '9']
+    return total
+
+
+def verificar(navegador_local=None):
     resultados = []
     with sync_playwright() as motor:
-        navegador = motor.chromium.launch(headless=True)
+        navegador = motor.chromium.launch(headless=True, executable_path=navegador_local)
         for ancho, alto in ((1440, 1000), (390, 844)):
             contexto = navegador.new_context(viewport={'width': ancho, 'height': alto}, offline=True)
             pagina = contexto.new_page()
@@ -91,6 +123,9 @@ def verificar():
             ruta = Path(__file__).with_name('MapaDependenciasComplex.html')
             pagina.goto(ruta.as_uri())
             assert pagina.evaluate("cy.nodes('.pieza').length") == pagina.evaluate("D.piezas.length")
+            assert pagina.evaluate("cy.edges().length === flechas.length")
+            assert pagina.evaluate("""flechas.every(f => !['usa','registrada'].includes(f.tipo) ||
+                cy.getElementById(f.desde).position().y > cy.getElementById(f.hasta).position().y)""")
             for nombre, pieza in BUSQUEDAS.items():
                 pagina.locator('#buscar').fill(nombre)
                 pagina.locator('#buscar').press('Enter')
@@ -160,6 +195,7 @@ def verificar():
             assert pagina.locator('#lista-correcciones .af').count() == pagina.evaluate("D.correcciones.length")
             pagina.locator('[data-vista="arbol"]').click()
             cantidad = verificar_base(pagina)
+            tandas = verificar_fase4(pagina)
             pagina.locator('[data-vista="arbol"]').click()
             assert not errores, errores
             assert not [url for url in solicitudes if url.startswith(('http:', 'https:'))], solicitudes
@@ -167,7 +203,7 @@ def verificar():
             resultados.append({'version': pagina.evaluate('D.version'), 'huella_base': pagina.evaluate('D.huella_base'),
                                'modo': 'Complex', 'pestañas': cantidad, 'ancho': ancho, 'alto': alto, 'errores': errores,
                                'busquedas': len(BUSQUEDAS), 'frente': pagina.evaluate('D.actual'),
-                               'inventario': pagina.evaluate('D.inventario.length')})
+                               'inventario': pagina.evaluate('D.inventario.length'), 'tandas_fase4': tandas})
             contexto.close()
         navegador.close()
     return resultados
@@ -176,7 +212,8 @@ def verificar():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--salida', type=Path, required=True)
+    parser.add_argument('--navegador', help='Ejecutable Chromium o Chrome local')
     argumentos = parser.parse_args()
-    resultado = verificar()
+    resultado = verificar(argumentos.navegador)
     argumentos.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('OK. Mapa y tablas sin conexión en escritorio y móvil.')

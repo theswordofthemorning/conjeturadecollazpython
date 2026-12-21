@@ -5125,6 +5125,13 @@ if configuracion.get('fase3_variaciones'):
     esquema_fase3, tablas_fase3 = preparar_variaciones(archivo_series, CARPETA)
     esquema += esquema_fase3
     tablas.update(tablas_fase3)
+if configuracion.get('fase4_tandas'):
+    from depuracion.fase4_20261218.registro import preparar_fase4
+    planilla = Path(argumentos.registro).resolve().parent / configuracion['fase4_tandas']
+    esquema_fase4, tablas_fase4 = preparar_fase4(
+        planilla, CARPETA, archivo_mapa, configuracion['altas'])
+    esquema += esquema_fase4
+    tablas.update(tablas_fase4)
 guardar_base(ruta, esquema, tablas)
 print("BASE ESCRITA ATOMICAMENTE: %s; registro %s" % (ARCHIVO, VERSION_REGISTRO))
 print("COMPROBACION 3 OK: todas las tablas, integridad y referencias verificadas.")

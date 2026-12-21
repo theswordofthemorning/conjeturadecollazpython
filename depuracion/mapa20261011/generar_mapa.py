@@ -55,6 +55,7 @@ def leer(base, salida):
         asignaciones = tabla('mapa_afirmaciones')
         nodos = tabla('mapa_nodos')
         datos['tablas'] = pestañas(conexion)
+        metodos = tabla('fase4metodos') if 'fase4metodos' in datos['tablas'] else []
     except sqlite3.OperationalError as error:
         raise ValueError('Regenerar primero afirmaciones.db con guardarafirmaciones.py') from error
     finally:
@@ -78,6 +79,7 @@ def leer(base, salida):
         p['conteo'] = dict(Counter(afirmaciones[i]['estado'] for i in p['afirmaciones']))
         p['estados_nodos'] = {n: anteriores[n]['estado'] for n in p['nodos']}
     fuentes = set(datos['fuentes_inventario'])
+    fuentes.update(f['fuente'] for f in metodos)
     for lista in ('piezas', 'relaciones', 'inventario'):
         for fila in datos[lista]:
             fuentes.update(fila['fuentes'])

@@ -2,10 +2,17 @@
 
 [De dónde sale cada porcentaje](LECTURA.md) · [Objetivos variables](TRONCO.md) · [Cada padre](DIRECTA.md) · [Controles](CONTROL.md)
 
+**19 de diciembre de 2026 · [Verificación completada](CIERRE.md).**
+Lean aceptó `fuerte`, `todos` y `clase_de_uno` con las tablas incorporadas.
+
+<details><summary>Aviso histórico previo al cierre</summary>
+
 **Alcance de la verificación.** La unión final con las tablas externas
 está pendiente de recompilación. La cota siguiente se usa bajo las
 premisas explícitas de [Recuento](lean/Recuento.lean) mientras dure
 esa comprobación.
+
+</details>
 
 ## Suceso y denominador
 

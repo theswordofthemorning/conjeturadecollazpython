@@ -1,0 +1,40 @@
+CuatroPruebas.potencia {x y j l e g : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hl : l ≤ j + e) (hy : x ≤ y)
+  (hv : 2 ^ e * Salidas.iterar l y * Precio.B ^ 2 ≤ 3 ^ g * Salidas.iterar j x * (Precio.B + 1) ^ 2) :
+  3 ^ Reinicios.peso l y * (2 ^ (j + e - l) * Precio.B ^ (j + 2)) ≤
+    3 ^ (Reinicios.peso j x + g) * (Precio.B + 1) ^ (j + 2)
+CuatroPruebas.prueba {x y j l e g a b : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hj : 19 ≤ j) (hl : l ≤ 17) (hy : 0 < y)
+  (h : Salidas.iterar a (Salidas.iterar l y) = Salidas.iterar b x)
+  (hv : 2 ^ e * Salidas.iterar l y * Precio.B ^ 2 ≤ 3 ^ g * Salidas.iterar j x * (Precio.B + 1) ^ 2) :
+  Reinicios.peso l y + Letras.umbral (j + e - l) ≤ Reinicios.peso j x + g
+CuatroPruebas.dos_unidades {x : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (j : ℕ) :
+  (3 * Salidas.iterar j x + 2) * Precio.B ^ 2 ≤ 3 * Salidas.iterar j x * (Precio.B + 1) ^ 2
+CuatroPruebas.directa {x y j l : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hj : 19 ≤ j) (hl : l ≤ 17) (hy : 0 < y)
+  (h : Salidas.iterar l y = Salidas.iterar j x) : Reinicios.peso l y + Letras.umbral (j - l) ≤ Reinicios.peso j x
+CuatroPruebas.al_impar {x y j l : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hj : 19 ≤ j) (hl : l ≤ 17) (hy : 0 < y)
+  (ho : Salidas.iterar j x % 2 = 1) (h : Salidas.iterar l y = 3 * Salidas.iterar j x + 1) :
+  Reinicios.peso l y + Letras.umbral (j - l) ≤ Reinicios.peso j x + 1
+CuatroPruebas.izquierda {x y j l u s : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hj : 19 ≤ j) (hl : l ≤ 17) (hy : 0 < y)
+  (h : Salidas.iterar l y = (Salidas.iterar j x - 1) / 2) (hr : Salidas.iterar j x + 1 = 2 ^ (s + 1) * u)
+  (hu : u % 2 = 1) (hs : Salidas.iterar (s + 1) (Salidas.iterar j x) % 4 = 0) :
+  Reinicios.peso l y + Letras.umbral (j + 1 - l) ≤ Reinicios.peso j x
+CuatroPruebas.derecha {x y j l u s : ℕ} (hm : Raices.Minimo x) (hx : 1 < x) (hj : 19 ≤ j) (hl : l ≤ 17) (hy : 0 < y)
+  (h : Salidas.iterar l y = 3 * Salidas.iterar j x + 2) (hr : Salidas.iterar j x + 1 = 2 ^ (s + 1) * u) (hu : u % 2 = 1)
+  (hs : Salidas.iterar (s + 1) (Salidas.iterar j x) % 4 = 2) :
+  Reinicios.peso l y + Letras.umbral (j - l) ≤ Reinicios.peso j x + 1
+CuatroPruebas.conflicto {s z u : ℕ} (hz : z % 3 = 2) (hr : z + 1 = 2 ^ s * u) (hu : u % 2 = 1)
+  (hs : ∀ (a : ℕ), PrecioLateral.Elige z a → a = 1) : Salidas.iterar s z % 4 = 2
+CuatroPruebas.margen {j w n v : ℕ} (h : CuatroPruebas.piso j + 14 ≤ w) (hv : 4961 * n ≤ 7863 * v) :
+  CuatroPruebas.piso (j + n) + 14 ≤ w + v
+CuatroPruebas.inactivos {j w p : ℕ} (h : CuatroPruebas.piso j + 13 ≤ w) (hp : p ≤ 11) (l : ℕ) :
+  p + CuatroPruebas.piso (j - l) < w ∧
+    p + CuatroPruebas.piso (j - l) < w + 1 ∧
+      p + CuatroPruebas.piso (j + 1 - l) < w ∧ CuatroPruebas.piso j + 1 < w ∧ CuatroPruebas.piso (j + 1) < w
+IgualPeso.menor {j r : ℕ} (a : r < 2 ^ j) (u : ℕ) :
+  (∃ y, 0 < y ∧ y < r + 2 ^ j * u ∧ IgualPeso.coincide j (r + 2 ^ j * u) y) ↔
+    ∃ s, 0 < s ∧ s < r ∧ IgualPeso.coincide j r s
+IgualPeso.misma_fila {j r s u v : ℕ} (a : r < 2 ^ j) (b : s < 2 ^ j) :
+  IgualPeso.coincide j (r + 2 ^ j * u) (s + 2 ^ j * v) ↔ IgualPeso.coincide j r s ∧ u = v
+IgualPeso.maximo (j x : ℕ) :
+  2 ^ j * 2 ^ Reinicios.peso j x * (Salidas.iterar j x + 1) ≤
+    3 ^ Reinicios.peso j x * (2 ^ Reinicios.peso j x * x + 2 ^ j)
+IgualPeso.distancia {j x y : ℕ} (h : IgualPeso.coincide j x y) : x < y + 2 ^ (j - Reinicios.peso j x)

@@ -29149,5 +29149,2305 @@
         "falta": "Cálculo exacto para esta comparación. Siguen pendientes los 6800 padres."
       }
     ]
+  },
+  {
+    "id": "C309",
+    "fecha": "2026-12-18",
+    "metodo": "Desplegar los seis árboles",
+    "mapa": "C y T",
+    "unidad": "hoja y resto módulo 589824",
+    "dominio": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+    "meta": "Fijar el conjunto que debe superar la criba.",
+    "criterio": "Seguir las formas afines de ambos visitantes y contar sólo una vez cada resto.",
+    "decision": "Conservar el mismo origen al cambiar de módulo.",
+    "casos": [
+      {
+        "via": "cruce20261218/LECTURA.md · Desplegar los seis árboles",
+        "vinculo": "El despliegue de 9111 hojas deja 6815 pendientes. Las tres filas de reloj variable cubren 15 de ellas. Los 6800 restos que quedan coinciden uno a uno con la lista del laboratorio.",
+        "limite": "Reconstrucción exterior de certificados ya demostrados. El estado pendiente indica ausencia de testigo en esa criba.",
+        "clave": "zorro_cruce_arboles"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+        "alcance": "Fijar el conjunto que debe superar la criba.",
+        "enlace": "Conservar el mismo origen al cambiar de módulo.",
+        "falta": "Reconstrucción exterior de certificados ya demostrados. El estado pendiente indica ausencia de testigo en esa criba."
+      }
+    ]
+  },
+  {
+    "id": "B300",
+    "fecha": "2026-12-18",
+    "metodo": "Rastrear los dos argumentos",
+    "mapa": "C y T",
+    "unidad": "declaración del cierre de importaciones seleccionado",
+    "dominio": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+    "meta": "Distinguir los ingredientes de cada conclusión.",
+    "criterio": "Recorrer las constantes de tipos y cuerpos en ambas raíces con el mismo filtro.",
+    "decision": "Distinguir las premisas que habría que volver a probar.",
+    "casos": [
+      {
+        "via": "cruce20261218/LECTURA.md · Rastrear los dos argumentos",
+        "vinculo": "En la lectura de términos, visits_565 incluye 3130 constantes de 282 módulos y QuinceMenos.reduccion incluye 226 de cinco. Los dos conjuntos filtrados son disjuntos.",
+        "limite": "Se excluyen Lean, Mathlib y bibliotecas auxiliares. Se incluyen declaraciones privadas.",
+        "clave": "zorro_cruce_cierres"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+        "alcance": "Distinguir los ingredientes de cada conclusión.",
+        "enlace": "Distinguir las premisas que habría que volver a probar.",
+        "falta": "Se excluyen Lean, Mathlib y bibliotecas auxiliares. Se incluyen declaraciones privadas."
+      }
+    ]
+  },
+  {
+    "id": "A299",
+    "fecha": "2026-12-18",
+    "metodo": "Localizar la combinación de premisas",
+    "mapa": "C y T",
+    "unidad": "declaración del cierre seleccionado",
+    "dominio": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+    "meta": "Identificar la contribución de las dos pruebas en el puente ya construido.",
+    "criterio": "Intersectar con cada cierre después de fijar Raices.familias559.",
+    "decision": "Registrar aparte las nuevas casillas y las nuevas densidades.",
+    "casos": [
+      {
+        "via": "cruce20261218/LECTURA.md · Localizar la combinación de premisas",
+        "vinculo": "De las 3561 declaraciones de 302 módulos que alcanza Raices.familias559, comparte 3111 con visits_565 y 215 con QuinceMenos.reduccion.",
+        "limite": "Cuenta sintáctica de dependencias, con auxiliares. Las intersecciones de pruebas no miden una unión de coberturas.",
+        "clave": "zorro_cruce_empalme"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y T con división inmediata en el impar, en positivos incluso tras 1. La reunión admite dos fechas libres. Se usa la lista histórica módulo 589824 y el entorno de Lean de la revisión 13d5a773 de Banthia con las pruebas del laboratorio.",
+        "alcance": "Identificar la contribución de las dos pruebas en el puente ya construido.",
+        "enlace": "Registrar aparte las nuevas casillas y las nuevas densidades.",
+        "falta": "Cuenta sintáctica de dependencias, con auxiliares. Las intersecciones de pruebas no miden una unión de coberturas."
+      }
+    ]
+  },
+  {
+    "id": "C310",
+    "fecha": "2026-12-18",
+    "metodo": "Descartar mínimos por debajo de 128 períodos",
+    "mapa": "C y T",
+    "unidad": "origen positivo",
+    "dominio": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+    "meta": "Dar una base común a la desigualdad de pesos.",
+    "criterio": "Comprobar la reducción de los 870400 miembros y usar el mínimo de la clase.",
+    "decision": "Imponer la barrera en cada prefijo del mismo candidato.",
+    "casos": [
+      {
+        "via": "cruce20261218/SUBFAMILIAS.md · Descartar mínimos por debajo de 128 períodos",
+        "vinculo": "Todo positivo menor que 75497472 llega a 1. El mínimo de una clase diferente de la de 1 tendría que ser al menos 75497472.",
+        "limite": "Lean prueba el intervalo abierto en el extremo superior. La conclusión sobre los mínimos es necesaria.",
+        "clave": "zorro_cruce_intervalo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+        "alcance": "Dar una base común a la desigualdad de pesos.",
+        "enlace": "Imponer la barrera en cada prefijo del mismo candidato.",
+        "falta": "Lean prueba el intervalo abierto en el extremo superior. La conclusión sobre los mínimos es necesaria."
+      }
+    ]
+  },
+  {
+    "id": "B301",
+    "fecha": "2026-12-18",
+    "metodo": "Contar las casillas globales",
+    "mapa": "C y T",
+    "unidad": "casilla binaria completa",
+    "dominio": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+    "meta": "Superar el 99,9 % con la ley del socio menor.",
+    "criterio": "Descontar las casillas que la criba sigue conservando entre las M·2^n progresiones.",
+    "decision": "Exigir ahora la misma garantía en cada resto pendiente por separado.",
+    "casos": [
+      {
+        "via": "cruce20261218/SUBFAMILIAS.md · Contar las casillas globales",
+        "vinculo": "Con 35 bits quedan 19655659093360 casillas conservadas y la fracción global resuelta supera el 99,9 %. Con 79, 130 y 184 bits supera respectivamente 99,99 %, 99,999 % y 99,9999 %.",
+        "limite": "Plazos certifica en Lean las desigualdades y el entero de la primera fila. Los encuentros pueden caer después del corte.",
+        "clave": "zorro_cruce_global"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+        "alcance": "Superar el 99,9 % con la ley del socio menor.",
+        "enlace": "Exigir ahora la misma garantía en cada resto pendiente por separado.",
+        "falta": "Plazos certifica en Lean las desigualdades y el entero de la primera fila. Los encuentros pueden caer después del corte."
+      }
+    ]
+  },
+  {
+    "id": "A300",
+    "fecha": "2026-12-18",
+    "metodo": "Controlar el peor padre",
+    "mapa": "C y T",
+    "unidad": "casilla binaria completa",
+    "dominio": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+    "meta": "Descartar que el avance global se concentre en algunos padres.",
+    "criterio": "Reemplazar el peso inicial por 16 y conservar el parámetro al leer los bits siguientes.",
+    "decision": "Mantener las 6800 obligaciones originales.",
+    "casos": [
+      {
+        "via": "cruce20261218/SUBFAMILIAS.md · Controlar el peor padre",
+        "vinculo": "Para cada uno de los 6800 padres, más del 99,9 % de sus 2^195 casillas tienen socio menor para todos sus miembros. Con 373 bits se supera el 99,9999 %.",
+        "limite": "La cuantificación de Lean es por casillas completas en cada padre. No se ha excluido un parámetro que sobreviva a todas las subdivisiones.",
+        "clave": "zorro_cruce_uniforme"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En los positivos con C clásico y T de atajo, incluso tras 1. M=589824. En cada padre r+Mt se fijan n cifras binarias bajas de t≥0. Resolver una casilla exige una reunión de cada x>1 de ella con algún 0<y<x en dos fechas libres.",
+        "alcance": "Descartar que el avance global se concentre en algunos padres.",
+        "enlace": "Mantener las 6800 obligaciones originales.",
+        "falta": "La cuantificación de Lean es por casillas completas en cada padre. No se ha excluido un parámetro que sobreviva a todas las subdivisiones."
+      }
+    ]
+  },
+  {
+    "id": "C311",
+    "fecha": "2026-12-18",
+    "metodo": "Separar tres niveles de déficit",
+    "mapa": "C",
+    "unidad": "densidad natural en cada progresión fija",
+    "dominio": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+    "meta": "Revisar el coste de la visita conservando el suceso.",
+    "criterio": "Acotar cada capa con su propio peso y mantener la cota de la cola.",
+    "decision": "Volver a calcular con reflexión sobre las mismas alturas.",
+    "casos": [
+      {
+        "via": "cruce20261218/VISITAS.md · Separar tres niveles de déficit",
+        "vinculo": "La densidad común de visita supera el 99,9009490 % para R=552 y el 99,9275591 % para R=565.",
+        "limite": "Son cotas inferiores estrictas probadas en Lean con tres capas.",
+        "clave": "zorro_cruce_capas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+        "alcance": "Revisar el coste de la visita conservando el suceso.",
+        "enlace": "Volver a calcular con reflexión sobre las mismas alturas.",
+        "falta": "Son cotas inferiores estrictas probadas en Lean con tres capas."
+      }
+    ]
+  },
+  {
+    "id": "B302",
+    "fecha": "2026-12-18",
+    "metodo": "Incorporar la reflexión",
+    "mapa": "C",
+    "unidad": "densidad natural en cada progresión fija",
+    "dominio": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+    "meta": "Mejorar la cota al mismo umbral 565 que usa Banthia.",
+    "criterio": "Contrastar resultados para el mismo R y el mismo denominador.",
+    "decision": "Aplicar el nuevo precio a la altura más baja certificada en la tabla.",
+    "casos": [
+      {
+        "via": "cruce20261218/VISITAS.md · Incorporar la reflexión",
+        "vinculo": "Con reflexión se superan 99,9162900 % en R=552, 99,9429002 % en 565 y 99,9842924 % en 640.",
+        "limite": "Las conclusiones de Lean valen por separado en cada progresión fija. No se presupone que sus parámetros puedan variar con N.",
+        "clave": "zorro_cruce_reflexion"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+        "alcance": "Mejorar la cota al mismo umbral 565 que usa Banthia.",
+        "enlace": "Aplicar el nuevo precio a la altura más baja certificada en la tabla.",
+        "falta": "Las conclusiones de Lean valen por separado en cada progresión fija. No se presupone que sus parámetros puedan variar con N."
+      }
+    ]
+  },
+  {
+    "id": "A301",
+    "fecha": "2026-12-18",
+    "metodo": "Comparar con el umbral 547",
+    "mapa": "C",
+    "unidad": "densidad natural en cada progresión fija",
+    "dominio": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+    "meta": "Reducir el intervalo de llegada al mismo nivel porcentual.",
+    "criterio": "Exigir una cota mayor que 999/1000 al fijar el intervalo antes del límite.",
+    "decision": "Separar esta estimación de cualquier descuento de padres.",
+    "casos": [
+      {
+        "via": "cruce20261218/VISITAS.md · Comparar con el umbral 547",
+        "vinculo": "La densidad de visita a [1,2^547) supera el 99,9021760 % en cada progresión fija, incluidos los 6800 padres.",
+        "limite": "El teorema visita547 no establece la optimalidad de la altura ni obliga a visitar 1.",
+        "clave": "zorro_cruce_umbral547"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico sobre positivos incluso tras 1. Se cuenta la existencia de una entrada en [1,2^R), incluida la fecha cero, entre los orígenes ui+r con u>0 y r≥0 fijos e índice 0≤i<N al hacer tender N a infinito.",
+        "alcance": "Reducir el intervalo de llegada al mismo nivel porcentual.",
+        "enlace": "Separar esta estimación de cualquier descuento de padres.",
+        "falta": "El teorema visita547 no establece la optimalidad de la altura ni obliga a visitar 1."
+      }
+    ]
+  },
+  {
+    "id": "C312",
+    "fecha": "2026-12-18",
+    "metodo": "Atribuir el voto al mínimo",
+    "mapa": "C",
+    "unidad": "masa natural de clases",
+    "dominio": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+    "meta": "Expresar la obligación de cada padre en el mismo espacio de medida.",
+    "criterio": "Separar m(x)=1 de los 6800 residuos posibles de un mínimo diferente.",
+    "decision": "Buscar un control sobre toda la masa de una clase, incluidos sus visitantes.",
+    "casos": [
+      {
+        "via": "cruce20261218/LEY.md · Atribuir el voto al mínimo",
+        "vinculo": "La densidad de quienes llegan a 1 y las 6800 cargas de m(x) por resto módulo 589824 suman 1. Una carga es cero si y sólo si cada miembro de su padre se reúne con algún positivo menor.",
+        "limite": "El límite se toma en los orígenes consultados. El resto clasificado corresponde al mínimo de reunión.",
+        "clave": "zorro_cruce_carga"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+        "alcance": "Expresar la obligación de cada padre en el mismo espacio de medida.",
+        "enlace": "Buscar un control sobre toda la masa de una clase, incluidos sus visitantes.",
+        "falta": "El límite se toma en los orígenes consultados. El resto clasificado corresponde al mínimo de reunión."
+      }
+    ]
+  },
+  {
+    "id": "B303",
+    "fecha": "2026-12-18",
+    "metodo": "Recuperar las masas puntuales",
+    "mapa": "C",
+    "unidad": "masa natural de clases",
+    "dominio": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+    "meta": "Controlar una posible pérdida al pasar a infinitos mínimos.",
+    "criterio": "Acotar antes la aportación de m(x)≥2^(312(k+40)) por 2^(−k).",
+    "decision": "Permitir preguntas simultáneas sobre distintos restos.",
+    "casos": [
+      {
+        "via": "cruce20261218/LEY.md · Recuperar las masas puntuales",
+        "vinculo": "Para toda propiedad F de los mínimos, su masa límite es la suma de las masas individuales que cumplen F. La serie de todas las masas puntuales suma exactamente 1.",
+        "limite": "La cota de la cola para k natural se prueba en Cola.lean. La serie admite clases que no se han identificado.",
+        "clave": "zorro_cruce_serie_clases"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+        "alcance": "Controlar una posible pérdida al pasar a infinitos mínimos.",
+        "enlace": "Permitir preguntas simultáneas sobre distintos restos.",
+        "falta": "La cota de la cola para k natural se prueba en Cola.lean. La serie admite clases que no se han identificado."
+      }
+    ]
+  },
+  {
+    "id": "A302",
+    "fecha": "2026-12-18",
+    "metodo": "Cortar la lista de mínimos por altura",
+    "mapa": "C",
+    "unidad": "masa natural de clases",
+    "dominio": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+    "meta": "Comparar el error de truncar con la garantía de visita.",
+    "criterio": "Filtrar por el umbral los candidatos de la criba y contar la masa omitida.",
+    "decision": "Mantener la hipótesis de cierre finito al usar transferir547.",
+    "casos": [
+      {
+        "via": "cruce20261218/LEY.md · Cortar la lista de mínimos por altura",
+        "vinculo": "Para R=547 la lista tiene menos de 2^508 candidatos y el error para toda F es menor que 0,000978240. Para 565 y 640 las listas tienen menos de 2^525 y 2^596 candidatos y la masa de reunión supera el 99,9429002 % y el 99,9842924 %, respectivamente.",
+        "limite": "Transferir el primer porcentaje a la llegada a 1 exige todavía cubrir los candidatos mayores que 1 bajo el umbral.",
+        "clave": "zorro_cruce_reduccion547"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos incluso tras 1. El mínimo m(x) es el menor origen positivo que se reúne con x con fechas libres. Se consulta x=ui+b, u>0 y b≥0 fijos, 0≤i<N. Un posible x=0 queda fuera del suceso.",
+        "alcance": "Comparar el error de truncar con la garantía de visita.",
+        "enlace": "Mantener la hipótesis de cierre finito al usar transferir547.",
+        "falta": "Transferir el primer porcentaje a la llegada a 1 exige todavía cubrir los candidatos mayores que 1 bajo el umbral."
+      }
+    ]
+  },
+  {
+    "id": "C313",
+    "fecha": "2026-12-18",
+    "metodo": "Comparar el reloj breve y el largo",
+    "mapa": "C",
+    "unidad": "respuesta por origen",
+    "dominio": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+    "meta": "Determinar cuándo el lector queda vacío y cuándo acierta.",
+    "criterio": "Usar los mismos candidatos y variar sólo el plazo del origen.",
+    "decision": "Usar el plazo largo para estudiar los votos.",
+    "casos": [
+      {
+        "via": "cruce20261218/VELOCIDAD.md · Comparar el reloj breve y el largo",
+        "vinculo": "En cualquier progresión fija, con plazo ⌊72282ℓ/10000⌋ el lector da 0 con densidad uno, mientras que con ⌈72283(ℓ+1)/10000⌉ da el mínimo verdadero con densidad uno.",
+        "limite": "Se combinan las condiciones enteras con PorEncima, PorDebajo y LeeLey. Quedan posibles excepciones individuales.",
+        "clave": "zorro_cruce_velocidad"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+        "alcance": "Determinar cuándo el lector queda vacío y cuándo acierta.",
+        "enlace": "Usar el plazo largo para estudiar los votos.",
+        "falta": "Se combinan las condiciones enteras con PorEncima, PorDebajo y LeeLey. Quedan posibles excepciones individuales."
+      }
+    ]
+  },
+  {
+    "id": "B304",
+    "fecha": "2026-12-18",
+    "metodo": "Hacer preguntas simultáneas",
+    "mapa": "C",
+    "unidad": "respuesta por origen",
+    "dominio": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+    "meta": "Recuperar la ley aunque el conjunto consultado varíe con la muestra.",
+    "criterio": "Acotar en conjunto la cola y luego todas las preguntas sobre un intervalo finito.",
+    "decision": "Separar la prueba de convergencia de una estimación efectiva de su velocidad.",
+    "casos": [
+      {
+        "via": "cruce20261218/VELOCIDAD.md · Hacer preguntas simultáneas",
+        "vinculo": "El lector largo converge en variación total a la ley de los mínimos. En una sola progresión fija basta que la frecuencia de respuestas de resto r tienda a cero para retirar el padre r, y el recíproco también vale.",
+        "limite": "La condición se refiere al límite y el criterio de retiro de LeeLey exige r en los 6800.",
+        "clave": "zorro_cruce_preguntas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+        "alcance": "Recuperar la ley aunque el conjunto consultado varíe con la muestra.",
+        "enlace": "Separar la prueba de convergencia de una estimación efectiva de su velocidad.",
+        "falta": "La condición se refiere al límite y el criterio de retiro de LeeLey exige r en los 6800."
+      }
+    ]
+  },
+  {
+    "id": "A303",
+    "fecha": "2026-12-18",
+    "metodo": "Contrastar el lector con una base conocida",
+    "mapa": "C",
+    "unidad": "respuesta en los primeros 128 períodos de los 6800 padres",
+    "dominio": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+    "meta": "Medir cuántos votos cambian sin cambiar de origen.",
+    "criterio": "Comparar ambas respuestas con el mínimo real 1 certificado en Desde128.",
+    "decision": "Conservar como control negativo ante una decisión basada sólo en el último voto observado.",
+    "casos": [
+      {
+        "via": "cruce20261218/VELOCIDAD.md · Contrastar el lector con una base conocida",
+        "vinculo": "En 870400 miembros de los primeros 128 períodos, el reloj breve entrega 239791 unos y el largo 276781. Cambian 59609 respuestas aunque todos estos orígenes llegan a 1.",
+        "limite": "Muestra finita sin extrapolación de los errores al límite.",
+        "clave": "zorro_cruce_muestra128"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Mapa clásico en positivos incluso tras 1. Para x=ut+r con u>0 y r≥0 fijos, el lector escoge el menor candidato y>0 visible por igualdad Cⁱx=Cʲy con dos relojes independientes o entrega 0 si no hay ninguno. Para los relojes enteros se usa ℓ=⌊log₂ x⌋ y profundidad y plazo del socio iguales a ⌊log₂ ℓ⌋, con logaritmo entero de 0 igual a 0.",
+        "alcance": "Medir cuántos votos cambian sin cambiar de origen.",
+        "enlace": "Conservar como control negativo ante una decisión basada sólo en el último voto observado.",
+        "falta": "Muestra finita sin extrapolación de los errores al límite."
+      }
+    ]
+  },
+  {
+    "id": "C314",
+    "fecha": "2026-12-18",
+    "metodo": "Mover el módulo antes de contar",
+    "mapa": "T, C y S",
+    "unidad": "proporción en los N primeros índices",
+    "dominio": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+    "meta": "Identificar qué uniformidad se obtiene a partir de una densidad común.",
+    "criterio": "Comparar el lector acoplado con la muestra entera en la misma escala.",
+    "decision": "Aplicar el control a la ley leída en muestras cada vez más largas.",
+    "casos": [
+      {
+        "via": "cruce20261218/PROGRESIONES.md · Mover el módulo antes de contar",
+        "vinculo": "Si F se conserva bajo T a partir de un umbral fijo y tiene densidad común π en las progresiones fijas, para cada ε>0 existe L tal que en el rango móvil y para N suficientemente grande la frecuencia de F dista de π menos de ε.",
+        "limite": "El enunciado admite en particular M,b de crecimiento N^o(1). El valor de L puede depender de F y ε.",
+        "clave": "zorro_cruce_limite_movil"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+        "alcance": "Identificar qué uniformidad se obtiene a partir de una densidad común.",
+        "enlace": "Aplicar el control a la ley leída en muestras cada vez más largas.",
+        "falta": "El enunciado admite en particular M,b de crecimiento N^o(1). El valor de L puede depender de F y ε."
+      }
+    ]
+  },
+  {
+    "id": "B305",
+    "fecha": "2026-12-18",
+    "metodo": "Separar las respuestas de los padres",
+    "mapa": "T, C y S",
+    "unidad": "proporción en los N primeros índices",
+    "dominio": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+    "meta": "Exigir los mismos parámetros de muestreo para los 6800 restantes.",
+    "criterio": "Elegir un margen común por finitud de la lista de cargas y convergencia del lector largo.",
+    "decision": "No convertir el margen existencial en una regla numérica para una muestra dada.",
+    "casos": [
+      {
+        "via": "cruce20261218/PROGRESIONES.md · Separar las respuestas de los padres",
+        "vinculo": "Existen δ>0, L>0 y N₀ comunes tales que en el rango móvil con N≥N₀ la frecuencia de cada resto pendiente entre las respuestas es menor que δ si su padre se retira y mayor que 3δ si contiene un mínimo.",
+        "limite": "La prueba no calcula el menor peso positivo ni determina qué alternativa ocurre.",
+        "clave": "zorro_cruce_margen_padres"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+        "alcance": "Exigir los mismos parámetros de muestreo para los 6800 restantes.",
+        "enlace": "No convertir el margen existencial en una regla numérica para una muestra dada.",
+        "falta": "La prueba no calcula el menor peso positivo ni determina qué alternativa ocurre."
+      }
+    ]
+  },
+  {
+    "id": "A304",
+    "fecha": "2026-12-18",
+    "metodo": "Aplicar dos plazos a la vez",
+    "mapa": "T, C y S",
+    "unidad": "proporción en los N primeros índices",
+    "dominio": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+    "meta": "Comparar la llegada rápida a 1 en C y desde la parte impar en S.",
+    "criterio": "Con v=ln(4/3)/3, fijar coeficientes α,β≥0 de ln x para ambos relojes.",
+    "decision": "Conservar ambos relojes al trasladar la cuenta a una progresión prescrita.",
+    "casos": [
+      {
+        "via": "cruce20261218/PROGRESIONES.md · Aplicar dos plazos a la vez",
+        "vinculo": "La proporción que cumple los dos plazos converge a la masa de la clase de 1 si vα>1 y 3vβ>1. Tiende a cero si vα<1 o 3vβ<1. El par 10,42818 y 3,47606 está en el primer caso.",
+        "limite": "La igualdad crítica sin un coeficiente subcrítico queda fuera. La masa de la clase de 1 sigue sin determinarse.",
+        "clave": "zorro_cruce_plazos_moviles"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En x=Mi+b con 0≤i<N, M>0 y b≥0 comunes a toda la muestra, se permite b≥M. Los límites móviles usan M,b≤2^⌊⌊log₂ N⌋/L⌋ con L positivo elegido para la precisión antes de N. T es el atajo, C el clásico y S el de impar a impar. Se continúa tras 1.",
+        "alcance": "Comparar la llegada rápida a 1 en C y desde la parte impar en S.",
+        "enlace": "Conservar ambos relojes al trasladar la cuenta a una progresión prescrita.",
+        "falta": "La igualdad crítica sin un coeficiente subcrítico queda fuera. La masa de la clase de 1 sigue sin determinarse."
+      }
+    ]
+  },
+  {
+    "id": "C315",
+    "fecha": "2026-12-18",
+    "metodo": "Conservar el bit físico",
+    "mapa": "T",
+    "unidad": "palabra del lector y signos de sus extremos",
+    "dominio": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+    "meta": "Determinar qué información exige el traslado de un testigo.",
+    "criterio": "Reconstruir hacia atrás la letra a partir de la paridad y el signo final.",
+    "decision": "Restituir el resto ternario antes de trasladar una cita entre dos familias.",
+    "casos": [
+      {
+        "via": "cruce20261218/CODIGOS.md · Conservar el bit físico",
+        "vinculo": "En sitios unidad módulo 3 hay biyección entre códigos de signo inicial y k letras y pares de palabra física con signo terminal. Los impares leídos más el signo final suman el signo inicial más los unos del código.",
+        "limite": "La biyección fija el resto de arranque. No se pueden elegir ambos signos de forma independiente.",
+        "clave": "zorro_cruce_letras"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+        "alcance": "Determinar qué información exige el traslado de un testigo.",
+        "enlace": "Restituir el resto ternario antes de trasladar una cita entre dos familias.",
+        "falta": "La biyección fija el resto de arranque. No se pueden elegir ambos signos de forma independiente."
+      }
+    ]
+  },
+  {
+    "id": "B306",
+    "fecha": "2026-12-18",
+    "metodo": "Volver al mismo origen de 212383",
+    "mapa": "T",
+    "unidad": "clase PIP de peso 11",
+    "dominio": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+    "meta": "Distinguir un traslado de una lectura idéntica.",
+    "criterio": "Comprobar el signo, la congruencia y la desigualdad del visitante. P e I denotan par e impar.",
+    "decision": "Descontar la clase del piloto porque ya estaba resuelta.",
+    "casos": [
+      {
+        "via": "cruce20261218/CODIGOS.md · Volver al mismo origen de 212383",
+        "vinculo": "El código 10101 se lee PIPI o IIPP según X sea 2 o 1 módulo 3. Entre los 2625 padres de peso 11 hay 1055 F, 26 C y 1544 I. En 212383 la rama PIP equivale a t≡7 módulo 8 y toda ella tiene socio menor.",
+        "limite": "PrefijoC y PerfilC verifican las lecturas. Con RestoC, quedar sin socio en PIP exige la etiqueta I, X≡2 módulo 16 y signo derecho en 20.",
+        "clave": "zorro_cruce_pip"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+        "alcance": "Distinguir un traslado de una lectura idéntica.",
+        "enlace": "Descontar la clase del piloto porque ya estaba resuelta.",
+        "falta": "PrefijoC y PerfilC verifican las lecturas. Con RestoC, quedar sin socio en PIP exige la etiqueta I, X≡2 módulo 16 y signo derecho en 20."
+      }
+    ]
+  },
+  {
+    "id": "A305",
+    "fecha": "2026-12-18",
+    "metodo": "Medir la coincidencia de códigos",
+    "mapa": "T",
+    "unidad": "clase de la prueba de precios",
+    "dominio": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+    "meta": "Aislar qué otros padres dan las mismas respuestas a la precisión elegida.",
+    "criterio": "Cruzar las distinciones de C++ con precios y transiciones calculados en Python.",
+    "decision": "No contar ninguna reducción nueva por la sola coincidencia de códigos.",
+    "casos": [
+      {
+        "via": "cruce20261218/CODIGOS.md · Medir la coincidencia de códigos",
+        "vinculo": "A precisión 13 se obtienen 156 grupos entre todos los pesos. El grupo de 212383 contiene además 15775, 146847, 343455 y 540063. Los 1544 I y un C admiten 10101 en el ensayo.",
+        "limite": "Censo exterior a precisión fija. La igualdad de respuesta en la criba es compatible con trayectorias distintas.",
+        "clave": "zorro_cruce_grupos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En T sobre positivos, aun tras 1, n=r+589824t con t≥0, X=T^16 n y w entradas impares en esos 16 pasos. El signo 0 elige izquierda y 1 derecha. Se cuentan las clases de la prueba de precios separando los pesos.",
+        "alcance": "Aislar qué otros padres dan las mismas respuestas a la precisión elegida.",
+        "enlace": "No contar ninguna reducción nueva por la sola coincidencia de códigos.",
+        "falta": "Censo exterior a precisión fija. La igualdad de respuesta en la criba es compatible con trayectorias distintas."
+      }
+    ]
+  },
+  {
+    "id": "C316",
+    "fecha": "2026-12-18",
+    "metodo": "Fijar la fecha que faltaría",
+    "mapa": "T",
+    "unidad": "origen en una fila de 27 paridades",
+    "dominio": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+    "meta": "Precisar cuándo el visitante de la fila llega primero.",
+    "criterio": "Tomar s=h−29≥0 y T^s a=4u+2 con los s pasos anteriores impares. Escribir Y=T^(h−2)n.",
+    "decision": "Conservar el criterio exacto al estimar cuántos visitantes podrían adelantarse.",
+    "casos": [
+      {
+        "via": "cruce20261218/FECHAS.md · Fijar la fecha que faltaría",
+        "vinculo": "Se tiene T^h n=T^(s+2)a=3u+2. J=h equivale a que ningún menor visite Y. J₃=h equivale a que ningún menor visite Y ni 3Y+2, e implica J=h.",
+        "limite": "Las condiciones se aplican en la clase binaria elegida. La ausencia de adelanto no se supone para toda ella.",
+        "clave": "zorro_cruce_primeras",
+        "encuentro": {
+          "origen": "r+589824(b+2048k)",
+          "visitante": "a=a₀+3^19 k",
+          "sitio": "3u+2",
+          "pasos_origen": "29+s",
+          "pasos_visitante": "s+2",
+          "tramos": []
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+        "alcance": "Precisar cuándo el visitante de la fila llega primero.",
+        "enlace": "Conservar el criterio exacto al estimar cuántos visitantes podrían adelantarse.",
+        "falta": "Las condiciones se aplican en la clase binaria elegida. La ausencia de adelanto no se supone para toda ella."
+      }
+    ]
+  },
+  {
+    "id": "B307",
+    "fecha": "2026-12-18",
+    "metodo": "Reconocer por un lado una visita futura",
+    "mapa": "T",
+    "unidad": "origen en una fila de 27 paridades",
+    "dominio": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+    "meta": "Comprobar si las nuevas fechas agregan un socio a la criba en 30.",
+    "criterio": "Seguir el mismo a durante tres pasos desde el corte 27.",
+    "decision": "Descontar la serie completa de primeras citas al calcular la ganancia lateral.",
+    "casos": [
+      {
+        "via": "cruce20261218/FECHAS.md · Reconocer por un lado una visita futura",
+        "vinculo": "En las filas seleccionadas, T³a es el centro en 30 con 17 impares menos o la izquierda elegida con 18 impares menos. En ambos casos basta 3^17<2^27 para el precio estricto.",
+        "limite": "El enunciado Lean se combina con la inversión exterior de tres pasos. La fecha de reunión puede ser posterior a la de detección.",
+        "clave": "zorro_cruce_solape27"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+        "alcance": "Comprobar si las nuevas fechas agregan un socio a la criba en 30.",
+        "enlace": "Descontar la serie completa de primeras citas al calcular la ganancia lateral.",
+        "falta": "El enunciado Lean se combina con la inversión exterior de tres pasos. La fecha de reunión puede ser posterior a la de detección."
+      }
+    ]
+  },
+  {
+    "id": "A306",
+    "fecha": "2026-12-18",
+    "metodo": "Sumar las primeras citas sin solapes",
+    "mapa": "T",
+    "unidad": "densidad en cada padre y en su unión",
+    "dominio": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+    "meta": "Establecer la existencia para cada fecha y medir la parte de orígenes que cubren todas ellas.",
+    "criterio": "Fijar r,b,h antes del límite, acotar los adelantos y sumar las clases binarias disjuntas.",
+    "decision": "La ganancia adicional de esta serie frente a la consulta lateral en 30 es cero.",
+    "casos": [
+      {
+        "via": "cruce20261218/FECHAS.md · Sumar las primeras citas sin solapes",
+        "vinculo": "Para cada h≥29 y cada padre hay densidad positiva con J=J₃=h. Reunidas las fechas en las filas certificadas por cálculo, J=J₃≥29 finito ocupa al menos el 2,7620915565 % de los 6800 juntos, el 0,0828677388 % de cada padre y el 1,0776618320 % de 212383.",
+        "limite": "Prueba escrita con censo exterior de 972993 filas y cota de la cola. La formalización no incluye la deducción de densidad.",
+        "clave": "zorro_cruce_union27"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos tras 1. En n=r+589824(b+2048k), k≥0, se consideran las filas de la ficha con T^27 n=3a+2, 8n≤9a<9n y peso 18. J es la primera fecha en que algún menor visita el centro. J₃ permite además que menores visiten ambos lados. Todos los relojes de los menores son libres.",
+        "alcance": "Establecer la existencia para cada fecha y medir la parte de orígenes que cubren todas ellas.",
+        "enlace": "La ganancia adicional de esta serie frente a la consulta lateral en 30 es cero.",
+        "falta": "Prueba escrita con censo exterior de 972993 filas y cota de la cola. La formalización no incluye la deducción de densidad."
+      }
+    ]
+  },
+  {
+    "id": "C317",
+    "fecha": "2026-12-18",
+    "metodo": "Fijar el resto en 30",
+    "mapa": "T",
+    "unidad": "unidad de la partición al corte H",
+    "dominio": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+    "meta": "Distinguir lo que aportan los lados después de las marcas previas.",
+    "criterio": "Unir sobre el mismo t y contrastar los perfiles en ambas direcciones.",
+    "decision": "Partir del perfil neto al prolongar el reloj.",
+    "casos": [
+      {
+        "via": "cruce20261218/LATERALES.md · Fijar el resto en 30",
+        "vinculo": "En 30 la base y los tres sitios dejan 291736474137744 unidades de 1065752631705600. Tras el centro reforzado y los lados de 16 y 30 quedan 261167652556696.",
+        "limite": "Comparación entera de la partición indicada. La extensión a un calendario mayor conserva las mismas marcas.",
+        "clave": "zorro_cruce_marcas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+        "alcance": "Distinguir lo que aportan los lados después de las marcas previas.",
+        "enlace": "Partir del perfil neto al prolongar el reloj.",
+        "falta": "Comparación entera de la partición indicada. La extensión a un calendario mayor conserva las mismas marcas."
+      }
+    ]
+  },
+  {
+    "id": "B308",
+    "fecha": "2026-12-18",
+    "metodo": "Conservar la referencia del piloto",
+    "mapa": "T",
+    "unidad": "fracción dentro de 212383",
+    "dominio": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+    "meta": "Medir el ahorro frente a la prueba anterior en el mismo padre.",
+    "criterio": "Respetar las 24 cifras ternarias del corte 16 y descontar la serie de seis sin duplicar su aporte.",
+    "decision": "No sumar ese porcentaje a los del censo de 6800 padres.",
+    "casos": [
+      {
+        "via": "cruce20261218/LATERALES.md · Conservar la referencia del piloto",
+        "vinculo": "En 212383, con H=8192, el resto de la prueba pasa aproximadamente de 1,9400880469·10^(−128) a 1,7255095562·10^(−128) del padre. La disminución relativa es del 11,06024497 %.",
+        "limite": "Cálculo entero y presentación decimal. La referencia del piloto difiere de la de la cuenta conjunta.",
+        "clave": "zorro_cruce_lateral_piloto"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+        "alcance": "Medir el ahorro frente a la prueba anterior en el mismo padre.",
+        "enlace": "No sumar ese porcentaje a los del censo de 6800 padres.",
+        "falta": "Cálculo entero y presentación decimal. La referencia del piloto difiere de la de la cuenta conjunta."
+      }
+    ]
+  },
+  {
+    "id": "A307",
+    "fecha": "2026-12-18",
+    "metodo": "Medir el avance global",
+    "mapa": "T",
+    "unidad": "fracción de orígenes con socio menor",
+    "dominio": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+    "meta": "Determinar el primer cruce del 99,9 % desde H=30.",
+    "criterio": "Contrastar los enteros por inversión y propagación e incorporar la parte original de Ratón una vez.",
+    "decision": "Conservar las 6800 obligaciones aunque la densidad del resto sea pequeña.",
+    "casos": [
+      {
+        "via": "cruce20261218/LATERALES.md · Medir el avance global",
+        "vinculo": "La cobertura global pasa de 99,8956608 % en H=45 a 99,9082140 % en H=46. En H=8192 queda una fracción pendiente aproximada de 1,15371·10^(−127) entre los 6800 y 1,33010·10^(−129) en el total.",
+        "limite": "Implementaciones exteriores con los controles de lectura.csv y avance.csv. La fecha H limita la información leída, no la hora del encuentro.",
+        "clave": "zorro_cruce_corte46"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos aun tras 1. En los 6800 padres r+589824t con t≥0 se investiga una reunión con un positivo menor en dos relojes libres. Para H≥30 la prueba conjunta usa 6800·2^(H−15)·3^14 unidades. La del piloto conserva su propia referencia de 24 cifras ternarias.",
+        "alcance": "Determinar el primer cruce del 99,9 % desde H=30.",
+        "enlace": "Conservar las 6800 obligaciones aunque la densidad del resto sea pequeña.",
+        "falta": "Implementaciones exteriores con los controles de lectura.csv y avance.csv. La fecha H limita la información leída, no la hora del encuentro."
+      }
+    ]
+  },
+  {
+    "id": "C318",
+    "fecha": "2026-12-18",
+    "metodo": "Seguir al mismo origen más allá de K",
+    "mapa": "T y C",
+    "unidad": "trayectoria y suma de recíprocos de orígenes",
+    "dominio": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+    "meta": "Controlar las entradas impares en cada prefijo de T.",
+    "criterio": "Reiniciar en los mínimos inclinados y acotar por origen el coste de las visitas malas.",
+    "decision": "Conservar el mismo x para comparar las fechas clásicas.",
+    "casos": [
+      {
+        "via": "cruce20261218/RITMO.md · Seguir al mismo origen más allá de K",
+        "vinculo": "Salvo peso finito hay un t con T^t x<K^30 y en toda fecha i≤t se tiene valor absoluto de ln(T^i x)+di−ln x y de 2wᵢ(x)−i a lo sumo E, donde wᵢ cuenta impares antes de i.",
+        "limite": "El control termina al alcanzar la barrera. No implica que todas las trayectorias la alcancen.",
+        "clave": "zorro_cruce_ritmo_t"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+        "alcance": "Controlar las entradas impares en cada prefijo de T.",
+        "enlace": "Conservar el mismo x para comparar las fechas clásicas.",
+        "falta": "El control termina al alcanzar la barrera. No implica que todas las trayectorias la alcancen."
+      }
+    ]
+  },
+  {
+    "id": "B309",
+    "fecha": "2026-12-18",
+    "metodo": "Incluir los pasos intermedios del clásico",
+    "mapa": "T y C",
+    "unidad": "trayectoria y suma de recíprocos de orígenes",
+    "dominio": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+    "meta": "No perder los valores entre un impar y su división en T.",
+    "criterio": "Usar la fecha i+wᵢ(x) del mapa clásico y el margen R=2E+30 ln K+3.",
+    "decision": "Exigir el margen de altura de las dos ramas antes de comparar testigos.",
+    "casos": [
+      {
+        "via": "cruce20261218/RITMO.md · Incluir los pasos intermedios del clásico",
+        "vinculo": "Salvo peso finito hay s con C^s x<K^30, desviación de vs respecto de ln x a lo sumo R y desviación de ln(Cʲx)+vj respecto de ln x a lo sumo R en cada j≤s.",
+        "limite": "El resultado no fija un tiempo común de descenso para todo el padre.",
+        "clave": "zorro_cruce_ritmo_c"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+        "alcance": "No perder los valores entre un impar y su división en T.",
+        "enlace": "Exigir el margen de altura de las dos ramas antes de comparar testigos.",
+        "falta": "El resultado no fija un tiempo común de descenso para todo el padre."
+      }
+    ]
+  },
+  {
+    "id": "A308",
+    "fecha": "2026-12-18",
+    "metodo": "Permitir elegir la forma afín después de mirar",
+    "mapa": "T y C",
+    "unidad": "parámetro positivo u",
+    "dominio": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+    "meta": "Hacer simultánea la reserva de altura en una lista de ramas.",
+    "criterio": "Tomar k=⌊log₂ u⌋, H>0 con k<2^H y naturales a>0,b≥0 con a+b≤2^H.",
+    "decision": "Usar las mismas excepciones para las dos formas al detectar una uve temprana.",
+    "casos": [
+      {
+        "via": "cruce20261218/RITMO.md · Permitir elegir la forma afín después de mirar",
+        "vinculo": "Fuera de un único conjunto con suma de 1/u finita se dispone del perfil de T para todas las formas au+b y todos los H admitidos, con barrera 2^(120H) y error 2L(H,k+1+H).",
+        "limite": "Para que el margen resulte sublineal en ln u se toma H=o(k).",
+        "clave": "zorro_cruce_ritmo_afin"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo y C clásico en positivos incluso tras 1. K=⌊log₂ x⌋, h=⌊log₂ K⌋, d=ln 2−(ln 3)/2, v=ln(4/3)/3, L(h,b)=200√((h+1)b)+2·10^9(h+1) y E=2L(h,K). Peso finito significa convergencia de la suma de 1/x en los orígenes excluidos.",
+        "alcance": "Hacer simultánea la reserva de altura en una lista de ramas.",
+        "enlace": "Usar las mismas excepciones para las dos formas al detectar una uve temprana.",
+        "falta": "Para que el margen resulte sublineal en ln u se toma H=o(k)."
+      }
+    ]
+  },
+  {
+    "id": "C319",
+    "fecha": "2026-12-18",
+    "metodo": "Pasar del punto a la familia en T",
+    "mapa": "T y C",
+    "unidad": "par de formas afines en un parámetro común",
+    "dominio": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+    "meta": "Precisar qué coincidencia garantiza un mismo socio para todos los parámetros compatibles.",
+    "criterio": "Exigir T^i x=T^j y a dos fechas tempranas y conservar au módulo 2^i.",
+    "decision": "Comprobar por separado que el socio propuesto es positivo y menor en la familia.",
+    "casos": [
+      {
+        "via": "cruce20261218/LIBRES.md · Pasar del punto a la familia en T",
+        "vinculo": "Las pendientes satisfacen a·3^wᵢ(x)·2^j=c·3^wⱼ(y)·2^i. Para todo u′≥0 con au′≡au módulo 2^i se conserva también cu′≡cu módulo 2^j y se repite el encuentro a los mismos índices.",
+        "limite": "Sólo se exige la reserva al par de partida. Un encuentro por sí solo no verifica el orden del visitante.",
+        "clave": "zorro_cruce_rigidez"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+        "alcance": "Precisar qué coincidencia garantiza un mismo socio para todos los parámetros compatibles.",
+        "enlace": "Comprobar por separado que el socio propuesto es positivo y menor en la familia.",
+        "falta": "Sólo se exige la reserva al par de partida. Un encuentro por sí solo no verifica el orden del visitante."
+      }
+    ]
+  },
+  {
+    "id": "B310",
+    "fecha": "2026-12-18",
+    "metodo": "Recuperar los dos relojes clásicos",
+    "mapa": "T y C",
+    "unidad": "par de formas afines en un parámetro común",
+    "dominio": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+    "meta": "Transportar también una cita intermedia de C.",
+    "criterio": "Si C^s x=C^t y a fechas tempranas, alinear los pasos con T e invertir la última división común cuando corresponda.",
+    "decision": "Trabajar con las congruencias del mismo u antes de combinar dos reducciones.",
+    "casos": [
+      {
+        "via": "cruce20261218/LIBRES.md · Recuperar los dos relojes clásicos",
+        "vinculo": "Para conservar la cita clásica en s,t basta au′≡au módulo 2^(s+1). También bastan las dos congruencias de au y cu en módulos 2^s y 2^t respectivamente.",
+        "limite": "Las condiciones son suficientes. La cita puede ocurrir a distintas horas en las dos ramas.",
+        "clave": "zorro_cruce_rigidez_c"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+        "alcance": "Transportar también una cita intermedia de C.",
+        "enlace": "Trabajar con las congruencias del mismo u antes de combinar dos reducciones.",
+        "falta": "Las condiciones son suficientes. La cita puede ocurrir a distintas horas en las dos ramas."
+      }
+    ]
+  },
+  {
+    "id": "A309",
+    "fecha": "2026-12-18",
+    "metodo": "Volver a la partícula del lector bajo reserva",
+    "mapa": "T y C",
+    "unidad": "par de formas afines en un parámetro común",
+    "dominio": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+    "meta": "Contrastar la prueba puntual con la identidad de todas las continuaciones.",
+    "criterio": "Tomar a=3^r, c=3^p y l+1 temprano en T, con la reserva exigida por la ficha.",
+    "decision": "Descontar estas coincidencias familiares antes de estudiar la última pareja.",
+    "casos": [
+      {
+        "via": "cruce20261218/LIBRES.md · Volver a la partícula del lector bajo reserva",
+        "vinculo": "Una cita de T hasta l, una cita de C hasta l+wₗ(x) y l+wₗ(y), y el acuerdo en l de valores y exponentes para todo u′≡u módulo 2^l son equivalentes bajo la reserva de altura.",
+        "limite": "El resultado depende de la reserva. Los exponentes incluyen r y p, y no se aplica a cualquier cita tardía.",
+        "clave": "zorro_cruce_exponentes"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, x=au+b, y=cu+e con u>0, a,c positivos y b,e naturales. En el perfil de Ritmo las fechas tempranas cumplen di+50E≤ln u para T o vs+55E≤ln u para C, con el error de las dos ramas de la ficha. Se excluyen parámetros de suma de recíprocos finita.",
+        "alcance": "Contrastar la prueba puntual con la identidad de todas las continuaciones.",
+        "enlace": "Descontar estas coincidencias familiares antes de estudiar la última pareja.",
+        "falta": "El resultado depende de la reserva. Los exponentes incluyen r y p, y no se aplica a cualquier cita tardía."
+      }
+    ]
+  },
+  {
+    "id": "C320",
+    "fecha": "2026-12-18",
+    "metodo": "Separar la bajada de la cita",
+    "mapa": "T",
+    "unidad": "dos enteros positivos consecutivos",
+    "dominio": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+    "meta": "Fijar un origen real de la rama piloto y su vecino.",
+    "criterio": "Certificar el entero t por cuadrados consecutivos y recorrer T desde los dos valores.",
+    "decision": "Mantener los dos tiempos de encuentro independientes.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Separar la bajada de la cita",
+        "vinculo": "A y B tienen 8212 cifras binarias. El primer paso bajo el propio origen es el 1 en A y el 21 en B.",
+        "limite": "Caso exacto en Lean. B tiene un menor aunque todavía no se haya visto su reunión con A.",
+        "clave": "zorro_cruce_salon_baja"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+        "alcance": "Fijar un origen real de la rama piloto y su vecino.",
+        "enlace": "Mantener los dos tiempos de encuentro independientes.",
+        "falta": "Caso exacto en Lean. B tiene un menor aunque todavía no se haya visto su reunión con A."
+      }
+    ]
+  },
+  {
+    "id": "B311",
+    "fecha": "2026-12-18",
+    "metodo": "Medir el precio de los disfraces",
+    "mapa": "T",
+    "unidad": "dos enteros positivos consecutivos",
+    "dominio": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+    "meta": "Contrastar a la vez el peso y la longitud máxima de copia en el mismo prefijo.",
+    "criterio": "Tomar las primeras K paridades en ambas ramas y comprobar todos los comienzos y las quince fases.",
+    "decision": "Distinguir el número de tramos de la cobertura por copias largas.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Medir el precio de los disfraces",
+        "vinculo": "En A y B hay 4115 y 4016 impares y se requieren como mínimo 2032 y 2038 tramos. Las copias ininterrumpidas máximas tienen longitudes 15 y 21, respectivamente.",
+        "limite": "CosteDosMil y MaximasDosMil verifican los enteros en Lean. El corte es K y no la fecha de reunión.",
+        "clave": "zorro_cruce_salon_prefijo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+        "alcance": "Contrastar a la vez el peso y la longitud máxima de copia en el mismo prefijo.",
+        "enlace": "Distinguir el número de tramos de la cobertura por copias largas.",
+        "falta": "CosteDosMil y MaximasDosMil verifican los enteros en Lean. El corte es K y no la fecha de reunión."
+      }
+    ]
+  },
+  {
+    "id": "A310",
+    "fecha": "2026-12-18",
+    "metodo": "Seguir el baile hasta la primera uve",
+    "mapa": "T",
+    "unidad": "dos enteros positivos consecutivos",
+    "dominio": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+    "meta": "Comprobar cuánto separa al primer encuentro de la visita a 1.",
+    "criterio": "Usar los predecesores 5 y 16 para excluir cualquier par de fechas anterior.",
+    "decision": "Registrar la uve y los tres pasos efectivos de 8 a 1.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Seguir el baile hasta la primera uve",
+        "vinculo": "La primera reunión es en 8 a las fechas 39710 desde A y 39304 desde B. Las primeras visitas a 1 ocurren en 39713 y 39307, respectivamente.",
+        "limite": "El visitante A es menor pero el caso concreto no cubre el resto de los parámetros del piloto.",
+        "clave": "zorro_cruce_salon_uve",
+        "encuentro": {
+          "origen": "212383+589824t",
+          "visitante": "212382+589824t",
+          "sitio": "8",
+          "pasos_origen": "39304",
+          "pasos_visitante": "39710",
+          "tramos": [
+            {
+              "desde": "8",
+              "hasta": "4",
+              "pasos": 1
+            },
+            {
+              "desde": "4",
+              "hasta": "2",
+              "pasos": 1
+            },
+            {
+              "desde": "2",
+              "hasta": "1",
+              "pasos": 1
+            }
+          ]
+        }
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. Se fija t=⌊(√19−3)·2^8192⌋, B=212383+589824t y A=B−1. Las fechas empiezan en 0. K=8211 es el logaritmo binario entero común. Las copias usan las fases de −1, −5 y −17.",
+        "alcance": "Comprobar cuánto separa al primer encuentro de la visita a 1.",
+        "enlace": "Registrar la uve y los tres pasos efectivos de 8 a 1.",
+        "falta": "El visitante A es menor pero el caso concreto no cubre el resto de los parámetros del piloto."
+      }
+    ]
+  },
+  {
+    "id": "C321",
+    "fecha": "2026-12-18",
+    "metodo": "Imponer separación en cada paso",
+    "mapa": "T",
+    "unidad": "fracción de palabras y suma de recíprocos",
+    "dominio": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+    "meta": "Medir cuántas parejas respetan el desnivel desde la entrada.",
+    "criterio": "Para x=c+wi, w impar positivo y 0≤i<2^k, fijar dos estados con desnivel inicial mayor que B≥0.",
+    "decision": "Usar esta cota como denominador al condicionar las cuentas del salón.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Imponer separación en cada paso",
+        "vinculo": "La fracción cuyo desnivel es estrictamente mayor que B en todas las fechas de 0 a k es al menos 1/√(1+3k).",
+        "limite": "Período binario completo. El suceso es una condición sobre exponentes y no una afirmación de separación eterna.",
+        "clave": "zorro_cruce_sostenida"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+        "alcance": "Medir cuántas parejas respetan el desnivel desde la entrada.",
+        "enlace": "Usar esta cota como denominador al condicionar las cuentas del salón.",
+        "falta": "Período binario completo. El suceso es una condición sobre exponentes y no una afirmación de separación eterna."
+      }
+    ]
+  },
+  {
+    "id": "B312",
+    "fecha": "2026-12-18",
+    "metodo": "Revisar las excepciones dentro del grupo elegido",
+    "mapa": "T",
+    "unidad": "fracción de palabras y suma de recíprocos",
+    "dominio": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+    "meta": "Probar el control en ambas ramas aunque se elijan los rezagados.",
+    "criterio": "Descontar a lo sumo 12/(k+1)² del período por fallos del patrón simultáneo.",
+    "decision": "El desnivel sostenido no basta para deducir que una rama necesite una copia muy larga.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Revisar las excepciones dentro del grupo elegido",
+        "vinculo": "Bajo la condición anterior de separación sostenida desde un desnivel inicial mayor que B, la fracción condicional de excepciones al patrón en ambas ramas es a lo sumo 12√(1+3k)/(k+1)², que tiende a cero.",
+        "limite": "No se supone independencia de las dos ramas. La muestra usa la misma palabra de k bits.",
+        "clave": "zorro_cruce_condicional"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+        "alcance": "Probar el control en ambas ramas aunque se elijan los rezagados.",
+        "enlace": "El desnivel sostenido no basta para deducir que una rama necesite una copia muy larga.",
+        "falta": "No se supone independencia de las dos ramas. La muestra usa la misma palabra de k bits."
+      }
+    ]
+  },
+  {
+    "id": "A311",
+    "fecha": "2026-12-18",
+    "metodo": "Exigir la condición a los vecinos de cada padre",
+    "mapa": "T",
+    "unidad": "suma de 1/t para t positivo",
+    "dominio": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+    "meta": "Separar lo que se sabe de los vecinos reales de lo que caracteriza el retiro.",
+    "criterio": "En cada padre r fijar x=r−1+589824t, su vecino x+1, k=⌊log₂ x⌋ y el umbral B.",
+    "decision": "Exigir una diferencia de clase para usar el criterio de retiro.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON.md · Exigir la condición a los vecinos de cada padre",
+        "vinculo": "En cada uno de los 6800 padres y para cada B, la suma de 1/t diverge en los pares rápidos con desnivel mayor que B y razón entre alturas mayor que 3^B al corte aun exigiendo el patrón y el control de copias de seis de la ficha.",
+        "limite": "Rápido se refiere a la barrera de potencia 42 y al reloj de Rapidos. El peso divergente no excluye reuniones posteriores.",
+        "clave": "zorro_cruce_vecinos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos, incluso tras 1. El lector común actúa en formas 3^a x+b, a,b naturales. El desnivel cuenta la diferencia absoluta de exponentes iniciales más impares acumulados en cada rama. El patrón de la ficha controla simultáneamente impares, tramos y copias máximas en las ventanas del prefijo.",
+        "alcance": "Separar lo que se sabe de los vecinos reales de lo que caracteriza el retiro.",
+        "enlace": "Exigir una diferencia de clase para usar el criterio de retiro.",
+        "falta": "Rápido se refiere a la barrera de potencia 42 y al reloj de Rapidos. El peso divergente no excluye reuniones posteriores."
+      }
+    ]
+  },
+  {
+    "id": "C322",
+    "fecha": "2026-12-18",
+    "metodo": "Descontar los solapes",
+    "mapa": "T",
+    "unidad": "ventana de pasos y posiciones distintas",
+    "dominio": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+    "meta": "Comparar comienzos y posiciones cubiertas por copias del mismo largo.",
+    "criterio": "Tomar el centro en las palabras equiponderadas de 2d−1 paridades.",
+    "decision": "Usar esta fracción como centro de la estimación por ventanas.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON_LARGO.md · Descontar los solapes",
+        "vinculo": "Para d≥9 la fracción cubierta es 15(d+1)/2^(d+1)−1056/2^(2d). Para d=12 resulta 12447/524288, mientras que los comienzos tienen frecuencia 15/4096.",
+        "limite": "La identidad es exacta sobre períodos. La tasa de una trayectoria individual requiere un control de error.",
+        "clave": "zorro_cruce_solapes"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+        "alcance": "Comparar comienzos y posiciones cubiertas por copias del mismo largo.",
+        "enlace": "Usar esta fracción como centro de la estimación por ventanas.",
+        "falta": "La identidad es exacta sobre períodos. La tasa de una trayectoria individual requiere un control de error."
+      }
+    ]
+  },
+  {
+    "id": "B313",
+    "fecha": "2026-12-18",
+    "metodo": "Extender el control hasta la barrera",
+    "mapa": "T",
+    "unidad": "ventana de longitud n",
+    "dominio": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+    "meta": "Permitir la elección de una ventana después de observar la trayectoria.",
+    "criterio": "Poner h=⌊log₂ K⌋, E=65536√((h+1)n) y α=718234/2905901.",
+    "decision": "Usar las desviaciones conjuntas sin confundir el descenso separado de ambas ramas con una reunión.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON_LARGO.md · Extender el control hasta la barrera",
+        "vinculo": "Salvo orígenes de suma de 1/x finita se alcanza la barrera. En toda ventana hasta esa entrada, impares y tramos mínimos difieren de n/2 y αn en a lo sumo E. Toda copia ininterrumpida mide a lo sumo 2^38(h+1).",
+        "limite": "Se cuentan los tramos reiniciando al comienzo de la ventana. Las constantes son asintóticas y la prueba no afirma que un origen particular quede fuera de las excepciones.",
+        "clave": "zorro_cruce_camaleonas_ruta"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+        "alcance": "Permitir la elección de una ventana después de observar la trayectoria.",
+        "enlace": "Usar las desviaciones conjuntas sin confundir el descenso separado de ambas ramas con una reunión.",
+        "falta": "Se cuentan los tramos reiniciando al comienzo de la ventana. Las constantes son asintóticas y la prueba no afirma que un origen particular quede fuera de las excepciones."
+      }
+    ]
+  },
+  {
+    "id": "A312",
+    "fecha": "2026-12-18",
+    "metodo": "Medir de nuevo en el piloto",
+    "mapa": "T",
+    "unidad": "dos prefijos hasta 8211^30",
+    "dominio": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+    "meta": "Distinguir cuántas canciones pertenecen a copias de doce o más pasos.",
+    "criterio": "Tomar t=⌊(√19−3)·2^8192⌋, B=212383+589824t, A=B−1 y comprobar tanto las palabras como los intervalos de las fases.",
+    "decision": "En el piloto la separación prolongada coexiste con cambios frecuentes de copia.",
+    "casos": [
+      {
+        "via": "cruce20261218/SALON_LARGO.md · Medir de nuevo en el piloto",
+        "vinculo": "A y B entran bajo 8211^30 en 37897 y 37462 pasos. Las copias de longitud al menos 12 cubren 871 y 943 posiciones. Los máximos son 17 y 21 y los mínimos de tramos son 9380 y 9205.",
+        "limite": "Medición de dos trayectorias concretas con cotejo independiente. El valor de los máximos en el prefijo inicial era 15 y 21.",
+        "clave": "zorro_cruce_camaleonas_piloto"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T de atajo en positivos incluso tras 1. K=⌊log₂ x⌋. Una copia sigue una fase de los tres ciclos negativos. Se fija d≥6 y se cuenta cada posición cubierta una sola vez. En trayectorias se incluye el paso de entrada bajo K^30.",
+        "alcance": "Distinguir cuántas canciones pertenecen a copias de doce o más pasos.",
+        "enlace": "En el piloto la separación prolongada coexiste con cambios frecuentes de copia.",
+        "falta": "Medición de dos trayectorias concretas con cotejo independiente. El valor de los máximos en el prefijo inicial era 15 y 21."
+      }
+    ]
+  },
+  {
+    "id": "C323",
+    "fecha": "2026-12-18",
+    "metodo": "Encontrar el piso de la supervivencia",
+    "mapa": "T",
+    "unidad": "fracción de 2^k palabras comunes y masa de parámetros",
+    "dominio": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+    "meta": "Decidir si el fallo de fusión puede tener media finita.",
+    "criterio": "Tomar dos partículas distintas y G igual al máximo de 1 y su diferencia absoluta de exponentes iniciales.",
+    "decision": "Conservar el desfase en la cuenta y no imponer un cierre en una fecha común.",
+    "casos": [
+      {
+        "via": "cruce20261218/PAREJAS.md · Encontrar el piso de la supervivencia",
+        "vinculo": "Para todo k≥0 se cumple Sₖ≥G/√(G²+3k). La cota superior de Banthia da el mismo orden para la pareja fija.",
+        "limite": "El límite de Sₖ es cero. La cota inferior no es la frecuencia exacta ni fija un número de cifras del origen.",
+        "clave": "zorro_cruce_cola_par"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+        "alcance": "Decidir si el fallo de fusión puede tener media finita.",
+        "enlace": "Conservar el desfase en la cuenta y no imponer un cierre en una fecha común.",
+        "falta": "El límite de Sₖ es cero. La cota inferior no es la frecuencia exacta ni fija un número de cifras del origen."
+      }
+    ]
+  },
+  {
+    "id": "B314",
+    "fecha": "2026-12-18",
+    "metodo": "Comparar las esperas truncadas",
+    "mapa": "T",
+    "unidad": "fracción de 2^k palabras comunes y masa de parámetros",
+    "dominio": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+    "meta": "Comprobar si basta quitar unas pocas octavas.",
+    "criterio": "Sumar Sⱼ hasta j<n² y después interpretar las palabras en parámetros positivos.",
+    "decision": "Buscar qué condición adicional distingue desacuerdo permanente y retraso.",
+    "casos": [
+      {
+        "via": "cruce20261218/PAREJAS.md · Comparar las esperas truncadas",
+        "vinculo": "Para estados iniciales distintos la suma de Sⱼ con 0≤j<n² es al menos n/2. La media de primera igualdad de estados es infinita. A k=⌊log₂ x⌋ los fallos tienen suma de 1/x divergente.",
+        "limite": "Lean prueba media_infinita y armonica. No se deduce que una pareja de enteros permanezca separada para siempre.",
+        "clave": "zorro_cruce_media_infinita"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+        "alcance": "Comprobar si basta quitar unas pocas octavas.",
+        "enlace": "Buscar qué condición adicional distingue desacuerdo permanente y retraso.",
+        "falta": "Lean prueba media_infinita y armonica. No se deduce que una pareja de enteros permanezca separada para siempre."
+      }
+    ]
+  },
+  {
+    "id": "A313",
+    "fecha": "2026-12-18",
+    "metodo": "Descontar desniveles pequeños",
+    "mapa": "T",
+    "unidad": "suma de 1/x en vecinos x,x+1",
+    "dominio": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+    "meta": "Comprobar si restringir el desfase elimina la divergencia.",
+    "criterio": "Fijar B natural y observar ambos vecinos en la fecha binaria de x.",
+    "decision": "Mantener la condición de componentes diferentes cuando se aplique la prueba por padre.",
+    "casos": [
+      {
+        "via": "cruce20261218/PAREJAS.md · Descontar desniveles pequeños",
+        "vinculo": "La suma de 1/x con valores distintos y desnivel a lo sumo B no supera (1+12B)·2^5201. Al exigir desnivel mayor que B la serie de separados sigue divergiendo.",
+        "limite": "Se combinan BandaParejas y apertura de ColaPareja, con Distancia para la razón de alturas. El corte sigue siendo finito para cada x.",
+        "clave": "zorro_cruce_banda_par"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Una partícula (a,b) representa 3^a u+b. Ambas leen los mismos k bits bajos de u. El estado incluye exponente y término constante. Sₖ es la proporción de residuos que dejan dos estados distintos.",
+        "alcance": "Comprobar si restringir el desfase elimina la divergencia.",
+        "enlace": "Mantener la condición de componentes diferentes cuando se aplique la prueba por padre.",
+        "falta": "Se combinan BandaParejas y apertura de ColaPareja, con Distancia para la razón de alturas. El corte sigue siendo finito para cada x."
+      }
+    ]
+  },
+  {
+    "id": "C324",
+    "fecha": "2026-12-18",
+    "metodo": "Pagar los empates de la terna",
+    "mapa": "T",
+    "unidad": "terna de estados y palabra binaria común",
+    "dominio": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+    "meta": "Determinar si el tiempo hasta la primera coincidencia tiene media finita.",
+    "criterio": "Usar un área en los niveles distintos y un coste suplementario cuando hay empate de exponentes.",
+    "decision": "Conservar las dos familias que puedan sobrevivir a la primera fusión.",
+    "casos": [
+      {
+        "via": "cruce20261218/TERNAS.md · Pagar los empates de la terna",
+        "vinculo": "La serie de S₃(k) converge para cada terna fija. La espera media hasta que alguna pareja de estados coincida es finita.",
+        "limite": "Lean prueba media_finita sin suponer independencia entre los tres recorridos. No se exige que coincidan los tres.",
+        "clave": "zorro_cruce_ternas_media"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+        "alcance": "Determinar si el tiempo hasta la primera coincidencia tiene media finita.",
+        "enlace": "Conservar las dos familias que puedan sobrevivir a la primera fusión.",
+        "falta": "Lean prueba media_finita sin suponer independencia entre los tres recorridos. No se exige que coincidan los tres."
+      }
+    ]
+  },
+  {
+    "id": "B315",
+    "fecha": "2026-12-18",
+    "metodo": "Dar un exponente a la cola",
+    "mapa": "T",
+    "unidad": "terna de estados y palabra binaria común",
+    "dominio": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+    "meta": "Controlar las pérdidas al cambiar de escala.",
+    "criterio": "Acumular un interés de 1/1000 por unidad de tiempo desplazado con una corrección de cuarto grado.",
+    "decision": "Contabilizar la constante antes de aumentar el tamaño de las listas.",
+    "casos": [
+      {
+        "via": "cruce20261218/TERNAS.md · Dar un exponente a la cola",
+        "vinculo": "Existe una constante A de la terna con S₃(k)≤A·(1+k)^(−1001/1000) para todo k.",
+        "limite": "La constante del teorema exponente depende de los estados iniciales. El control entero independiente revisa 28812 ternas estrictas y 10899 con empate.",
+        "clave": "zorro_cruce_ternas_potencia"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+        "alcance": "Controlar las pérdidas al cambiar de escala.",
+        "enlace": "Contabilizar la constante antes de aumentar el tamaño de las listas.",
+        "falta": "La constante del teorema exponente depende de los estados iniciales. El control entero independiente revisa 28812 ternas estrictas y 10899 con empate."
+      }
+    ]
+  },
+  {
+    "id": "A314",
+    "fecha": "2026-12-18",
+    "metodo": "Conservar una coincidencia para toda la familia",
+    "mapa": "T",
+    "unidad": "parámetro positivo u",
+    "dominio": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+    "meta": "Transportar la fusión a los enteros del laboratorio.",
+    "criterio": "Tomar m≥1 fijo y k=⌊⌊log₂ u⌋/m⌋, y reagrupar cada octava en períodos.",
+    "decision": "En una discrepancia real de clase identificar los dos estados con las dos partes de la lista.",
+    "casos": [
+      {
+        "via": "cruce20261218/TERNAS.md · Conservar una coincidencia para toda la familia",
+        "vinculo": "Salvo un conjunto de u con suma de 1/u finita, alguna pareja de la terna coincide con el mismo exponente en el paso k para todo u′≡u módulo 2^k. En una lista finita fija quedan a lo sumo dos estados con la misma salvedad.",
+        "limite": "La conclusión para listas usa SoloDos. La excepción tiene peso finito y no queda eliminada.",
+        "clave": "zorro_cruce_terna_fisica"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1, para tres formas 3^a u+b con a,b naturales fijos. S₃(k) es la fracción de los 2^k residuos que conservan tres estados distintos dos a dos tras k pasos. Un estado incluye su exponente y constante.",
+        "alcance": "Transportar la fusión a los enteros del laboratorio.",
+        "enlace": "En una discrepancia real de clase identificar los dos estados con las dos partes de la lista.",
+        "falta": "La conclusión para listas usa SoloDos. La excepción tiene peso finito y no queda eliminada."
+      }
+    ]
+  },
+  {
+    "id": "C325",
+    "fecha": "2026-12-18",
+    "metodo": "Permitir una lista creciente",
+    "mapa": "T",
+    "unidad": "formas de una lista y peso de los parámetros",
+    "dominio": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+    "meta": "Mantener sólo dos posibles grupos sin prefijar una pareja.",
+    "criterio": "Sumar los fallos por bandas de k y aplicar la misma lista Aₙ a todos sus subconjuntos.",
+    "decision": "Conservar una única excepción antes de elegir las dos ramas.",
+    "casos": [
+      {
+        "via": "cruce20261218/LISTAS.md · Permitir una lista creciente",
+        "vinculo": "La suma en k de las fracciones que dejan más de dos estados de Aₙ es finita. Salvo u de suma de 1/u finita, toda sublista de Aₙ queda en a lo sumo dos estados al corte.",
+        "limite": "La escala crece muy lentamente y no justifica extrapolar el teorema a listas arbitrarias.",
+        "clave": "zorro_cruce_listas_dos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+        "alcance": "Mantener sólo dos posibles grupos sin prefijar una pareja.",
+        "enlace": "Conservar una única excepción antes de elegir las dos ramas.",
+        "falta": "La escala crece muy lentamente y no justifica extrapolar el teorema a listas arbitrarias."
+      }
+    ]
+  },
+  {
+    "id": "B316",
+    "fecha": "2026-12-18",
+    "metodo": "Exigir un desnivel creciente",
+    "mapa": "T",
+    "unidad": "formas de una lista y peso de los parámetros",
+    "dominio": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+    "meta": "Separar los estados que aún son distintos sin fijar B constante.",
+    "criterio": "Acotar la ocupación de las bandas pequeñas antes de recortar la lista.",
+    "decision": "Usar el desnivel como condición adicional de las primeras discrepancias.",
+    "casos": [
+      {
+        "via": "cruce20261218/LISTAS.md · Exigir un desnivel creciente",
+        "vinculo": "Salvo u de peso finito, cada par de Aₙ coincide para la progresión binaria completa o difiere en más de B exponentes y la altura mayor supera 3^B veces la menor. Se tiene k^(2499/10000)/2^2499<B≤k^(2499/10000).",
+        "limite": "La disyunción se refiere a la fecha k. No determina si un par se reunirá mucho después.",
+        "clave": "zorro_cruce_listas_desnivel"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+        "alcance": "Separar los estados que aún son distintos sin fijar B constante.",
+        "enlace": "Usar el desnivel como condición adicional de las primeras discrepancias.",
+        "falta": "La disyunción se refiere a la fecha k. No determina si un par se reunirá mucho después."
+      }
+    ]
+  },
+  {
+    "id": "A315",
+    "fecha": "2026-12-18",
+    "metodo": "Contrastar la fusión total con el caso de dos estados",
+    "mapa": "T",
+    "unidad": "fracción en los 2^(n+j) residuos de una lista de vecinos",
+    "dominio": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+    "meta": "Medir el coste de pasar de dos a un solo estado.",
+    "criterio": "Fijar ahora n≥1, j≥0 y los 2^n vecinos de nivel cero, y elegir los niveles extremos tras los primeros n bits.",
+    "decision": "El último desacuerdo sigue necesitando un argumento distinto de sumar los fallos de las ternas.",
+    "casos": [
+      {
+        "via": "cruce20261218/LISTAS.md · Contrastar la fusión total con el caso de dos estados",
+        "vinculo": "La fracción con más de un estado en n+j pasos está entre n/√(n²+3j) y (32+2^40·2^5200)n/√(n+j). Antes de n es 1.",
+        "limite": "Este n es un parámetro libre para la lista de vecinos. La cota superior puede exceder 1.",
+        "clave": "zorro_cruce_lista_vecinos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Sea k=⌊⌊log₂ u⌋/m⌋ con m≥1 fijo y u positivo. Para k≥1 se toma h=⌊⌊log₂ k⌋/10000⌋, n=2^h, B=2^(2499h). Aₙ contiene las formas 3^a u+b con 0≤a≤n y 0≤b<2^n. Se usa T incluso tras 1.",
+        "alcance": "Medir el coste de pasar de dos a un solo estado.",
+        "enlace": "El último desacuerdo sigue necesitando un argumento distinto de sumar los fallos de las ternas.",
+        "falta": "Este n es un parámetro libre para la lista de vecinos. La cota superior puede exceder 1."
+      }
+    ]
+  },
+  {
+    "id": "C326",
+    "fecha": "2026-12-18",
+    "metodo": "Fijar el coste de bajar a una altura intermedia",
+    "mapa": "T y C",
+    "unidad": "origen positivo z y sus prefijos",
+    "dominio": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+    "meta": "Poder exigir la rapidez de todas las ramas del bloque.",
+    "criterio": "Para ℓ=⌊log₂ z⌋ pedir algún j≤512ℓ con T^j z<ℓ^42.",
+    "decision": "No atribuir el significado de llegada a 1 a la rapidez.",
+    "casos": [
+      {
+        "via": "cruce20261218/BLOQUES.md · Fijar el coste de bajar a una altura intermedia",
+        "vinculo": "La suma de 1/z sobre los positivos que fallan esta prueba es finita. Se puede exigir simultáneamente rapidez en las 2D+2 entradas del bloque y su salida, salvo x de peso finito.",
+        "limite": "Se usa el traslado a las formas afines de la ficha. La cota termina en una altura dependiente de la entrada.",
+        "clave": "zorro_cruce_bloque_rapido"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+        "alcance": "Poder exigir la rapidez de todas las ramas del bloque.",
+        "enlace": "No atribuir el significado de llegada a 1 a la rapidez.",
+        "falta": "Se usa el traslado a las formas afines de la ficha. La cota termina en una altura dependiente de la entrada."
+      }
+    ]
+  },
+  {
+    "id": "B317",
+    "fecha": "2026-12-18",
+    "metodo": "Localizar la salida impar",
+    "mapa": "T y C",
+    "unidad": "suma de 1/x por origen que discrepa",
+    "dominio": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+    "meta": "Explicar qué obliga a comparar el bloque con 3(x+D)+2.",
+    "criterio": "Si F tiene densidad común entre cero y uno, conservar F en el intervalo anterior y buscar el primer fallo al doblar.",
+    "decision": "Añadir los controles de coincidencia, rapidez y desnivel sin perder la divergencia.",
+    "casos": [
+      {
+        "via": "cruce20261218/BLOQUES.md · Localizar la salida impar",
+        "vinculo": "Para una marca del mínimo de densidad estrictamente intermedia diverge la suma de 1/x con F en todos los enteros de x a x+2D y fallo en 3(x+D)+2. También diverge para la marca contraria.",
+        "limite": "Se combinan Perdida, Meseta e HijoImpar. La conservación global excluye una salida par.",
+        "clave": "zorro_cruce_bloque_impar"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+        "alcance": "Explicar qué obliga a comparar el bloque con 3(x+D)+2.",
+        "enlace": "Añadir los controles de coincidencia, rapidez y desnivel sin perder la divergencia.",
+        "falta": "Se combinan Perdida, Meseta e HijoImpar. La conservación global excluye una salida par."
+      }
+    ]
+  },
+  {
+    "id": "A316",
+    "fecha": "2026-12-18",
+    "metodo": "Decidir el padre por la serie filtrada",
+    "mapa": "T y C",
+    "unidad": "suma de 1/x por origen que discrepa",
+    "dominio": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+    "meta": "Aislar la única discrepancia que implica un mínimo en el padre.",
+    "criterio": "Exigir Reunion de la ficha, con igualdad de estados del bloque en k, separación de y en exponente y altura y rapidez de todas las formas.",
+    "decision": "Mantener explícita la condición de componente, incluso cuando todas las ramas bajan pronto.",
+    "casos": [
+      {
+        "via": "cruce20261218/BLOQUES.md · Decidir el padre por la serie filtrada",
+        "vinculo": "El padre se retira si y sólo si la suma de 1/x con Reunion, F(x) y fallo de F(y) es finita. Vale también con las marcas intercambiadas. Para el criterio universal se exige que x e y nunca se reúnan.",
+        "limite": "El recíproco necesita la marca permanente. El observador x no tiene que pertenecer al padre que se desea retirar.",
+        "clave": "zorro_cruce_bloque_retiro"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos, la marca F(x) indica que el mínimo de reunión clásica de x pertenece al padre a+wt con a>1, w>0 y t≥0. Fijar m≥1, D,B≥0 enteros, k=⌊⌊log₂ x⌋/m⌋ e y=3(x+D)+2. Se usa T tras 1.",
+        "alcance": "Aislar la única discrepancia que implica un mínimo en el padre.",
+        "enlace": "Mantener explícita la condición de componente, incluso cuando todas las ramas bajan pronto.",
+        "falta": "El recíproco necesita la marca permanente. El observador x no tiene que pertenecer al padre que se desea retirar."
+      }
+    ]
+  },
+  {
+    "id": "C327",
+    "fecha": "2026-12-18",
+    "metodo": "Derivar la forma de la primera discrepancia",
+    "mapa": "T y C",
+    "unidad": "suma de 1/u, una vez por parámetro",
+    "dominio": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+    "meta": "Reducir las formas que hay que comparar al pasar de 2u+e a u.",
+    "criterio": "Aplicar T a cada forma y distinguir la paridad de 3^a e+b para e en 0,1.",
+    "decision": "Descontar los cambios de escala antes de preguntar por el mínimo.",
+    "casos": [
+      {
+        "via": "cruce20261218/CAPAS_ALTAS.md · Derivar la forma de la primera discrepancia",
+        "vinculo": "Toda salida del bloque procede de a=D con 3^D e+b=2j+1 y tiene forma 3^(D+1)u+3j+2 con j<L·3^D y 2j+1<(L+1)3^D.",
+        "limite": "La geometría de las formas no determina su clase de reunión. El control exterior coteja 826392 hijos y 275548 salidas.",
+        "clave": "zorro_cruce_capa_salida"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+        "alcance": "Reducir las formas que hay que comparar al pasar de 2u+e a u.",
+        "enlace": "Descontar los cambios de escala antes de preguntar por el mínimo.",
+        "falta": "La geometría de las formas no determina su clase de reunión. El control exterior coteja 826392 hijos y 275548 salidas."
+      }
+    ]
+  },
+  {
+    "id": "B318",
+    "fecha": "2026-12-18",
+    "metodo": "Probar el criterio frente a un objetivo del piloto",
+    "mapa": "T y C",
+    "unidad": "suma de 1/u, una vez por parámetro",
+    "dominio": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+    "meta": "Comprobar si la sola rareza de las visitas basta para anular la serie.",
+    "criterio": "Fijar un objetivo a>8 con 3∤a y tomar la marca de visita por T, incluida la fecha cero.",
+    "decision": "Conservar esta prueba de contraste frente a cualquier argumento que use sólo invariancia por encima de un umbral.",
+    "casos": [
+      {
+        "via": "cruce20261218/CAPAS_ALTAS.md · Probar el criterio frente a un objetivo del piloto",
+        "vinculo": "Las dos orientaciones de Cerro tienen suma de 1/u divergente para la marca de visita al objetivo. Se aplica a cada 212383+589824t₀ fijo.",
+        "limite": "Visitar a puede dejar de ser cierto después de pasar por ese valor. Tal cambio es imposible para una marca de clase.",
+        "clave": "zorro_cruce_capa_piloto"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+        "alcance": "Comprobar si la sola rareza de las visitas basta para anular la serie.",
+        "enlace": "Conservar esta prueba de contraste frente a cualquier argumento que use sólo invariancia por encima de un umbral.",
+        "falta": "Visitar a puede dejar de ser cierto después de pasar por ese valor. Tal cambio es imposible para una marca de clase."
+      }
+    ]
+  },
+  {
+    "id": "A317",
+    "fecha": "2026-12-18",
+    "metodo": "Formular la obligación exacta en la capa siguiente",
+    "mapa": "T y C",
+    "unidad": "suma de 1/u, una vez por parámetro",
+    "dominio": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+    "meta": "Reducir el criterio a las salidas 3j+2 aun con listas variables.",
+    "criterio": "Tomar como marca que el mínimo esté en el padre, o en la versión universal exigir componentes diferentes.",
+    "decision": "Se mantienen abiertos los 6800 padres.",
+    "casos": [
+      {
+        "via": "cruce20261218/CAPAS_ALTAS.md · Formular la obligación exacta en la capa siguiente",
+        "vinculo": "Retirar un padre equivale a la finitud de la serie de Cerro para su marca de mínimo o para la complementaria. La finitud sobre u con alguna salida de Prueba que nunca se reúne con u equivale a Collatz.",
+        "limite": "Lean prueba las equivalencias, no la finitud de las series. Se cobra una sola vez cada u aunque haya varias salidas.",
+        "clave": "zorro_cruce_capa_retiro"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "T en positivos incluso tras 1. Se emplea el bloque de formas 3^a u+b con 0≤a≤D y 0≤b<L·3^a para una tabla admisible de la ficha. Cerro exige la partición por la marca, el acuerdo del bloque y una salida que cumple Prueba con la marca contraria. Se admite reunión clásica con fechas libres.",
+        "alcance": "Reducir el criterio a las salidas 3j+2 aun con listas variables.",
+        "enlace": "Se mantienen abiertos los 6800 padres.",
+        "falta": "Lean prueba las equivalencias, no la finitud de las series. Se cobra una sola vez cada u aunque haya varias salidas."
+      }
+    ]
+  },
+  {
+    "id": "C328",
+    "fecha": "2026-12-18",
+    "metodo": "Retener sólo parejas rápidas y lejanas",
+    "mapa": "T y C",
+    "unidad": "suma de 1/q por parámetro",
+    "dominio": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+    "meta": "Determinar si el desnivel basta para distinguir una excepción.",
+    "criterio": "Observar T al corte ⌊log₂ x⌋ y aplicar la condición de rapidez con barrera propia.",
+    "decision": "Añadir el requisito de separación en los dos relojes libres.",
+    "casos": [
+      {
+        "via": "cruce20261218/FRONTERA.md · Retener sólo parejas rápidas y lejanas",
+        "vinculo": "En la fila 19 la suma de 1/q de pares rápidos con desnivel mayor que B y razón de alturas mayor que 3^B diverge para cada B fijo.",
+        "limite": "Esta conclusión aún permite un encuentro a dos horas distintas.",
+        "clave": "zorro_cruce_fila_banda"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+        "alcance": "Determinar si el desnivel basta para distinguir una excepción.",
+        "enlace": "Añadir el requisito de separación en los dos relojes libres.",
+        "falta": "Esta conclusión aún permite un encuentro a dos horas distintas."
+      }
+    ]
+  },
+  {
+    "id": "B319",
+    "fecha": "2026-12-18",
+    "metodo": "Conservar el desacuerdo real",
+    "mapa": "T y C",
+    "unidad": "suma de 1/q por parámetro",
+    "dominio": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+    "meta": "Verificar qué parte del criterio se mantiene al exigir toda la barrera.",
+    "criterio": "Añadir a F(x)≠F(y) la condición Barrera de la ficha, con clasificación de la lista y sin uves tempranas.",
+    "decision": "Mantener la marca de mínimo en la dirección suficiente.",
+    "casos": [
+      {
+        "via": "cruce20261218/FRONTERA.md · Conservar el desacuerdo real",
+        "vinculo": "Retirar el padre equivale a que la suma de 1/q sobre esas discrepancias sea finita. Si sólo se exige no tener uve en el plazo temprano, la suma diverge.",
+        "limite": "Las fechas permitidas se fijan como en Libres. La separación hasta un corte no implica una discrepancia real de clases.",
+        "clave": "zorro_cruce_fila_libre"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+        "alcance": "Verificar qué parte del criterio se mantiene al exigir toda la barrera.",
+        "enlace": "Mantener la marca de mínimo en la dirección suficiente.",
+        "falta": "Las fechas permitidas se fijan como en Libres. La separación hasta un corte no implica una discrepancia real de clases."
+      }
+    ]
+  },
+  {
+    "id": "A318",
+    "fecha": "2026-12-18",
+    "metodo": "Contrastar con la visita a un punto",
+    "mapa": "T y C",
+    "unidad": "suma de 1/q por parámetro",
+    "dominio": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+    "meta": "Buscar un caso de control con el mismo aspecto al principio y otra conclusión.",
+    "criterio": "Fijar antes de sumar un objetivo 212383+589824t₀ y distinguir quién lo visita por T.",
+    "decision": "Usar el contraste para detectar argumentos que también excluirían estas visitas.",
+    "casos": [
+      {
+        "via": "cruce20261218/FRONTERA.md · Contrastar con la visita a un punto",
+        "vinculo": "Las discrepancias de visita al objetivo fijo de 212383 siguen teniendo peso infinito incluso con la barrera de relojes libres y los controles de imitación en las ramas fijadas.",
+        "limite": "La marca de visita sólo se conserva por encima del objetivo. FilaLibre y CierreSalon separan las dos pruebas.",
+        "clave": "zorro_cruce_fila_objetivo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para q=24t+19 con t≥0, x=4q−2 e y=4q−1, se usan T y C en positivos tras 1. La marca F expresa que el mínimo de reunión se encuentra en un padre dado. Se fijan B≥0, el margen ε>0 y la lista de formas antes de sumar.",
+        "alcance": "Buscar un caso de control con el mismo aspecto al principio y otra conclusión.",
+        "enlace": "Usar el contraste para detectar argumentos que también excluirían estas visitas.",
+        "falta": "La marca de visita sólo se conserva por encima del objetivo. FilaLibre y CierreSalon separan las dos pruebas."
+      }
+    ]
+  },
+  {
+    "id": "C329",
+    "fecha": "2026-12-18",
+    "metodo": "Elegir después de ver los datos",
+    "mapa": "T y C",
+    "unidad": "un representante por bloque en N observaciones",
+    "dominio": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+    "meta": "Permitir elecciones adversas dentro de las bandas.",
+    "criterio": "Pedir que F se conserve por T desde un umbral fijo y tenga densidad común p en progresiones fijas.",
+    "decision": "No sustituirla por una selección libre de orígenes en toda la muestra.",
+    "casos": [
+      {
+        "via": "cruce20261218/MUESTRAS.md · Elegir después de ver los datos",
+        "vinculo": "Para cualquier elección de los restos individuales R(N,i), la proporción de F entre los zᵢ converge a p.",
+        "limite": "La regla toma un representante por bloque, bajo la condición de crecimiento indicada.",
+        "clave": "zorro_cruce_elegidas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+        "alcance": "Permitir elecciones adversas dentro de las bandas.",
+        "enlace": "No sustituirla por una selección libre de orígenes en toda la muestra.",
+        "falta": "La regla toma un representante por bloque, bajo la condición de crecimiento indicada."
+      }
+    ]
+  },
+  {
+    "id": "B320",
+    "fecha": "2026-12-18",
+    "metodo": "Variar padre y subfamilia a la vez",
+    "mapa": "T y C",
+    "unidad": "un representante por bloque en N observaciones",
+    "dominio": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+    "meta": "Comprobar qué cambia si se seleccionan ramas de los 6800 padres.",
+    "criterio": "Usar zᵢ=P(N,i)+589824(B(N,i)+2^D i), P un padre, 0≤B<2^D y D=o(√log N).",
+    "decision": "Conservar la libertad de selección al comparar muestras con las mismas preguntas.",
+    "casos": [
+      {
+        "via": "cruce20261218/MUESTRAS.md · Variar padre y subfamilia a la vez",
+        "vinculo": "Se conservan los límites de visita bajo 2^547 y 2^640, los de las listas de mínimos y las cargas de los padres, así como la densidad de llegada a 1.",
+        "limite": "El valor de esta última densidad sigue abierto. La selección de un miembro por bloque no implica que todos lleguen a 1.",
+        "clave": "zorro_cruce_subfamilia_movil"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+        "alcance": "Comprobar qué cambia si se seleccionan ramas de los 6800 padres.",
+        "enlace": "Conservar la libertad de selección al comparar muestras con las mismas preguntas.",
+        "falta": "El valor de esta última densidad sigue abierto. La selección de un miembro por bloque no implica que todos lleguen a 1."
+      }
+    ]
+  },
+  {
+    "id": "A319",
+    "fecha": "2026-12-18",
+    "metodo": "Contrastar extremos de selección",
+    "mapa": "T y C",
+    "unidad": "visitas a 10 en 4096 bloques de 16",
+    "dominio": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+    "meta": "Comprobar cuánto puede separar las respuestas una elección en cada bloque.",
+    "criterio": "Recorrer T desde los enteros de 0 a 65535, excluir el 0 del suceso y resolver cada positivo hasta 1024 pasos.",
+    "decision": "Conservar los dos rangos al evaluar una predicción de frecuencias.",
+    "casos": [
+      {
+        "via": "cruce20261218/MUESTRAS.md · Contrastar extremos de selección",
+        "vinculo": "Se observan 61416 visitas a 10. Un resto fijo da de 3815 a 3850 aciertos y elegir el peor o mejor resto en cada bloque da de 2875 a 4095.",
+        "limite": "Muestra finita. Los extremos son compatibles con un límite común.",
+        "clave": "zorro_cruce_muestra10"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Se toman N>0, A=A(N)>0 y zᵢ=Ai+R(N,i) con 0≤i<N y 0≤R(N,i)<A. T es el atajo y C el mapa clásico en los positivos, incluso tras 1. Se exige que (⌊log₂ A⌋+2)/√⌊log₂ N⌋ tienda a 0.",
+        "alcance": "Comprobar cuánto puede separar las respuestas una elección en cada bloque.",
+        "enlace": "Conservar los dos rangos al evaluar una predicción de frecuencias.",
+        "falta": "Muestra finita. Los extremos son compatibles con un límite común."
+      }
+    ]
+  },
+  {
+    "id": "C330",
+    "fecha": "2026-12-18",
+    "metodo": "Reconstruir el arranque del certificado",
+    "mapa": "T, C y S",
+    "unidad": "fila y celda de la tabla inversa",
+    "dominio": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+    "meta": "Conservar la tabla de transición y revisar el reloj de partida.",
+    "criterio": "Iniciar la fila 6 en 846 pasos y reconstruir celdas y perfiles por enteros.",
+    "decision": "Usar el nuevo punto de partida sin cambiar las leyes de la tabla.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUENTA.md · Reconstruir el arranque del certificado",
+        "vinculo": "La reconstrucción recorre 188 filas y 148998 celdas. En la fila 182 el parámetro (q,R,C,x) queda en (2400,2402,313028,26083328), con una reducción de 276 pasos del reloj inicial.",
+        "limite": "Reproducción exterior. La suficiencia de la referencia se demuestra en Arranque846 y RelojTabla.",
+        "clave": "zorro_cruce_arranque846"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+        "alcance": "Conservar la tabla de transición y revisar el reloj de partida.",
+        "enlace": "Usar el nuevo punto de partida sin cambiar las leyes de la tabla.",
+        "falta": "Reproducción exterior. La suficiencia de la referencia se demuestra en Arranque846 y RelojTabla."
+      }
+    ]
+  },
+  {
+    "id": "B321",
+    "fecha": "2026-12-18",
+    "metodo": "Comparar relojes anteriores diferentes",
+    "mapa": "T, C y S",
+    "unidad": "vértice del certificado de déficit",
+    "dominio": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+    "meta": "Reducir el coste de las bifurcaciones sin imponer la misma ruta previa.",
+    "criterio": "Recalcular cada transición entera y contrastar los segmentos de los polígonos por otra vía.",
+    "decision": "Descontar las hojas que no admiten receptor antes de contar orígenes.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUENTA.md · Comparar relojes anteriores diferentes",
+        "vinculo": "El recorrido de 34404 vértices contiene el inicial, 146 terminaciones y 34257 bifurcaciones. Usa 162 de 318 polígonos y termina en (q,R,C,x)=(2400,8434,417321,111279984).",
+        "limite": "Los generadores dan el recorrido y Lean comprueba la cadena por VerificaSaltos. La búsqueda no establece optimalidad.",
+        "clave": "zorro_cruce_saltos"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+        "alcance": "Reducir el coste de las bifurcaciones sin imponer la misma ruta previa.",
+        "enlace": "Descontar las hojas que no admiten receptor antes de contar orígenes.",
+        "falta": "Los generadores dan el recorrido y Lean comprueba la cadena por VerificaSaltos. La búsqueda no establece optimalidad."
+      }
+    ]
+  },
+  {
+    "id": "A320",
+    "fecha": "2026-12-18",
+    "metodo": "Pagar los dos plazos con las hojas restantes",
+    "mapa": "T, C y S",
+    "unidad": "número de impares distintos en N/3<n<N",
+    "dominio": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+    "meta": "Cerrar la cota en todos los tamaños N.",
+    "criterio": "Demostrar N≤2^405924 A(N) para N≥512 y aplicar el piso entero en tamaños menores.",
+    "decision": "Usar el nuevo recuento con ambos plazos sin sustituir por él la densidad de visitas.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUENTA.md · Pagar los dos plazos con las hojas restantes",
+        "vinculo": "Para todo N natural, A(N)≥⌊N/2^405924⌋. Para N≥512 se tiene N≤2^405924 A(N). La densidad de llegada a 1 multiplicada por 2^405924 es al menos 3.",
+        "limite": "El exponente de AllSizes en la revisión contrastada es 414806. El factor de mejora del denominador es 2^8882. No se estima el porcentaje real de llegadas.",
+        "clave": "zorro_cruce_recuento"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En positivos tras 1, T incorpora la división del impar, C es el clásico y S quita todas las potencias de 2 entre impares. A(N) cuenta impares n de N/3<n<N que llegan a 1 tanto en C hasta ⌊10,42818 ln n⌋ como en S hasta ⌊3,47606 ln n⌋. Tablas de Banthia de la revisión 13d5a773.",
+        "alcance": "Cerrar la cota en todos los tamaños N.",
+        "enlace": "Usar el nuevo recuento con ambos plazos sin sustituir por él la densidad de visitas.",
+        "falta": "El exponente de AllSizes en la revisión contrastada es 414806. El factor de mejora del denominador es 2^8882. No se estima el porcentaje real de llegadas."
+      }
+    ]
+  },
+  {
+    "id": "C331",
+    "fecha": "2026-12-18",
+    "metodo": "Proteger una primera entrada impar",
+    "mapa": "T, C y S",
+    "unidad": "recuento de orígenes impares distintos en N/3<n<N",
+    "dominio": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+    "meta": "Evitar que una ruta visite la zona prohibida antes de su destino.",
+    "criterio": "Para b impar y b≤B exigir N≥2^841393 B.",
+    "decision": "Usar la primera entrada para contabilizar mínimos visitados sin duplicarlos.",
+    "casos": [
+      {
+        "via": "cruce20261218/TRONCO.md · Proteger una primera entrada impar",
+        "vinculo": "Existen al menos N/(2^424738 B) impares de la banda que entran por primera vez en [1,B] por b en S y que alcanzan b en C bajo los plazos de la ficha.",
+        "limite": "Las rutas se separan por tiempos y residuos. Los demás orígenes quedan sin clasificar.",
+        "clave": "zorro_cruce_umbral_impar"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+        "alcance": "Evitar que una ruta visite la zona prohibida antes de su destino.",
+        "enlace": "Usar la primera entrada para contabilizar mínimos visitados sin duplicarlos.",
+        "falta": "Las rutas se separan por tiempos y residuos. Los demás orígenes quedan sin clasificar."
+      }
+    ]
+  },
+  {
+    "id": "B322",
+    "fecha": "2026-12-18",
+    "metodo": "Trasladar la primera entrada al mapa clásico",
+    "mapa": "T, C y S",
+    "unidad": "recuento de orígenes impares distintos en N/3<n<N",
+    "dominio": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+    "meta": "Permitir destinos pares sin mezclar los dos calendarios.",
+    "criterio": "Pedir b≤B<2b y N≥2^841393·22b e insertar un predecesor impar.",
+    "decision": "Separar los requisitos aritméticos de la visita y de la primera visita.",
+    "casos": [
+      {
+        "via": "cruce20261218/TRONCO.md · Trasladar la primera entrada al mapa clásico",
+        "vinculo": "Al menos N/(2^424738·22b) impares de la banda entran por primera vez en [1,B] mediante b en C dentro del plazo clásico.",
+        "limite": "Se aplican los datos certificados en TablasInversas. Si se prescinde de la primera entrada y se cumple Piso para un impar se usan los exponentes 840164 y 423509.",
+        "clave": "zorro_cruce_umbral_clasico"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+        "alcance": "Permitir destinos pares sin mezclar los dos calendarios.",
+        "enlace": "Separar los requisitos aritméticos de la visita y de la primera visita.",
+        "falta": "Se aplican los datos certificados en TablasInversas. Si se prescinde de la primera entrada y se cumple Piso para un impar se usan los exponentes 840164 y 423509."
+      }
+    ]
+  },
+  {
+    "id": "A321",
+    "fecha": "2026-12-18",
+    "metodo": "Dar un mínimo de masa de clase",
+    "mapa": "T, C y S",
+    "unidad": "densidad natural en el conjunto de orígenes",
+    "dominio": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+    "meta": "Cuantificar la presencia de un mínimo de reunión ajeno.",
+    "criterio": "Sea m el menor positivo de su clase y R(m)=⌊(3m+1)/2⌋. Aplicar la versión de visita con Piso.",
+    "decision": "Exigir una cota superior independiente antes de retirar una clase.",
+    "casos": [
+      {
+        "via": "cruce20261218/TRONCO.md · Dar un mínimo de masa de clase",
+        "vinculo": "La masa de la clase de m y la carga correspondiente a m módulo 589824 son ambas al menos 3/(2^423509·R(m)).",
+        "limite": "La cota disminuye al aumentar m. No proporciona una constante positiva común a todos los mínimos posibles.",
+        "clave": "zorro_cruce_masa_minimo"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico, T de atajo y S de impar a impar en positivos incluso tras 1. Se elige b positivo coprimo con 3. Los plazos son 10,42818 ln(n/b) en C y 3,47606 ln(n/B) en S en los casos de la ficha. Se incluye la fecha cero.",
+        "alcance": "Cuantificar la presencia de un mínimo de reunión ajeno.",
+        "enlace": "Exigir una cota superior independiente antes de retirar una clase.",
+        "falta": "La cota disminuye al aumentar m. No proporciona una constante positiva común a todos los mínimos posibles."
+      }
+    ]
+  },
+  {
+    "id": "C332",
+    "fecha": "2026-12-18",
+    "metodo": "Elegir el resto y el destino",
+    "mapa": "C, T y S",
+    "unidad": "índice de la progresión prescrita",
+    "dominio": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+    "meta": "Construir un origen en cada padre que alcance un destino dado.",
+    "criterio": "Fijar antes de la palabra un entero positivo x coprimo con 3 y el peso w de los 16 primeros pasos del padre.",
+    "decision": "Insertar ese prefijo en los dos plazos logarítmicos.",
+    "casos": [
+      {
+        "via": "cruce20261218/DIRECTA.md · Elegir el resto y el destino",
+        "vinculo": "Hay un antecesor en el padre que visita x en 257 pasos de T para pesos 11 a 13 y en 951 para pesos 14 a 16. Las tablas de 241 y 935 pasos sirven en 6340 y 460 padres, respectivamente.",
+        "limite": "La fecha es la de visita al destino, sin exigir que sea la primera. El control exterior usa 34030 orígenes.",
+        "clave": "zorro_cruce_paso_padre"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+        "alcance": "Construir un origen en cada padre que alcance un destino dado.",
+        "enlace": "Insertar ese prefijo en los dos plazos logarítmicos.",
+        "falta": "La fecha es la de visita al destino, sin exigir que sea la primera. El control exterior usa 34030 orígenes."
+      }
+    ]
+  },
+  {
+    "id": "B323",
+    "fecha": "2026-12-18",
+    "metodo": "Admitir otros primos",
+    "mapa": "C, T y S",
+    "unidad": "índice de la progresión prescrita",
+    "dominio": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+    "meta": "Comprobar qué parte del ajuste sobrevive fuera de los módulos binarios y ternarios.",
+    "criterio": "Factorizar M=2^j·3^a·m con m coprimo con 6 y ajustar los dígitos ternarios sin alterar el resto módulo m.",
+    "decision": "Conservar el coste específico, menor, cuando se trate de los 6800 padres.",
+    "casos": [
+      {
+        "via": "cruce20261218/DIRECTA.md · Admitir otros primos",
+        "vinculo": "Para todo M>0 y 0≤r<2^(7M²) se obtiene la propiedad de prefijo Cabe con tiempo 12M²+j y coste 12M². En particular se cubren todos los restos reducidos.",
+        "limite": "El experimento separado comprueba 8795 caminos en 49 módulos. La prueba general usa CualquierModulo y PlazoGeneral.",
+        "clave": "zorro_cruce_paso_mixto"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+        "alcance": "Comprobar qué parte del ajuste sobrevive fuera de los módulos binarios y ternarios.",
+        "enlace": "Conservar el coste específico, menor, cuando se trate de los 6800 padres.",
+        "falta": "El experimento separado comprueba 8795 caminos en 49 módulos. La prueba general usa CualquierModulo y PlazoGeneral."
+      }
+    ]
+  },
+  {
+    "id": "A322",
+    "fecha": "2026-12-18",
+    "metodo": "Descontar el coste del prefijo",
+    "mapa": "C, T y S",
+    "unidad": "índice de la progresión prescrita",
+    "dominio": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+    "meta": "Cuantificar la llegada a 1 bajo los dos plazos en toda longitud de muestra.",
+    "criterio": "En los pesos 11 a 16 tomar K igual a 203, 201, 200, 897, 895 y 894 respectivamente.",
+    "decision": "No retirar ningún padre a partir de una fracción de llegadas.",
+    "casos": [
+      {
+        "via": "cruce20261218/DIRECTA.md · Descontar el coste del prefijo",
+        "vinculo": "Para cada r de los 6800 y todo N hay al menos ⌊N/2^(405924+K)⌋ índices i<N que cumplen ambos plazos. Para los módulos y restos del caso mixto vale el mismo piso con K=12M².",
+        "limite": "El piso puede ser cero en las muestras cortas. Los demás índices no quedan certificados por esta cota.",
+        "clave": "zorro_cruce_llegada_padre"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "Para x=Mi+r positivo, 0≤i<N, se pide que x llegue a 1 en C y su parte impar llegue a 1 en S bajo los plazos ⌊10,42818 ln x⌋ y ⌊3,47606 ln x⌋. T es el atajo y se sigue tras 1. El módulo de los padres es 589824.",
+        "alcance": "Cuantificar la llegada a 1 bajo los dos plazos en toda longitud de muestra.",
+        "enlace": "No retirar ningún padre a partir de una fracción de llegadas.",
+        "falta": "El piso puede ser cero en las muestras cortas. Los demás índices no quedan certificados por esta cota."
+      }
+    ]
+  },
+  {
+    "id": "C333",
+    "fecha": "2026-12-18",
+    "metodo": "Detectar el candidato exacto",
+    "mapa": "C",
+    "unidad": "respuesta del lector de dos pasos",
+    "dominio": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+    "meta": "Cubrir también un mínimo divisible por tres.",
+    "criterio": "Para un mínimo de clase m≤X tomar a=m si 3∤m y a=C²m en otro caso.",
+    "decision": "Contar sólo visitas que fuerzan la lectura del mínimo verdadero.",
+    "casos": [
+      {
+        "via": "cruce20261218/RETIRO_FINITO.md · Detectar el candidato exacto",
+        "vinculo": "El valor a es una unidad impar con m≤a≤R(m). Para z≥a que llegue a a en C en no más de 10,42819 ln(z/a) pasos se tiene D_d(z)=m.",
+        "limite": "Usa UnidadCorta para la detección. Que el lector entregue un candidato por sí solo no garantiza su minimalidad.",
+        "clave": "zorro_cruce_diana"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+        "alcance": "Cubrir también un mínimo divisible por tres.",
+        "enlace": "Contar sólo visitas que fuerzan la lectura del mínimo verdadero.",
+        "falta": "Usa UnidadCorta para la detección. Que el lector entregue un candidato por sí solo no garantiza su minimalidad."
+      }
+    ]
+  },
+  {
+    "id": "B324",
+    "fecha": "2026-12-18",
+    "metodo": "Contar en una banda natural",
+    "mapa": "C",
+    "unidad": "respuesta del lector de dos pasos",
+    "dominio": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+    "meta": "Excluir todos los mínimos de un padre r hasta X de una vez.",
+    "criterio": "Tomar N≥U(X) y Aᵣ igual al número de impares z con N/3<z<N y D_d(z)≡r módulo 589824.",
+    "decision": "Mantener el alcance hasta X al cambiar la muestra.",
+    "casos": [
+      {
+        "via": "cruce20261218/RETIRO_FINITO.md · Contar en una banda natural",
+        "vinculo": "Si H(X)·Aᵣ<N, todo miembro del padre r a lo sumo X se reúne con algún positivo menor. Un mínimo m≤X forzaría por sí solo al menos N/H(m) respuestas iguales a m.",
+        "limite": "Datos se aporta en TablasInversas. La desigualdad usada en la dirección suficiente debe ser estricta.",
+        "clave": "zorro_cruce_banda_retiro"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+        "alcance": "Excluir todos los mínimos de un padre r hasta X de una vez.",
+        "enlace": "Mantener el alcance hasta X al cambiar la muestra.",
+        "falta": "Datos se aporta en TablasInversas. La desigualdad usada en la dirección suficiente debe ser estricta."
+      }
+    ]
+  },
+  {
+    "id": "A323",
+    "fecha": "2026-12-18",
+    "metodo": "Comparar el muestreo directo en una progresión",
+    "mapa": "C",
+    "unidad": "respuesta del lector de dos pasos",
+    "dominio": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+    "meta": "Separar el padre observado y el padre que se quiere retirar.",
+    "criterio": "Para x=589824i+b con b uno de los padres de coste K, tomar N≥2^K U(X). Contar Aᵣ respuestas de resto r entre 0≤i<N.",
+    "decision": "Comparar con la cuenta de potencia cuatro quintos para muestras menores.",
+    "casos": [
+      {
+        "via": "cruce20261218/RETIRO_FINITO.md · Comparar el muestreo directo en una progresión",
+        "vinculo": "La desigualdad 2^K H(X)·Aᵣ<N basta para retirar r hasta X. Al contar todas las respuestas diferentes de 1, incluido el 0, la misma condición garantiza llegar a 1 desde todo positivo hasta X.",
+        "limite": "Se combinan lectura_padre con Recoge.retirar y Recoge.unidad de RetiroDirecto. El tamaño requerido sigue siendo muy grande.",
+        "clave": "zorro_cruce_retiro_ap"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico en positivos tras 1. Sean 0<X<2^(19+d), R(X)=⌊(3X+1)/2⌋, U(X)=2^840164·R(X) y H(X)=2^423509·R(X). D_d(z) es el menor candidato de la lista de profundidad d cuya órbita coincide con la de z hasta 2 pasos propios y ⌈7,2283(⌊log₂ z⌋+1)⌉ pasos de z. En vacío o z=0 entrega 0.",
+        "alcance": "Separar el padre observado y el padre que se quiere retirar.",
+        "enlace": "Comparar con la cuenta de potencia cuatro quintos para muestras menores.",
+        "falta": "Se combinan lectura_padre con Recoge.retirar y Recoge.unidad de RetiroDirecto. El tamaño requerido sigue siendo muy grande."
+      }
+    ]
+  },
+  {
+    "id": "C334",
+    "fecha": "2026-12-18",
+    "metodo": "Contar antes de la primera entrada",
+    "mapa": "C y S",
+    "unidad": "orígenes distintos o posiciones de la muestra natural",
+    "dominio": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+    "meta": "Obtener una cota con muestras de escala moderada.",
+    "criterio": "Invertir S a partir de una unidad impar a>1, conservando la reserva de exponentes y descartando duplicados.",
+    "decision": "Usar que cada x puede servir de destino al construir un prefijo.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUATRO_QUINTOS.md · Contar antes de la primera entrada",
+        "vinculo": "Hay al menos ⌈2^(4k)/224⌉ unidades impares x en [a,2^(5k)a) con primera entrada impar en [1,a] por a. Llegan a a en S y C dentro de β y α veces ln((x−1)/(a−1)), respectivamente.",
+        "limite": "La raíz cuenta en tiempo cero. Los plazos se prueban en TiempoRapido. La tabla propia conserva la cuenta de nodos interiores.",
+        "clave": "zorro_cruce_raiz_rapida"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+        "alcance": "Obtener una cota con muestras de escala moderada.",
+        "enlace": "Usar que cada x puede servir de destino al construir un prefijo.",
+        "falta": "La raíz cuenta en tiempo cero. Los plazos se prueban en TiempoRapido. La tabla propia conserva la cuenta de nodos interiores."
+      }
+    ]
+  },
+  {
+    "id": "B325",
+    "fecha": "2026-12-18",
+    "metodo": "Cambiar la raíz por una banda prescrita",
+    "mapa": "C y S",
+    "unidad": "orígenes distintos o posiciones de la muestra natural",
+    "dominio": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+    "meta": "Asegurar el umbral y la fecha del primer visitante.",
+    "criterio": "Tomar una unidad impar b≤H y N≥2^(5k+13)H.",
+    "decision": "Conservar el factor 2^13 propio del traslado a la banda.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUATRO_QUINTOS.md · Cambiar la raíz por una banda prescrita",
+        "vinculo": "Al menos ⌈2^(4k)/224⌉ impares z de N/3<z<N entran por S por primera vez en [1,H] en b antes o al cumplir β ln(z/H) pasos. Visitan b en C dentro de α ln(z/b).",
+        "limite": "El caso b=H=1 proporciona una cota de la banda que se puede comparar con la lineal. El control separado de 162 casos recorrió 421290 caminos.",
+        "clave": "zorro_cruce_banda_rapida"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+        "alcance": "Asegurar el umbral y la fecha del primer visitante.",
+        "enlace": "Conservar el factor 2^13 propio del traslado a la banda.",
+        "falta": "El caso b=H=1 proporciona una cota de la banda que se puede comparar con la lineal. El control separado de 162 casos recorrió 421290 caminos."
+      }
+    ]
+  },
+  {
+    "id": "A324",
+    "fecha": "2026-12-18",
+    "metodo": "Acortar la muestra de retiro",
+    "mapa": "C y S",
+    "unidad": "número de respuestas para un padre r",
+    "dominio": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+    "meta": "Precisar el margen que admiten los primeros tres tamaños.",
+    "criterio": "Para 0<X<2^(19+d) y R(X)=⌊(3X+1)/2⌋, usar el lector D_d de dos pasos sobre 0≤i<N con N≥2^(5k)R(X).",
+    "decision": "Fijar la búsqueda de una cota superior antes de inferir el retiro.",
+    "casos": [
+      {
+        "via": "cruce20261218/CUATRO_QUINTOS.md · Acortar la muestra de retiro",
+        "vinculo": "Si 224 veces el número de respuestas con resto r módulo 589824 es menor que 2^(4k), el padre se retira hasta X. Para k=1,2,3 se admiten respectivamente 0, 1 y 18 respuestas y bastan tamaños 32, 1024 y 32768 veces R(X).",
+        "limite": "Prueba suficiente. Para el intervalo completo se cuentan respuestas distintas de 1, incluido el cero. La prueba no calcula esas frecuencias para toda X.",
+        "clave": "zorro_cruce_test_rapido"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C clásico y S de impar a impar en positivos tras 1. Unidad significa primo con 3. Tomar k≥1 entero, α=10,42818 y β=3,47606. Los plazos usan el logaritmo natural.",
+        "alcance": "Precisar el margen que admiten los primeros tres tamaños.",
+        "enlace": "Fijar la búsqueda de una cota superior antes de inferir el retiro.",
+        "falta": "Prueba suficiente. Para el intervalo completo se cuentan respuestas distintas de 1, incluido el cero. La prueba no calcula esas frecuencias para toda X."
+      }
+    ]
+  },
+  {
+    "id": "C335",
+    "fecha": "2026-12-18",
+    "metodo": "Identificar qué mínimo mide cada observación",
+    "mapa": "C",
+    "unidad": "peso natural y media de mínimos visitados",
+    "dominio": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+    "meta": "Evitar atribuir el peso de un visitante a la clase equivocada.",
+    "criterio": "Usar que m(y)≤b(y) y que y se reúne con b(y).",
+    "decision": "Usar la ley del mínimo de reunión para interpretar la del mínimo visitado.",
+    "casos": [
+      {
+        "via": "cruce20261218/FUTURO.md · Identificar qué mínimo mide cada observación",
+        "vinculo": "La carga del resto r es la suma de μ_b para los b con m(b)≡r módulo 589824. El peso μ₁ es la masa de la clase de 1.",
+        "limite": "La etiqueta b módulo 589824 puede ser distinta de la del mínimo de reunión. Una fibra no vacía de b(y) puede tener densidad cero.",
+        "clave": "zorro_cruce_minimo_visitado"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+        "alcance": "Evitar atribuir el peso de un visitante a la clase equivocada.",
+        "enlace": "Usar la ley del mínimo de reunión para interpretar la del mínimo visitado.",
+        "falta": "La etiqueta b módulo 589824 puede ser distinta de la del mínimo de reunión. Una fibra no vacía de b(y) puede tener densidad cero."
+      }
+    ]
+  },
+  {
+    "id": "B326",
+    "fecha": "2026-12-18",
+    "metodo": "Probar el criterio de repetición por clase",
+    "mapa": "C",
+    "unidad": "serie con pesos b·μ_b",
+    "dominio": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+    "meta": "Expresar una fuga como una suma divergente.",
+    "criterio": "Agrupar los fondos b de la clase de x, definidos como impares unidad con b(b)=b.",
+    "decision": "Contrastar con una media que pueda calcularse en cada prefijo.",
+    "casos": [
+      {
+        "via": "cruce20261218/FUTURO.md · Probar el criterio de repetición por clase",
+        "vinculo": "Para todo x>0, la órbita de x repite si y sólo si la serie de b·μ_b sobre los b que se reúnen con x converge. Cada fondo satisface 2^424738·b·μ_b≥3.",
+        "limite": "La equivalencia por clase se demuestra con MomentoFuturo y los certificados de TablasInversas. No decide la convergencia de todas las series.",
+        "clave": "zorro_cruce_momento"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+        "alcance": "Expresar una fuga como una suma divergente.",
+        "enlace": "Contrastar con una media que pueda calcularse en cada prefijo.",
+        "falta": "La equivalencia por clase se demuestra con MomentoFuturo y los certificados de TablasInversas. No decide la convergencia de todas las series."
+      }
+    ]
+  },
+  {
+    "id": "A325",
+    "fecha": "2026-12-18",
+    "metodo": "Observar sólo dos prefijos",
+    "mapa": "C",
+    "unidad": "media por todos los índices, ceros incluidos",
+    "dominio": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+    "meta": "Medir el mínimo visitado sin conocer la componente por adelantado.",
+    "criterio": "Para x fijo, Dₓ(y) da el mínimo del prefijo largo de y si se reúne con x en los dos plazos de la ficha y 0 en otro caso.",
+    "decision": "Una media observada en un corte finito no resuelve la alternativa asintótica.",
+    "casos": [
+      {
+        "via": "cruce20261218/FUTURO.md · Observar sólo dos prefijos",
+        "vinculo": "En progresiones de paso y comienzo subpolinómicos la media de Dₓ tiende a la suma por clase de b·μ_b si x repite y a infinito si x no repite.",
+        "limite": "La segunda dirección usa los datos de TablasInversas. El control de Lean y Python coincide en las 4608 lecturas de la muestra.",
+        "clave": "zorro_cruce_media_visible"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "En C clásico en positivos tras 1, b(y) es el menor valor visitado desde y, m(y) el menor origen positivo que se reúne con y y μ_b la densidad de b(y)=b. Repetir significa que dos fechas diferentes tienen el mismo valor.",
+        "alcance": "Medir el mínimo visitado sin conocer la componente por adelantado.",
+        "enlace": "Una media observada en un corte finito no resuelve la alternativa asintótica.",
+        "falta": "La segunda dirección usa los datos de TablasInversas. El control de Lean y Python coincide en las 4608 lecturas de la muestra."
+      }
+    ]
+  },
+  {
+    "id": "C336",
+    "fecha": "2026-12-18",
+    "metodo": "Distinguir los dos motivos que impedirían el retiro",
+    "mapa": "C",
+    "unidad": "frecuencia en la progresión de consulta",
+    "dominio": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+    "meta": "Determinar qué se debe anular en el padre objetivo.",
+    "criterio": "Agrupar las masas de sus mínimos según la repetición de la órbita.",
+    "decision": "Conservar simultáneamente las dos obligaciones.",
+    "casos": [
+      {
+        "via": "cruce20261218/DESFASE.md · Distinguir los dos motivos que impedirían el retiro",
+        "vinculo": "La carga de cada padre es la suma de su masa periódica Pᵣ y su masa de fuga Eᵣ. Cada una es positiva exactamente si existe un mínimo de ese tipo. Retirar el padre equivale a Pᵣ=Eᵣ=0.",
+        "limite": "Los mínimos periódicos de los 6800 corresponderían a otros ciclos. No se ha encontrado ninguno.",
+        "clave": "zorro_cruce_dos_masas"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+        "alcance": "Determinar qué se debe anular en el padre objetivo.",
+        "enlace": "Conservar simultáneamente las dos obligaciones.",
+        "falta": "Los mínimos periódicos de los 6800 corresponderían a otros ciclos. No se ha encontrado ninguno."
+      }
+    ]
+  },
+  {
+    "id": "B327",
+    "fecha": "2026-12-18",
+    "metodo": "Identificar el límite de cada respuesta",
+    "mapa": "C",
+    "unidad": "frecuencia en la progresión de consulta",
+    "dominio": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+    "meta": "Interpretar el programa directo y distinguir su decisión de la del lector móvil.",
+    "criterio": "Separar la observación de 1, una repetición sin 1 y la falta de ambos certificados.",
+    "decision": "Comprobar el diagnóstico con las órbitas que ya quedaron certificadas.",
+    "casos": [
+      {
+        "via": "cruce20261218/DESFASE.md · Identificar el límite de cada respuesta",
+        "vinculo": "Las tres proporciones tienden respectivamente a la masa de la clase de 1, a la suma de Pᵣ y a la suma de Eᵣ en los 6800 padres. Una repetición vista sin 1 certifica otro ciclo.",
+        "limite": "Las respuestas abiertas al corte todavía pueden desembocar en 1. El criterio de repetición del programa móvil es sólo una lectura.",
+        "clave": "zorro_cruce_tres_resultados"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+        "alcance": "Interpretar el programa directo y distinguir su decisión de la del lector móvil.",
+        "enlace": "Comprobar el diagnóstico con las órbitas que ya quedaron certificadas.",
+        "falta": "Las respuestas abiertas al corte todavía pueden desembocar en 1. El criterio de repetición del programa móvil es sólo una lectura."
+      }
+    ]
+  },
+  {
+    "id": "A326",
+    "fecha": "2026-12-18",
+    "metodo": "Volver al intervalo certificado",
+    "mapa": "C",
+    "unidad": "870400 miembros de los padres, t de 0 a 127",
+    "dominio": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+    "meta": "Medir cuánto se confundiría el estado abierto con una fuga.",
+    "criterio": "Reconstruir ambos programas en Python y cotejar los relojes y pagos de los casos de Lean.",
+    "decision": "Mantener el recuento finito separado de la masa límite de fugas.",
+    "casos": [
+      {
+        "via": "cruce20261218/DESFASE.md · Volver al intervalo certificado",
+        "vinculo": "En los 870400 orígenes, el lector directo ve 1 en 287047, otra repetición sin 1 en cero y deja 583353 abiertos. Desde128 garantiza llegada a 1 en los 870400.",
+        "limite": "Control finito. La muestra de 1 a 65536 se solapa con ésta y no se suma.",
+        "clave": "zorro_cruce_abiertos128"
+      }
+    ],
+    "familias": [
+      {
+        "familia": "C en positivos tras 1. El resto r corresponde al mínimo de la clase módulo 589824. En los lectores ℓ=⌊log₂ y⌋, h=⌊log₂ ℓ⌋ con valor 0 en 0 y b=⌈7,2283(ℓ+1)⌉. La lectura directa observa desde la fecha cero hasta b+h+1.",
+        "alcance": "Medir cuánto se confundiría el estado abierto con una fuga.",
+        "enlace": "Mantener el recuento finito separado de la masa límite de fugas.",
+        "falta": "Control finito. La muestra de 1 a 65536 se solapa con ésta y no se suma."
+      }
+    ]
   }
 ]

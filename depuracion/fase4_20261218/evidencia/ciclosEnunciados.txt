@@ -1,0 +1,65 @@
+Collatz.cycle_length {x n : ℕ} (small : Winding.SmallDescent 64) (tests : Collatz.ReturnChecks) (hx : 0 < x)
+  (hn : 0 < n) (closed : Collatz.after x n = x) (other : x ≠ 1 ∧ x ≠ 2 ∧ x ≠ 4) :
+  4300088629776831 ≤ Collatz.oddSteps x n ∧ 6815479227973696 ≤ n - Collatz.oddSteps x n ∧ 11115567857750527 ≤ n
+PrecioVisitante.tension {x y l j : ℕ} (hs : Winding.SmallDescent 48) (ha : Winding.SlopeProducts.Deadline.ByTime 2048)
+  (ho : x % 2 = 1) (hf : Winding.History.High x) (he : Winding.shortcut^[l] y = Winding.shortcut^[j] x) (hy : x ≤ y) :
+  Winding.History.OpenPath.ell *
+      (↑Winding.History.OpenPath.Q * (↑j - ↑l) -
+        ↑Winding.History.OpenPath.P * (↑(Winding.Shift.oddCount x j) - ↑(Winding.Shift.oddCount y l))) <
+    Winding.History.OpenPath.ell + Winding.History.OpenPath.eta * (↑(Winding.Shift.oddCount y l) + 600118)
+PrecioVisitante.tope {x y l j : ℕ} (hs : Winding.SmallDescent 48) (ha : Winding.SlopeProducts.Deadline.ByTime 2048)
+  (ho : x % 2 = 1) (hf : Winding.History.High x) (he : Winding.shortcut^[l] y = Winding.shortcut^[j] x) (hy : x ≤ y)
+  (hp : Winding.Shift.oddCount y l ≤ 519686666000000) :
+  431166034846567 * (↑j - ↑l) - 683381996816440 * (↑(Winding.Shift.oddCount x j) - ↑(Winding.Shift.oddCount y l)) ≤ 1
+PrecioVisitante.cita {x y l j : ℕ} (hs : Winding.SmallDescent 48) (ha : Winding.SlopeProducts.Deadline.ByTime 2048)
+  (hm : PrecioVisitante.Minimo x) (h : l < j) (hy : 0 < y) (he : Winding.shortcut^[l] y = Winding.shortcut^[j] x)
+  (hp : Winding.Shift.oddCount y l ≤ 519686666000000) (ht : j - l < 600251839738223) :
+  2 ^ (j - l) * 3 ^ Winding.Shift.oddCount y l < 3 ^ Winding.Shift.oddCount x j
+PrecioVisitante.tarde {x y l j : ℕ} (hs : Winding.SmallDescent 48) (ha : Winding.SlopeProducts.Deadline.ByTime 2048)
+  (hm : PrecioVisitante.Minimo x) (h : j < l) (hy : 0 < y) (he : Winding.shortcut^[l] y = Winding.shortcut^[j] x)
+  (hp : Winding.Shift.oddCount y l ≤ 519686666000000) (ht : l - j < 83130157078217) :
+  3 ^ Winding.Shift.oddCount y l < 2 ^ (l - j) * 3 ^ Winding.Shift.oddCount x j
+PrecioVisitante.iguales {x y j : ℕ} (hs : Winding.SmallDescent 48) (ha : Winding.SlopeProducts.Deadline.ByTime 2048)
+  (hm : PrecioVisitante.Minimo x) (hy : 0 < y) (he : Winding.shortcut^[j] y = Winding.shortcut^[j] x)
+  (hp : Winding.Shift.oddCount y j ≤ 519686666000000) : Winding.Shift.oddCount y j ≤ Winding.Shift.oddCount x j
+ConexionCiclos.clasico (x n : ℕ) :
+  Collatz.after x (n + Reinicios.peso n x) = Salidas.iterar n x ∧
+    Collatz.oddSteps x (n + Reinicios.peso n x) = Reinicios.peso n x
+ConexionCiclos.distancia {m : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : Raices.Minimo m)
+  (h : 1 < m) : PesosDistintos.Distancia m 4300088629776831
+ConexionCiclos.bloque_largo (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) :
+  IgualdadIdentitaria.Collatz ↔
+    ∀ (m : ℕ),
+      2 ^ 64 ≤ m →
+        m % IgualdadIdentitaria.MF ∈ QuinceMenos.pendientes → LeyConjunta.prueba m (LeyConjunta.bloque 4300088629776831)
+CotaAbierta.entero {x : ℕ} (h : CotaAbierta.Datos) (ha : Collatz.ReturnChecks) (hu : x % 3 ≠ 0)
+  (hf : Winding.History.High x) (ht : Winding.Slope.Bounded.Eight.Tall x) (j : ℕ) :
+  4300088629776831 * (Winding.SlopeOrigin.b x j - Winding.SlopeOrigin.b x 0) + 8 * ↑(Winding.Shift.oddCount x j) <
+    8334000000000000
+CotaAbierta.minimo {x : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : PrecioVisitante.Minimo x)
+  (j : ℕ) :
+  4300088629776831 * Winding.History.OpenPath.C x j + 8 * Winding.History.OpenPath.ell * ↑(Winding.Shift.oddCount x j) <
+    8334100000000000 * Winding.History.OpenPath.ell
+CotaAbierta.lineal {x y j l : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks)
+  (hm : PrecioVisitante.Minimo x) (hy : 0 < y) (he : Winding.shortcut^[l] y = Winding.shortcut^[j] x) :
+  1000000000000000000 *
+      (4300088629776831 * (↑j - ↑l) -
+        6815479227973696 * (↑(Winding.Shift.oddCount x j) - ↑(Winding.Shift.oddCount y l))) <
+    19330000000000000000 + 637 * ↑(Winding.Shift.oddCount y l)
+ConexionCiclos.horizonte {m : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : Raices.Minimo m)
+  (h : 1 < m) (j : ℕ) : 4300088629776831 * j ≤ 6815479227973696 * Reinicios.peso j m + 19
+ConexionCiclos.convenio {m j l y : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : Raices.Minimo m)
+  (h : 1 < m) (hy : 0 < y) (he : Salidas.iterar l y = Salidas.iterar j m) :
+  1000000000000000000 *
+      (4300088629776831 * (↑j - ↑l) - 6815479227973696 * (↑(Reinicios.peso j m) - ↑(Reinicios.peso l y))) <
+    19330000000000000000 + 637 * ↑(Reinicios.peso l y)
+ConexionCiclos.largo {m j l y : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : Raices.Minimo m)
+  (h : 1 < m) (hy : 0 < y) (he : Salidas.iterar l y = Salidas.iterar j m) (hw : Reinicios.peso l y ≤ 10470000000000000)
+  (hp : j - l < 600251839738223) (hn : l - j < 83130157078217) (ht : j ≠ l) :
+  2 ^ j * 3 ^ Reinicios.peso l y < 2 ^ l * 3 ^ Reinicios.peso j m
+ConexionCiclos.corto {m j l y : ℕ} (hs : Winding.SmallDescent 64) (ha : Collatz.ReturnChecks) (hm : Raices.Minimo m)
+  (h : 1 < m) (hy : 0 < y) (he : Salidas.iterar l y = Salidas.iterar j m)
+  (hw : Reinicios.peso l y ≤ 20000000000000000000000000000 ∨ l ≤ j ∧ Reinicios.peso l y ≤ 50000000000000000000000000000)
+  (hp : j ≤ l + 400) (hn : l ≤ j + 400) :
+  (j = l → Reinicios.peso l y ≤ Reinicios.peso j m) ∧
+    (j ≠ l → 2 ^ j * 3 ^ Reinicios.peso l y < 2 ^ l * 3 ^ Reinicios.peso j m)

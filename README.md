@@ -3,6 +3,8 @@
 Este repositorio reúne pruebas escritas, formalizaciones parciales en Lean 4 y recuentos reproducibles en Python. **La conjetura de Collatz sigue abierta.** Cada ficha indica qué mapa utiliza y dónde se aplican sus conclusiones.
 
 - [Estado de la investigación](ESTADO_INVESTIGACION.md) y [guía por tarea](RutaTeoremas.md).
+- [Fase 5 · Highway to Hell](fase5.md#las-tres-preguntas) y [árbol de aportaciones e investigaciones](MapaDeAportacionesEInvestigaciones.html).
+- [Fase 4](FASE_4_NIVELES_DE_ABSTRACCION.md), [balance y fuentes](depuracion/fase4_20261218/ESTADO.md) y [tandas en Complex](depuracion/mapa20261011/MapaDependenciasComplex.html#fase4).
 - [Método de fase 3](FASE_3_EL_ZORRO_DE_3_COLLATZ.md), [balance de cada mejora](depuracion/zorro20261213/TANDAS.md#balance-de-cada-mejora) y [tablas A/B/C/D](depuracion/zorro20261213/TABLA_FASE3.md).
 - [Mapa de afirmaciones](depuracion/mapa20261011/LEEME.md). Después de descargar el repositorio, abre [el archivo HTML](depuracion/mapa20261011/MapaDependenciasComplex.html) en un navegador. Incluye una copia de consulta que funciona sin conexión.
 
@@ -88,13 +90,15 @@ En [Gatas y Ratón](depuracion/zorro20261213/CONTINUACIONES.md), bajo las hipót
 
 ## Consultar la base
 
-La base [afirmaciones.db](afirmaciones.db) se distribuye con Git LFS. Si la copia local contiene sólo el puntero, desde la raíz del repositorio y con Git LFS instalado ejecuta
+Para consultar las **3342 afirmaciones y las 365 tandas de fase 4** basta abrir el [mapa Complex](depuracion/mapa20261011/MapaDependenciasComplex.html#fase4) en un navegador local. Los datos van incluidos en el HTML.
+
+La copia de [afirmaciones.db](afirmaciones.db) en Git LFS corresponde al 18 de diciembre de 2026 y contiene 2893 afirmaciones. Para obtener la versión del 20 de diciembre, de unos 660 MiB, se puede regenerar desde el [registro](depuracion/coherencia20260913/registro.json), los [lotes de fase 3](depuracion/zorro20261213/series.json) y la [planilla de fase 4](depuracion/fase4_20261218/tandas.json). Una referencia histórica requiere el archivo `../zootheorem/verify/verify_strata.py` del [repositorio compañero](https://github.com/theswordofthemorning/zootheorem). Desde la raíz del laboratorio se ejecuta
 
 ```sh
-git lfs pull --include="afirmaciones.db"
+python3 -B guardarafirmaciones.py
 ```
 
-También se puede regenerar desde el [registro versionado](depuracion/coherencia20260913/registro.json) y los [lotes de fase 3](depuracion/zorro20261213/series.json) con `python3 -B guardarafirmaciones.py`. El generador reemplaza la base local tras validarla. La base ocupa unos 657 MiB.
+El generador reemplaza la base local tras validarla. Para conservar la copia anterior, se puede usar `--salida` con otra ruta. Algunas comprobaciones de fase 4 enlazan a fuentes locales de `codexB/` que se mantienen aparte. La reconstrucción de SQLite utiliza los resultados conservados en este repositorio.
 
 Para consultar los enlaces de los pasos 26 a 30 en la misma población, ejecuta
 

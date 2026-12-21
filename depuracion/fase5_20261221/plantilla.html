@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de aportaciones e investigaciones · Highway to Hell</title>
+<style>
+:root{--papel:#f7f7f1;--tinta:#182e37;--sec:#496169;--linea:#d2dbd8;--azul:#133e4b;--verde:#086655;--f1:#a45817;--f2:#106a5e;--f3:#445ca6;--f4:#8e4178;--oro:#ffcb70;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.5 Inter,"Noto Sans",system-ui,sans-serif}
+a{color:var(--verde);text-decoration-thickness:1px;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cb6a21;outline-offset:3px}
+button,select{cursor:pointer}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.25vw,35px);line-height:1.13;letter-spacing:-1.1px}
+h2{font-size:24px;line-height:1.18;letter-spacing:-.65px}
+h3{font-size:17px;line-height:1.3}
+[hidden]{display:none!important}
+.ancho{max-width:1440px;margin:auto;padding-inline:clamp(16px,4vw,58px)}
+header{color:white;background:#10353f}
+.barra,.marca,.cab,.tabs,.opciones,.tramo,.leyenda,.pie,.borde,.enlaces,.atajos,.guia{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.barra{min-height:72px;justify-content:space-between;padding-block:12px}
+.marca{flex-wrap:nowrap;gap:13px;text-decoration:none;color:inherit;font-weight:750;font-size:18px;line-height:1.2;letter-spacing:-.35px}
+.marca small{color:#afd3ce;display:block;font-size:11px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:3px}
+.sello{width:40px;height:40px;color:var(--oro)}
+.busca{position:relative;flex:0 1 340px}
+.busca input{width:100%;background:#254a53;color:#fff;padding:10px 16px 10px 40px;border:1px solid #57737b;border-radius:9px;font-size:14px}
+.busca input::placeholder{color:#d3e2e2}
+.busca svg{width:18px;position:absolute;left:13px;top:12px;pointer-events:none}
+#resultados{position:absolute;z-index:10;top:calc(100% + 5px);width:100%;background:white;max-height:52vh;overflow:auto;border:1px solid var(--linea);box-shadow:0 10px 30px #11364022;border-radius:10px;padding:5px;color:var(--tinta)}
+#resultados a{overflow-wrap:anywhere;line-height:1.4;padding:9px;display:block;color:inherit;text-decoration:none;font-size:14px}
+#resultados b{color:var(--tono);font:600 12px var(--mono);margin-right:8px}
+#resultados a:hover,#resultados a:focus{background:#e3efeb}
+.cab{margin:28px 0 18px;justify-content:space-between;gap:16px}
+.cab p{font-size:14px;color:var(--sec);margin-top:7px}
+.tabs{background:#e4e9e4;border-radius:10px;gap:3px;padding:4px}
+.tabs a,.accion{color:var(--tinta);background:transparent;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:7px;border:0}
+.tabs a[aria-current],.accion.activa{color:white;background:var(--azul)}
+.tabs a:hover:not([aria-current]),.accion:hover:not(.activa){background:#fff}
+.accion{border:1px solid #c3d0cc;background:#fafbf8}
+.mini{font:600 11px/1.3 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--sec)}
+.opciones{justify-content:space-between;margin-block:16px;gap:12px}
+select{padding:9px 30px 9px 12px;border:1px solid #c3d0cc;background:white;border-radius:7px;font-weight:600;font-size:14px;max-width:100%}
+.tramo{gap:8px}
+.atajos{gap:7px}
+.atajos a{border:1px solid #c7d4ce;border-radius:50px;text-decoration:none;padding:7px 13px;color:var(--tinta);background:white;font-size:13px;font-weight:550}
+.atajos a[aria-current],.atajos a:hover{border-color:var(--verde);background:#e3f0ea}
+.atajos .mini{margin-right:3px}
+.lienzo{position:relative;isolation:isolate;border:1px solid #c8d6d3;border-radius:16px;background:#eef2ef radial-gradient(#cddbd6 .85px,transparent .9px) 0 0/15px 15px;overflow:hidden}
+.campos{display:grid;grid-template-columns:1fr 1.22fr 1fr;column-gap:clamp(38px,5.3vw,78px);align-items:center;padding:26px clamp(14px,2.3vw,35px) 28px;min-height:405px}
+.campos>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.lado{display:grid;gap:12px}
+.lado h2{display:flex;align-items:center;gap:10px;font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.2px;color:#34565a;margin:0 0 1px}
+.lado h2::after{content:"";height:1px;background:#bdccc6;flex:1}
+.tarjeta,.foco,.ficha{border:1px solid #cad5d1;border-radius:11px;background:white;box-shadow:0 3px 5px #20373205}
+.tarjeta{padding:13px 16px;position:relative;min-width:0}
+.resumen .tarjeta{padding:10px 15px}
+.resumen .tarjeta p,.resumen .tarjeta .cita{display:none}
+.lado .expandir{justify-self:start;font-size:13px;padding:6px 11px}
+.ayuda-uve{display:inline-flex;gap:7px;align-items:center;margin-right:12px;font-size:13px;color:var(--sec)}
+.ayuda-uve b{background:var(--verde);color:white;border-radius:50%;width:20px;height:20px;text-align:center;font:700 13px/20px var(--mono)}
+#arbol .tramo{max-width:100%}
+#arbol .tramo label{font-size:13px}
+#arbol .opciones{margin-bottom:6px}
+.lista-arbol{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+.lista-arbol a{font-size:13px;font-weight:600;text-decoration:none}
+.lista-arbol a:hover{text-decoration:underline}
+.mapa-grande{position:fixed;inset:0;background:var(--papel);z-index:5;display:flex;flex-direction:column;padding:10px 22px}
+.mapa-grande #todo{flex:1;max-height:none}
+.mapa-grande .opciones{margin:3px 0}
+body:has(.mapa-grande),body:has(dialog[open]){overflow:hidden}
+#ampliar{padding:8px 10px}
+@media(max-width:520px){.mapa-grande{padding:10px}.mapa-grande .lista-arbol{display:none}.mapa-grande #detalle-linea{max-height:4.5em}#arbol .opciones{gap:7px}#arbol .tramo{gap:6px}#arbol .tramo .accion{font-size:13px;padding:7px 10px}.lista-arbol{gap:8px 13px}}
+
+.tarjeta:hover,.tarjeta:focus-within,.ficha:hover{border-color:var(--tono);box-shadow:0 4px 15px #18383e0b}
+.placa{display:inline-flex;align-items:center;gap:8px;color:var(--tono);font:700 11px/1.4 var(--mono);letter-spacing:.65px;text-transform:uppercase}
+.placa::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tono);box-shadow:0 0 0 3px color-mix(in srgb,var(--tono) 11%,white)}
+.ir{display:block;font-weight:720;line-height:1.25;color:var(--tinta);letter-spacing:-.4px;text-decoration:none;font-size:17px;margin-top:5px}
+.ir::after{content:"";position:absolute;inset:0;border-radius:10px}
+.ir span{float:right;margin-left:5px;color:var(--tono)}
+.tarjeta p,.ficha p{color:var(--sec);font-size:14px;line-height:1.45;margin-top:5px}
+.tarjeta .cita{position:relative;z-index:1;font-size:12px;margin-top:6px;display:inline-block}
+.vacio{color:var(--sec);font-size:14px;max-width:280px}
+.foco{box-shadow:0 12px 35px #153d4612;border:1px solid var(--tono);border-top:5px solid var(--tono);padding:clamp(17px,2vw,27px)}
+.foco h2{font-size:clamp(22px,2.1vw,31px);margin:11px 0 12px}
+.foco p{font-size:15px;line-height:1.55}
+.foco .limite{margin-block:17px;padding:13px 15px;background:#f7f4e9;border-left:3px solid #e4b15c;font-size:14px}
+.limite strong{display:block;font-size:12px;letter-spacing:.45px;color:#75501b;margin-bottom:4px}
+.enlaces{font-size:13px;gap:5px 14px;margin-top:7px}
+.grupo-fuentes{padding-top:14px;border-top:1px solid var(--linea)}
+.grupo-fuentes .mini{display:block;font-size:10.5px;letter-spacing:.7px}
+.ver-afirmaciones{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:10px 13px;background:var(--azul);border:0;border-radius:7px;color:#fff;font-weight:600;font-size:13px;text-decoration:none;margin-top:16px}
+.ver-afirmaciones:hover{background:#0f655c}
+dialog{width:min(775px,96vw);color:var(--tinta);background:#fff;padding:0;max-height:90dvh;overflow:auto;border:1px solid #c3d2cd;border-radius:16px;box-shadow:0 20px 80px #092d3844}
+dialog::backdrop{background:#0b263898;backdrop-filter:blur(3px)}
+.cab-reg{position:sticky;top:0;z-index:3;padding:20px 24px;background:#f5f8f5;border-bottom:1px solid #c5d4cf}
+.cab-reg .borde{flex-wrap:nowrap;justify-content:space-between;margin-bottom:11px}
+.cab-reg p,.texto-reg{color:var(--sec);font-size:13px}
+.cab-reg h2{font-size:22px}
+#filtrar{width:100%;min-width:0;padding:9px 14px;background:#fff;border-radius:8px;border:1px solid #bacfc7;font-size:14px;margin-top:12px}
+.cita-reg{margin:18px 22px;border-radius:10px;border:1px solid var(--linea);padding:18px;overflow-wrap:anywhere}
+.cita-reg.seleccionada{border-color:var(--verde);box-shadow:inset 3px 0 var(--verde);background:#fbfdfb}
+.cita-reg p{margin-top:10px;white-space:pre-wrap}
+.cita-reg a{font:12px/1.45 var(--mono)}
+.cita-reg .enlaces{justify-content:space-between;margin:10px 0 0}
+.cita-reg .enlaces a{font:13px/1.4 Inter,sans-serif}
+.estado{padding:3px 7px;font-size:12px;border-radius:6px;background:#dff1e8;color:#1a5e4f}
+.estado.medido{color:#314f8a;background:#e7eefa}
+.estado.refutado{color:#943617;background:#fbe8de}
+@media(max-width:520px){.cab-reg{padding:14px}.cita-reg{margin:14px;padding:13px}.cab-reg h2{font-size:19px}.cab-reg .borde{gap:4px}.cita-reg .borde{gap:6px}}
+.leyenda{gap:8px 18px;margin-block:16px;color:var(--sec);font-size:13px}
+.leyenda span{display:inline-flex;align-items:center;gap:8px}
+.leyenda i{display:inline-block;width:27px;border-top:2px solid #356961}
+.leyenda i.lectura{border-top:2px dashed #7a7c7c}
+.pie{margin:24px auto;align-items:flex-start;justify-content:space-between;border-top:1px solid #c8d5d0;padding-top:15px;color:var(--sec);font-size:13px}
+.pie p{max-width:72ch}
+.pie .enlaces{margin:0}
+.guia{margin-block:18px;color:var(--sec);font-size:14px}
+#todo{overflow:auto;max-height:72vh;scrollbar-color:#8ba7a1 #e8eeea}
+#todo svg{display:block;width:100%;min-width:930px;height:auto}
+#todo .nodo rect{fill:#fff;stroke:var(--tono);stroke-width:1.3}
+#todo .nodo{cursor:pointer}
+#todo .nodo text{fill:var(--tinta);font-size:15px;font-weight:650;pointer-events:none}
+#todo .nodo:focus rect,#todo .nodo:hover rect,#todo .selec rect{fill:var(--tono);stroke-width:2}
+#todo .nodo:focus text,#todo .nodo:hover text,#todo .selec text{fill:white}
+#todo .nodo .v-texto{font:700 13px var(--mono);fill:white}#todo .nodo:focus-visible rect{stroke:#e3982f;stroke-width:4}
+#todo .tenue{opacity:.22}
+#todo .arista{fill:none;stroke:#537971;stroke-width:1.9}
+#todo .arista.activa{stroke:#09594d;stroke-width:3}
+#todo .inferida{stroke-dasharray:6 5}
+#todo .rotulo{font:700 12px var(--mono);letter-spacing:1px;fill:var(--tono)}
+#todo .indice{font:700 28px var(--mono);fill:var(--tono)}
+#detalle-linea{margin:10px 0;font-size:14px;color:var(--sec);height:3.1em;overflow:auto}
+#lista{display:grid;gap:26px}
+.bloque h2{color:var(--tono);margin-bottom:7px}
+.bloque>p{font-size:15px;margin-bottom:15px;max-width:92ch;color:var(--sec)}
+.fichas{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+.ficha{padding:16px;position:relative}
+.ficha .ir{margin-bottom:10px}
+.ficha strong{font-weight:650;color:var(--tinta)}
+.ficha .enlaces{position:relative;z-index:1;display:inline-flex}
+.ficha .acceso{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--linea);margin-top:13px;padding-top:9px;font-size:13px;gap:7px;flex-wrap:wrap}
+.ficha .acceso a{text-decoration:none;color:var(--tono);font-weight:650}
+.ficha .acceso a:hover{text-decoration:underline}
+@media(max-width:640px){
+#arbol .opciones{margin:8px 0}
+#arbol .tramo{width:100%}
+#arbol .tramo:last-child{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#arbol .tramo:last-child .mini{display:none}
+#arbol select{padding:9px 6px;font-size:13px;width:100%;min-width:0}
+#arbol .lista-arbol{gap:6px 12px}
+#arbol .lista-arbol a{font-size:12px}
+#detalle-linea{margin:7px 0;font-size:13px;height:auto}
+#arbol .ayuda-uve{font-size:12px}
+.cab{gap:10px;margin:16px 0 10px}
+.cab p{display:none}
+.atajos{gap:6px}
+}
+#vacio{padding:20px}
+@media(max-width:980px){
+.campos{grid-template-columns:1fr 1.12fr 1fr;column-gap:26px;padding-inline:13px}
+.foco{padding:16px}.tarjeta{padding:12px}.cab{margin-top:20px}
+}
+@media(max-width:800px){
+.barra{gap:13px}.busca{flex:1 1 230px}.marca{font-size:16px}
+.campos{grid-template-columns:1fr;gap:30px;min-height:0;padding:17px}
+.foco{grid-row:1;padding:20px}.lado{gap:10px}.lado h2{font-size:12px}.campos>svg{display:none}
+.tarjeta{padding:15px}.lado{border-left:2px solid #a5bdb5;padding-left:15px}
+.lado .tarjeta::before{content:"";position:absolute;top:23px;left:-17px;width:16px;border-top:2px solid #a5bdb5}
+.lado .tarjeta.tema::before{border-top-style:dashed}
+.campos .vacio{max-width:none}.guia{margin-block:10px}
+.pie{gap:10px}.tabs{width:100%;flex-wrap:nowrap}.tabs a{text-align:center;flex:1;padding-inline:4px;white-space:nowrap}
+#todo{max-height:67vh}.opciones{gap:10px}
+}
+@media(max-width:520px){
+.busca{flex-basis:100%}.cab p{font-size:13px}.tabs a{font-size:13px}
+.atajos .mini{width:100%}.atajos a{font-size:12px;padding:6px 9px}
+.campos{padding:12px;gap:20px}.foco{padding:16px}.foco h2{font-size:24px}
+}
+@media print{
+header,.tabs,.opciones,.leyenda,.guia,.pie,.accion,#detalle-linea{display:none!important}
+#todo{max-height:none;overflow:visible}#todo svg{width:100%!important;min-width:0;max-height:87vh}
+.bloque{break-before:auto}.ficha{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="ancho barra">
+<a class="marca" href="#arbol" aria-label="Highway to Hell. Volver al árbol completo">
+<svg class="sello" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+<path d="M6 7v3c0 11 16 6 16 18v8M38 7v3c0 11-16 6-16 18M22 7v18"/>
+<g fill="#10353f"><circle cx="6" cy="6" r="4"/><circle cx="22" cy="6" r="4"/><circle cx="38" cy="6" r="4"/><circle cx="22" cy="36" r="5"/></g></svg>
+<span><small>Laboratorio de Omar · Fase 5</small>Highway to Hell</span></a>
+<div class="busca">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="buscar" aria-label="Buscar por nombre, tema o fuente" placeholder="Buscar una rama o una idea…" autocomplete="off" aria-controls="resultados">
+<div id="resultados" hidden></div></div></div></header>
+<main class="ancho">
+<div class="cab">
+<div><h1>Mapa de aportaciones e investigaciones</h1><p>¿De qué pregunta salió cada rama y dónde se volvieron a encontrar?</p></div>
+<nav class="tabs" aria-label="Vistas">
+<a href="#arbol" id="navarbol">Árbol completo</a><a href="#raton" id="navrama">Una rama</a><a href="#fases" id="navfases">Por fases</a>
+</nav></div>
+<noscript><p>Abre el <a href="MapaDeAportacionesEInvestigaciones.md">mapa en texto</a> para consultar las ramas sin JavaScript.</p></noscript>
+<section id="rama" hidden>
+<div class="opciones"><div class="atajos"><span class="mini">Bifurcaciones y uves</span>
+<a href="#raton">Ratón</a><a href="#zorro">El Zorro</a><a href="#copatritonas">La copa de Tritonas</a><a href="#quince">Quince menos</a><a href="#doble">Fecha doble</a><a href="#cimas">Cimas de precio</a></div>
+<a class="accion" id="situar" href="#arbol">Ubicar en el árbol ↗</a></div>
+<div id="campos" class="lienzo campos">
+<svg id="union" aria-hidden="true"></svg>
+<div id="origen" class="lado"></div><article class="foco" id="centro" aria-live="polite"></article><div id="destino" class="lado"></div>
+</div>
+</section>
+<section id="arbol" hidden>
+<div class="opciones">
+<div class="tramo"><button type="button" class="accion" id="menos" aria-label="Alejar">−</button><button type="button" class="accion" id="ajustar">Ver entero</button><button type="button" class="accion" id="mas" aria-label="Acercar">+</button>
+<button type="button" class="accion" id="ampliar" aria-pressed="false" title="Ampliar la zona del árbol">Ampliar</button>
+<label><input type="checkbox" id="propuestas" checked> Lecturas de Astra</label></div>
+<div class="tramo"><select id="alcance" aria-label="Alcance del recorrido"><option value="vecinos">Enlaces directos</option><option value="pasado">Sus antecedentes</option><option value="futuro">Sus continuaciones</option><option value="hilo">Todo el recorrido</option></select><label for="ubicar" class="mini">Destacar</label><select id="ubicar" aria-label="Destacar una rama"></select></div></div>
+<div class="lista-arbol"><span class="ayuda-uve"><b>V</b> Confluencia documentada</span><a href="#raton">Las ramas de Ratón ↗</a><a href="#quince">Quince menos ↗</a><a href="#doble">Fecha doble ↗</a></div>
+<p id="detalle-linea">Sigue las flechas. Selecciona una investigación para ver sus aportes y sus fuentes.</p>
+<div class="lienzo" id="todo" tabindex="0" role="region" aria-label="Árbol navegable de las fases 1 a 4"></div></section>
+<div class="leyenda" id="leyenda"><span><i></i> Enlace documentado</span><span><i class="lectura"></i> Lectura propuesta por Astra</span><span>Una flecha indica qué se retomó. La ficha precisa el alcance de la prueba.</span></div>
+<section id="fases" hidden>
+<div class="opciones"><div class="tramo" id="filtros"></div><div class="tramo"><label for="tipo" class="mini">Mostrar</label><select id="tipo"><option value="todo">Todos los aportes</option><option value="uve">Uves documentadas</option><option value="sale">Bifurcaciones documentadas</option></select></div></div><div id="lista"></div>
+</section>
+</main>
+<footer class="ancho pie">
+<p>Selección de las fases 1 a 4. Una rama sin continuación dibujada puede tener otros desarrollos en el laboratorio. Collatz sigue abierta.</p>
+<div class="enlaces"><a href="MapaDeAportacionesEInvestigaciones.md">Mapa en texto</a><a href="fase5.md">Cuaderno de Omar</a><a href="depuracion/mapa20261011/MapaDependenciasComplex.html">Complex ↗</a></div>
+</footer>
+<dialog id="registros" aria-labelledby="regTitulo">
+<div class="cab-reg">
+<div class="borde"><h2 id="regTitulo"></h2><button type="button" id="cerrar" class="accion" autofocus>Cerrar ×</button></div>
+<p id="regResumen"></p>
+<input type="search" id="filtrar" autocomplete="off" aria-label="Filtrar las afirmaciones de esta investigación" placeholder="Buscar un enunciado, una clave o un estado…">
+</div>
+<div id="afirmaciones"></div>
+</dialog>
+<script id="archivo" type="application/json">@@MAPA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {nodos,enlaces,fases,version}=JSON.parse($("archivo").textContent);
+const indice=new Map(nodos.map(n=>[n.id,n]));
+const anteriores=id=>enlaces.filter(e=>e.a===id);
+const siguientes=id=>enlaces.filter(e=>e.de===id);
+const confirmado=e=>e.tipo!=="Lectura";
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const normal=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const color=n=>"--tono:var(--f"+n.fase+")";
+const placa=n=>'<span class="placa">Fase '+n.fase+'</span>';
+const cita=f=>'<a href="'+esc(f.ruta)+'" target="_blank" rel="noopener">'+esc(f.nombre)+' ↗</a>';
+const abrir=n=>'<a class="ir" href="#'+n.id+'"><span aria-hidden="true">↗</span>'+esc(n.nombre)+'</a>';
+const ayuda="Elige una rama para ver su historia. Solo hay confluencia donde ves una V.";
+let actual="raton",vista="",ultimoArbol="",faseElegida=0;
+function marcador(){
+    return '<defs><marker id="punta'+vista+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#537971" d="M0 0 L10 5 L0 10Z"/></marker></defs>';
+}
+function lados(entradas,anterior){
+    const titulo=anterior?"De dónde viene":"Qué surgió después";
+    const zona=anterior?"origen":"destino";
+    $(zona).classList.toggle("resumen",entradas.length>3);
+    const texto=anterior?"Este recorrido empieza aquí.":"El mapa deja esta rama abierta.";
+    let piezas="";
+    for(const e of entradas){
+        const n=indice.get(anterior?e.de:e.a);
+        const rotulo=anterior?{Abre:"Pregunta previa",Usa:"Aporte",Retoma:"Antecedente",Lectura:"Lectura de Astra"}:
+            {Abre:"Nueva pregunta",Usa:"Aplicación",Retoma:"Continuación",Lectura:"Lectura de Astra"};
+        piezas+='<article class="tarjeta'+(confirmado(e)?"":" tema")+'" style="'+color(n)+'">'+
+            placa(n)+' <span class="mini">· '+rotulo[e.tipo]+'</span>'+
+            abrir(n)+'<p>'+esc(e.motivo)+'</p><span class="cita">'+cita(e.fuente)+'</span></article>';
+    }
+    const boton=entradas.length>3?'<button class="accion expandir" aria-expanded="false" data-zona="'+zona+'">Mostrar aportes y fuentes</button>':"";
+    return '<h2>'+titulo+'</h2>'+boton+(piezas||'<p class="vacio">'+texto+'</p>');
+}
+function detalle(id){
+    actual=id;
+    const n=indice.get(id), a=anteriores(id),s=siguientes(id);
+    $("origen").innerHTML=lados(a,true);
+    $("destino").innerHTML=lados(s,false);
+    const centro=$("centro");
+    centro.setAttribute("style",color(n));
+    const forma=[];
+    if(a.filter(confirmado).length>1) forma.push("Confluencia");
+    if(s.filter(confirmado).length>1) forma.push("Bifurcación");
+    centro.innerHTML=placa(n)+(forma.length?' <span class="mini">· '+forma.join(" y ")+'</span>':'')+
+        '<h2>'+esc(n.nombre)+'</h2><p>'+esc(n.aporte)+'</p><p class="limite"><strong>Hasta dónde llega</strong>'+
+        esc(n.limite)+'</p><div class="grupo-fuentes"><span class="mini">'+esc(n.respaldo)+
+        '</span><div class="enlaces">'+n.fuentes.map(cita).join("")+'</div></div>'+
+        (n.afirmaciones.length?'<a class="ver-afirmaciones" href="#'+n.id+'/registro">Ver afirmaciones de las fuentes <span>'+n.afirmaciones.length+' →</span></a>':'');
+    $("navrama").href="#"+id;
+    $("situar").href="#arbol/"+id;
+    document.querySelectorAll(".atajos a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+id));
+    dibujarUnion();
+}
+function dibujarUnion(){
+    if(vista!=="rama"||!$("union").clientWidth)return;
+    const lienzo=$("union").getBoundingClientRect(), c=$("centro").getBoundingClientRect();
+    let dibujo=marcador();
+    for(const lado of ["origen","destino"]){
+        const tarjetas=[...$(lado).querySelectorAll(".tarjeta")];
+        tarjetas.forEach((tarjeta,i)=>{
+            const t=tarjeta.getBoundingClientRect(), izq=lado==="origen";
+            const x1=(izq?t.right:c.right)-lienzo.left+1;
+            const x2=(izq?c.left:t.left)-lienzo.left-2;
+            const y=t.top+t.height/2-lienzo.top;
+            const base=c.top+c.height/2-lienzo.top+(i-(tarjetas.length-1)/2)*Math.min(30,c.height/(tarjetas.length+1));
+            const y1=izq?y:base, y2=izq?base:y;
+            const x=(x1+x2)/2;
+            dibujo+='<path fill="none" stroke="#537971" stroke-width="2" marker-end="url(#puntarama)" '+
+                (tarjeta.classList.contains("tema")?'stroke-dasharray="5 5" ':'')+
+                'd="M'+x1+','+y1+' C'+x+','+y1+' '+x+','+y2+' '+x2+','+y2+'"/>';
+        });
+    }
+    $("union").innerHTML=dibujo;
+}
+const observar=new ResizeObserver(dibujarUnion);
+for(const id of ["campos","centro","origen","destino"])observar.observe($(id));
+$("campos").onclick=e=>{
+    const boton=e.target.closest(".expandir");
+    if(!boton)return;
+    const corto=$(boton.dataset.zona).classList.toggle("resumen");
+    boton.setAttribute("aria-expanded",String(!corto));
+    boton.textContent=corto?"Mostrar aportes y fuentes":"Ver solo los títulos";
+    dibujarUnion();
+};
+function porFases(){
+    const tipo=$("tipo").value;
+    $("filtros").innerHTML=[0,1,2,3,4].map(i=>'<button type="button" class="accion'+
+        (i===faseElegida?' activa':'')+'" data-fase="'+i+'" aria-pressed="'+(i===faseElegida)+'">'+
+        (i?"Fase "+i:"Todas")+'</button>').join("");
+    let html="";
+    for(const f of fases){
+        if(faseElegida&&f.id!==faseElegida)continue;
+        const rama=n=>tipo==="todo"||(tipo==="uve"?anteriores(n.id):siguientes(n.id)).filter(confirmado).length>1;
+        const fichas=nodos.filter(n=>n.fase===f.id&&rama(n));
+        if(!fichas.length)continue;
+        html+='<section class="bloque" style="--tono:var(--f'+f.id+')"><h2>Fase '+f.id+' · '+esc(f.nombre)+
+            '</h2><p>'+esc(f.pregunta)+'</p><div class="fichas">';
+        for(const n of fichas){
+            html+='<article class="ficha"><span class="mini">'+esc(n.respaldo)+'</span>'+abrir(n)+
+                '<p>'+esc(n.aporte)+'</p><p><strong>Límite</strong> · '+esc(n.limite)+'</p><div class="enlaces">'+
+                n.fuentes.map(cita).join("")+'</div><div class="acceso"><a href="#arbol/'+n.id+'">Ubicar en el árbol</a>'+
+                (n.afirmaciones.length?'<a href="#'+n.id+'/registro">Ver afirmaciones ('+n.afirmaciones.length+')</a>':'')+'</div></article>';
+        }
+        html+='</div></section>';
+    }
+    $("lista").innerHTML=html||'<p id="vacio">En esta selección no hay cruces de ese tipo para la fase elegida.</p>';
+}
+$("filtros").onclick=e=>{
+    const boton=e.target.closest("[data-fase]");
+    if(boton){faseElegida=Number(boton.dataset.fase);porFases();$("filtros").querySelector(".activa").focus({preventScroll:true});}
+};
+$("tipo").onchange=porFases;
+// Las posiciones solo afectan al dibujo. Las conexiones proceden del cuaderno.
+const plano={
+    camino:[2,0],leonas:[0,1],vicunas:[1,1],casa:[2,1],conejas:[3,1],pandas:[4,1],
+    jinetas:[2,2],perdices:[3.25,2],
+    copa:[2,3],identidad:[1,3],certificado:[0,4],raton:[2,4],
+    camaleonas:[1,5],tritonas:[2,5],murcielagas:[3,5],copatritonas:[3,6],desfases:[4,6],
+    zorro:[0,7],quinta:[1,7],tres:[2,7],bandas:[4,7],quince:[1,8],
+    intercambios:[2.5,8],fallos:[4,8],subfamilias:[0,9],fechas:[1,9],base:[2,9],
+    ley:[3,9],permanente:[4,9],
+    criba:[0,10],espera:[1.5,10],niveles:[2.65,10],regresos:[4,10],hueco:[0,11],
+    reloj:[1,11],clase:[3,11],doble:[0,12],tope:[1,12],cimas:[4,12],
+    puente:[3,12],saldo:[0,13],flechas:[1,13],primero:[2,13],gemelos:[3.5,13],precio:[2,14]
+};
+const W=1220,H=1592;
+const xy=([x,y])=>[204+x*215,65+y*104];
+const pos=id=>xy(plano[id]);
+const puntos={
+    "camino-zorro":[[1.75,.37],[-.59,.37],[-.59,7]],
+    "camino-leonas":[[1.62,.58],[0,.58]],
+    "camino-pandas":[[2.38,.58],[4,.58]],
+    "camino-copa":[[2.5,.52],[2.5,2.51],[2.24,2.51]],
+    "casa-camaleonas":[[1.55,1.55],[1.55,4.39],[.87,4.39]],
+    "jinetas-camaleonas":[[1.5,2.44],[1.5,4.54],[1.09,4.54]],
+    "copa-zorro":[[2.43,3.56],[.54,3.56],[.54,6.47],[0,6.47]],
+    "leonas-quince":[[-.5,1.5],[-.5,8]],
+    "certificado-quince":[[.46,4.44],[.46,7.48],[.77,7.48]],
+    "conejas-copatritonas":[[3.77,1.5],[3.77,5.52],[3.21,5.52]],
+    "conejas-tres":[[2.55,1.4],[2.55,6.54],[2,6.54]],
+    "pandas-desfases":[[4.06,1.5],[4.06,5.5]],
+    "vicunas-base":[[.5,1.5],[.5,2.51],[1.46,2.51],[1.46,8.64],[2,8.64]],
+    "identidad-bandas":[[1,3.42],[4.49,3.42],[4.49,7]],
+    "perdices-permanente":[[3.55,2.5],[3.55,8.42],[4,8.42]],
+    "perdices-regresos":[[3.88,2.61],[4.6,2.61],[4.6,10]],
+    "tritonas-intercambios":[[2.51,5.5],[2.51,7.49]],
+    "zorro-niveles":[[0,7.62],[.52,7.62],[.52,9.42],[2.64,9.42]],
+    "quince-ley":[[1.32,8.49],[3,8.49]],
+    "quince-permanente":[[1.26,7.42],[3.46,7.42],[3.46,8.57],[3.78,8.57]],
+    "quince-espera":[[1.54,8.53],[1.54,9.55]],
+    "permanente-cimas":[[4.5,9.5],[4.5,12]],
+    "ley-clase":[[3.51,9.48],[3.51,10.53],[3.18,10.53]],
+    "reloj-flechas":[[1.49,11.57],[1.49,12.56],[1.33,12.56]],
+    "reloj-cimas":[[1.67,11.48],[3.77,11.48]],
+    "copa-identidad":[[1.85,2.57],[1.18,2.57]],
+    "reloj-precio":[[1.56,11.64],[1.56,14]],
+    "clase-gemelos":[[3.54,11.49],[3.54,12.54]],
+    "cimas-primero":[[3.55,12.5],[2,12.5]],
+    "doble-primero":[[.5,12.43],[1.5,12.43],[1.72,12.64]]
+};
+function borde(origen,dir,extra){
+    const dx=dir[0]-origen[0],dy=dir[1]-origen[1];
+    const f=Math.min((88+extra)/Math.abs(dx),(29+extra)/Math.abs(dy));
+    return [origen[0]+dx*f,origen[1]+dy*f];
+}
+function trayectoria(e){
+    const p=pos(e.de),q=pos(e.a);
+    const medio=(puntos[e.de+"-"+e.a]||[]).map(xy);
+    const inicio=borde(p,medio[0]||q,1),fin=borde(q,medio.at(-1)||p,3);
+    if(!medio.length)return "M"+inicio+" L"+fin;
+    const cadena=[inicio,...medio,fin];
+    let d="M"+inicio;
+    const hacia=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+    for(let i=1;i<cadena.length-1;i++){
+        const a=cadena[i-1],b=cadena[i],c=cadena[i+1];
+        const t=p=>Math.min(.35,13/Math.hypot(b[0]-p[0],b[1]-p[1]));
+        d+=" L"+hacia(b,a,t(a))+" Q"+b+" "+hacia(b,c,t(c));
+    }
+    return d+" L"+fin;
+}
+function nombreSvg(n){
+    let lineas=[n.nombre];
+    if(n.nombre.length>17){
+        let mejor=Infinity;
+        for(let i=0;i<n.nombre.length;i++){
+            if(n.nombre[i]!==" ")continue;
+            const diferencia=Math.abs(n.nombre.length-2*i);
+            if(diferencia<mejor){
+                mejor=diferencia;lineas=[n.nombre.slice(0,i),n.nombre.slice(i+1)];
+            }
+        }
+    }
+    return lineas.map((s,i)=>'<text text-anchor="middle" y="'+((i-(lineas.length-1)/2)*18+5)+'">'+esc(s)+'</text>').join("");
+}
+function desplegar(){
+    let svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Las ramas y sus encuentros">'+marcador();
+    const bandas=[[0,2],[3,6],[7,9],[10,14]];
+    for(const f of fases){
+        const [ini,fin]=bandas[f.id-1],y=xy([0,ini])[1]-51;
+        svg+='<g style="--tono:var(--f'+f.id+')"><rect width="'+W+'" y="'+y+'" height="'+(104*(fin-ini+1)-2)+
+            '" fill="var(--tono)" fill-opacity=".028"/><text x="18" y="'+(y+37)+'" class="rotulo">FASE</text>'+
+            '<text x="18" y="'+(y+69)+'" class="indice">0'+f.id+'</text></g>';
+    }
+    const visibles=enlaces.filter(e=>confirmado(e)||$("propuestas").checked);
+    for(const e of visibles){
+        svg+='<path stroke="#eef2ef" stroke-width="7" fill="none" pointer-events="none" d="'+trayectoria(e)+'"/>';
+        svg+='<path data-de="'+e.de+'" data-a="'+e.a+'" class="arista'+(confirmado(e)?"":" inferida")+
+        '" d="'+trayectoria(e)+'" marker-end="url(#puntaarbol)"><title>'+esc(e.motivo)+'</title></path>';
+    }
+    for(const n of nodos){
+        const [x,y]=pos(n.id);
+        svg+='<a class="nodo" data-id="'+n.id+'" href="#'+n.id+'" style="'+color(n)+'" aria-label="Fase '+n.fase+
+        ', '+esc(n.nombre)+'" transform="translate('+x+' '+y+')"><title>'+esc(n.aporte)+'</title>'+
+        '<rect x="-88" y="-29" width="176" height="58" rx="10"/>'+nombreSvg(n)+
+        (anteriores(n.id).filter(confirmado).length>1?'<circle cx="81" cy="-24" r="11.5" fill="var(--tono)" stroke="white" stroke-width="1.7"/><text class="v-texto" text-anchor="middle" x="81" y="-19.5">V</text>':"")+'</a>';
+    }
+    $("todo").innerHTML=svg+"</svg>";
+    destacar(ultimoArbol);
+}
+function destacar(id){
+    const modo=$("alcance").value;
+    const relaciones=new Set([id]),tramos=new Set();
+    const rectas=Array.from($("todo").querySelectorAll(".arista"));
+    function seguir(desde,hasta){
+        const fila=[id],vistos=new Set();
+        for(const actual of fila){
+            if(vistos.has(actual))continue;
+            vistos.add(actual);
+            for(const p of rectas){
+                if(p.dataset[desde]!==actual)continue;
+                tramos.add(p);
+                relaciones.add(p.dataset[hasta]);
+                if(modo!=="vecinos")fila.push(p.dataset[hasta]);
+            }
+        }
+    }
+    if(id&&modo!=="futuro")seguir("a","de");
+    if(id&&modo!=="pasado")seguir("de","a");
+    for(const p of rectas){
+        const activo=tramos.has(p);
+        p.classList.toggle("activa",activo);
+        p.classList.toggle("tenue",!!id&&!activo);
+        p.previousElementSibling.classList.toggle("tenue",!!id&&!activo);
+    }
+    $("todo").querySelectorAll(".nodo").forEach(n=>{
+        n.classList.toggle("tenue",!!id&&!relaciones.has(n.dataset.id));
+        n.classList.toggle("selec",n.dataset.id===id);
+    });
+    const n=indice.get(id);
+    $("detalle-linea").textContent=n?n.nombre+" · "+n.aporte:ayuda;
+}
+$("alcance").onchange=()=>destacar(ultimoArbol);
+function ubicar(id){
+    ultimoArbol=id;
+    $("ubicar").value=id;
+    if(id)$("navrama").href="#"+id;
+    destacar(id);
+    const marco=$("todo");
+    if(!id){marco.scrollTo(Math.max(0,(marco.scrollWidth-marco.clientWidth)/2),0);return;}
+    const [x,y]=pos(id),factor=marco.firstElementChild.clientWidth/W;
+    marco.scrollTo(x*factor-marco.clientWidth/2,y*factor-marco.clientHeight/2);
+}
+const cuadro=$("todo");
+$("ubicar").innerHTML='<option value="">Todas las ramas</option>'+nodos.map(n=>'<option value="'+n.id+'">'+n.fase+' · '+esc(n.nombre)+'</option>').join("");
+$("ubicar").onchange=e=>{location.hash="arbol"+(e.target.value?"/"+e.target.value:"");};
+$("propuestas").onchange=desplegar;
+function ampliar(valor){
+    $("arbol").classList.toggle("mapa-grande",valor);
+    $("ampliar").setAttribute("aria-pressed",String(valor));
+    $("ampliar").textContent=valor?"Restaurar":"Ampliar";
+}
+$("ampliar").onclick=()=>ampliar(!$("arbol").classList.contains("mapa-grande"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")ampliar(false);});
+cuadro.onpointerover=e=>{
+    if(e.pointerType!=="mouse"||ultimoArbol)return;
+    const nodo=e.target.closest(".nodo");
+    if(nodo)destacar(nodo.dataset.id);
+};
+cuadro.onpointerout=e=>{if(e.target.closest(".nodo")&&!e.relatedTarget?.closest?.(".nodo"))destacar(ultimoArbol);};
+cuadro.onfocusin=e=>{
+    const nodo=e.target.closest(".nodo");
+    if(nodo)destacar(nodo.dataset.id);
+};
+cuadro.onfocusout=()=>destacar(ultimoArbol);
+function escalar(factor){
+    const svg=cuadro.firstElementChild;
+    const ancho=svg.clientWidth;
+    const a=factor?Math.max(255,Math.min(2500,ancho*factor)):Math.min(cuadro.clientWidth-4,(cuadro.clientHeight-4)*W/H);
+    const x=ancho<=cuadro.clientWidth ? 0.5 : (cuadro.scrollLeft+cuadro.clientWidth/2)/ancho;
+    const y=svg.clientHeight<=cuadro.clientHeight?H/(2*W):(cuadro.scrollTop+cuadro.clientHeight/2)/ancho;
+    Object.assign(svg.style,{minWidth:"0",width:a+"px",margin:"auto"});
+    cuadro.scrollTo(x*a-cuadro.clientWidth/2,y*a-cuadro.clientHeight/2);
+}
+$("mas").onclick=()=>escalar(1.25);
+$("menos").onclick=()=>escalar(.8);
+$("ajustar").onclick=()=>escalar(0);
+const registro=$("registros");
+function concordancia(a){
+    return normal([a.clave,a.enunciado,a.estado,a.fuente,a.notas,a.fichero].join(" "));
+}
+function abrirFicha(n,clave){
+    const seleccionado=n.afirmaciones.find(a=>a.clave===clave);
+    if(!n.afirmaciones.length||!(seleccionado||clave==="registro"))return;
+    $("regTitulo").textContent=n.nombre+" · Afirmaciones";
+    $("regResumen").textContent="Registro del "+version+". Texto original de las entradas cuyo archivo coincide con una fuente de esta investigación. Las flechas describen la historia de la rama.";
+    $("filtrar").value="";
+    const terminos={clase_residual:"Clase residual",todo_n:"Universal en su dominio",verificado_hasta:"Verificación finita",promedio:"Promedio"};
+    $("afirmaciones").innerHTML=n.afirmaciones.map(a=>{
+        const elegida=a===seleccionado;
+        return '<article class="cita-reg'+(elegida?' seleccionada':'')+'"><div class="borde"><span class="estado '+esc(a.estado)+'">'+
+            esc(a.estado)+'</span><span class="texto-reg">'+esc(terminos[a.cuantificador]||a.cuantificador)+'</span></div>'+
+            '<p><a href="#'+n.id+'/'+esc(a.clave)+'">'+esc(a.clave)+'</a></p><p>'+esc(a.enunciado)+'</p>'+
+            (a.notas?'<p class="texto-reg">'+esc(a.notas)+'</p>':'')+
+            '<p class="texto-reg"><strong>Fuente en el registro</strong> · '+esc(a.fuente)+'</p>'+
+            '<div class="enlaces">'+cita({nombre:a.fichero,ruta:a.fichero})+'</div></article>';
+    }).join("")+'<p class="cita-reg" id="sinCoincidencia" hidden>No hay coincidencias en esta rama.</p>';
+    $("filtrar").oninput=()=>{
+        const valor=normal($("filtrar").value.trim());
+        let visibles=0;
+        $("afirmaciones").querySelectorAll("article").forEach((item,i)=>{
+            item.hidden=!concordancia(n.afirmaciones[i]).includes(valor);
+            if(!item.hidden)visibles++;
+        });
+        $("sinCoincidencia").hidden=visibles>0;
+        registro.scrollTop=0;
+    };
+    if(!registro.open)registro.showModal();
+    const ficha=registro.querySelector(".seleccionada");
+    registro.scrollTop=ficha?ficha.offsetTop-$("regTitulo").closest(".cab-reg").offsetHeight-8:0;
+}
+function cerrarFicha(){
+    if(registro.open)registro.close();
+    if(location.hash.startsWith("#"+actual+"/"))history.replaceState(null,"","#"+actual);
+    document.querySelector(".ver-afirmaciones")?.focus({preventScroll:true});
+}
+$("cerrar").onclick=cerrarFicha;
+registro.oncancel=e=>{e.preventDefault();cerrarFicha();};
+registro.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cerrarFicha();}
+});
+registro.onclick=e=>{
+    if(e.target!==registro)return;
+    const r=registro.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cerrarFicha();
+};
+function cerrarBusca(){
+    $("resultados").hidden=true;
+    $("buscar").value="";
+    $("resultados").replaceChildren();
+}
+function buscar(){
+    const valor=normal($("buscar").value.trim());
+    const r=$("resultados");
+    r.hidden=!valor;
+    if(!valor)return;
+    const mostrar=n=>normal([n.nombre,n.id,n.aporte,n.limite,n.respaldo,...n.fuentes.map(f=>f.nombre)].join(" ")).includes(valor);
+    const resultados=nodos.filter(mostrar).sort((a,b)=>Number(normal(b.nombre).includes(valor))-Number(normal(a.nombre).includes(valor)));
+    const ramas=resultados.map(n=>'<a href="#'+n.id+'" style="'+color(n)+'"><b>F'+n.fase+
+        '</b>'+esc(n.nombre)+'</a>');
+    const fichas=[];
+    for(const n of nodos){
+        for(const a of n.afirmaciones){
+            if(concordancia(a).includes(valor))fichas.push('<a href="#'+n.id+'/'+esc(a.clave)+'" style="'+color(n)+'"><b>F'+n.fase+
+                '</b>'+esc(n.nombre)+'<br><small>'+esc(a.clave)+'</small></a>');
+        }
+    }
+    r.innerHTML=ramas.concat(fichas).join("")||'<p style="padding:12px">Sin resultados en este mapa.</p>';
+}
+$("buscar").oninput=buscar;
+$("resultados").onclick=e=>{
+    const opcion=e.target.closest("a");
+    if(!opcion)return;
+    e.preventDefault();
+    const hash=opcion.hash;
+    cerrarBusca();
+    if(location.hash===hash)navegar();
+    else location.hash=hash;
+};
+document.addEventListener("click",e=>{if(!e.target.closest(".busca"))cerrarBusca();});
+document.querySelector(".busca").addEventListener("keydown",e=>{
+    const lista=Array.from($("resultados").querySelectorAll("a"));
+    if(e.key==="Escape"){cerrarBusca();$("buscar").focus();}
+    if(!lista.length)return;
+    if(e.key==="Enter"&&e.target===$("buscar")){e.preventDefault();lista[0].click();}
+    if(["ArrowDown","ArrowUp"].includes(e.key)){
+        e.preventDefault();
+        const i=lista.indexOf(e.target);
+        const j=e.key==="ArrowDown"?Math.min(lista.length-1,i+1):i-1;
+        (lista[j]||$("buscar")).focus();
+    }
+});
+function navegar(){
+    const [destino,clave]=location.hash.slice(1).split("/");
+    vista=!destino?"arbol":["arbol","fases"].includes(destino)?destino:"rama";
+    if(vista!=="arbol")ampliar(false);
+    for(const id of ["arbol","fases","rama"]){
+        $(id).hidden=id!==vista;
+        if(id===vista)$("nav"+id).setAttribute("aria-current","page");
+        else $("nav"+id).removeAttribute("aria-current");
+    }
+    $("leyenda").hidden=vista==="fases";
+    if(document.activeElement!==$("buscar"))cerrarBusca();
+    if(registro.open)registro.close();
+    if(vista==="rama"){
+        detalle(indice.has(destino)?destino:"raton");
+        if(clave)abrirFicha(indice.get(actual),clave);
+    }
+    if(vista==="arbol"){
+        desplegar();
+        ubicar(indice.has(clave)?clave:"");
+    }
+    if(vista==="fases")porFases();
+    document.title=(vista==="rama"?indice.get(actual).nombre:vista==="arbol"?"Árbol completo":"Por fases")+" · Highway to Hell";
+    window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",navegar);
+navegar();
+</script>
+</body>
+</html>

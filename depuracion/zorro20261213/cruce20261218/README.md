@@ -1,5 +1,7 @@
 # Ratón y Leonas · Cruce con Banthia
 
+**[Verificación terminada el 19 de diciembre](CIERRE.md)** · [Informe de axiomas](evidencia/axiomas.txt) · [Fase 4](../../../FASE_4_NIVELES_DE_ABSTRACCION.md)
+
 [Salón de Omar, dos recorridos interactivos](SALON.html) · [Controles](CONTROL.md) · [Tandas del Zorro](../TANDAS.md) · [Fase 3](../../../FASE_3_EL_ZORRO_DE_3_COLLATZ.md)
 
 **Balance.** El laboratorio supera el 99,9 % con su propio criterio

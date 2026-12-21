@@ -1,0 +1,48 @@
+CortesLineales.cuenta.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] {v : ℕ → V} {I : Finset ℕ}
+  (hi : LinearIndepOn ℚ v ↑I) : Module.finrank ℚ ↥(CortesLineales.generado v I) = I.card
+CortesLineales.base.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] (v : ℕ → V) (p : ℕ → ℕ) (R : Finset ℕ) :
+  ∃ I ⊆ R,
+    LinearIndepOn ℚ v ↑I ∧
+      CortesLineales.generado v I = CortesLineales.generado v R ∧
+        ∀ (m : ℕ), CortesLineales.generado v ({i ∈ I | p i ≤ m}) = CortesLineales.generado v ({i ∈ R | p i ≤ m})
+CortesLineales.prefijo.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] (Y : ℕ → V) (n : ℕ) :
+  CortesLineales.generado (CortesLineales.cambio Y) (Finset.range (n + 1)) =
+    CortesLineales.generado Y (Finset.range (n + 1))
+CortesLineales.contacto.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V] {Y : ℕ → V} {s m : ℕ}
+  (hm : m ≤ s) (h : Y m ≠ 0) :
+  Module.finrank ℚ ↥(CortesLineales.generado Y (Finset.range (s + 1))) + 1 ≤
+    Module.finrank ℚ ↥(CortesLineales.generado (CortesLineales.cambio Y) ({i ∈ Finset.range (s + 1) | i ≤ m})) +
+      Module.finrank ℚ ↥(CortesLineales.generado Y ({i ∈ Finset.range (s + 1) | m ≤ i}))
+CortesLineales.seleccion.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V] (Y : ℕ → V) (s : ℕ)
+  (h : ∀ m ≤ s, Y m ≠ 0) :
+  ∃ I J,
+    I ⊆ Finset.range (s + 1) ∧
+      J ⊆ Finset.range (s + 1) ∧
+        LinearIndepOn ℚ (CortesLineales.cambio Y) ↑I ∧
+          LinearIndepOn ℚ Y ↑J ∧
+            CortesLineales.generado (CortesLineales.cambio Y) I = CortesLineales.generado Y (Finset.range (s + 1)) ∧
+              CortesLineales.generado Y J = CortesLineales.generado Y (Finset.range (s + 1)) ∧
+                ∀ m ≤ s, {i ∈ I | m < i}.card + 1 ≤ {i ∈ J | m ≤ i}.card
+CortesLineales.dos_bases.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V] (Y : ℕ → V) (s : ℕ)
+  (h : ∀ m ≤ s, Y m ≠ 0) :
+  ∃ I J,
+    I ⊆ Finset.range (s + 1) ∧
+      J ⊆ Finset.range (s + 1) ∧
+        LinearIndepOn ℚ (CortesLineales.cambio Y) ↑I ∧
+          LinearIndepOn ℚ Y ↑J ∧
+            CortesLineales.generado (CortesLineales.cambio Y) I = CortesLineales.generado Y (Finset.range (s + 1)) ∧
+              CortesLineales.generado Y J = CortesLineales.generado Y (Finset.range (s + 1)) ∧
+                ∀ (D : ℕ → ℕ),
+                  CortesLineales.fecha D s + ∑ i ∈ I, CortesLineales.fecha D (i - 1) ≤ ∑ j ∈ J, CortesLineales.fecha D j
+MargenDeRachas.ventana {m s q l L a w v u : ℝ} (hm : 100000 ≤ m) (hs : m / 100 ≤ s) (hL : 1.5849 ≤ L) (hU : L ≤ 1.585)
+  (hl : s - 1 ≤ l) (hs' : l ≤ s) (hq : 0 ≤ q) (hql : q ≤ l) (ha : a ≤ l / 2 + √(m * s) / 512)
+  (hw : q / 2 - √(m * s) / 512 ≤ w) (hv : (q - 1) / 4 - 1.415 * √(m * s) / 512 ≤ v) (he : u = q - L * w)
+  (hmax : l - L * a ≤ u) : 0.175 * s ≤ u ∧ u ≤ 0.24 * s ∧ 6 / 5 * u - 65e-4 * √(m * s) - 1 / 4 ≤ v
+MargenDeRachas.raiz {m s u : ℝ} (hm : 0 ≤ m) (hs : 0 ≤ s) (hu : 0.175 * s ≤ u) : √(m * (s - u)) ≤ 0.91 * √(m * s)
+MargenDeRachas.cuenta (n : ℕ) (m : ℝ) (s v : ℕ → ℝ) (hm : 100000 ≤ m) (hn : n ≤ 24) (h0 : s 0 = m) (hf : s n ≤ m / 100)
+  (paso : ∀ i < n, √(m * s (i + 1)) ≤ 0.91 * √(m * s i))
+  (valor : ∀ i < n, 6 / 5 * (s i - s (i + 1)) - 65e-4 * √(m * s i) - 1 / 4 ≤ v i) :
+  1.115 * m ≤ ∑ i ∈ Finset.range n, v i
+MargenDeRachas.veces : 0.825 ^ 24 < 1e-2
+MargenDeRachas.margen {L P m p w : ℝ} (hl : 1.5849 ≤ L) (hu : L ≤ 1.585) (hm : 0 ≤ m) (hp : 1.115 * m ≤ p)
+  (hw : w ≤ 26 * m / 50000) : L * w + 1e-2 * m + (L - 1) * (P - p) ≤ (L - 1) * P - 0.641 * m

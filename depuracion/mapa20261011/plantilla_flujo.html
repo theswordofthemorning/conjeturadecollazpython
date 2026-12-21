@@ -141,6 +141,7 @@ a { color: var(--actual); }
 <section class="vista" id="vista-base" aria-label="Base de datos">
   <div class="db-titulo">
     <strong>afirmaciones.db</strong>
+    <span id="db-atajos" hidden><a href="#fase4">Tandas de fase 4</a> · <a href="#metodos">Métodos</a> · <a href="#balance">Balance</a></span>
     <span class="sub" id="db-resumen"></span>
     <span class="sub">Solo lectura · Pulsa un encabezado para ordenar</span>
   </div>
@@ -148,6 +149,9 @@ a { color: var(--actual); }
   <div id="db-panel" role="tabpanel">
     <div class="barra">
       <select id="db-serie" aria-label="Serie"></select>
+      <select id="db-nivel" aria-label="Nivel" hidden></select>
+      <select id="db-marcha" aria-label="Marcha" hidden></select>
+      <select id="db-salida" aria-label="Salida" hidden></select>
       <select id="db-campo" aria-label="Campo de búsqueda"></select>
       <input type="search" id="db-buscar" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla">
       <label id="db-suma"><input type="checkbox"> F + C &gt; 1</label>
@@ -354,7 +358,7 @@ function estilo() {
     { selector: 'node.elegido', style: { 'border-width': 5, 'border-color': css('texto'), 'opacity': 1, 'z-index': 10 } },
     { selector: 'node.titulo-zona', style: {
       'background-opacity': 0, 'border-width': 0, 'color': css('suave'), 'font-size': 15, 'font-weight': 'bold',
-      'events': 'no', 'width': 10, 'height': 10 } },
+      'events': 'no', 'width': 10, 'height': 10, 'text-max-width': 220 } },
   ];
   ORDEN.forEach(e => s.splice(1, 0, { selector: `node.${e}`, style: { 'background-color': css(e) } }));
   s.splice(1 + ORDEN.length, 0, { selector: 'node.medido', style: { 'color': '#1f2328' } });
@@ -370,9 +374,20 @@ function colocarSueltas() {
 function iniciar() {
   cytoscape.use(cytoscapeDagre);
   cy = cytoscape({ container: document.getElementById('cy'), elements: elementos(), style: estilo(),
-    wheelSensitivity: 0.25, minZoom: 0.05, maxZoom: 3 });
-  cy.elements().filter(e => e.isEdge() || !sueltaSet.has(e.id()))
-    .layout({ name: 'dagre', rankDir: 'BT', nodeSep: 16, rankSep: 70, edgeSep: 6, animate: false, fit: false }).run();
+    wheelSensitivity: 0.25, minZoom: 0.005, maxZoom: 3 });
+  // Ordenar por apoyos directos sin crear un nodo virtual por cada nivel
+  // que atraviesan las referencias largas. Todas las flechas siguen visibles.
+  const niveles = new Map();
+  function nivel(id) {
+    if (!niveles.has(id)) {
+      const causas = padres.get(id).filter(f => f.tipo === 'usa' || f.tipo === 'registrada');
+      niveles.set(id, Math.max(0, ...causas.map(f => nivel(f.desde) + 1)));
+    }
+    return niveles.get(id);
+  }
+  const estructura = cy.elements().filter(e => !e.isEdge() ? !sueltaSet.has(e.id()) :
+    (e.hasClass('usa') || e.hasClass('registrada')) && nivel(e.data('target')) === nivel(e.data('source')) + 1);
+  estructura.layout({ name: 'dagre', rankDir: 'BT', nodeSep: 22, rankSep: 58, edgeSep: 6, animate: false, fit: false }).run();
   colocarSueltas();
   cy.fit(undefined, 30);
   cy.on('tap', 'node', e => elegir(e.target.id()));
@@ -473,6 +488,7 @@ function panelPieza(id, arriba, abajo) {
   h += '</p>';
   if (p.fruto) h += `<div class="aviso bien">🏆 Resuelve la conjetura de ${esc(p.fruto)}.</div>`;
   if (p.resumen) h += `<h3>Qué aporta</h3><p>${esc(p.resumen)}</p>`;
+  if (id === 'fase4') h += '<p>' + document.getElementById('db-atajos').innerHTML + '</p>';
   if (p.limite) h += `<h3>Hasta dónde llega</h3><p>${esc(p.limite)}</p>`;
   const flojos = apoyosFlojos(id);
   if (p.firme && flojos.length) h += `<div class="aviso"><b>Ojo:</b> está demostrado, pero se apoya en piezas que no lo están: ${flojos.map(link).join(', ')}.</div>`;
@@ -580,6 +596,8 @@ function vistaCorrecciones() {
       <div class="meta"><b>Se creía:</b> ${esc(c.que_se_creia)}\n<b>Por qué era falso:</b> ${esc(c.por_que_era_falsa)}\n<b>Lección:</b> ${esc(c.leccion)}</div></details>`).join('') + '</div>';
 }
 
+const accesos = new Map([['#base','fase3variaciones'], ['#fase4','fase4tandas'],
+                         ['#metodos','fase4metodos'], ['#balance','fase4balance']]);
 // La base vive en el HTML. Sólo se materializan las filas de la pestaña elegida.
 function lectorBase() {
   const elemento = id => document.getElementById('db-' + id);
@@ -589,7 +607,22 @@ function lectorBase() {
   const tabla = elemento('datos').querySelector('table'), pagina = elemento('pagina');
   const pestanas = elemento('pestanas');
   const vistas = nombres.filter(n => D.tablas[n].tipo === 'view').length;
-  elemento('resumen').textContent = (nombres.length-vistas) + ' tablas · ' + vistas + ' vista · ' + D.version;
+  elemento('resumen').textContent = (nombres.length-vistas) + ' tablas · ' + vistas +
+    (vistas === 1 ? ' vista · ' : ' vistas · ') + D.version;
+  elemento('atajos').hidden = !D.tablas.fase4tandas;
+  const filtros = [
+    ['nivel', 'Todos los niveles', ['Cajón', 'Casa', 'Barrio', 'Ciudad', 'Planeta', 'Especie']],
+    ['marcha', 'Todas las marchas', [null, 'Lean', 'Conteo doble', 'Ensayo grande', 'Exploración', 'Lectura']],
+    ['salida', 'Todas las salidas', {estructural:'Estructural', muro:'Muro', control:'Control'}]
+  ].map(([id, titulo, opciones]) => {
+    const campo = elemento(id);
+    campo.add(new Option(titulo, ''));
+    for (const [valor, etiqueta] of Object.entries(opciones)) {
+      if (etiqueta) campo.add(new Option((id === 'salida' ? '' : valor + ' · ') + etiqueta, valor));
+    }
+    campo.onchange = filtrar;
+    return {id, campo};
+  });
   let nombre, columnas, tipos, filas, resultado, orden, sentido, posicion, peticion = 0;
   let definiciones;
   async function leer(n) {
@@ -631,7 +664,8 @@ function lectorBase() {
       '<tr>' + fila.map((v,i) => {
         const c = columnas[i], marca = c === 'formula' || c === 'copa' ? c : c === 'huecos' && v > 0 ? 'hueco' : '';
         const ancho = String(v).length > 30 ? 'largo' : esEntero(i) || typeof v === 'number' ? 'numero' : '';
-        return '<td class="' + marca + ' ' + ancho + '">' + texto(v) + '</td>';
+        const contenido = nombre === 'fase4metodos' && c === 'fuente' ? fuente(v) : texto(v);
+        return '<td class="' + marca + ' ' + ancho + '">' + contenido + '</td>';
       }).join('') + '</tr>').join('') || '<tr><td colspan="' + columnas.length + '">Sin coincidencias</td></tr>';
     elemento('datos').scrollTop = 0;
   }
@@ -642,7 +676,9 @@ function lectorBase() {
     buscar.placeholder = exacta ? 'Número exacto…' : 'Buscar en la tabla…';
     const s = columnas.indexOf('serie'), f = columnas.indexOf('formula'), c = columnas.indexOf('copa');
     const h = columnas.indexOf('huecos'), t = columnas.indexOf('total');
+    const activos = filtros.filter(o => !o.campo.hidden && o.campo.value !== '');
     resultado = filas.filter(r => (!serie.value || r[s] === serie.value) &&
+      activos.every(o => String(r[o.indice]) === o.campo.value) &&
       (!huecos.checked || r[h] > 0) &&
       (!suma.checked || BigInt(r[f])+BigInt(r[c]) > BigInt(r[t])) &&
       (!q || (k === -1 ? r.some(v => norm(String(v)).includes(q)) : exacta ? String(r[k]) === q : norm(String(r[k])).includes(q))));
@@ -657,6 +693,7 @@ function lectorBase() {
   }
   function limpiar() {
     buscar.value = campo.value = serie.value = '';
+    for (const o of filtros) o.campo.value = '';
     suma.checked = huecos.checked = false;
     orden = null;
     filtrar();
@@ -689,6 +726,10 @@ function lectorBase() {
       tipos = D.tablas[n].tipos.map((tipo, i) =>
         n === 'fase3abcd' && ['C', 'D', 'cambio'].includes(columnas[i]) ? 'INTEGER' : tipo);
       filas = datos;
+      for (const o of filtros) {
+        o.indice = columnas.indexOf(o.id);
+        o.campo.hidden = !n.startsWith('fase4') || o.indice < 0;
+      }
       const s = columnas.indexOf('serie');
       serie.hidden = s === -1;
       serie.innerHTML = opciones('Todas las series', s === -1 ? [] : [...new Set(filas.map(r => r[s]))].sort());
@@ -735,7 +776,8 @@ function lectorBase() {
   elemento('limpiar').onclick = limpiar;
   for (const el of [campo, serie, suma, huecos]) el.onchange = filtrar;
   buscar.oninput = filtrar;
-  abrir('fase3variaciones');
+  const inicial = accesos.get(location.hash);
+  abrir(D.tablas[inicial] ? inicial : 'fase3variaciones');
 }
 
 // ---------- búsqueda, ramas y botones ----------
@@ -779,8 +821,20 @@ vistaAfirmaciones();
 vistaCorrecciones();
 let inicial = 'arbol';
 try { const g = localStorage.getItem('arca-vista-complex'); if (g && VISTAS.some(v => v[0] === g)) inicial = g; } catch (e) {}
-mostrar(location.hash === '#base' ? 'base' : inicial);
-window.addEventListener('hashchange', () => { if (location.hash === '#base') mostrar('base'); });
+function abrirEnlace() {
+  const tabla = accesos.get(location.hash);
+  if (!tabla || !D.tablas[tabla]) return false;
+  const boton = document.getElementById('tab-' + tabla);
+  mostrar('base');
+  if (boton) boton.click();
+  return true;
+}
+if (!abrirEnlace()) mostrar(inicial);
+window.addEventListener('hashchange', abrirEnlace);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (a && a.hash === location.hash && accesos.has(a.hash)) abrirEnlace();
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+TramoFinal.aporta_suma (v w : TramoFinal.Pal) :
+  TramoFinal.aporte (v ++ w) = 3 ^ TramoFinal.unos w * TramoFinal.aporte v + 2 ^ List.length v * TramoFinal.aporte w
+TramoFinal.cota (v : TramoFinal.Pal) :
+  TramoFinal.aporte v + 3 ^ TramoFinal.unos v ≤ 2 ^ TramoFinal.ceros v * 3 ^ TramoFinal.unos v
+TramoFinal.identifica {u v : TramoFinal.Pal} (hl : List.length u = List.length v)
+  (ho : TramoFinal.unos u = TramoFinal.unos v) (he : TramoFinal.aporte u = TramoFinal.aporte v) : u = v
+TramoFinal.racha_doble {u v : TramoFinal.Pal} (n : ℕ) {b : ℕ} (hb : 3 * TramoFinal.ceros u ≤ b)
+  (hl : List.length (TramoFinal.I n ++ false :: (TramoFinal.I b ++ u)) = List.length v)
+  (ho : TramoFinal.unos (TramoFinal.I n ++ false :: (TramoFinal.I b ++ u)) ≤ TramoFinal.unos v)
+  (he : TramoFinal.aporte (TramoFinal.I n ++ false :: (TramoFinal.I b ++ u)) = TramoFinal.aporte v) :
+  TramoFinal.I n ++ false :: (TramoFinal.I b ++ u) = v
+TramoFinal.cuota {q t : ℕ} (h : 3 ^ t ≤ 2 ^ t * 3 ^ q) : 4 * t ≤ 11 * q
+TramoFinal.pocos_ceros {u v : TramoFinal.Pal} (hl : List.length u = List.length v)
+  (hi : 3 ^ TramoFinal.unos u ≤ TramoFinal.aporte u) (he : TramoFinal.aporte u ≤ TramoFinal.aporte v) :
+  4 * TramoFinal.ceros v ≤ 11 * TramoFinal.ceros u
+TramoFinal.corte (v : TramoFinal.Pal) :
+  ∃ e t, v = e ++ t ∧ TramoFinal.aporte t < 3 ^ TramoFinal.unos t ∧ List.length e ≤ 4 * TramoFinal.ceros e
+TramoFinal.separar_negativo {v s t : TramoFinal.Pal} {a d : ℕ} (hl : (false :: TramoFinal.I d).length = List.length v)
+  (hm : TramoFinal.unos t ≤ d + TramoFinal.unos s) (hs : TramoFinal.aporte s < 3 ^ TramoFinal.unos t)
+  (ht : TramoFinal.aporte t < 3 ^ TramoFinal.unos t)
+  (he :
+    TramoFinal.aporte (false :: TramoFinal.I d ++ s) + 3 ^ TramoFinal.unos (v ++ t) * a = TramoFinal.aporte (v ++ t)) :
+  TramoFinal.aporte s = TramoFinal.aporte t ∧
+    3 ^ TramoFinal.unos s * TramoFinal.aporte (false :: TramoFinal.I d) ≤ 3 ^ TramoFinal.unos t * TramoFinal.aporte v
+TramoFinal.compara {v s t : TramoFinal.Pal} {d : ℕ} (hl : (false :: TramoFinal.I d).length = List.length v)
+  (h :
+    3 ^ TramoFinal.unos s * TramoFinal.aporte (false :: TramoFinal.I d) ≤ 3 ^ TramoFinal.unos t * TramoFinal.aporte v) :
+  TramoFinal.unos s ≤ TramoFinal.unos t
+TramoFinal.distingue {u v : TramoFinal.Pal} {a b z : ℕ} (ha : TramoFinal.espera u ≤ a) (hb : 3 * TramoFinal.ceros u ≤ b)
+  (hl : List.length (TramoFinal.marcas a b u) = List.length v)
+  (he : TramoFinal.aporte (TramoFinal.marcas a b u) + 3 ^ TramoFinal.unos v * z = TramoFinal.aporte v) :
+  ∃ p, List.length p = a + 1 ∧ v = p ++ false :: (TramoFinal.I b ++ u)
+TramoFinal.mitad {v : TramoFinal.Pal} {z h : ℤ} {i : Bool} (he : TramoFinal.valor (i :: v) z = 2 * h) :
+  TramoFinal.numerador i z % 2 = 0
+TramoFinal.conserva_negativo {v p : TramoFinal.Pal} {z h : ℤ} (he : TramoFinal.valor (p ++ v) z = 2 ^ List.length p * h)
+  (hz : z < 0) : ∃ r < 0, TramoFinal.valor v r = h
+TramoFinal.reconstruye {u v p : TramoFinal.Pal} {z : ℤ} {a b : ℕ} (ha : TramoFinal.espera u ≤ a)
+  (hb : 3 * TramoFinal.ceros u ≤ b) (hl : List.length (TramoFinal.marcas a b u) = List.length v)
+  (he : TramoFinal.valor (p ++ v) z = 2 ^ List.length p * ↑(TramoFinal.aporte (TramoFinal.marcas a b u))) (hz : z < 0) :
+  ∃ r, p ++ v = r ++ u
+TramoFinal.omite {u v p : TramoFinal.Pal} {z : ℤ} {a b : ℕ} (ha : TramoFinal.espera u ≤ a)
+  (hb : 3 * TramoFinal.ceros u ≤ b) (hl : List.length (TramoFinal.marcas a b u) = List.length v)
+  (he : TramoFinal.valor (true :: p ++ v) z = 2 ^ (List.length p + 1) * ↑(TramoFinal.aporte (TramoFinal.marcas a b u)))
+  (ho : ¬∃ r, true :: p ++ v = r ++ u) :
+  0 < z ∧
+    3 ^ TramoFinal.unos (true :: p ++ v) * z < 2 ^ (List.length p + 1) * ↑(TramoFinal.aporte (TramoFinal.marcas a b u))
+TramoFinal.cuenta_total {n k : ℕ} {h : ℤ} {z : TramoFinal.Pal → ℤ} {s : Finset TramoFinal.Pal}
+  (hs : ∀ v ∈ s, TramoFinal.Comun n k h z v) : s.card ≤ 2 ^ (n - k)
+TramoFinal.cuenta_positiva {n k : ℕ} {h : ℤ} {z : TramoFinal.Pal → ℤ} {s : Finset TramoFinal.Pal}
+  (hs : ∀ v ∈ s, TramoFinal.Comun n k h z v) (hz : ∀ v ∈ s, 0 < z v) : s.card ≤ h.toNat / 3 ^ k
+TramoFinal.cuenta_omite {u : TramoFinal.Pal} {n k a b : ℕ} {h : ℤ} {z : TramoFinal.Pal → ℤ} {s : Finset TramoFinal.Pal}
+  (ha : TramoFinal.espera u ≤ a) (hb : 3 * TramoFinal.ceros u ≤ b) (hs : ∀ v ∈ s, TramoFinal.Comun n k h z v)
+  (hsuf : ∀ v ∈ s, ¬∃ t, v = t ++ u)
+  (hmarca :
+    ∀ v ∈ s,
+      ∃ p t,
+        v = true :: p ++ t ∧
+          List.length (TramoFinal.marcas a b u) = List.length t ∧
+            h = 2 ^ (List.length p + 1) * ↑(TramoFinal.aporte (TramoFinal.marcas a b u))) :
+  s.card ≤ h.toNat / 3 ^ k

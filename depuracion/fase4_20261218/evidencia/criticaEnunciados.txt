@@ -1,0 +1,59 @@
+Visitas.un_destino :
+  ∃ K,
+    0 < K ∧
+      ∀ (X y : ℕ),
+        0 < X →
+          y % 2 = 1 →
+            ↑{x ∈ Finset.Icc 1 X |
+                    x % 2 = 1 ∧
+                      ∃ r,
+                        FranjaCritica.primera y r x ∧
+                          ↑(FranjaCritica.cuenta r x) ≤ (2 - Real.logb 2 3) * ↑r + Real.logb 2 ↑X / 200}.card ≤
+              K * ↑X ^ (499 / 500)
+Visitas.uniforme :
+  ∃ K,
+    0 < K ∧
+      ∀ (X : ℕ), 0 < X → ∀ (a : Finset ℕ), ↑a.card ≤ ↑X ^ (249 / 500) → ↑(Visitas.casos X a).card ≤ K * ↑X ^ (499 / 500)
+Visitas.ahorro {m u : ℕ} (s : Finset ℕ) (hs : ∀ x ∈ s, u ≤ x ∧ x < u + 2 ^ m) (e : ∀ x ∈ s, ¬Visitas.Regular m x) :
+  ↑s.card ≤ Visitas.limite * Visitas.techo m
+Visitas.irregulares {m u : ℕ} (s : Finset ℕ) (hs : ∀ x ∈ s, u ≤ x ∧ x < u + 2 ^ m) (e : ∀ x ∈ s, ¬Visitas.Regular m x) :
+  ↑s.card * 2 ^ (TablaCritica.d * ↑m) ≤ 19 ^ 4 * Visitas.constante * (↑m + 1) ^ 5 * 2 ^ m
+Visitas.general {m j x : ℕ} (r : Visitas.Regular m x) (p : m ≤ 2 * j) (f : Visitas.perdida j x ≤ ↑m + 500) :
+  69 / 10000 * ↑m - 519 ≤ Visitas.saldo j x
+FranjaCritica.arbitrarios (k : ℕ) :
+  ∃ a x,
+    a % 2 = 1 ∧
+      2 * 3 ^ k * k < a ∧
+        a < 2 * 3 ^ k * (k + 1) ∧
+          (∀ (i : ℕ),
+              0 < i →
+                i ≤ k →
+                  a < x i ∧
+                    x i < 2 * a ∧
+                      x i % 2 = 1 ∧
+                        FranjaCritica.primera a i (x i) ∧
+                          3 ^ i * 2 ^ FranjaCritica.cuenta i (x i) < 4 ^ i ∧
+                            4 ^ i < 2 * (3 ^ i * 2 ^ FranjaCritica.cuenta i (x i))) ∧
+            ∀ i ≤ k, ∀ j ≤ k, x i = x j → i = j
+FibrasPeso.retroceso {m a : ℕ} {s : Finset ℕ} {u : Finset (ℕ × ℕ)} (hs : s ⊆ Finset.range (2 ^ m))
+  (h : ∀ i ∈ s, FibrasPeso.marca m (a + i) ∈ u) : 2 * 3 ^ m * s.card ^ 2 ≤ (m + 2) * 4 ^ m * ∑ z ∈ u, 3 ^ (m - z.1)
+def FranjaCritica.primera : ℕ → ℕ → ℕ → Prop :=
+fun a i u => FranjaCritica.siracusa^[i] u = a ∧ ∀ j < i, FranjaCritica.siracusa^[j] u ≠ a
+def FranjaCritica.siracusa : ℕ → ℕ :=
+fun u => (3 * u + 1) / 2 ^ FranjaCritica.valuacion u
+def FranjaCritica.valuacion : ℕ → ℕ :=
+fun u => (3 * u + 1).factorization 2
+def FranjaCritica.cuenta : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x FranjaCritica.cuenta._f x_1
+def Visitas.Escasa : ℝ → Finset ℕ → ℕ → Prop :=
+fun X a x =>
+  x % 2 = 1 ∧
+    ∃ y ∈ a,
+      y % 2 = 1 ∧
+        ∃ r, FranjaCritica.primera y r x ∧ ↑(FranjaCritica.cuenta r x) ≤ Visitas.delta * ↑r + Real.logb 2 X / 200
+def Visitas.casos : ℕ → Finset ℕ → Finset ℕ :=
+fun X a => Finset.filter (Visitas.Escasa (↑X) a) (Finset.Icc 1 X)
+def Visitas.delta : ℝ :=
+2 - Visitas.lam
+def Visitas.lam : ℝ :=
+Real.logb 2 3

@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+from tempfile import TemporaryDirectory
 
 REV = "13d5a77337e26bec24e11c0b70c441deddf3a15c"
 RAICES = {"Level.Descent.Results": 34, "Level.Count.Audit": 9}
@@ -259,9 +260,13 @@ def fuentes_locales(salida):
     assert sha256(tablas.read_bytes()).hexdigest() == huellas[tablas.name]
     lista["Tablas"] = tablas
     palabras = salida/"Palabras.lean"
-    subprocess.run(["python3", "-B", "-I", victus2/"control/tablas_flexibles.py",
-                    tablas, palabras], check=True)
-    assert sha256(palabras.read_bytes()).hexdigest() == huellas[palabras.name]
+    # Victus 2 exige un destino nuevo, también al reanudar una compilación.
+    with TemporaryDirectory(dir=salida) as carpeta:
+        nueva = Path(carpeta)/palabras.name
+        subprocess.run(["python3", "-B", "-I", victus2/"control/tablas_flexibles.py",
+                        tablas, nueva], check=True)
+        assert huella(nueva) == huellas[palabras.name]
+        nueva.replace(palabras)
     lista["Palabras"] = palabras
     lista["Filas27"] = filas_anteriores(salida)
     lista.update(reloj(salida))
