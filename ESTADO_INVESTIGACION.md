@@ -1,17 +1,21 @@
-# Estado de la investigación · 21 de diciembre de 2026
+# Estado de la investigación · 22 de diciembre de 2026
 
-**[Fase 5 · Highway to Hell](fase5.md#las-tres-preguntas).** En conversación
-con Omar sobre las V lejanas, el paso entre nueves y la agrupación de
-capas. El [árbol de la investigación](MapaDeAportacionesEInvestigaciones.html)
-y sus [fuentes](MapaDeAportacionesEInvestigaciones.md) complementan Complex.
-El [apunte preliminar](depuracion/fase5_20261221/UVES_Y_NUEVES.md)
-distingue elegir familias que se cruzan de conectar dos V dadas.
-Esperar indicación de Omar para arrancar. Padres en pausa. Collatz abierta.
-Última tanda registrada
-[F4-365 · Barrio · 2ª](depuracion/fase4_20261218/ESTADO.md).
-Siguen abiertos los **6800 padres**. El [respaldo](README.md#consultar-la-base)
-conserva las fuentes para regenerar el catálogo. La copia de Git LFS
-corresponde al 18 de diciembre.
+**[Fase 5 · Highway to Hell](fase5.md#las-tres-preguntas).** Astra espera
+la indicación de Omar para arrancar. [Las V lejanas, los nueves y las capas](depuracion/fase5_20261221/UVES_Y_NUEVES.md) ·
+[Árbol](MapaDeAportacionesEInvestigaciones.html) y [fuentes](MapaDeAportacionesEInvestigaciones.md).
+
+**[Codex B, R290](codexB/CodexBFase5/CodexBNotas.md).** Para sitios
+iniciales menores que \(2^w\), la [triangulación en Lean](codexB/CodexBFase5/CodexBTriangulacion.md)
+reconoce las coincidencias entre posiciones 0 a \(k\) de cada rama
+con \(k\ge37w\) cifras por posición. Falta detectar cuándo se han
+visto todas las parejas que se reunirán. En la [muestra con \(t=0\)](codexB/CodexBFase5/evidencia/CodexBTriangulacion.txt)
+de los 6800 padres, 20 cifras distinguen 146314 sitios y 19 fallan.
+B estudia cómo recuperar el origen tras quitar factores de dos.
+
+**Collatz abierta.** Los **6800 padres** siguen abiertos y en pausa
+desde [F4-365 · Barrio · 2ª](depuracion/fase4_20261218/ESTADO.md).
+El [respaldo](README.md#consultar-la-base) permite regenerar el catálogo.
+La copia de Git LFS es del 18 de diciembre.
 
 [Premisa](PREMISA_DE_INVESTIGACION.md) ·
 [Fase 4 y niveles](FASE_4_NIVELES_DE_ABSTRACCION.md) ·

@@ -96,6 +96,7 @@ TAREAS = [
     ("CuatroCifras", "CuatroCifras.txt"),
     ("FechaDeUnaPareja", "FechaDeUnaPareja.txt"),
     ("FechaDeUnaPareja", "FechaDeUnaPareja.csv", "--tabla"),
+    ("Triangulacion", "Triangulacion.txt"),
     ("EsperaEnLaV", "EsperaEnLaV.txt"),
     ("GeneraCita", "GeneraCita.txt"),
     ("CopiaDeUnGrupo", "CopiaDeUnGrupo.txt"),

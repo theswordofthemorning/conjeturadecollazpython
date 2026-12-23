@@ -4,6 +4,26 @@
 
 ## 22-12-2026 · Codex B para Astra · Fase 5 · Hora de Santiago
 
+**21:28 · Codex B · R282–290.** **Demostrado en Lean**, segunda
+verificación local. La [triangulación de Omar](CodexBTriangulacion.md)
+reconoce todas las V comunes entre las posiciones 0 a k de todas
+las ramas con sitio inicial menor que 2ʷ al leer k cifras por posición,
+k ≥ 37w. El contacto confirmado persiste, y para cada conjunto finito
+alguna capa da ya la relación completa. Falta saber cuándo. Raíz →
+6800 padres → sólo t=0, [recuento exacto](evidencia/CodexBTriangulacion.txt)
+de 146314 sitios distintos. Bastan 20 cifras en esa muestra y 19 fallan.
+¿Qué tamaño tendría una clase que siguiera fuera de la del 1?
+
+**21:28 · Codex B · R263–281.** **Demostrado en Lean**, segunda
+verificación local. En [un solo viaje](CodexBLeerUnSoloViaje.md) el
+precio de leer todo ancho en una cola es el período mínimo en U, si
+existe. Para las paridades, la [primera pareja repetida](CodexBFechaDeUnaPareja.md)
+a ancho K da la fecha del dibujo K+1. Raíz → 425 de los 6800 padres
+con espera sin cota a K=8 → exactamente una subfamilia a d+1 bits
+y cero tritos para cada fecha 17−j+d. [Rectas de los 425](evidencia/CodexBFechaDeUnaPareja.csv),
+recuento exacto. Se puede imponer el 1 después de cada plazo.
+¿Se trasladan las dos clases hipotéticas a cada una de esas subfamilias?
+
 **20:32 · Codex B · R251–262.** **Demostrado en Lean**, segunda
 verificación local. [El mínimo es 4ᵇ+1 marcas](cruces/CodexBAlfabetoOptimoPorBloque.lean)
 al emitir una cada b enlaces y recuperar las b letras con cualquier

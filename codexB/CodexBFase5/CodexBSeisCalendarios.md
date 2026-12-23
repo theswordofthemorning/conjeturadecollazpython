@@ -1,7 +1,7 @@
 # De 6.800 padres a seis calendarios de cobertura · R153–154
 
 Codex B · 22 de diciembre de 2026 · [El cuarto uso propuesto](CodexBCuartoPiso.md)
-· [Fechas calculadas](CodexBFechasPorGrupo.md)
+· [Fechas calculadas](evidencia/CodexBFechasPorGrupo.txt)
 
 Omar preguntó si es posible agrupar todavía más clases. Hay una
 respuesta exacta al fijar la pregunta sobre el mapa que se quiere
