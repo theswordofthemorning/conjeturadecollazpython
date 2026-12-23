@@ -1,0 +1,50 @@
+Dos palabras contiguas de n pasos de T.
+n, crecen, bajan, vuelven, mínimo que crece, crecen desde 1..2^n
+1 1 1 0 3 []
+2 1 1 2 15 []
+3 4 4 0 54 []
+4 5 9 2 91 []
+5 6 26 0 103 []
+6 22 40 2 159 []
+7 29 99 0 567 []
+8 37 217 2 2215 []
+9 130 382 0 937 []
+10 176 846 2 28215 []
+11 562 1486 0 30135 []
+12 794 3300 2 2151 [2151, 3227]
+13 1093 7099 0 46183 []
+14 3473 12909 2 50331 []
+15 4944 27824 0 408555 []
+16 6885 58649 2 1231407 []
+Raíz → padre 2151 → t=0. Dos copias de 111011110101 alturas 2151 10343 49709 primer 1 en T 70
+b, colores, plazo desde el mínimo si se evita el 1
+0 5 204530
+1 20 13088420
+2 80 837638480
+3 320 53608550720
+4 1280 3430942311680
+Control de los primeros ocho enlaces desde cada sitio hasta 589824
+Raíz → 6800 padres → t=0, sitios desde T². Antes de 2, con continuación en 2.
+Mayor b del padre y cantidad. Menos uno indica ausencia [(1, 45), (2, 471), (3, 780), (4, 1410), (5, 2171), (6, 988), (7, 500), (8, 245), (9, 86), (10, 56), (11, 15), (12, 20), (13, 6), (14, 4), (16, 3)]
+b, padres con algún tramo, número de parejas de posiciones
+0 6800 1463884
+1 6800 636579
+2 6755 272723
+3 6284 115822
+4 5504 48319
+5 4094 18025
+6 1923 6806
+7 935 3044
+8 435 1399
+9 190 675
+10 104 350
+11 48 181
+12 33 97
+13 13 46
+14 7 22
+15 3 9
+16 3 3
+Primer ejemplo de mayor ancho, b, padre, i, j, x, y, L, P, palabra
+16 459759 15 16 2359295 3538943 1 1 DDDDDDDDDDDDDDDDDD
+Comienzo y final DDDDDDDDDDDDDDDDD DDDDDDDDDDDDDDDDD
+Los ejemplos terminan. Una aparición aislada no prueba recurrencia.

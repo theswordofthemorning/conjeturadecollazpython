@@ -1,0 +1,54 @@
+Raíz → 6800 padres → un representante por padre, índice cero
+Distancia mínima a un elemento menor de W con plazo 45
+enlaces    total    descartado por 39    cruce antes de bajar
+ninguno    1    0    0
+1    5078    17    1369
+2    1232    0    73
+3    371    0    10
+4    83    0    2
+5    29    0    2
+6    5    0    0
+7    1    0    0
+Mínimos a un enlace, incluido 27 1722
+En los primeros contactos de coste mínimo [('V', 6304), ('origen', 495)]
+Distancias mínimas exigiendo cruce anterior a la bajada [(1, 1340), (2, 98), (3, 14), (4, 2), (5, 2)]
+El mínimo de enlaces aumenta 30 casos si se exige llegar antes de la bajada
+Descarte de 39, contacto anterior a la bajada, total
+0 0 5344
+0 1 1439
+1 0 0
+1 1 17
+x modelo_39 descartado_39 bajada distancia i j y peso_x peso_y z tipo punto_clasico fecha_x fecha_y primera_capa fecha_del_otro testigo_capa distancia_antes antes_de_bajar
+27 27 0 59 - - - - - - - - - - - - - - - -
+91 91 0 45 1 0 11 27 0 8 91 origen 91 0 19 0 11 27 1 1
+447 447 0 40 2 57 39 111 33 23 20 V 40 89 61 57 39 111 - 0
+35655 1383 0 135 7 158 66 33951 97 39 1865 V 3730 254 104 158 66 33951 - 0
+65535 447 0 48 1 18 17 32767 16 16 10761680 V 21523360 33 32 18 17 32767 1 1
+204015 111 0 116 6 133 30 23023 81 18 8309 V 16618 213 47 133 30 23023 - 0
+270271 4699 0 164 6 170 28 15663 103 16 2513 V 5026 272 43 168 76 257055 - 0
+327679 111 0 65 1 18 17 163839 16 16 53808401 V 107616802 33 32 18 17 163839 1 1
+376603 111 0 135 6 149 0 41455 92 0 41455 origen 41455 241 0 149 0 41455 - 0
+401151 111 0 167 6 169 22 176623 105 13 67139 V 134278 273 34 169 22 176623 - 0
+431899 111 0 111 6 126 38 81147 77 23 27794 V 55588 202 60 126 38 81147 - 0
+Tres ramas vistas hasta 45
+A = 447    P_447(0)    última capa 45
+B = 511    P_511(0)    última capa 40
+C = 111    P_111(0)    última capa 44
+AB   T(23,1) = 767   impares (15,1)   Δ (22, 14)   V 1534   clásico (37,1)
+AC sin contacto dentro del corte
+BC   T(35,39) = 20   impares (19,23)   Δ (-4, -4)   V 40   clásico (53,61)
+AC por B   T(57,39) = 20   impares (33,23)   Δ (18, 10)   V 40   clásico (89,61)
+El enlace compuesto sale del corte visible
+Dos alturas con igual número mínimo de enlaces
+A = 35655    P_35655(0)    última capa 190
+B = 33951    P_33951(0)    última capa 111
+C = 5247    P_5247(0)    última capa 56
+AB   T(158,66) = 1865   impares (97,39)   Δ (92, 58)   V 3730   clásico (254,104)
+AC   T(169,22) = 665   impares (103,12)   Δ (147, 91)   V 1330   clásico (271,33)
+BC   T(77,22) = 665   impares (45,12)   Δ (55, 33)   V 1330   clásico (121,33)
+AC por B   T(169,22) = 665   impares (103,12)   Δ (147, 91)   V 1330   clásico (271,33)
+Diferencia entre rutas (0, 0)
+Ruta 35655 a 33951 con 7   T(158,66) = 1865   impares (97,39)   Δ (92, 58)   V 3730   clásico (254,104)
+Ruta 35655 a 5247 con 7   T(169,22) = 665   impares (103,12)   Δ (147, 91)   V 1330   clásico (271,33)
+Vuelta por el ciclo de 1, en tres enlaces
+AB, BC, AC y AC pasando por B (1, 4) (-3, -3) (-4, 0) (-2, 1)
