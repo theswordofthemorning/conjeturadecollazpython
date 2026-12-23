@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint",
+      "title": {
+        "de": "Preprint",
+        "en": "Preprint"
+      }
+    },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Said Duran, Omar Javier",
+          "given_name": "Omar Javier",
+          "family_name": "Said Duran",
+          "identifiers": [
+            {
+              "identifier": "0009-0009-1418-2558",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Independent Researcher"
+          }
+        ]
+      }
+    ],
+    "title": "Sharp deadlines for Collatz preimages with prescribed odd counts",
+    "publisher": "Zenodo",
+    "publication_date": "2026-12-21",
+    "subjects": [
+      {
+        "subject": "Collatz conjecture"
+      },
+      {
+        "subject": "inverse trees"
+      },
+      {
+        "subject": "congruences"
+      },
+      {
+        "subject": "parity vectors"
+      },
+      {
+        "subject": "Lean 4"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng",
+        "title": {
+          "en": "English"
+        }
+      }
+    ],
+    "version": "1",
+    "rights": [
+      {
+        "id": "cc-by-4.0",
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        },
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "props": {
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "scheme": "spdx"
+        }
+      },
+      {
+        "id": "apache-2.0",
+        "title": {
+          "en": "Apache License 2.0"
+        },
+        "description": {
+          "en": "A permissive license whose main conditions require preservation of copyright and license notices. Contributors provide an express grant of patent rights. Licensed works, modifications, and larger works may be distributed under different terms and without source code."
+        },
+        "props": {
+          "url": "http://www.apache.org/licenses/LICENSE-2.0",
+          "scheme": "spdx"
+        }
+      }
+    ],
+    "description": "<p>Fix a residue class modulo 2<sup>J</sup>3<sup>K</sup> &gt; 1 and a positive target coprime to three. We ask for a positive start in the class reaching that exact target in d shortcut Collatz steps with w odd departures. The counts are chosen before the class and the target. An earlier visit is allowed.</p>\n<p>We reduce universal reachability to J + 1 finite coverage tests. The least universal weight is J + 1, and at that weight the sharp threshold is d = J + 2 &middot; 3<sup>K+J</sup>. Raising the weight by one can move the threshold in either direction. For modulus 589824 the sharp thresholds are 774840994 steps with 17 odd departures and 238977 steps with 18.</p>\n<p>The supplement includes the LaTeX source, the Lean proofs, two interval certificates and independent verification scripts using the Python standard library. These results concern preimages with a free choice of origin within each class. They do not imply convergence for a prescribed start.</p>\n<p>OpenAI Codex assisted with the mathematics, formalization, computation and writing under the author's direction. The manuscript and tables are licensed under CC BY 4.0. Code is licensed under Apache 2.0.</p>"
+  }
+}

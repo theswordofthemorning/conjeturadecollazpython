@@ -1,5 +1,7 @@
 # Artículos: Gao, Garner y Wu
 
+21-12-2026. [Cinco artículos y sus suplementos en Zenodo](cosecha_20261221/LEEME.md) · [Plazos y pesos](https://doi.org/10.5281/zenodo.25499827) · [Primera reunión en una fecha dada](https://doi.org/10.5281/zenodo.25501036) · [Ganancia máxima](https://doi.org/10.5281/zenodo.25500472) · [Bloques](https://doi.org/10.5281/zenodo.25501296) · [Relojes](https://doi.org/10.5281/zenodo.25501594).
+
 20-12-2026. Fase 4. [Patrones y mínimos en el árbol de los padres](fase4_20261220/PATRONES.md).
 Nota de trabajo local, en reserva y sin publicar.
 

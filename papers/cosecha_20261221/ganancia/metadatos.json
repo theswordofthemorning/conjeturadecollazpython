@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint",
+      "title": {
+        "de": "Preprint",
+        "en": "Preprint"
+      }
+    },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Said Duran, Omar Javier",
+          "given_name": "Omar Javier",
+          "family_name": "Said Duran",
+          "identifiers": [
+            {
+              "identifier": "0009-0009-1418-2558",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Independent Researcher"
+          }
+        ]
+      }
+    ],
+    "title": "The tail constant for maximum gain in the inverse Collatz tree",
+    "publisher": "Zenodo",
+    "publication_date": "2026-12-21",
+    "subjects": [
+      {
+        "subject": "Collatz conjecture"
+      },
+      {
+        "subject": "inverse trees"
+      },
+      {
+        "subject": "renewal theory"
+      },
+      {
+        "subject": "Haar measure"
+      },
+      {
+        "subject": "martingales"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng",
+        "title": {
+          "en": "English"
+        }
+      }
+    ],
+    "version": "1",
+    "rights": [
+      {
+        "id": "cc-by-4.0",
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        },
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "props": {
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "scheme": "spdx"
+        }
+      },
+      {
+        "id": "apache-2.0",
+        "title": {
+          "en": "Apache License 2.0"
+        },
+        "description": {
+          "en": "A permissive license whose main conditions require preservation of copyright and license notices. Contributors provide an express grant of patent rights. Licensed works, modifications, and larger works may be distributed under different terms and without source code."
+        },
+        "props": {
+          "url": "http://www.apache.org/licenses/LICENSE-2.0",
+          "scheme": "spdx"
+        }
+      }
+    ],
+    "description": "<p>At a Haar-distributed root in the 3-adic integers, consider every legal inverse path of the shortcut Collatz map. A path of length j with r odd inverse steps has gain 3<sup>r</sup>/2<sup>j</sup>. Write G for the supremum over paths, including the empty path. Roots are counted once, even if several paths exceed the threshold.</p>\n<p>We prove that K<sup>2</sup> Pr(G &gt; K) converges to a constant c satisfying 0.3524032414 &lt; c &lt; 0.5403433441. A renewal identity gives an integrable correction for the overlap of the two branches. A stopping rule on ternary residue classes and two martingales prove positivity without enumeration. The increments of the truncated second moment yield decreasing upper bounds. A corollary gives a logarithmic depth criterion for detecting an exceedance.</p>\n<p>The supplement includes the source, an exact C++ enumeration through depth 30, integer histograms, a Python verifier using rational arithmetic, and Lean proofs of selected algebraic steps. The renewal argument and the tree enumeration are outside the Lean verification. The limiting law concerns ternary Haar measure.</p>\n<p>OpenAI Codex assisted with the mathematics, verification, computation and writing under the author's direction. The manuscript and tables are licensed under CC BY 4.0. Code is licensed under Apache 2.0.</p>"
+  }
+}

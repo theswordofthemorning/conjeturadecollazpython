@@ -33,11 +33,17 @@ En cada C de módulo 3ʳ, escribir x=A₀/K∈(1,3/2] para la ganancia de la gan
 
 Para k≥1 decrece con s, y para s>0 decrece con k entero ≥0. Siempre se tiene P₀>0. En los tres primeros niveles la máxima suma sobre un número cualquiera de prefijos se alcanza con d+1 sumandos, pues
 
-| d | mínimo de P_d | máximo de P_(d+1) |
+| d | mínimo de P_d en el intervalo cerrado | máximo de P_(d+1) en el intervalo cerrado |
 |---|---:|---:|
-| 0 | 13/10 | −2/15 |
+| 0 | 6/5 | −2/15 |
 | 1 | 1/4 | −1/2 |
 | 2 | 1/40 | −1/20 |
+
+Corrección del 21 de diciembre. Se toman ambos extremos de
+[2⁻ᵈ,(3/2)·2⁻ᵈ]. En el primer nivel P₀(s)=1+s/5 es creciente.
+El 13/10 del [registro de ejecución](evidencia_momento_ternario.txt)
+es su valor en 3/2, y el mínimo en el intervalo cerrado es P₀(1)=6/5.
+El sentido de las dos desigualdades de signo y la fórmula de F se conservan.
 
 Para d≥3 descartar el término cuadrático en Pₖ, que es no positivo para k entero. Sumar los N primeros términos lineales y maximizar en N real. Esto acota la contribución del nivel, dividida por π(C)K², por
 

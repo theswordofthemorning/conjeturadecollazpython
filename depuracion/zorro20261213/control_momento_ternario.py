@@ -28,7 +28,10 @@ def constante():
     u = Q(3, 2)
     for d in range(3):
         inferior, superior = Q(1, 2**d), u/2**d
-        exigir(paso(d, superior) > 0 and paso(d+1, inferior) < 0, d)
+        extremos = (inferior, superior)
+        exigir(min(paso(d, s) for s in extremos) > 0, d)
+        exigir(max(paso(d+1, s) for s in extremos) < 0, d)
+        # La salida histórica muestra el último sumando en el extremo superior.
         print('d', d, 'último incluido', paso(d, superior), 'primero excluido', paso(d+1, inferior))
     for x in map(Q, range(5)):
         tres = sum(x*x/4**d*sum(paso(k, x/2**d) for k in range(d+1)) for d in range(3))

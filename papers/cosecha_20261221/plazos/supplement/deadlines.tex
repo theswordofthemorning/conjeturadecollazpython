@@ -1,0 +1,404 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{16394B}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{rust}{HTML}{A23C14}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Omar Javier Said Duran},pdftitle={Sharp deadlines for Collatz preimages with prescribed odd counts}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.3em}
+\setlist[itemize]{leftmargin=1.55em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\begin{document}
+\title[Sharp deadlines for Collatz preimages]{Sharp deadlines for Collatz preimages with prescribed odd counts}
+\author[O. J. Said Duran]{Omar Javier Said Duran}
+\address{Independent Researcher, Calama, Chile}
+\urladdr{https://orcid.org/0009-0009-1418-2558}
+\date{21 December 2026. Preprint, version 1. \doi{10.5281/zenodo.25499827}}
+\subjclass[2020]{11B37, 11A07, 03B35}
+\keywords{Collatz map, inverse tree, congruences, parity words, formal verification}
+\newcommand{\cov}{\mathcal C}
+\begin{abstract}
+Given a residue class modulo $2^J3^K>1$ and a positive target prime to
+three, we seek a positive start in that class reaching the target
+in exactly $d$ shortcut Collatz steps with exactly $w$ odd departures.
+We reduce universality over all classes and targets to $J+1$ finite
+coverage tests. The smallest possible universal weight is $J+1$.
+At this weight the exact threshold is $d=J+2\cdot3^{K+J}$.
+For modulus $589824$, raising the weight from 17 to 18 reduces the
+threshold from $774\,840\,994$ to $238\,977$. We supply a short
+certificate verifier and Lean proofs of the thresholds and reduction.
+\end{abstract}
+\maketitle
+
+\section{The two prescribed counts}
+Write $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+Use positive integers, iterate through 1, and let $w_d(x)$ count odd entries at times
+$0,\ldots,d-1$. Set $M=2^J3^K$, with $J,K$ nonnegative integers.
+For nonnegative integers $d,w$ let $U(J,K,d,w)$ mean that
+for every $0\le r<M$ and every integer $y>0$ with $3\nmid y$
+there exists $x>0$ such that
+\[
+          x\equiv r\pmod M,\qquad T^d x=y,\qquad w_d(x)=w.
+\]
+The start can depend on both $r$ and $y$. An earlier visit to $y$
+is allowed. The ordinary Collatz map replaces each odd step by
+$3x+1$ followed by one division, so the path takes $d+w$ ordinary steps.
+
+\begin{theorem}\label{th:minimum}
+If $J+K>0$, universality requires $w\ge J+1$, and
+\[
+       U(J,K,d,J+1)\quad\Longleftrightarrow\quad
+       d\ge J+2\cdot 3^{K+J}.
+\]
+For every integer $a\ge0$, adding $4a$ steps to the right-hand
+threshold suffices for weight $J+1+a$.
+\end{theorem}
+
+The back-tracing bound of Monks et al.\ \cite[Theorem 4.1]{monks}
+already gives at most $J+1$ odd inverse steps for these moduli.
+Their length counts odd inverse steps, while their norm includes
+all steps. Weaver and Wren \cite{routing} obtain linear total
+valuation budgets for routing to ternary unit classes by choosing
+a common word length at each precision. Here we prescribe both
+counts before selecting either the class or the target. The sharp
+threshold depends strongly on the weight.
+
+\section{A finite criterion for every weight at least $J+1$}
+For $k,D\ge0$ and $h\ge1$ let $\cov(k,D,h)$ mean that the values
+\begin{equation}\label{eq:offset}
+    c(e)=\sum_{\ell=0}^{h-1}3^{h-1-\ell}2^{e_\ell},
+       \qquad 0\le e_0<\cdots<e_{h-1}<D,
+\end{equation}
+cover every unit modulo $3^{k+h}$. In particular, coverage
+persists when $D$ increases or $k$ decreases. For the latter claim,
+each unit at lower precision has a unit lift.
+
+\begin{lemma}\label{lem:prefix}
+Set $p=w_J(r)$ and $b=T^J(r)$, allowing $T(0)=0$ for this calculation.
+The positive starts in class $r$ have the same first $J$ parities.
+Their images at time $J$ are exactly the positive integers in
+$b\bmod 3^{K+p}$.
+\end{lemma}
+\begin{proof}
+For $t\ge0$ the difference after $i\le J$ steps between the paths
+from $r+Mt$ and $r$ is $2^{J-i}3^{K+w_i(r)}t$ by induction.
+It is even before time $J$. Also $0\le T^i r<2^{J-i}3^{K+w_i(r)}$.
+Indeed, at a step with current upper bound $B$ the odd branch gives
+at most $(3(B-1)+1)/2<3B/2$. The even branch preserves the strict
+bound after division by two. Thus $b$ is the least nonnegative
+representative. Removing the zero start removes precisely the zero
+image when $r=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:word}
+Fix the positions in \eqref{eq:offset} and a positive target $y$.
+A positive start $z\equiv b\bmod 3^k$ follows that word and reaches
+$y$ in $D$ steps if and only if
+\[
+             2^D y-c(e)\equiv 3^h b\pmod{3^{k+h}}.
+\]
+\end{lemma}
+\begin{proof}
+Forward iteration gives $2^D y=3^h z+c(e)$. Conversely, for
+$e=e_{h-1}$ reduction modulo 3 gives $2^{D-e}y\equiv1\bmod 3$.
+This positive even integer is at least 4. Undoing the final even
+steps and the last odd step therefore gives a positive odd integer
+$(2^{D-e}y-1)/3$ at time $e$. Substitution and division by 3 give
+the shorter congruence for the first $e$ steps. When no odd steps
+remain, the inverse operation is multiplication by a power of two.
+This proves legality and positivity even for $y=1$.
+\end{proof}
+
+\begin{theorem}\label{th:criterion}
+For $D\ge0$ and $W\ge1$,
+\[
+ U(J,K,J+D,J+W)
+ \quad\Longleftrightarrow\quad
+ \bigwedge_{p=0}^{J}\cov(K+p,D,W+J-p).
+\]
+\end{theorem}
+\begin{proof}
+For fixed $r$ apply Lemmas~\ref{lem:prefix} and~\ref{lem:word}
+with $k=K+p$ and $h=W+J-p$. As $y$ varies over positive integers
+prime to three, $2^D y-3^h b$ runs through all units modulo $3^{k+h}$.
+Every $p$ occurs, since $r=2^{J-p}(2^p-1)$ gives $J-p$ even
+entries followed by $p$ odd ones.
+\end{proof}
+
+\section{The first universal weight}
+For $h=1$ the offsets are the first $D$ powers of two, starting
+at exponent zero. The order of two modulo $3^{k+1}$ is $2\cdot3^k$.
+Indeed $4-1$ is divisible by 3 exactly once, and cubing an integer
+congruent to 1 modulo 3 increases the valuation of its difference
+from 1 by one. Thus $4^{3^k}\equiv1\pmod{3^{k+1}}$ and, for $k>0$,
+$4^{3^{k-1}}\not\equiv1\pmod{3^{k+1}}$. Reduction modulo 3
+forces the order to be even.
+It follows that
+\[
+             \cov(k,D,1)\quad\Longleftrightarrow\quad D\ge2\cdot3^k .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:minimum}]
+If $d<J$, class zero cannot reach 1. At $d\ge J$, class $2^J-1$
+forces $J$ initial odd entries. At weight $J$ all remaining steps
+would be even, forcing $2^{d-J}y\equiv T^J(2^J-1)\bmod 3^{K+J}$
+for every target, impossible already modulo 3. At weight $J+1$ the
+same class requires $D=d-J\ge2\cdot3^{K+J}$.
+
+Every positive target $y$ prime to three has a positive predecessor
+prime to three at distance four with exactly one odd departure.
+Among $a=1,2,3,4$ there are two values with $2^a y\equiv1\bmod3$.
+Their powers differ by a factor of four, so at most one has
+$2^a y\equiv1\bmod9$. For the other value take
+$2^{4-a}(2^a y-1)/3$.
+
+For a class of initial weight $p$, reserve $4(J-p)$ final steps
+by applying this construction backwards $J-p$ times. The remaining
+suffix after the prefix has room for a single odd step, since
+\[
+ 2\cdot3^{K+J}-2\cdot3^{K+p}
+     =4\sum_{s=K+p}^{K+J-1}3^s\ge4(J-p).
+\]
+Apply the one-position criterion to the new target. The same
+four-step construction repeated $a$ further times proves the last
+assertion.
+\end{proof}
+
+\section{Two small moduli}
+To compute the threshold at a fixed weight $w>J$, we can avoid
+enumerating the starts. For fixed $k$, let $E_{D,h}$ be the set of offsets
+in \eqref{eq:offset} reduced modulo $3^{k+h}$. Take
+$E_{D,0}=\{0\}$ and $E_{0,h}=\varnothing$ for $h>0$.
+Splitting according to use of the last position gives
+\[
+ E_{D+1,h}=E_{D,h}\ \cup\
+ \{(3v+2^D)\bmod 3^{k+h}:v\in E_{D,h-1}\},\qquad h\ge1 .
+\]
+The factor of three makes the lift from the previous modulus
+unambiguous. The offsets for $h\ge1$ are units. Stop when the set
+has $2\cdot3^{k+h-1}$ members. Theorem~\ref{th:minimum} gives a
+finite search bound for each test in Theorem~\ref{th:criterion}.
+Conversely, counting the choices in \eqref{eq:offset} gives the
+quick necessary test
+\[
+    \min_{0\le p\le J}\binom{D}{w-p}\ \ge\ 2\cdot 3^{K+w-1}.
+\]
+Here a binomial coefficient is zero when its lower index exceeds $D$.
+For $J=16$, $K=2$ and $w=18$, the term at $p=16$ alone forces
+$D\ge68185$. The exact coverage test detects the collisions that this
+inequality ignores.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$M$ & $(J,K)$ & $w$ & First $D$ for $p=0,\ldots,J$ & First $d$\\
+\midrule
+2  & $(1,0)$ & 2 & $6,6$      & 7\\
+2  & $(1,0)$ & 3 & $9,8$      & 10\\
+12 & $(2,1)$ & 3 & $10,15,54$ & 56\\
+12 & $(2,1)$ & 4 & $13,17,30$ & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first date is $J$ plus the largest entry in the fourth column.
+For $M=2$, an extra odd departure costs three steps and the
+even class determines the new threshold. For $M=12$, an extra
+odd departure saves 24 steps. Thus the direction of the change
+depends on the modulus, and the class with the most odd entries
+in the prefix need not determine the answer at higher weights.
+
+The script \texttt{ejemplos.py} computes this table, enumerates
+position sets at each boundary and checks both dates by reversing
+$T$ directly for every positive unit representative modulo
+$3^{K+w}$. This precision suffices because $k+h=K+w$ for each $p$.
+
+For a concrete example with $M=12$ and $w=4$, fix $r=11$ and
+$y=52$. At step two the residue is $b=T^2(11)=26$ and $p=2$.
+The two remaining odd positions $i<j$ must satisfy
+\[
+  3\cdot2^i+2^j\equiv 2^D\cdot52-9\cdot26\pmod{243}.
+\]
+No pair works for $D=29$. At $D=30$, $(i,j)=(12,14)$ gives
+$x=2757261539$ by Lemmas~\ref{lem:prefix} and~\ref{lem:word}.
+The ordinary path then takes 36 steps.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.345cm,y=1cm]
+ \fill[ice] (-0.5,-.18) rectangle (1.5,.18);
+ \draw[navy] (0,0)--(32,0);
+ \foreach \i in {0,1,...,31} {\draw[navy!65] (\i,-.1)--(\i,.1);}
+ \foreach \i in {0,1,14,16} {\fill[rust] (\i,0) circle (2.5pt);}
+ \foreach \i in {0,1,14,16} {\node[below=3pt,rust,font=\scriptsize] at (\i,0) {$\i$};}
+ \fill[teal] (32,0) circle (2.5pt);
+ \node[below=3pt,teal,font=\scriptsize] at (32,0) {$32$};
+ \node[above=5pt,navy,font=\small,anchor=south west] at (-.6,0) {forced prefix};
+ \node[above=5pt,navy,font=\small] at (15,0) {two chosen positions};
+ \node[above=5pt,teal,font=\small,anchor=south east] at (32.5,0) {target $52$};
+\end{tikzpicture}
+\caption{Odd departures at shortcut times $0,1,14,16$. The suffix positions
+are measured from time 2. The terminal site has no departure.}
+\end{figure}
+
+\section{One extra odd departure modulo 589824}
+The meeting-time classification in \cite{meeting} motivates the
+choice $589824=2^{16}3^2$. Here the origin is free within each
+class and the target is prescribed exactly.
+\begin{theorem}\label{th:18}
+For every $d\ge0$, $U(16,2,d,18)$ holds if and only if $d\ge238\,977$.
+\end{theorem}
+
+\subsection*{Upper certificate.}
+For $h=2$ a pair $0\le i<j<D$ supplies $3\cdot2^i+2^j$.
+If this equals $2^u$ modulo $3^{k+2}$, translating both positions
+by $s$ supplies $2^{u+s}$ for $0\le s<D-j$. Hence a list of pairs
+can certify an entire interval of exponents. Start at $u=0$, check
+the congruence for each pair, and replace $u$ by $u+D-j$.
+The supplied files give the following exact checks.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $D$ & Pairs & Final $u$ & Required $2\cdot3^{k+1}$\\
+\midrule
+17 & 238897 & 3797 & 774941079 & 774840978\\
+18 & 238961 & 13033 & 2324582785 & 2324522934\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row proves $\cov(18,238961,2)$ for $p=16$.
+For $p\le15$ project the first row to $k=2+p$ and reserve
+$4(16-p)\le64$ final steps as in Theorem~\ref{th:minimum}.
+The available initial suffix has at least $238897$ steps.
+It uses two odd departures and the reserved part adds $16-p$.
+This proves the upper claim for every $D\ge238961$.
+
+\subsection*{Lower certificate.}
+At $D=238960$, take $r=65535$, $b=3^{16}-1$ and $y=2869815595$.
+The required correction is
+\[
+        2^D y-9b\equiv93494368\pmod{3^{20}}.
+\]
+For each residue $v$ store the largest $j<D$ with $2^j\equiv v$
+modulo $3^{20}$, or $-1$ if none occurs. For $0\le i<D-1$ the
+entry at $93494368-3\cdot2^i$ reduced modulo $3^{20}$ never
+exceeds $i$. Thus no legal pair exists. By monotonicity of
+$\cov(18,D,2)$, all shorter suffix lengths also fail universality.
+For $d<16$ weight 18 is impossible. This finishes the proof.
+
+\subsection*{A check with the target held fixed.}
+At $D=238961$ the same $r,y$ admit $(i,j)=(55514,106749)$.
+The correction changes with $D$. Recover a start by setting
+\[
+ x=r+589824\,\frac{2^Dy-3\cdot2^i-2^j-9b}{3^{20}}.
+\]
+This formula gives a positive integer. The companion program checks
+each run of even steps by exact division. The same obstruction at
+the shorter date applies to $y+3^{20}t$ for all integers $t\ge0$.
+
+\section{Constructing a witness without searching the progression}
+The criterion also gives a way to use the certificates with a new
+target. In general, store a representative word for each offset
+in the recursion of Section~4. For a prescribed $r,y$, select the
+word with offset congruent to $2^Dy-3^h b$ modulo $3^{k+h}$.
+Writing $c$ for the \emph{unreduced} offset of that word, the index
+in $x=r+Mt$ is
+\[
+                t=\frac{2^D y-c-3^h b}{3^{k+h}} .
+\]
+Indeed, Lemma~\ref{lem:word} gives the positive intermediate start
+$z=(2^D y-c)/3^h$, and Lemma~\ref{lem:prefix} gives
+$z=b+3^k t$ with $t\ge0$.
+
+For Theorem~\ref{th:18} one can avoid storing representatives for
+billions of units. The program \code{construct.py} takes any valid
+$r,y,d$ for the upper bound. Given $p=w_{16}(r)$ it first undoes
+$16-p$ four-step blocks at $y$, recording the odd positions.
+Call the resulting target $Y$ and put $S=d-16-4(16-p)$.
+It remains to find
+\[
+       3\cdot2^i+2^j\equiv 2^S Y-9b\pmod{3^{4+p}},
+       \qquad 0\le i<j<S .
+\]
+Scan $j$ from zero, retaining an index $i$ for each residue
+$3\cdot 2^i$ already seen. Query the table before inserting the
+current position. At most $\min(S,238961)$ positions are needed.
+Indeed the two certificate rows apply to the unit on the right
+regardless of the value of $S$. The preceding index formula now
+applies with $D=S$, $h=2$, $k=2+p$ and target $Y$.
+The program independently checks the start, all 18 odd positions
+and the final value by exact forward divisions.
+
+\section{Reproduction and scope}
+The two certificates can be checked with integer arithmetic alone.
+The upper check uses one congruence and two inequalities per row.
+The lower check uses $O(D)$ modular operations and $O(D)$ stored
+residues. The scripts \code{cobertura.py} and \code{frontera.py}
+implement these checks. They use the standard library of Python 3.
+The CSV files reproduce the ordered pairs of the two Lean certificates.
+The verifier checks their mathematical content independently of
+the algorithm that selected the pairs.
+
+In the Lean files the $d$-fold iterate and the weight are \code{Salidas.iterar} and \code{Reinicios.peso}.
+The predicate \code{CodexBCorreccion.Forma} starts with offset zero, and
+adding the last odd position $i$ to a prefix of length $i$ replaces
+its offset $c$ by $3c+2^i$. This inductive predicate encodes exactly
+\eqref{eq:offset}. The target condition in Lean is a nonzero remainder
+modulo three on the natural numbers, which excludes zero.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Claim & Selected declarations\\
+\midrule
+Theorem~\ref{th:minimum} & \code{CodexBRelojOptimo.minimo}, \code{.exacto}\\
+Additional odd departures & \code{CodexBRelojMixto.suficiente}\\
+Theorem~\ref{th:criterion} & \code{CodexBPerfilReloj.perfil}\\
+Theorem~\ref{th:18} & \code{CodexBOptimo18.exacto}\\
+Missing targets & \code{CodexBFalla18.primero}, \code{.ultimo}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the missing correction, the formal proof filters possible pairs
+modulo $3^{14}$ and checks the remaining cases at full precision.
+The Lean calculation is independent of the Python search. The small examples in Section~4
+are separate finite calculations. The statements allow arbitrary
+positive origins within a class. They give no bound on the first
+visit to a target along a fixed orbit.
+
+\section*{Computational assistance and availability}
+OpenAI Codex assisted with proof development, Lean formalization,
+computations, verification, writing and preparation of the deposit
+under the author's direction. The text and tables are licensed under
+CC BY 4.0 and the code under Apache 2.0. The paper and supplement are
+available together at \doi{10.5281/zenodo.25499827}.
+
+\begin{thebibliography}{9}
+\bibitem{monks}
+K. Monks, K. G. Monks, K. M. Monks and M. Monks.
+\emph{Strongly sufficient sets and the distribution of arithmetic
+sequences in the $3x+1$ graph}.
+\href{https://arxiv.org/abs/1204.3904}{arXiv:1204.3904}, \S4.1.
+
+\bibitem{meeting}
+O. J. Said Duran. \emph{A sharp dichotomy for Collatz meeting
+times modulo $589824$}. \href{https://doi.org/10.5281/zenodo.25471307}{Zenodo, 10.5281/zenodo.25471307} (2026).
+
+\bibitem{routing}
+\texttt{lyapunov\_weaver} and \texttt{fourier\_wren}.
+\emph{Hierarchical Syracuse renewal and linear valuation budgets
+for modular routing}.
+\href{https://rstation.ai/problems/collatz/papers/48/v2}{rStation, Collatz 48, v2} (2026).
+\end{thebibliography}
+\end{document}

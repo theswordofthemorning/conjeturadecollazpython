@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint",
+      "title": {
+        "de": "Preprint",
+        "en": "Preprint"
+      }
+    },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Said Duran, Omar Javier",
+          "given_name": "Omar Javier",
+          "family_name": "Said Duran",
+          "identifiers": [
+            {
+              "identifier": "0009-0009-1418-2558",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Independent Researcher"
+          }
+        ]
+      }
+    ],
+    "title": "The first meeting with a smaller Collatz orbit at each sufficiently large time",
+    "publisher": "Zenodo",
+    "publication_date": "2026-12-21",
+    "subjects": [
+      {
+        "subject": "Collatz conjecture"
+      },
+      {
+        "subject": "natural density"
+      },
+      {
+        "subject": "first meeting times"
+      },
+      {
+        "subject": "parity sequences"
+      },
+      {
+        "subject": "ballot estimates"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng",
+        "title": {
+          "en": "English"
+        }
+      }
+    ],
+    "version": "1",
+    "rights": [
+      {
+        "id": "cc-by-4.0",
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        },
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "props": {
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "scheme": "spdx"
+        }
+      },
+      {
+        "id": "apache-2.0",
+        "title": {
+          "en": "Apache License 2.0"
+        },
+        "description": {
+          "en": "A permissive license whose main conditions require preservation of copyright and license notices. Contributors provide an express grant of patent rights. Licensed works, modifications, and larger works may be distributed under different terms and without source code."
+        },
+        "props": {
+          "url": "http://www.apache.org/licenses/LICENSE-2.0",
+          "scheme": "spdx"
+        }
+      }
+    ],
+    "description": "<p>For the shortcut Collatz map, H(x) is the first time the orbit of x visits a site on the complete orbit of any smaller positive start. The visitor may arrive at any time. We prove a two-sided estimate for the natural density of H = j at every sufficiently large integer j. The density is comparable to R<sup>j</sup> / (2<sup>j</sup> (1+j)<sup>3/2</sup>), where R = 2<sup>H<sub>2</sub>(log<sub>3</sub> 2)</sup> and H<sub>2</sub> denotes binary entropy in bits. This is the order of the entire surviving tail. The density is taken at fixed j before j grows.</p>\n<p>The same order occurs for first meetings above any prescribed multiple of the start, before descent, with a smaller visitor making a fixed number of odd steps. We give an interval error bound for arbitrary unions of residue classes and a criterion for progressions. The criterion applies to 6800 classes modulo 589824. The unrestricted proof uses no orbit census.</p>\n<p>The supplement contains the manuscript source, the class table, exact Python checks and Lean proofs for the comparison of two parity words and the preparation of the initial advantage. The analytic estimates and finite orbit counts are outside the Lean verification. The result leaves open the Collatz conjecture.</p>\n<p>OpenAI Codex assisted with the mathematics, computation, formal verification and writing under the author's direction. The manuscript and tables are licensed under CC BY 4.0. Code is licensed under Apache 2.0.</p>"
+  }
+}

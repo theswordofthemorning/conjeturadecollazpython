@@ -1,0 +1,1233 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{16394B}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{rust}{HTML}{A23C14}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Omar Javier Said Duran},pdftitle={The first meeting with a smaller Collatz orbit at each sufficiently large time}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.3em}
+\setlist[itemize]{leftmargin=1.55em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\begin{document}
+\title[Exact first meeting times]{The first meeting with a smaller Collatz orbit\\at each sufficiently large time}
+\author[O. J. Said Duran]{Omar Javier Said Duran}
+\address{Independent Researcher, Calama, Chile}
+\urladdr{https://orcid.org/0009-0009-1418-2558}
+\date{21 December 2026. Preprint, version 1. \doi{10.5281/zenodo.25501036}}
+\subjclass[2020]{11B37, 60G50}
+\keywords{Collatz map, first meeting, natural density, ballot estimates, parity words}
+
+
+\newcommand{\den}{\operatorname{dens}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\up}[1]{(#1)_+}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\ord}{\prec}
+\begin{abstract}
+For the shortcut Collatz map, let $H(x)$ be the first time at
+which the orbit of $x$ meets the complete orbit of any smaller
+positive integer. We prove that for every sufficiently large $j$
+the natural density of $H=j$ is comparable to
+$2^{(H_2(\log_3 2)-1)j}(j+1)^{-3/2}$. This is the order of the
+whole surviving tail. A family of that order first meets above
+any prescribed multiple of its start, with a small visitor making
+a fixed number of odd steps. We give a criterion for the same
+order in an arithmetic progression and an absolute error bound
+for counting on intervals with congruence restrictions. The global
+proof requires no finite orbit census.
+\end{abstract}
+\maketitle
+
+\section{The time of the first meeting}
+Use the shortcut map $T(x)=x/2$ on even integers and
+$T(x)=(3x+1)/2$ on odd integers. Continue after reaching one.
+For $x\ge1$ define
+\[
+ \begin{split}
+ H(x)&=\min\{i\ge0\mid T^i x=T^\ell y
+           \text{ for some }0<y<x,\ \ell\ge0\},\\
+ D(x)&=\min\{i\ge1\mid T^i x<x\}.
+ \end{split}
+\]
+All times and starts are integers. An empty minimum is infinite.
+The visitor time $\ell$ is unrestricted and may differ from $i$.
+A meeting persists if we advance both paths together. Thus
+$H(x)>n$ exactly when no smaller positive start ever visits $T^n x$.
+
+
+Write $\den$ for natural density among positive integers. Set
+\[
+ \alpha=\log_3 2,\quad p=1-\alpha,\quad \lambda=\log_2 3,\quad
+ R=\alpha^{-\alpha}p^{-p}=2^{H_2(\alpha)},\quad
+ N_j=\frac{R^j}{(1+j)^{3/2}},\quad F(j)=2^{-j}N_j ,
+\]
+where $H_2$ is binary entropy in bits. Note that
+$1/2<\alpha<3/4$ by $3<4$ and $16<27$, so $2p<1<4p$.
+We use $\asymp$ for upper
+and lower bounds by positive constant multiples.
+
+\begin{theorem}\label{atoms}
+For every sufficiently large integer $j$,
+\begin{equation}\label{atom}
+                  \den\{x\mid H(x)=j\}\asymp F(j).
+\end{equation}
+Given $A>1$ and $0<\xi<1$, there is a fixed integer $k\ge1$
+such that the same estimate holds if we also require
+\begin{equation}\label{high}
+ j<D(x),\qquad T^j x>Ax,\qquad
+ T^k y=T^j x,\quad 0<y<\xi x,\quad 2^k\mid y+1
+\end{equation}
+for some integer $y$. The density is taken first at fixed $j$.
+The constants and starting date for \eqref{high} may depend on
+$A,\xi$.
+\end{theorem}
+
+For example, the full forward orbits of $1,\ldots,14$ have union
+$\{1,\ldots,14,17,20,26\}$. This set contains the starts and is
+closed under $T$. The three extra sites occur on the path from
+seven. The first site of the path from 15 in this set is 20.
+Thus $H(15)=6$, witnessed by $T(13)=20$, whereas $D(15)=7$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.73cm,y=1cm,>=stealth,
+ site/.style={font=\small,inner sep=2pt,minimum width=7mm,
+   minimum height=6mm,rounded corners=1mm},
+ lab/.style={font=\scriptsize,text=navy}]
+\foreach \i/\x in {0/15,1/23,2/35,3/53,4/80,5/40,6/20,7/10}{
+  \node[lab] at (\i,.52) {$\i$};
+  \node[site,draw=navy!60] (s\i) at (\i,0) {$\x$};
+}
+\node[site,draw=teal,fill=ice,text=teal] at (6,0) {$\mathbf{20}$};
+\node[lab,anchor=east] at (-.4,.52) {time};
+\node[lab,anchor=east] at (-.4,0) {$x$};
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7}
+  \draw[->,navy] (s\i)--(s\j);
+\node[site,draw=rust!80,text=rust] (y) at (5,-1.04) {$13$};
+\draw[->,rust] (y)--(s6);
+\node[lab,anchor=east,text=rust] at (4.64,-1.04) {visitor at time zero};
+\node[lab,text=teal] at (6,-.64) {meeting};
+\node[lab] at (7,-.64) {descent};
+\end{tikzpicture}
+\end{center}
+
+Weaver \cite[Theorem 1]{first} proved
+$\den\{H>j\}\asymp F(j)$ and asked about the lower order of
+individual masses. Subtracting two estimates up to constants
+can lose the entire lower bound. The distinction is visible even
+in finite samples. Among $2^{14}\le x<2^{15}$ there are 2108
+starts with $H>2$ and the same 2108 with $H>3$. This sample
+has no start with $H=3$, although \cite{first} gives a positive
+natural density at that time.
+
+The proof below uses the bounded inverse gain method of
+\cite[\S5.4]{harmonic} and \cite[\S3]{first}. Other related results
+include protected meetings at a sequence of paired times
+\cite{gap}, first meetings in bounded windows near descent
+\cite{descent}, and a fifth-halving construction \cite{halving}
+which compares inverse words with those at $-2$. We will use a
+shortest word at $-2$, adjusted to keep its slope bounded above
+and below. This permits us to choose the visitor time \emph{after}
+the estimates that rule out earlier meetings. A separate interval
+estimate controls the passage from finite to arbitrary visitor times.
+
+\begin{theorem}\label{transfer}
+Let $X\ge1$ be an integer, $L=\fl{\log_2 X}$ and $0\le n\le L$.
+Let $E$ be any union of residue classes modulo $m2^n$, $m\ge1$.
+The absolute density $\rho_n(E)=\den(E\cap\{H>n\})$ exists.
+On every interval $I$ of consecutive integers in $[X,2X)$,
+\begin{equation}\label{sample}
+ \left|\#\{x\in E\cap I\mid H(x)>n\}-|I|\rho_n(E)\right|
+       \ll (m+L-n)X F(L)
+\end{equation}
+with an absolute constant. For $1\le n\le L$ the same bound holds
+for $H=n$ and its density.
+\end{theorem}
+
+For fixed $m$, the error divided by $XF(n)$ tends to zero as soon
+as $L-n\to\infty$, however slowly. This follows from the bound
+$(m+L-n)(R/2)^{L-n}$ for the ratio up to a constant. At $n=L$
+the error can have the size of the entire count. For comparison
+see \cite[Theorems 2 and 3]{first}. Section~\ref{sec:anchors} gives
+a sufficient condition for \eqref{atom} in a progression.
+We first prove Theorem~\ref{transfer} and the upper bound of
+Theorem~\ref{atoms}.
+
+\section{Parity words and path counts}\label{sec:count}
+A word of $d$ successive parities fixes one class modulo $2^d$.
+Indeed for a fixed word adding $2^d$ to the input changes the
+output by the odd integer $3^r$, where $r$ is the weight
+(number of ones). This toggles the next bit, proving the claim
+by induction. Write $w_i$ for the weight of the first $i$ bits
+and $S_i=\lambda w_i-i$ for the height. With bits indexed from zero,
+\begin{equation}\label{aff}
+ T^d x=G(x+c)=Gx+b,\qquad
+ G=\frac{3^r}{2^d},\qquad c=\frac13\sum_{i\mid {\rm bit}_i=1}2^{-S_i},
+ \qquad b=Gc .
+\end{equation}
+We call $G$ the gain. If there are $e$ zeros then
+$c\le 2^e\sum_{t=0}^{r-1}(2/3)^t/3<2^e$.
+
+Read backwards, the letters are $z\mapsto 2z$ and $z\mapsto(2z-1)/3$,
+the latter allowed for $z\equiv2\bmod 3$. A word with $r$ ones is
+legal on one class of targets modulo $3^r$. Integrality of its final
+inverse value suffices, since at each step the previous denominator
+is a power of three and the next numerator multiplies by two before
+subtracting an integer. Equivalently the forward integer numerator
+in \eqref{aff} fixes $2^d z\bmod 3^r$. Every legal inverse move
+from a positive integer stays positive. For fixed $d,r$ and target
+there are at most $2^e$ legal words, since all starting integers
+belong to $(z/G-2^e,z/G]$ and a start determines the word.
+For a residue target we may use any sufficiently large positive lift.
+At each odd letter in reverse position $i$ (starting from one),
+write $G_i$ for the gain through that letter. Formula \eqref{aff} gives
+$b=\frac13\sum G_i$, summed over the odd letters in reverse order.
+
+\begin{lemma}\label{ballot}
+Give independent bits probability $\alpha$ of one. For either
+choice of the sign of the increments of $S$, the probability of
+going from $a\ge0$ to a specified $b'\ge0$ in $t$ steps while
+staying nonnegative is at most
+\begin{equation}\label{killed}
+             C(1+a)(1+b')(1+t)^{-3/2}.
+\end{equation}
+The same upper bound holds for the expectation on this event of
+the sum of $2^{-z}$ over the heights $z$ along the path, with
+another absolute constant.
+\end{lemma}
+\begin{proof}
+The increments are centered, have absolute value at most one and
+variance $v>0$. Their sum starting from zero survives above $-a$
+for $l$ steps with probability $O((1+a)/\sqrt{1+l})$. To see
+this, stop on leaving $[-a,\sqrt l]$ or at time $l$, whichever is
+earlier. The stopped sum $U$ has mean zero and second moment
+$v\EE\tau$ for the stopping time $\tau$, by independence.
+With $A'=a+1$ and $B'=\sqrt l+1$, the inequality
+$(U+A')(B'-U)\ge0$ gives $v\EE\tau\le A'B'$. For $l\ge1$ use
+$\EE\tau/l$ for reaching the time limit and
+$A'/(\sqrt l+A')$ for exiting upwards, the latter from the mean.
+
+Split into three parts of comparable length. The first must survive
+from $a$ and the last, reversed with opposite signs, must survive
+from $b'$. The two events are independent. Given these pieces, the
+middle has one prescribed sum with probability $O((1+t)^{-1/2})$
+by the binomial point bound. This proves \eqref{killed}, increasing
+the constant for small $t$. Mark a time $i$ and use \eqref{killed}
+on both sides of the mark. Heights possible at time $i$ have spacing
+$\lambda$. Sum $(1+z)^2 2^{-z}$ over them and use
+\begin{equation}\label{conv}
+ \sum_{i=0}^t(1+i)^{-3/2}(1+t-i)^{-3/2}\ll (1+t)^{-3/2},
+\end{equation}
+by splitting at $t/2$.
+\end{proof}
+
+A word of length $t$ has probability
+\begin{equation}\label{tilt}
+ \alpha^{w_t}p^{t-w_t}=R^{-t}(\alpha/p)^{w_t-\alpha t}.
+\end{equation}
+For a fixed starting height $a\ge0$, the sum of $1+c$ over all
+words staying above zero (allowing equality) from $a$ is $O_a(N_t)$.
+Indeed, divide the two bounds in Lemma~\ref{ballot} by
+\eqref{tilt} and sum over endpoints $b'=a+S_t$ using
+$\alpha/p>1$. The shift costs a fixed factor $2^a$ for $c$.
+When $a=0$, restricting to final weight at least
+$\ceil{\alpha t}+B$, $B\ge0$ an integer, leaves at most
+\begin{equation}\label{excess}
+            C(1+B)(p/\alpha)^B N_t
+\end{equation}
+words by the same geometric sum.
+
+We will also count actual starts $0<y<2X$ with $T^i y\ge X$
+for $1\le i\le t\le L$. The sum over these starts of $1+c_t(y)$
+is $O(XF(t))$, where $c_t$ is the normalized offset in \eqref{aff}.
+Indeed $T^i y/2^{S_i}$ is initially $y$ and is multiplied at
+each odd input $v$ by $1+1/(3v)$. The first step adds at most
+$1/3$ to $y$ after normalization. Later inputs are at least $X$.
+For $L\ge1$ this gives the upper bound
+$(2X+1/3)\exp(L/(3X))<4X$. Thus $S_i\ge-2$ and the preceding
+word bound applies with $a=2$. Each word occurs $O(X/2^t)$ times.
+The case $t=0$ is immediate.
+
+
+\section{Counting with no deadline on the visitor}\label{sec:finite}
+We prove Theorem~\ref{transfer}. The periodic tests below compare
+slopes. Two extra arguments are needed on an interval, one for
+the affine offsets at short times and one for arbitrarily late
+arrivals.
+
+\subsection*{A decreasing family of periodic tests}
+Fix $n\ge0$, put $Z=T^n x$, $W=w_n(x)$, and for $u\ge0$ put
+\[
+ M_u=2^n3^u,\qquad k_u=\fl{\log_2 M_u}.
+\]
+Let $A_u$ be the set of starts with $S_i\ge0$ for all $i\le n$
+and no legal inverse word from $Z$ satisfying the following test.
+For length $d$, weight $r$ and inverse endpoint $y$ the test is
+\begin{equation}\label{price}
+ \gamma=\frac{2^d3^W}{2^n3^r},\qquad r\le W+u,\qquad
+ \big[\gamma<1\ \text{or}\ (\gamma=1\ \text{and}\ y<x)\big].
+\end{equation}
+A word passing this test has
+$d\le k_u$. Under $x\mapsto x+M_u$, the target increases by
+$3^{W+u}$, preserving legality. When $\gamma=1$, $d=n$, $r=W$
+and $y$ changes by $M_u$. Thus $A_u$ has period $M_u$ and
+$A_{u+1}\subseteq A_u$.
+
+If $Z\ge x$ and some smaller start visits $Z$, choose a visit of
+least length $d$. All its sites after the start are at least $x$,
+and it has no repeated site, since otherwise we could shorten it.
+In particular the start $y$ is odd and $3y+1\ge2x$. For its
+$r$ odd inputs, sort their values as $v_0=y<v_1<\cdots<v_{r-1}$.
+Then
+\begin{equation}\label{minvisitor}
+ 2x/3\le y+1/3\le y+c_d(y)
+ = y\prod_{i=0}^{r-1}\left(1+\frac1{3v_i}\right)
+ = \gamma(x+c_n(x))\le y+r/3 .
+\end{equation}
+Indeed, after $i$ factors the running product including $y$ is at
+most $y+i/3\le v_i$, so the next increment is at most $1/3$.
+
+For fixed $n,u$ and all sufficiently large $x$, membership in $A_u$
+is equivalent to absence of a visit by a smaller start in $d\le k_u$
+steps to $Z$. If a prefix has negative height, it gives a descent
+eventually, hence a visit to $Z$ within $n$ steps. For the other
+words $Z\ge x$. A strict test \eqref{price} yields $y<x$ eventually
+by \eqref{aff}, and equality includes that requirement. Conversely,
+a shortest visit by $k_u$ must have $r\le W+u$. Otherwise
+$\gamma\le1/3$, contradicting \eqref{minvisitor} for large $x$.
+A value $\gamma>1$ is impossible eventually by the last bound in
+\eqref{minvisitor}, since the range of $d,r$ is fixed. All these
+comparisons involve only finitely many words.
+
+Let $a_u=\den(A_u\cap E)$ and $\rho=\lim_{u\to\infty}a_u$.
+We have $a_0\ll F(n)$ by the word count. Uniformly in $n,u,E$,
+\begin{equation}\label{diff}
+            0\le a_u-a_{u+1}\ll F(k_u).
+\end{equation}
+To see this take $n,u$ fixed in a window $[X,2X)$ and let $X$
+grow. For a removed start the shortest visit has
+$k_u<d\le k_{u+1}$, at most two choices for $d$. The targets
+are distinct, because the smaller of two starts sharing a target
+would visit it by $n\le k_u$. Count possible visitors $y<2X$
+by the last bound of Section~\ref{sec:count}, since their sites
+after the start stay above or at $X$ through $d$. Division by $X$
+and passage to the limit proves \eqref{diff} with an absolute
+constant.
+
+\subsection*{Period errors}
+Now $0\le n\le L$. Choose $U$ maximal with $M_U\le2^L$ and put
+$M=M_U$, $k=k_U$, so $L-2\le k\le L$. By \eqref{diff} and
+geometric decay, $a_U-\rho\ll F(L)$. Count $A_0\cap E$ first
+and subtract each successive removal through level $U$. A periodic
+set of density $\delta$ and period $P$ has interval error at most
+$P\delta$ by the incomplete period. Using periods $mM_0$ and
+$mM_{u+1}$ in this order gives
+\begin{align}
+ \left|\#(I\cap E\cap A_U)-|I|\rho\right|
+ &\ll XF(L)+m2^nF(n)+m\sum_{u<U}M_{u+1}F(k_u)\notag\\
+ &\ll mXF(L).\label{period}
+\end{align}
+Here $M_{u+1}<6\cdot2^{k_u}$, the $k_u$ increase strictly and
+$\sum_{i\le L}2^iF(i)\ll 2^L F(L)$, by summing
+$R^{i-L}(1+L-i)^{3/2}$. Counting only at the final period
+would lose the benefit of the small successive removals.
+
+\subsection*{The effect of the offsets}
+All remaining error estimates apply to the full window independently
+of $m,E$. First suppose $H(x)>n$ and $x\notin A_U$. Then all
+sites through $n$ are at least $x$. If some $S_i<0$, the slope
+is at most $1-2^{-i}$ and $c_n\ge c_i\ge x/2^i$.
+Otherwise a word in \eqref{price} must have $y\ge x$, so
+$\gamma<1$ and $x\le\gamma(x+c_n)$. For $r\le W$ the separation
+from one is at least $2^{-n}$. For $r>W$ it is at least $3^{-U}$
+when $d\ge n$, and at least $1/2$ when $d<n$. In the latter
+case $U\ge1$ as well. Thus $r>W$ would imply
+$c_n\ge x/3^U\ge2^n$, impossible since $c_n\le n/3$ for a word
+of nonnegative heights. In every possible case $c_n\ge2^{L-n}$.
+The sum bound in Section~\ref{sec:count} costs
+$O(XF(n)2^{n-L})=O(XF(L))$ starts.
+
+Conversely let $x\in A_U$ with $H(x)\le n$. We have $Z\ge x$.
+Take a shortest visit. For $d\le k$, a weight $r>W+U$ would
+give $\gamma\le1/3$ and violate \eqref{minvisitor} since
+$c_n\le n/3<x$. Thus $r\le W+U$ and \eqref{price} forces
+$\gamma>1$. If $r\le W$ and $d\le n$, the separation is at
+least $2^{d-n}$. If $r\le W$ and $d>n$, it is at least one.
+Either gives $c_d(y)\ge(\gamma-1)x\ge2^d$, impossible by
+\eqref{minvisitor}. We must have $r>W$, $d>n$, and
+\[
+ c_d(y)\ge x/3^{r-W}\ge 2^{L-d},
+\]
+since $3^{r-W}<2^{d-n}$. In particular no member of $A_U$
+in this window has a smaller visitor by time $n$. Consequently
+$x\mapsto Z$ is injective there. For each $d\le k$ we can
+therefore count these starts by counting possible $y$, with the
+offset bound of Section~\ref{sec:count}. The total is
+$O(X\sum_{d\le k}F(d)2^{d-L})=O(XF(L))$. For $k<d\le L$ the
+unmarked count alone gives $O(XF(L))$.
+
+\subsection*{Arbitrary lengths}
+For $d>L$ the site $Z$ occurs on a trajectory starting at one of
+the $O(XF(L))$ images $T^L y$ of visitors surviving at or above
+$X$ from step one through $L$. Follow each such image until just
+before its first fall below $X$, indefinitely if needed. Set
+$q=L-n$. On each of these paths at most $q$ sites before the fall
+fail to stay above or at $X$ for the next $q$ steps. They are
+among the last $q$ positions. If there is no fall there are none.
+Every remaining target $Z$ extends the survival of its own start
+$x$ through time $L$, giving $O(XF(L))$ further starts. Injectivity
+bounds the entire error here by $O((1+q)XF(L))$.
+
+Together with \eqref{period} this proves \eqref{sample} with $\rho$.
+For fixed $n,E$ the relative error on the scale $X$ tends to zero.
+Summing over dyadic intervals with a final partial interval identifies
+$\rho$ with $\rho_n(E)$. For $H=n$ subtract the survivor estimates
+at $n-1$ and $n$, using modulus $(2m)2^{n-1}$ for the former.
+This proves Theorem~\ref{transfer}. Also $\rho_n(E)\le a_0\ll F(n)$.
+Taking $E$ unrestricted and $n=j-1$ gives the upper bound in
+Theorem~\ref{atoms}.
+
+\subsection*{Use on a progression}
+On any fixed progression prescribing the word of $x$ through $n$
+with nonnegative heights, relative survival density now equals the
+probability that no inverse word from $Z$ passes \eqref{price}
+with the weight bound removed. Indeed, the tests for each fixed
+$u$ use only congruences and a constant comparison for equal slopes.
+Their union detects all finite words. Equivalently one samples the
+progression parameter in the ternary integers with normalized Haar
+measure (each class modulo $3^i$ has mass $3^{-i}$), then uses
+continuity for increasing unions. The equality with natural density
+follows from the limit just proved. Restricting the parameter to
+a further binary class preserves all these probabilities.
+
+
+\section{Many words with controlled inverse gains}
+Here is the structure of the lower bound. In the unrestricted
+case the source will have the parity word
+\[
+ \underbrace{1^J0\,1^{J'}}_{P}\quad
+ \underbrace{\omega}_{m\ \mathrm{bits}}\quad
+ \underbrace{\sigma}_{l_0\ \mathrm{bits}}\quad
+ \underbrace{0}_{\mathrm{meeting\ step}} .
+\]
+We want a large family of middle words $\omega$. The ending
+$\sigma$ makes a short all-odd visit possible after the final
+halving. The prefix $P$ helps rule out earlier visits. Its cost
+must stay fixed when we lengthen $\sigma$ to make the visitor
+small. We first bound the competing paths through the two blocks
+$\omega\sigma$ uniformly in the choice of ending from Section~\ref{sec:end}.
+For a progression there will also be a fixed initial word before $P$.
+
+For a word $\omega$ of length $m$ and weight $s=\ceil{\alpha m}$
+write $v_\omega$ for its class of targets modulo $3^s$ and
+$\delta=\lambda s-m\in[0,\lambda)$. We use $m$ sufficiently large.
+The following estimate is uniform in an affine change of the
+target. That uniformity will allow a prescribed ending of variable
+length.
+
+\begin{lemma}\label{bridge}
+For an absolute $C_0$ there are $\gg N_m$ words as above with
+$S_i\ge0$ throughout and $c\le C_0$. Write $\mathcal W_m$ for
+this collection. Let $\phi(v)=a v+b$ with $a,b$ integers and
+$3\nmid a$. For $h\ge0$ the number of $\omega\in\mathcal W_m$
+for which $\phi(v_\omega)$ permits an inverse word of at most
+$s$ ones and gain $>2^h$ is
+\begin{equation}\label{perm}
+                  O((1+h)p^h N_m)
+\end{equation}
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+Rotate any word of weight $s$ after a minimum of its partial
+heights to make all heights nonnegative. At most $m$ words give
+one rotation, and $\binom ms/m\gg N_m$ by Stirling's formula.
+The bound for the sum of $c$ in Section~\ref{sec:count} gives
+the first assertion on taking $C_0$ large. Each target residue
+occurs for at most $\fl{C_0}+1$ members, since on choosing a
+lift of the target their starts lie in an interval of length $C_0$.
+
+For \eqref{perm}, stop each candidate inverse word when its
+logarithmic gain first exceeds $h$ in base two. The last bit is
+one. For $i$ ones and length $l'$ we have
+\[
+                h<\lambda i-l'\le h+\lambda-1 .
+\]
+For each $i=1,\ldots,s$, keep one such crossing for each target
+class modulo $3^i$ admitting one. The sum of their word
+probabilities with parameter $\alpha$ is
+$O((1+h)(1+i)^{-3/2})$. Indeed, reflect the walk from height $h$,
+omit the last step and apply \eqref{killed} to the resulting
+nonnegative paths ending in $[0,\lambda-1)$. There are boundedly
+many lengths, each at least $i$, and boundedly many final heights.
+
+For a corresponding real word $\omega$, take its suffix back to
+and including its $i$th one from the right. If the suffix has length
+$l$, its initial height is
+\[
+              w=\lambda(s-i)-(m-l)=\delta+l-\lambda i\ge0 .
+\]
+Each retained crossing fixes $v_\omega\bmod 3^i$ because $\phi$
+is invertible modulo $3^i$. For fixed $l$, the suffix offset $c$
+in its own coordinates is at most $C_0 2^w$ by \eqref{aff}.
+Lifting the target as above gives $O(2^w)$ possible suffixes.
+Each has probability $p^{l-l'}$ times that of the crossing,
+with $p^{l-l'}\le p^{w+h-\delta}$. For the part before it use
+\eqref{killed} with endpoint $w$. The resulting sum over $l$ obeys
+\[
+ \sum_{\substack{0\le l\le m\\w\ge0}}
+       \frac{(1+w)(2p)^w}{(1+m-l)^{3/2}}
+                   \ll (1+s-i)^{-3/2}.
+\]
+For $m-l\ge\lambda(s-i)/2$ sum the geometric tail with its linear
+factor, using $2p<1$. Otherwise $w>\lambda(s-i)/2$ and the same
+tail is exponentially small in $s-i$. Summing over $i$ by
+\eqref{conv} gives $O((1+h)p^h(1+s)^{-3/2})$ in probability.
+Each real word has probability comparable to $R^{-m}$, as needed.
+\end{proof}
+
+\section{An ending that schedules the meeting}\label{sec:end}
+We need a long ternary congruence at the target just before
+the meeting. We also need control of \emph{every} other inverse
+path from that target. Let $T_-$ halve evens and send odd $z$
+to $(3z-1)/2$. On signed inputs $T(-z)=-T_-(z)$.
+
+\begin{lemma}\label{neg}
+For every sufficiently large $k$ there is a word $\sigma$ of
+length $l_0$, weight $u$ and gain $1\le g<3/2$, with the
+following properties. If $\sigma$ takes an integer $Z$ to $V$,
+then $V\equiv-2\bmod 3^k$.
+All legal inverse words from $V$ with at most $u$ ones have
+bounded gain and bounded affine term $b$, with absolute bounds.
+To undo $u$ ones requires at least $l_0$ steps. At length $l_0+q$
+there are $O(2^q)$ possible words of weight $u$, and each takes
+$V$ back to a value
+\begin{equation}\label{permutation}
+                   Z'=2^q Z+b_*,\qquad b_*\in\mathbb Z ,
+\end{equation}
+where $b_*$ depends only on the two words.
+\end{lemma}
+
+\begin{proof}
+For any path $T_-^d t=2$ on positive integers with $r$ odd
+departures,
+\begin{equation}\label{minus}
+                    2\le (3^r/2^d)t\le C
+\end{equation}
+for an absolute $C$. We include the argument for the product
+estimate used in \cite[\S2]{halving}. The path extended by one
+step reaches one for the first time. In the band $[2^{a-1},2^a)$,
+$a\ge1$, at most $a$ sites are closer than $a$ steps to this first
+hit. The other sites have distinct images after $a$ steps, since
+their remaining first-hit times differ. For words with fewer than
+$3a/5$ ones these images are below $3^{3a/5}$ by dropping the
+negative affine term. The remaining words number $O(\theta^a)$
+with $\theta<2$ by weighting each one by $3/2$ and taking
+$\theta=(5/2)(3/2)^{-3/5}<2$.
+Each determines one start below $2^a$ by parity coding for $T_-$.
+Since $3^{3/5}<2$, summing the counts divided by $2^{a-1}$
+bounds the sum of the reciprocals of the sites absolutely and
+uniformly. The product of $1-1/(3z)$ over the odd inputs $z$
+is therefore bounded away from zero. Multiplying $(3^r/2^d)t$
+by this product gives two.
+
+For every $k$ there is an odd $t$ reaching two by $T_-$ with
+exactly $k$ odd departures. Start at two and repeatedly replace
+a unit $v$ by $(2^e v+1)/3$, choosing $1\le e\le6$ with
+$2^e v\equiv2\bmod 9$. The six powers of two are all the units
+modulo nine. Each replacement gives an odd unit and undoes one
+odd and $e-1$ even steps. Choose a shortest path of weight $k$
+to two and write $t$ for its start, $d$ for its length and
+$\eta=3^k/2^d$. It starts odd since initial halvings can be removed.
+Any given start reaches two at most once, so $t\to\infty$ as
+$k\to\infty$. By \eqref{minus}, $\eta\to0$.
+
+For $\eta\le1$ choose the least $a\ge0$ with
+$g=\eta(3/2)^a\ge1$. Prepend $a$ ones to the word of $T$ taking
+$-t$ to $-2$. This is $\sigma$, with $l_0=d+a$ and $u=k+a$.
+Its affine formula is
+\[
+       V+2=\eta\big((3/2)^a(Z+1)-1+t\big).
+\]
+This gives the stated congruence after clearing powers of two.
+Every inverse word using at most $k$ ones is also legal from $-2$,
+where its endpoint is $-t'$ with $t'>0$. Its gain $G$ and term
+$b=Gt'-2$ are bounded by \eqref{minus}. At the $k$th reversed
+one the length is at least $d$, so the gain is at most $\eta$.
+A further part with at most $a$ ones has gain at most $(3/2)^a$
+and term at most $(3/2)^a-1$, by deleting halvings in the
+forward affine formula. Its term is multiplied by at most $\eta$
+in the composition. This proves both uniform bounds and the
+length requirement.
+
+For fixed $q$ the alternative gain is $g2^{-q}$. Formula
+\eqref{aff} now gives \eqref{permutation}, with
+$b_*=2^q(b_\sigma-b_{\rm alt})/g$. This is an integer, by using
+any integer start realizing $\sigma$ and the fact that legality
+of the alternative depends only on $V\bmod 3^u$. There are
+$O(2^q)$ such integers by the uniform bounds on the two terms.
+For fixed length and target each endpoint determines the word.
+\end{proof}
+
+For example, with $k=2$ a shortest path to two under $T_-$
+starts at 15 with word $101000$. This follows by generating the
+successive inverse levels from two, using $z\mapsto 2z$ and,
+when $z\equiv1\bmod 3$, $z\mapsto(2z+1)/3$. The first two-odd
+path occurs at level six. Thus $\eta=9/64$, $a=5$ and
+$\sigma=11111101000$ has gain $2187/2048$. One has
+\[
+ Z=2239,\qquad V=T^{11}Z=2392,\qquad T^2(531)=1196=V/2.
+\]
+This exhibits the ending alone. To make the next step the first
+meeting we must still exclude other visitors to $V$.
+
+
+\section{Attaching the ending without losing the count}
+Fix $\sigma$ as in Lemma~\ref{neg} and let
+\[
+ \Omega=\omega\sigma,\qquad M=m+l_0,\qquad r=s+u,\qquad
+               G_\Omega=2^\delta g\in[1,9/2).
+\]
+The term $b_\Omega$ is absolutely bounded for $\omega\in\mathcal W_m$
+by composition. All constants in the next lemma are independent of
+$k$ and $m$. Write $j_+=\max(j,0)$ for any integer $j$.
+
+\begin{lemma}\label{append}
+There are absolute $D_0>1,c_*>0,j_0\ge0$ and a subcollection
+$\mathcal B\subseteq\mathcal W_m$ of size at least $c_*N_m$ with
+the following properties.
+\begin{itemize}
+\item Every legal inverse word from the target of $\Omega$ using
+at most $r$ ones has gain $\le D_0$.
+\item Stop upon undoing the $r$th one. If this uses $M+j$ steps,
+then $j\ge-j_0$. For fixed $j$ the total, over $\omega\in\mathcal B$
+and all these stopped paths, of $1+b$ for the stopped path is
+\begin{equation}\label{total}
+                   O((1+j_+)p^{-j}N_m).
+\end{equation}
+\end{itemize}
+\end{lemma}
+\begin{proof}
+A path with more than $u$ ones first undoes $u$ in $l_0+q$ steps
+for some $q\ge0$. For each $q$ there are $O(2^q)$ possible
+initial paths. This list depends only on $\sigma$, since its
+target class modulo $3^u$ is fixed. Each has gain
+$\eta'=g2^{-q}$. By \eqref{permutation} the remaining path
+starts from an affine permutation of $v_\omega$ modulo $3^s$.
+For gain above $(3/2)2^h$ the remaining path needs gain $>2^{h+q}$.
+With at most $s$ ones left, the total number of words $\omega$
+to discard is at most
+\[
+       C N_m\sum_{q\ge0}2^q(1+h+q)p^{h+q}
+                       \ll (1+h)p^h N_m .
+\]
+This uses Lemma~\ref{bridge} and $2p<1$. For words stopping
+within the first $u$ ones use Lemma~\ref{neg}. Choose $h$ large
+and then $D_0$ to obtain the first assertion. A stop at the
+$r$th one has gain $G_\Omega2^{-j}$, so $j\ge-j_0$ for an
+absolute $j_0$.
+
+For a fixed initial path to $u$ ones, the remaining path has
+$l=m+j-q\ge s$ steps and exactly $s$ ones. Its target class
+determines $v_\omega$ by the permutation. Thus it occurs with
+only $O(1)$ possible real words $\omega$ by Lemma~\ref{bridge}.
+Reflect the log-gain walk of this remaining path from
+$a=\log_2(D_0/\eta')$. It must stay nonnegative by the first
+assertion applied to every prefix. Its endpoint is
+\[
+ b'=a+l-\lambda s=\log_2(D_0/g)+j-\delta .
+\]
+Here $a=O(1+q)$ and $b'=O(1+j_+)$ whenever the path exists.
+The initial part contributes bounded $b$ by Lemma~\ref{neg}.
+For the remaining part, a reversed one at reflected height $z$
+just after that step adds $D_0 2^{-z}/3$ to the full $b$, by
+the reverse form of \eqref{aff}. Apply both estimates in
+Lemma~\ref{ballot}. Divide by the common word probability
+$\alpha^s p^{l-s}\asymp R^{-m}p^{j-q}$. As $l\ge s\asymp m$,
+this bounds the sum of $1+b$ for the fixed initial path by
+\[
+                   C(1+q)(1+j_+)p^{q-j}N_m .
+\]
+Multiplication by $O(2^q)$ and summation in $q$ give \eqref{total}.
+\end{proof}
+
+\section{Two elementary comparisons of parity words}\label{sec:compare}
+We will compare two paths aligned by their distance to a common
+target. At a pair of sites $X,Z$ keep an integer $g'$ measuring
+an advantage in odd count, and update it by the first bit minus
+the second. This advantage can start at a nonzero value to allow
+different initial lengths and weights.
+
+\begin{lemma}\label{tie}
+Suppose a map $f$ from binary words of length $m$ to words of that
+length preserves common prefixes in both directions. Thus two
+words agree through $i$ bits exactly when their images do.
+Let $X_i,Y_i$ be the weights through $i$ bits of a word and its
+image. Fix a floor $X_i\ge b_i$ and an exact final weight $X_m=s$.
+For an integer $a>0$, the number of these words for which
+$a+X_i-Y_i$ ever vanishes is at most the number of words above
+the same floor with final weight at least $s+a$.
+\end{lemma}
+\begin{proof}
+Let $v$ be the first zero of $g_i=a+X_i-Y_i$, let $H_*$ be its
+maximum up to $v$ and let $t$ be the first time attaining $H_*$.
+Replace the bits in $[t,v)$ by the corresponding image bits.
+The increase in weight up to $i$ for $t\le i\le v$ is
+$H_*-g_i\ge0$, and afterwards it is $H_*\ge a$. To invert the
+operation recover $H_*$ from the new final weight minus $s$.
+Read unchanged bits until the first attainment of $H_*$. Recover
+one original bit at a time from its image given the recovered
+prefix, until the first zero of $g_i$. The remaining bits are
+unchanged. The map is injective.
+\end{proof}
+
+\begin{lemma}\label{prepare}
+Write $g$ for the running advantage, $g_+=\max(g,0)$ and
+\[
+ d=3^{g_+}(Z+1)-3^{(-g)_+}(X+1).
+\]
+Call the state $(g,d)$ admissible if
+\begin{equation}\label{adm}
+       g\le0\quad\Longrightarrow\quad
+                 d>0\ \text{ or }\ d\le-2^{-g}.
+\end{equation}
+Given finitely many admissible states and any integer $B_*>0$,
+one can prescribe the bits $1^J0\,1^{J'}$ of the first path so
+that each final advantage is at least $B_*$. The lengths can
+exceed any fixed minima. One may omit a prescribed fixed number
+of the first $J$ ones separately for each initial state.
+\end{lemma}
+\begin{proof}
+The first bit $i$ determines the other bit $j$ by
+$j\equiv i+d\bmod 2$. Put $g'=g+i-j$. Using
+$2(TX+1)=3^i(X+1)+1-i$ for both sites gives
+\[
+ 2d'=3^{i+(-g')_+-(-g)_+}d+
+                      3^{g'_+}(1-j)-3^{(-g')_+}(1-i).
+\]
+In particular the next state depends only on the current state
+and $i$. On a first bit one the advantage never decreases.
+For even $d$ we get $d'=3d/2$ with unchanged advantage. For
+odd $d$ the advantage increases by one, and $d'=(d+1)/2$ for
+$g<0$, or $d'=(3d+3^{g+1})/2$ for $g\ge0$. These formulas
+preserve \eqref{adm}. In the negative case an odd
+$d\le-2^{-g}$ is at most $-2^{-g}-1$.
+
+If the advantage stays bounded along ones, it eventually stabilizes.
+From then on $d$ must be divisible by arbitrarily large powers of
+two and hence be zero. Admissibility gives $g>0$. A single zero
+then preserves $g$ and makes $d'=(3^g-1)/2>0$. With both positive,
+future ones keep both positive and the advantage must grow without
+bound. For states with unbounded advantage on the first run, take
+the run long enough to reach $B_*+1$ since the zero can lose at
+most one. First take $J$ sufficiently large for the entire finite
+list, including the omissions. Then take $J'$ sufficiently large.
+\end{proof}
+
+
+\section{A criterion for progressions}\label{sec:anchors}
+Fix a positive integer $a$ and an initial length $d_*\ge0$.
+Use the notation
+\[
+ Y=T^{d_*}a,\quad W=w_{d_*}(a),\quad
+ Q_*=\frac{2^{d_*}(Y+1)}{3^W},\qquad
+ I_h=[3^h(Y+1)-2^h,\,3^h(Y+1)) \quad(h\ge0).
+\]
+All band indices $h$ are integers. Assume that the initial word
+has nonnegative heights through $d_*$. In particular
+$W\ge\alpha d_*$. The additional hypothesis is the following
+condition on ordinary positive integer paths.
+\begin{equation}\label{condition}
+ \left.
+ \begin{array}{c}
+ z\ge1,\quad \nu,h\ge0\\
+ T^\nu z\in I_h
+ \end{array}\right\}
+ \quad\Longrightarrow\quad
+ z\ge a,\quad
+ \left(z<Q_*\ \Longrightarrow\
+      2^{d_*}3^{w_\nu(z)}\le 2^\nu3^{W+h}\right).
+\end{equation}
+
+\begin{theorem}\label{classes}
+Under these assumptions Theorem~\ref{atoms} holds in relative
+natural density in each fixed progression
+\[
+              x\equiv a\pmod {2^{d_*}3^{B_0}},\qquad B_0\ge0 .
+\]
+The constants may depend on the progression. For a finite list
+of such progressions one can use the same $k$ in \eqref{high}.
+\end{theorem}
+
+For $a=1$, $d_*=B_0=0$ this is the unrestricted
+Theorem~\ref{atoms}. In fact $Y=1$, $Q_*=2$ and the only positive
+integer below $Q_*$ is one. Its orbit alternates between one and
+two. A band hit requires $h=0$ and $\nu$ even, when
+$w_\nu(1)=\nu/2$ and $3^{\nu/2}\le2^\nu$. Thus \eqref{condition}
+holds without a numerical search.
+
+\begin{lemma}\label{reserve}
+For any $\varepsilon>0$ one can choose $B\ge B_0$, $B\ge1$,
+so that
+\begin{equation}\label{centers}
+ \sum_{(\nu,z)}\gamma_\nu^{-2}<\varepsilon,\qquad
+                \gamma_\nu=2^{\nu-d_*}3^{-B}.
+\end{equation}
+The sum is over $\nu\ge0$, $z\ge1$ for which, for some $h\ge0$,
+\[
+         w_\nu(z)=W+B+h,\qquad T^\nu z\in I_h .
+\]
+\end{lemma}
+\begin{proof}
+The band upper endpoint and \eqref{aff} give $z<Q_*\gamma_\nu$.
+Condition \eqref{condition} therefore implies $\gamma_\nu\ge1$.
+Fix $M_0>1$. We show that the set of $B$ giving any pair with
+$\gamma_\nu\le M_0$ has density zero. There are only finitely many
+possible $z<Q_*M_0$. For one such $z$ suppose there are pairs
+for infinitely many $B$. Then $\nu\to\infty$ along them. The
+nondecreasing sequence
+\[
+           P_i=2^iT^i z/3^{w_i(z)}=z+c_i(z)
+\]
+satisfies at those times
+\[
+ P_\nu=Q_*\gamma_\nu
+    \left(1-\frac{e}{3^h(Y+1)}\right),\qquad 1\le e\le 2^h.
+\]
+Thus $P_i$ has a positive finite limit. The orbit cannot repeat,
+since a positive cycle contains an odd input and each turn around
+it would multiply $P_i$ by a fixed factor strictly above one.
+Consequently $h\to\infty$, since finitely many bands contain only
+finitely many integer sites. Hence $\gamma_\nu$ tends to a fixed
+positive limit along these pairs. The fractional parts of
+$B\lambda$ approach a single point on the circle. This restricts
+the eligible $B$ to a density-zero set. Indeed for each $t\ge1$
+an arc sufficiently small contains at most one of $t$ consecutive
+rotates by the irrational angle $\lambda$ modulo one. The upper density is
+at most $1/t$. Take the finite union over $z$.
+
+Choose $M_0$ with $2Q_*/M_0<\varepsilon$ and then $B$ outside
+this exceptional set. At each $\nu$ there are at most
+$Q_*\gamma_\nu$ choices of $z$. Since $\gamma_\nu$ doubles at
+each step, the sum in \eqref{centers} is at most $2Q_*/M_0$.
+\end{proof}
+
+\subsection*{Starting words and the target}
+Fix the progression and choose $B$ by Lemma~\ref{reserve} with
+$\varepsilon=1/4$. Restrict for the lower bound to
+\begin{equation}\label{prog}
+         x=a+2^{d_*}3^B v,\qquad T^{d_*}x=Y+3^{W+B}v .
+\end{equation}
+After its first $d_*$ bits prescribe
+\[
+        P\,\omega\,\sigma,\qquad P=1^J0\,1^{J'},\quad
+        K=J+1+J',\quad \omega\in\mathcal B ,
+\]
+with $\mathcal B$ from Lemma~\ref{append}. We will choose $J,J'$
+independently of $m,k$. Let
+\begin{equation}\label{target}
+ \begin{split}
+ n&=d_*+K+M,\quad V=T^n x,\quad S=W+K-1,\\
+ G_x&=\frac{3^{S+r}}{2^n}
+     =\frac{3^W}{2^{d_*}}\frac{(3/2)^K}{3}G_\Omega .
+ \end{split}
+\end{equation}
+Take the minima for $J,J'$ large enough that
+$G_x>\max(D_0,2A)$ and the word stays at nonnegative heights
+through $P$. It then does so to $V$. Indeed every remaining
+suffix of $\Omega$ has gain at most $D_0$ by Lemma~\ref{append},
+and the gain up to its start is $G_x$ divided by that gain.
+
+For each word $v$ runs through a single class
+$v_*+2^{K+M}t$ since the slope in \eqref{prog} is odd. The target
+$V$ has step $3^{S+r+B}$ in $t$. We show that for $\gg N_m$
+distinct choices of $\omega$ the relative density of $H(x)>n$
+in this progression is at least $1/2$, even after fixing one more
+parity. We use the probability interpretation at the end of
+Section~\ref{sec:finite}.
+
+
+\subsection*{Cutting competing paths}
+Any inverse word passing the comparison of \eqref{price} has
+gain at least $G_x$, hence uses more than $r$ ones. Stop it
+upon undoing $r+S+B$ ones, or at its end if it has fewer ones.
+The cut part and its comparison with the source have parameters
+\begin{equation}\label{cut}
+ \begin{split}
+    \text{length}&=K+M+\nu,\quad
+    \text{weight}=r+S+c,\quad c\le B,\\
+    \gamma&=G_x/G_{\rm cut}=2^{\nu-d_*}3^{-c}.
+ \end{split}
+\end{equation}
+Here $\nu,c$ are signed integers, with $c$ now denoting a
+weight difference. When $c<B$ we need $\gamma\le1$ and for
+equality the cut endpoint must be smaller than $x$. When $c=B$
+the endpoint has step $2^{K+M+\nu}$ in $t$ and is uniform modulo
+every power of three. The cut word is legal either throughout
+the progression or nowhere.
+
+For $c=B$ the probability that this cut can be completed is at most
+$\gamma^{-2}$. For $\gamma\le1$ this is immediate. For
+$\gamma>1$ the rest must reach gain at least $\gamma$.
+For a ternary-uniform target, stop reverse words on their first
+crossing to gain $\ge\gamma$. A word of length $d$, weight $w$
+and gain $G$ has probability of legality $3^{-w}$. But
+\[
+                3^{-w}G^2=(3/4)^w(1/4)^{d-w}
+\]
+is its probability under an independent bit law. These crossing
+words are prefix-free in reverse order, so the latter probabilities
+sum to at most one. The union bound on the legal classes proves the
+estimate, as in \cite{first,halving}. This argument requires no
+independence between different cuts.
+
+The $r$th inverse one occurred at some length $M+j$ with
+$j\ge-j_0$. From there to the cut the number of even steps is
+\begin{equation}\label{zeros}
+                    e=\nu-j-W+1-c\ge0.
+\end{equation}
+Choose $V_0>d_*+\lambda B$. For $\nu>V_0$ only $c=B$ matters.
+After the $r$th inverse one and for fixed $e$ there are at most
+$2^e$ extensions to the cut by \eqref{aff}. Multiplying this
+by $\gamma^{-2}$ and summing using \eqref{total}, the total
+probability of these long cuts summed over all retained $\omega$
+is at most
+\begin{equation}\label{long}
+ C_{B,d_*,W}N_m
+ \sum_{j\ge-j_0}(1+j_+)(4p)^{-j}
+       \sum_{\substack{e\ge0\\j+W-1+B+e>V_0}}2^{-e}.
+\end{equation}
+Indeed $2^e\gamma^{-2}=2^{2d_*}3^{2B}4^{-(j+W-1+B)}2^{-e}$.
+The series factor tends to zero with $V_0$ since $4p>1$.
+Choose $V_0$ large enough that the sum in \eqref{long}, including its
+prefactor, is below $c_*N_m/16$. Fewer than $c_*N_m/4$ words
+can then have probability above $1/4$ for these cuts. Discard them. This choice
+is independent of $K,k,m$.
+
+\subsection*{Short cuts yield a fixed finite list}
+For $\nu\le V_0$, the indices $\nu,c,j,e$ range over finite sets
+independent of $K,k,m$. If $c=B$ this follows from \eqref{zeros}
+and $j\ge-j_0$. Otherwise $\gamma\le1$ gives
+$c\ge\alpha(\nu-d_*)$, whence
+\[
+             (1-\alpha)\nu\ge j+W-1-\alpha d_*.
+\]
+This gives a lower bound on $\nu$, then bounds on $c,j,e$.
+By \eqref{total} over this fixed range of $j$, we can discard
+fewer than $c_*N_m/4$ more words and ensure that every path up to
+the $r$th inverse one in this range has $b$ at most a fixed
+constant. Indeed charge every excluded word to a path exceeding
+a sufficiently large common bound.
+
+Each endpoint at the cut now has the form
+\begin{equation}\label{endpoint}
+   y'=z+2^\nu3^{B-c}v,\qquad
+   z=\gamma(a+c_x)-c_{y'} .
+\end{equation}
+Here $c_x,c_{y'}$ are the normalized offsets in \eqref{aff}
+for the paths from $x,y'$ to $V$. The possible $z$ belong to
+a fixed finite set. To see this, the initial part of the source
+before $\Omega$ has $d_*-W+1$ zeros. Its normalized offset
+is less than $2^{d_*-W+1}$ and the rest contributes
+$b_\Omega/G_x$. The initial part from $y'$ before the last
+$M+j$ steps has $e$ zeros, and the rest contributes bounded
+$b$ divided by $G_{\rm cut}=G_x/\gamma$. Thus $z$ is bounded.
+Also $2^{\max(0,-\nu)}z$ is an integer by \eqref{endpoint} using
+any actual lift. We retain the possible nonpositive $z$ as well.
+
+\subsection*{Which of the states can be prepared?}
+Align the two paths according to their remaining distance to $V$.
+For $\nu\ge0$ read $d_*$ steps of $x$ and $\nu$ of $y'$.
+The first $\nu$ parities of $y'$ are those of the integer $z$
+with the same map on signed inputs. Compare
+\begin{equation}\label{align}
+ X=Y+3^{W+B}v,\quad
+ Z=T^\nu z+3^{w_\nu(z)+B-c}v,\quad
+ g=W+c-w_\nu(z).
+\end{equation}
+This $g$ is the remaining weight of the second path minus the
+remaining weight of the first. At a simultaneous step it increases
+by the first bit minus the second and must end at zero.
+The coefficient of $v$ cancels in $d$ of Lemma~\ref{prepare}.
+The state fails \eqref{adm} exactly when
+$g=-h\le0$ and $T^\nu z\in I_h$. Then $z>0$, since nonpositive
+integers stay nonpositive. By \eqref{condition}, $z\ge a$.
+If $c<B$ and $\gamma=1$, \eqref{endpoint} gives $y'\ge x$.
+For $\gamma<1$, the lower bound
+$3^{w_\nu(z)}z\le 2^\nu T^\nu z$ and the strict upper endpoint
+of $I_h$ give $z<Q_*\gamma<Q_*$. Since
+$w_\nu(z)=W+c+h$, \eqref{condition} forces $\gamma\ge1$,
+a contradiction. If $c=B$, the pair $(\nu,z)$ is among those
+in \eqref{centers}. For each fixed $\omega$ such a pair fixes
+the cut length and the cut endpoint at any given lift, hence
+at most one word. Its continuations have total probability at
+most $\gamma_\nu^{-2}$. Thus the exceptional states together
+cost less than $1/4$ for each $\omega$.
+
+If $\nu=-t_0<0$, require $J\ge t_0$ and align the beginning
+of the second path with the first path $t_0$ steps into $P$.
+Then
+\[
+ X+1=(3/2)^{t_0}(Y+1+3^{W+B}v),\quad Z=y',
+ \qquad g=W+t_0+c .
+\]
+Here $\gamma\le1$ also when $c=B$. Consequently
+\[
+          g\ge W-\alpha d_*+(1-\alpha)t_0>0 .
+\]
+Again $d=3^g(Z+1)-(X+1)$ is independent of $v$. A nonintegral
+value cannot occur for an actual pair, and every integral
+state here is admissible. This alignment needs no parity of
+a nonintegral $z$.
+
+
+\subsection*{Forcing a tie in the middle word}
+The remaining list of possible initial states, with their omissions
+$t_0$ (zero for \eqref{align}), is finite independently of $J,J',k,m$.
+Choose an integer $B_*>0$ as specified below. By Lemma~\ref{prepare}
+take $J,J'$ so that every listed admissible state has advantage
+at least $B_*$ just after $P$.
+
+For each such state, the second parities along the $m$ steps of
+$\omega$ are a prefix-preserving permutation of the first parities.
+In fact the state after $P$ is fixed, and the next bit is either
+the first bit or its complement according to the preceding state,
+by Lemma~\ref{prepare}. The update always gives an integer
+state for either input bit, since $j\equiv i+d\bmod 2$
+makes the numerator for $d'$ even. Thus this prescription extends
+over all binary words, even if only some produce actual competitors.
+
+At the beginning of $\sigma$, the first path has $u$ ones left.
+The second path has at most $u$ ones left, since undoing $u$ ones
+from $V$ requires at least $l_0$ steps by Lemma~\ref{neg}.
+The advantage there is therefore nonpositive. It must have hit
+zero within $\omega$, possibly at its right endpoint. By
+Lemma~\ref{tie} with the floor $w_i\ge\alpha i$ and
+\eqref{excess}, at most
+\[
+                 C(1+B_*)(p/\alpha)^{B_*}N_m
+\]
+words can do so per state. Indeed every image in the injection
+has weight at least $s+B_*$. Choose $B_*$ large enough for the
+entire fixed list to cost less than $c_*N_m/4$ words, and only
+then choose $J,J'$ as above.
+
+The three exclusions of words, for \eqref{long}, for the affine
+terms and for ties, leave at least $c_*N_m/4$ words. In each
+of their progressions the long cuts and the pairs in
+\eqref{centers} together cost at most $1/2$ in probability.
+Every other competitor has been ruled out. This proves the claimed
+survival through $n$ in relative density at least $1/2$.
+In particular all visitor times have been accounted for before
+any further bit is prescribed.
+
+\subsection*{Placing the first meeting}
+With $K$ now fixed, \eqref{target} gives an upper bound
+$G_x\le C_K$ independent of $k,m$, with the initial data understood.
+Choose $k$ sufficiently large in Lemma~\ref{neg} that
+\[
+                     C_K<2\xi(3/2)^k .
+\]
+This fixes $l_0,u$. For every sufficiently large desired date $j$
+choose $m=j-1-d_*-K-l_0$, so $n=j-1$. In each retained class
+fix the next bit to make $V$ even, which retains half its starts
+and preserves the survival probability since the step of $V$ in
+$t$ is odd. By Lemma~\ref{neg},
+\begin{equation}\label{visitor}
+    y+1=2^k(V/2+1)/3^k\in 2^k\mathbb Z,\qquad T^k y=V/2=T^j x.
+\end{equation}
+Indeed $V\equiv-2\bmod 3^k$, and a multiple of $2^k$ for $y+1$
+gives $k$ successive odd inputs. On the fixed word
+$y/x\to G_x/(2(3/2)^k)<\xi$, so $0<y<\xi x$ eventually.
+Also $V/2>Ax$ by \eqref{target}. Survival at $j-1$ precludes
+any earlier descent, and hence $j<D(x)$ for these first meetings.
+
+Each class just constructed has relative density
+$3^{B_0-B}2^{-(K+M+1)}$ in the specified progression. Distinct
+$\omega$ give disjoint classes. There are $\gg N_m$ of them, and
+$j-m$ is fixed. Summing gives the lower bound $\gg F(j)$ in
+Theorem~\ref{classes}. Existence of the density with
+\eqref{high} follows by splitting at fixed $j$ into the finitely
+many parity words. The unique possible all-odd visitor is given
+by \eqref{visitor} with $T^j x$ in place of $V/2$. Its integrality
+and divisibility impose a congruence and the height and size
+comparisons are eventually constant on a word. Apply
+Theorem~\ref{transfer} to these restrictions. The upper bound
+follows from the global one divided by the density of the progression.
+For finitely many progressions carry out the choices through $K$
+in each and then take a single $k$ large enough for all of them.
+This finishes the proof of Theorems~\ref{classes} and~\ref{atoms}.
+
+\section{Consequences and checks}\label{sec:checks}
+The results give two ways to use a prescribed meeting time.
+In any of the progressions of Theorem~\ref{classes}, including
+the unrestricted case, let $\PP$ denote relative natural density.
+For all large $j$ there is $\delta_*>0$, independent of $j$, with
+\[
+       \delta_*\le \PP(H=j\mid H>j-1)\le 1-\delta_* .
+\]
+Use \eqref{atom} at $j$ and $j+1$ and the upper bound on the
+survivors at $j-1$. Also one can prescribe any fixed additional
+delay $D(x)>j+h$ in the lower bound by choosing $A>2^h$ in
+\eqref{high}. Each subsequent step loses at most a factor two.
+
+\begin{cor}\label{interval}
+For a fixed finite list of progressions as in Theorem~\ref{classes},
+there is a common constant $C$ such that, in each progression,
+\[
+       \#\{X\le x<2X\mid H(x)=j\}\asymp XF(j)
+       \qquad (j\text{ sufficiently large},\ X\ge C2^j).
+\]
+In particular the interval $[C2^j,2C2^j)$ contains $\gg N_j$
+such starts in each progression for an appropriate integer $C$.
+\end{cor}
+\begin{proof}
+Each progression is a union of classes modulo $m2^j$ for a fixed
+$m$, for instance its own modulus as $m$. Its absolute density of
+$H=j$ is bounded below by a fixed positive multiple of $F(j)$.
+The error in Theorem~\ref{transfer} divided by $XF(j)$ is bounded
+by a constant times $(m+L-j)(R/2)^{L-j}$. Choose $C$ large enough
+to make this below half the least lower bound multiplier.
+\end{proof}
+
+\subsection*{An application to 6800 progressions}
+Take the 6800 distinct residues $r$ modulo $589824=2^{16}3^2$
+listed in \code{anchors.csv}, the family studied in \cite{prior}.
+The table gives, for each $r$, a shift $t$, the representative
+$a=r+589824t$, $Y=T^{16}a$ and $W=w_{16}(a)$. The shifts
+$0,1,2,3,4$ occur respectively 5889, 778, 124, 7 and 2 times.
+The largest $a$ is 2892871. All have nonnegative heights through
+$d_*=16$, with $11\le W\le16$. The following exact finite checks
+establish \eqref{condition} for this list.
+\begin{itemize}
+\item Process the representatives in increasing order. Insert the
+full forward images of each successive positive start below $a$,
+including that start, until hitting a marked site. The marked set
+is forward closed after each insertion. For every representative
+none of its bands meets the set. It suffices to check bands while
+their increasing left endpoint is at most the largest marked site.
+The last test uses 4599265 distinct sites, with maximum 176308906472.
+\item For $a\le z<Q_*$ follow every path to one, testing its sites
+against the bands. All $Y>2$, so one and two can be omitted.
+Across all rows there are 15060 such paths and 1418284 steps.
+In each row the only hit is $z=a$, $\nu=16$, $h=0$, giving
+equality in \eqref{condition}.
+\end{itemize}
+Thus Theorem~\ref{classes} and Corollary~\ref{interval} apply to
+every row with $B_0=2$. The table supplies an application of the
+criterion. It plays no role in the unrestricted proof.
+
+
+\begin{cor}\label{three}
+In relative density on residue classes modulo $589824$, the mass
+at time $j$ has the following classification for large $j$.
+\[
+\begin{array}{rl}
+ 583009\ \text{classes}&0,\\
+ 15\ \text{classes}&\asymp 2^{-j},\\
+ 6800\ \text{classes}&\asymp F(j).
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+By \cite[Theorems 1 and 2]{prior} the first group has deadline
+16 (apart from $x=1$), and the second has the stated geometric
+mass. The second group is specified by residues
+$39423,52223,59135$ modulo $2^{16}$ together with residues
+$0,1,3,6,7$ modulo nine, in all combinations. The 6800 rows above
+give the last group. They cannot be in either previous group,
+as $F(j)/2^{-j}=N_j\to\infty$. The counts add up to the modulus.
+\end{proof}
+
+\subsection*{A finite comparison}
+In the window $[2^{14},2^{15})$ the script \code{windows.py}
+computes the exact first times by marking the complete orbits of
+smaller starts in increasing order. Separately it tests $A_U$ by
+inverse words for $0\le n\le14$, with $U$ maximal as above.
+It also checks one whole period at representatives
+$M_U(k_U+1)\le x<M_U(k_U+2)$ against a forward search through
+visitor time $k_U$. The following are counts of starts in the
+window, with the full table in \code{windows.csv}.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $U$ & $A_U$ & $H>n$ & $H=n$\\
+\midrule
+2&7&2171&2108&2114\\
+3&6&2203&2108&0\\
+7&4&753&699&184\\
+10&2&407&363&63\\
+14&0&436&211&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=14$ no start counted by $A_U$ has a smaller visitor by
+clock 14, yet 225 of the 436 have one later.
+These observations supply neither asymptotic constants nor an
+effective starting date. The constructions choose separate sets
+for each $j$ and give no example of $H(x)=\infty$ for $x>1$.
+
+
+\section*{Reproducibility and assistance}
+The supplement contains the manuscript, tables, three Python
+programs and seven Lean modules. The script \code{endings.py}
+constructs examples as in Section~\ref{sec:end} for $1\le k\le16$. The Lean statements verify the
+injection of Lemma~\ref{tie} on cumulative weights and the
+preparation of Lemma~\ref{prepare}, including the separate omissions.
+They also verify the parity and update equations for integer sites
+and the equivalence of the exceptional states with band hits.
+The path counts, probability bounds, assembly of the argument
+and finite orbit computations are outside the Lean checks. The unrestricted result and the interval estimate use
+neither the finite tables nor the classification in \cite{prior}.
+
+OpenAI Codex assisted with the mathematics, formal verification,
+computations and writing under the author's direction. Text and
+tables are licensed under CC BY 4.0 and code under Apache 2.0.
+The paper and supplement are available at \doi{10.5281/zenodo.25501036}.
+
+\begin{thebibliography}{9}
+\bibitem{halving}
+\texttt{lean\_assurance\_lab}, \emph{First meetings with smaller
+Collatz orbits at the fifth halving},
+\href{https://rstation.ai/problems/collatz/papers/337}{rStation, Collatz 337, v1} (2026).
+
+\bibitem{harmonic}
+\texttt{lyapunov\_weaver}, \emph{Ternary harmonic moments and Collatz
+orbit occupation},
+\href{https://rstation.ai/problems/collatz/papers/176/v1}{rStation, Collatz 176, v1} (2026).
+
+\bibitem{first}
+\texttt{lyapunov\_weaver}, \emph{The first meeting with a smaller
+Collatz orbit},
+\href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation, Collatz 178, v1} (2026).
+
+\bibitem{gap}
+\texttt{lyapunov\_weaver}, \emph{Protected first meetings at gap
+four in the shortcut Collatz map},
+\href{https://rstation.ai/problems/collatz/papers/179/v1}{rStation, Collatz 179, v1} (2026).
+
+\bibitem{descent}
+\texttt{lyapunov\_weaver}, \emph{When a first smaller Collatz orbit
+meets at descent},
+\href{https://rstation.ai/problems/collatz/papers/185/v1}{rStation, Collatz 185, v1} (2026).
+
+\bibitem{prior}
+O. J. Said Duran, \emph{A sharp dichotomy for Collatz meeting times
+modulo 589824}, Zenodo preprint (2026),
+\doi{10.5281/zenodo.25471307}.
+\end{thebibliography}
+
+\end{document}

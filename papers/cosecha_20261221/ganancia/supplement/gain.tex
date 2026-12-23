@@ -1,0 +1,573 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,microtype}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{16394B}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{rust}{HTML}{A23C14}
+\definecolor{ice}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Omar Javier Said Duran},pdftitle={The tail constant for maximum gain in the inverse Collatz tree}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.3em}
+\setlist[itemize]{leftmargin=1.55em,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\begin{document}
+\title[Maximum gain in the inverse Collatz tree]{The tail constant for maximum gain\\in the inverse Collatz tree}
+\author[O. J. Said Duran]{Omar Javier Said Duran}
+\address{Independent Researcher, Calama, Chile}
+\urladdr{https://orcid.org/0009-0009-1418-2558}
+\date{21 December 2026. Preprint, version 1. \doi{10.5281/zenodo.25500472}}
+\subjclass[2020]{11B37, 60K05, 60G42}
+\keywords{Collatz map, inverse trees, ternary integers, renewal theory, tail asymptotics}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Zt}{\mathbb Z_3}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{abstract}
+Consider all legal inverse Collatz paths from a Haar-distributed ternary
+integer. A path of length $j$ with $r$ odd inverses has gain $3^r/2^j$.
+For the supremum $G$ of these gains we prove that
+$K^2\Pr(G>K)$ converges to a positive constant $c$. A renewal identity
+expresses $c$ in terms of the two branches at the same root. We show
+that the interaction term is integrable and that the successive increments
+of the truncated second moment decrease to an explicit multiple of $c$.
+A stopping rule on ternary residue classes, two martingales and finite
+integer calculations give $0.3524032414<c<0.5403433441$.
+\end{abstract}
+\maketitle
+
+\section{The maximum over a root}
+For the shortcut Collatz map $T$, a positive even integer goes to
+$x/2$ and a positive odd integer to $(3x+1)/2$. Read a word from
+the target back towards the source. The two inverse steps are
+\begin{equation}\label{branches}
+   E(y)=2y,\qquad O(y)=(2y-1)/3
+     \quad\text{if }y\equiv2\pmod 3 .
+\end{equation}
+We use the same rules in the ring $\Zt$ of ternary integers, with
+normalized Haar measure $\pi$. A residue class modulo $3^r$ has
+measure $3^{-r}$. The gain is a positive real number. It is the
+slope of the corresponding \emph{forward} affine map.
+
+For a word $w$ with $j$ steps and $r$ occurrences of $O$, let
+$A_w=3^r/2^j$ and let $C_w$ be the set of roots for which every
+step is legal. Put
+\[
+   G_h(y)=\max\{A_w:y\in C_w,\ |w|\le h\},\qquad
+   G(y)=\sup_{h\ge0}G_h(y).
+\]
+Include the empty word with gain one. For example, at $h=2$,
+$G_2$ equals $9/4$ on $8\bmod 9$, $3/2$ on the rest of
+$2\bmod 3$, and one elsewhere. Thus $G_h$ measures how large a
+slope is available at the root, with each root counted once.
+
+\begin{theorem}\label{main}
+With $\mu=\frac34\log 3-\log 2>0$, where $\log$ is natural, there is
+a constant $c$ such that
+\begin{equation}\label{law}
+   \lim_{K\to\infty} K^2\pi(G>K)=c,\qquad
+   0.3524032414<c<0.5403433441 .
+\end{equation}
+Write $A=G(2y)/2$ and set $B=3G((2y-1)/3)/2$ on $2\bmod 3$,
+with $B=0$ elsewhere. Then
+\begin{equation}\label{formula}
+  2\mu c=\E_\pi\pos{1-\max(A,B)^2}
+                  -\E_\pi\min(A,B)^2 .
+\end{equation}
+Both expectations are finite. For $h\ge1$,
+\[
+ \Delta_h=\E_\pi G_h^2-\E_\pi G_{h-1}^2
+    \ \downarrow\ 2\mu c .
+\]
+\end{theorem}
+
+Weaver \cite[\S3, especially (4)]{visitors} bounds the tail of $G$
+between positive multiples of $K^{-2}$. The maximum also enters
+the law of the first meeting with a smaller orbit \cite{meet}.
+The exact tail of the density of the ternary Syracuse law
+\cite{density} concerns a different random variable. The fixed-length
+spacing of offsets and the treatment of interacting branches in that
+work are especially relevant here. Renewal methods for other tree
+recursions are developed in \cite{trees}. In \eqref{formula} the two
+values arise from one root and may be dependent.
+
+The proof of existence and positivity below uses no computed orbit
+data. Numerical bounds are obtained by finite calculations in
+Sections~\ref{sec:continuation} and~\ref{sec:finite}. The distribution
+in \eqref{law} is on ternary roots. Extending an infinite-depth law
+to a growing sample of positive integers would require a separate
+argument.
+
+\section{Two measures and a renewal identity}
+Write the steps as bits $0,1$ in the order in which they are undone.
+After $j$ steps the inverse value is $(2^j y-Q)/3^r$. Initially
+$j=r=Q=0$. Appending $e\in\{0,1\}$ replaces $Q$ by
+$2Q+e3^r$ and $r$ by $r+e$. The final congruence
+$2^jy\equiv Q\pmod{3^r}$ implies the congruence at every earlier
+step by cancelling two at each reversal. Thus $C_w$ is exactly
+one class modulo $3^r$. Conditional on $C_w$, the inverse value
+is Haar distributed, since the free ternary coordinate is multiplied
+by the unit $2^j$ and translated.
+
+Separately, use a probability $\Prob_*$ on sequences of independent
+bits, with probability $3/4$ for one. No root is sampled under this
+measure. The probability of a prefix $w$ is
+\begin{equation}\label{change}
+      \Prob_*(w)=3^r/4^j=\pi(C_w) A_w^2 .
+\end{equation}
+For $K\ge1$, stop at the first gain strictly above $K$. The
+first-crossing words have disjoint prefix events under $\Prob_*$.
+Their root classes may overlap. A union bound and \eqref{change} give
+\begin{equation}\label{tail}
+          \pi(G>K)\le K^{-2}.
+\end{equation}
+In particular $G$ is finite almost surely.
+
+\subsection*{Controlling the overlap}
+Write $M=\max(A,B)$ and $m=\min(A,B)$. Splitting at the first step
+gives $G=\max(1,A,B)$. Let $X$ have values $\log(3/2)$ and
+$-\log 2$ with probabilities $3/4$ and $1/4$, so $\E X=\mu$.
+For $x\in\mathbb R$ put
+\[
+ a(x)=e^{2x}\pi(G>e^x),\quad
+ d(x)=e^{2x}\ind_{\{x<0\}}\pi(M\le e^x),\quad
+ b(x)=e^{2x}\pi(m>e^x).
+\]
+Inclusion and exclusion, with the conditional Haar property in the odd
+branch, gives
+\begin{equation}\label{renew}
+ a(x)=\E a(x-X)+d(x)-b(x).
+\end{equation}
+For example the weight of the odd branch is $(3/2)^2/3=3/4$.
+The empty word contributes $d$.
+
+By \eqref{tail}, $0\le a\le1$, and $a(x)\le e^{2x}$ on the left.
+Integrating \eqref{renew} up to $t$ from $-\infty$, translation of the
+upper endpoint by $-X$ costs at most $\E|X|$. Hence
+\[
+       \int_{-\infty}^t b(x)\,dx\le
+       \int_{\mathbb R}d(x)\,dx+\E|X| .
+\]
+It follows that $b$ is integrable. This estimate is the step that
+allows the common root in \eqref{formula}.
+
+\subsection*{Reduction to positive renewal steps}
+We give details because one increment in \eqref{renew} is negative.
+Write $S_0=0$ and $S_n=X_1+\cdots+X_n$ for independent copies of $X$.
+Let $\tau=\min\{n\ge1:S_n>0\}$ and $Y=S_\tau$. Then
+\[
+ \Prob(\tau>n)\le\Prob(S_n\le0)\le\rho^n,\qquad
+ \rho=\E e^{-X/2}=\frac{1+\sqrt3}{2\sqrt2}<1 .
+\]
+In particular $\E\tau<\infty$, and $\E Y=\mu\E\tau$ by summing
+$\E[X_i\ind_{\{\tau\ge i\}}]$. We have $0<Y\le\log(3/2)$.
+Taking any number of negative steps followed by just enough
+positive ones gives infinitely many distinct possible $Y$ in this
+bounded interval, since $\log2/\log(3/2)$ is irrational. Thus $Y$
+is nonarithmetic.
+
+For $f=d,b$, set
+\[
+ R_f(x)=\E\sum_{j=0}^{\tau-1} f(x-S_j).
+\]
+Both $f$ are bounded and Riemann integrable on each compact interval.
+Also $\sum_{\ell\in\mathbb Z}\sup_{[\ell,\ell+1]} f<\infty$.
+For $d$ this follows from the exponential bound on the left. For $b$,
+monotonicity of the tail bounds the supremum on $[\ell,\ell+1]$
+by $e^4\int_{\ell-1}^{\ell} b$. The same summability holds for
+$R_f$, since translating the unit grid costs at most a factor two
+and $\E\tau<\infty$. Truncating its defining sum gives finite
+linear combinations of translates converging uniformly by the bound
+on $\tau$. Thus $R_f$ is locally Riemann integrable, and
+$\int R_f=\E\tau\int f$.
+
+Iterating \eqref{renew} up to $\tau\wedge n$ and taking the limit
+gives $a(x)=\E a(x-Y)+R_d(x)-R_b(x)$. This uses boundedness of
+$a,b,d$ and integrability of $\tau$. Let $U$ be the renewal measure
+of the positive steps $Y$, including the atom at zero. Blackwell's
+theorem \cite[Theorem 4.6.2]{blackwell} gives
+$U((t,t+\delta])\to\delta/\E Y$ for each fixed $\delta>0$.
+In particular the masses of unit intervals are uniformly bounded.
+Local finiteness follows also by the geometric bound using
+$\E e^{-Y}<1$. For $f=d,b$,
+\[
+ \int R_f(x-u)\,U(du)\ \longrightarrow\
+        \frac{\int R_f}{\E Y}\qquad(x\to\infty).
+\]
+Indeed, first bound the tails by the summable unit suprema, then
+apply Blackwell's theorem to upper and lower step functions on the
+remaining compact interval. The convolutions are finite. Iteration
+of the positive-step equation now identifies $a$ with their
+difference. The remainder tends to zero by bounded convergence,
+since the sum of independent copies of $Y$ tends to infinity and
+$a(-\infty)=0$. We have proved
+\[
+    \lim_{x\to\infty}a(x)=\mu^{-1}\int_{\mathbb R}(d-b).
+\]
+Integrating at fixed $M,m$ gives \eqref{formula}. At this stage the
+limit could still be zero.
+
+\subsection*{A decreasing sequence of upper bounds}
+Define $A_h,B_h$ by using $G_h$ in place of $G$ and set
+$M_h=\max(A_h,B_h)$, $m_h=\min(A_h,B_h)$. The Haar property gives
+$\E_\pi(A_h^2+B_h^2)=\E_\pi G_h^2$. Since
+$G_{h+1}=\max(1,M_h)$, we obtain
+\begin{equation}\label{energy}
+ \Delta_{h+1}=\E_\pi\pos{1-M_h^2}-\E_\pi m_h^2 .
+\end{equation}
+Both terms with their displayed signs decrease. The first integrand
+is bounded and the second converges in mean by integrability of
+$m^2$. This proves the last assertion of Theorem~\ref{main}. In
+particular $\E_\pi G_h^2/h\to 2\mu c$.
+
+\section{Stopping at a ternary class}
+\label{sec:stop}
+To show positivity with a usable lower bound, fix $K\ge1$ and a
+finite horizon $H$. Among classes $C_w$ with $|w|\le H$ and
+$A_w>K$, keep the distinct classes maximal by inclusion.
+They are disjoint, because two ternary residue classes are nested
+or disjoint. Their union is $\{G_H>K\}$.
+
+In each selected class $C$ of modulus $3^r$, choose a shortest
+winning word defining $C$, of length $j_0$. Put
+$x_C=3^r/(2^{j_0}K)$. No proper prefix of this word wins. Its class
+would strictly contain $C$ or the prefix would win earlier in $C$.
+Consequently $1<x_C\le3/2$ and the last step is odd.
+
+Under $\Prob_*$ stop at the first prefix whose class equals a
+selected class. If no such prefix occurs through $H$, stop at $H$
+and declare failure. A stopped prefix can be successful even when
+its own gain is below $K$. Each success ends in a one because a
+zero leaves the class unchanged. If a word ever crosses $K$ by time
+$H$, the class at that crossing lies in a selected class. A prefix
+chain passes through every intermediate ternary depth, so it has
+already hit a selected class. Hence the failure probability satisfies
+\begin{equation}\label{failure}
+ p_H\le\Prob_*(a_H^*\le K)
+       \le \sqrt K \,\E_* (a_H^*)^{-1/2}=\sqrt K\,\rho^H .
+\end{equation}
+Here $a_H^*$ in \eqref{failure} denotes the gain of the random word
+of length $H$ under $\Prob_*$.
+
+\subsection*{Two conserved expectations}
+For the present word write $a=3^r/2^j$ and $D=1+Q/2^j-a$.
+The state starts from $(1,0)$. Its updates under $\Prob_*$ are
+\[
+  (a,D)\longmapsto
+  \begin{cases}
+     (a/2,D+a/2)&\text{with probability }1/4,\\
+     (3a/2,D)&\text{with probability }3/4 .
+  \end{cases}
+\]
+In particular $D\ge0$. The quantities $a-2D$ and $D(D-a)$
+are martingales. For the second, the conditional mean is
+$(D+a/2)D/4+3D(D-3a/2)/4=D(D-a)$. At the bounded stop the variable
+\[
+     J_K=1+\frac{a-2D}{5K}-\frac{4D(D-a)}{15K^2}
+\]
+therefore has mean $1+1/(5K)$. At a success in $C$ the length
+is at least $j_0$, since a shorter word with the same $r$ would
+have larger gain. At failure $a\le K$. Thus $a\le3K/2$ at every
+stop. The derivative of $J_K$ in $D$ is
+$(4a-8D-6K)/(15K^2)\le0$. The contribution of failures to its
+mean is at most $6p_H/5$.
+
+\begin{lemma}\label{poly}
+For
+\[
+ F(x)=\frac{5x}{32}+\frac{109x^2}{64}
+       +\frac{2193x^3}{17920}-\frac{23x^4}{480},
+\]
+the selected classes satisfy
+\begin{equation}\label{moment}
+   1+\frac{1}{5K}-\frac65 p_H
+       \le K^2\sum_C\pi(C) F(x_C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $C$ and length $j=j_0+d$. Put $x=x_C$, $s=x/2^d=a/K$.
+Each stopped prefix of this length in $C$ has probability
+$\pi(C)K^2s^2$ by \eqref{change}.
+
+Order these prefixes by increasing numerator $Q$. Distinct words
+of fixed length and weight have distinct $Q$. Its parity gives the
+last bit, and reversing the recursion with the known weight recovers
+the previous numerator. Here every $Q$ is odd and has the same
+residue modulo $3^r$, so consecutive numerators differ by at least
+$2\cdot3^r$. As $D\ge0$ for the first word, the word of index
+$k$ starting at zero satisfies $D\ge2ka$. Its value of $J_K$
+is thus bounded above by
+\[
+       P_k(s)=1+(1-4k)s/5-4(4k^2-2k)s^2/15 .
+\]
+For fixed $s>0$ this decreases with integer $k\ge0$. For $k\ge1$
+it decreases with $s$, while $P_0$ increases. The relevant extremes
+on $[2^{-d},(3/2)2^{-d}]$ are
+\[
+\begin{array}{c|rr}
+ d &\min P_d&\max P_{d+1}\\ \hline
+ 0&6/5&-2/15\\
+ 1&1/4&-1/2\\
+ 2&1/40&-1/20
+\end{array}
+\]
+so for $d=0,1,2$ the sum over any number of prefixes is at most
+$\sum_{k=0}^d P_k(s)$.
+
+For $d\ge3$ drop the nonpositive quadratic term of $P_k$. Summing
+the remaining terms for $0\le k<N$ and optimizing in real $N$
+bounds the contribution divided by $\pi(C)K^2$ by
+\[
+ s^2\max_{N\ge0}\big\{(1+3s/5)N-(2s/5)N^2\big\}
+       =\frac{5s}{8}(1+3s/5)^2 .
+\]
+The series over $d\ge3$ gives
+$5x/32+x^2/64+9x^3/17920$. Adding
+$\sum_{d=0}^2(x/2^d)^2\sum_{k=0}^d P_k(x/2^d)$ gives $F(x)$.
+Summing over the classes proves \eqref{moment}.
+\end{proof}
+
+Write $b_0=3/2$ and $L=F(b_0)=121479/28672$.
+On $[1,b_0]$ one has $3<F'<7$. Indeed the derivative of the last
+two terms together is positive, and dropping the quartic term gives
+the upper estimate. Using $F\le L$ in \eqref{moment}, and then
+letting $H\to\infty$ with $K$ fixed, gives the explicit inequality
+\begin{equation}\label{elementary}
+        K^2\pi(G>K)\ge \frac{1+1/(5K)}{L}\qquad(K\ge1).
+\end{equation}
+In particular $c\ge 1/L>0$ without a finite tree calculation.
+
+\section{Recovering the cost of a continuation}\label{sec:continuation}
+
+Fix a selected class $C$ and its chosen word. Conditional on $C$,
+the endpoint $z$ of this inverse path has Haar law. This is where
+we use that the choice of the word depends only on $C$. All further
+digits are free. Define $W=\min(G_{16}(z),b_0)$. Concatenation gives
+\begin{equation}\label{concat}
+                   G(y)/K\ge x_C W .
+\end{equation}
+The full tree on the left allows a continuation even if the original
+word ended at the finite cutoff $H$.
+
+The following distribution is computed by the finite procedure of
+Section~\ref{sec:finite}. The denominator is $59049=3^{10}$.
+\begin{center}
+\begin{tabular}{cr@{\qquad\quad}cr}
+\toprule
+$g$ & $59049\,\pi(W=g)$ & $g$ & $59049\,\pi(W=g)$\\
+\midrule
+$1$ & 31614 & $81/64$ & 760\\
+$2187/2048$ & 120 & $729/512$ & 215\\
+$9/8$ & 3477 & $3/2$ & 22757\\
+$19683/16384$ & 106 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A finite inverse for averaging}
+On $[1,\infty)$ put $D_0(x)=L-F(\min(x,b_0))$.
+For functions vanishing on $[b_0,\infty)$ let
+\[
+ p=\pi(W=1),\qquad
+ (Sf)(x)=p^{-1}\sum_{1<g<b_0}\pi(W=g)\,f(gx).
+\]
+The endpoint mass at $b_0$ contributes zero. Since
+$(2187/2048)^7>b_0$ we have $S^7=0$. Define
+\begin{equation}\label{psi}
+ \Psi=\frac1p\sum_{i=0}^7(-S)^i D_0 .
+\end{equation}
+Multiplication by $p(I+S)$ gives $\E\Psi(xW)=D_0(x)$ for all $x\ge1$.
+
+The function $\Psi$ is continuous, nonnegative and nonincreasing.
+Indeed $D_0$ is Lipschitz with constant 7, and $SD_0$ has Lipschitz
+constant at most $7b_0\,\pi(1<W<b_0)/p<3$ by the table.
+Thus $D_0-SD_0$ decreases to zero on $[1,b_0]$ and vanishes
+thereafter. Pair consecutive terms of \eqref{psi}. The result is
+$p^{-1}\sum_{i=0}^3 S^{2i}(D_0-SD_0)$, with each operator preserving
+nonnegativity and monotonicity.
+
+By \eqref{concat}, $\E_\pi[\Psi(G/K)\mid C]\le D_0(x_C)$.
+Consequently
+\begin{equation}\label{continuation}
+ 1+\frac1{5K}-\frac65p_H
+ \le K^2\int_{\{G_H>K\}} (L-\Psi(G/K))\,d\pi .
+\end{equation}
+First send $H$ to infinity at fixed $K$. The integrand on the event
+is bounded, so dominated convergence applies. Now the finite
+measures of $G/K$ on $(1,\infty)$ multiplied by $K^2$ have tail
+mass converging to $c/u^2$ for every $u\ge1$, including convergence
+of the total mass. Approximating $\Psi$ uniformly by step functions
+on $[1,b_0]$ in \eqref{continuation} therefore gives
+\begin{equation}\label{J}
+    1\le c(L-J),\qquad J=\int_1^{b_0}2\Psi(x)x^{-3}\,dx .
+\end{equation}
+
+\section{Finite verification of the two bounds}\label{sec:finite}
+Here we give all the rules needed to reproduce the finite parts of
+Theorem~\ref{main}. Integer counts are kept separate from the
+renewal argument.
+
+\subsection*{Computing the maximum}
+For height $h$, discard a nonempty word if any nonempty suffix
+has gain at most one. Indeed one can delete that suffix, preserving
+legality of the shorter prefix and at least the same gain. Iteration
+leaves a retained word or the empty word. Consequently it suffices
+to start at the empty word and prepend each possible bit, retaining
+a child precisely when its new gain exceeds one. All its proper
+nonempty suffixes were already tested.
+
+If the old class is $y\bmod 3^r$, prepending bit $e$ gives the class
+\[
+      2z\equiv 3^e y+e\pmod{3^{r+e}}.
+\]
+For $e=1$ this also enforces the legality of the odd inverse.
+At depth $h$, order the $3^h$ residues by reading ternary digits
+from the least significant first. A class with digits
+$y_0,\ldots,y_{r-1}$ in that order occupies the half-open interval
+\[
+    [u,u+3^{h-r}),\qquad u=\sum_{i=0}^{r-1} y_i3^{h-1-i}.
+\]
+Sort these intervals by start and then by increasing $r$. Active
+intervals are nested. On each segment between consecutive endpoints,
+keep the maximum gain among the active intervals, once using all
+lengths and once using only lengths below $h$. Multiplying the segment
+length by $3^{-h}$ gives its exact probability. Equal intervals need
+only the larger gain at each horizon. The empty word covers the whole
+range.
+
+For an independent count of the words processed, start with $N_{0,0}=1$
+and take missing entries as zero. For $j>0$,
+\[
+ N_{j,r}=\ind_{\{3^r>2^j\}}(N_{j-1,r}+N_{j-1,r-1}).
+\]
+Through heights 16 and 30 the totals, including the empty word, are
+5018 and 26708606. The resulting laws give the table in
+Section~\ref{sec:continuation} and
+\begin{equation}\label{deltas}
+ \Delta_{10}=\frac{11489579}{63700992},\qquad
+ \Delta_{30}=\frac{189431015052504933763382443}
+                    {1339996239280201224570273792}.
+\end{equation}
+The second value and \eqref{energy} imply $c\le\Delta_{30}/(2\mu)$.
+
+\subsection*{Rational enclosures}
+Expand \eqref{psi} as a linear combination of $D_0(gx)$.
+Equal products are combined and terms with $g\ge b_0$ vanish.
+There are 16 nonzero coefficients. Applying $p(I+S)$ to the result
+leaves coefficient one at $g=1$ and zero elsewhere.
+If $F(x)=\sum_{i=1}^4 a_i x^i$ and $u=b_0/g$, the contribution
+before multiplication by a coefficient is
+\[
+ \int_1^{b_0}2D_0(gx)x^{-3}\,dx
+ = L(1-u^{-2})-2\sum_{i=1}^4 a_i g^i I_i(u),\qquad
+ I_i(u)=
+ \begin{cases}
+  \log u&i=2,\\
+  (u^{i-2}-1)/(i-2)&i\ne2.
+ \end{cases}
+\]
+For $u>1$ put $z=(u-1)/(u+1)$. The geometric series gives
+\[
+ 0<\log u-2\sum_{i=0}^{n-1}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{2n+1}}{(2n+1)(1-z^2)} .
+\]
+Using $n=10$ for $J$, retaining the sign of every coefficient,
+gives $1.3991929350<J<1.3991929351$. For $2\mu=\frac12\log(27/16)$
+use the lower sum at $n=12$. The comparisons
+\[
+   0.3524032414<\frac1{L-J}\le c
+          \le\frac{\Delta_{30}}{2\mu}<0.5403433441
+\]
+follow by rational arithmetic. This completes the proof of
+Theorem~\ref{main}.
+
+\section{How deep to search}
+The same change of measure gives a depth criterion for using the
+constant. Write $\sigma_K=\inf\{j\ge1:S_j>\log K\}$ on the independent
+bit space, with the walk of Section~2.
+
+\begin{cor}\label{depth}
+For $K\ge1$ and each integer $h\ge0$,
+\begin{align*}
+ K^2\pi(G_h>K)&\le\Prob_*(\sigma_K\le h),\\
+ K^2\big(\pi(G>K)-\pi(G_h>K)\big)
+     &\le\Prob_*(\sigma_K>h)\le\sqrt K\,\rho^h .
+\end{align*}
+In particular, for any integer horizon $h=h(K)\ge0$ as $K\to\infty$,
+\[
+ K^2\pi(G_{h(K)}>K)\longrightarrow
+ \begin{cases}
+  0&\text{if }\limsup h(K)/\log K<1/\mu,\\
+  c&\text{if }\liminf h(K)/\log K>1/\mu .
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+A root on the first event admits a first-crossing word of length
+at most $h$. A root in the set difference admits one of length
+greater than $h$. Apply the union bound \eqref{change} separately
+to these two collections of first-crossing prefixes. The last
+inequality follows as in \eqref{failure}. The strong law gives
+$S_j/j\to\mu>0$ and hence $\max_{i\le j}S_i/j\to\mu$ almost surely.
+It follows that $\sigma_K/\log K\to1/\mu$ almost surely. The two
+limits now follow from the bounds and Theorem~\ref{main}.
+\end{proof}
+This corollary leaves the boundary scale unspecified. It concerns the
+depth needed to detect a threshold exceedance, allowing other branches
+to attain a larger gain later.
+
+\section*{Reproducibility and assistance}
+The supplement includes the source, the interval sweep
+\code{tree.cpp}, integer histograms and \code{check.py}. The latter
+checks the two bounds with rational arithmetic and compares selected
+small histograms with a direct recursion on all ternary residues.
+The Lean files verify selected identities and inequalities, including
+numerator spacing, stopped polynomial identities and final integer
+comparisons. The probability arguments, renewal limit and finite
+enumeration are outside the Lean verification.
+
+OpenAI Codex assisted with proofs, computation, formal verification,
+writing and preparation of the deposit under the author's direction.
+Text and tables are licensed under CC BY 4.0 and code under Apache 2.0.
+The paper and supplement are available at \doi{10.5281/zenodo.25500472}.
+
+\begin{thebibliography}{9}
+\bibitem{blackwell}
+R. G. Gallager, \emph{Discrete stochastic processes},
+MIT OpenCourseWare 6.262, Spring 2011,
+\href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf}{Chapter 4, Theorem 4.6.2}.
+
+\bibitem{trees}
+P. R. Jelenkovi\'c and M. Olvera-Cravioto,
+\href{https://www.ee.columbia.edu/~predrag/mypub/IRPLT_2010.pdf}{\emph{Information ranking and power laws on trees}},
+Adv. Appl. Probab. \textbf{42} (2010), 1057--1093.
+
+\bibitem{density}
+\texttt{lyapunov\_weaver}, \emph{Exact critical tail and linear
+collision energy for the ternary Syracuse law},
+\href{https://rstation.ai/problems/collatz/papers/146/v1}{rStation, Collatz 146, v1} (2026).
+
+\bibitem{meet}
+\texttt{lyapunov\_weaver}, \emph{The first meeting with a smaller
+Collatz orbit},
+\href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation, Collatz 178, v1} (2026).
+
+\bibitem{visitors}
+\texttt{lyapunov\_weaver}, \emph{Smaller Collatz visitors at the
+original deadline},
+\href{https://rstation.ai/problems/collatz/papers/207/v1}{rStation, Collatz 207, v1} (2026).
+\end{thebibliography}
+\end{document}

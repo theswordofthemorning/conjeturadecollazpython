@@ -1,5 +1,19 @@
 # Minería del laboratorio de Collatz
 
+## Cinco artículos de la selección del 21 de diciembre de 2026
+
+**Cinco preprints de Omar Javier Said Duran en Zenodo.** [Guía para citar y reproducir](papers/cosecha_20261221/LEEME.md) · [BibTeX](papers/cosecha_20261221/CITAR.bib) · [inventario al cierre de las dos tandas](papers/cosecha_20261221/PUBLICADOS.tsv) · [selección original y antecedentes](papers/cosecha_20261221/PROPUESTA.md).
+
+1. [Plazos para preimágenes con número de impares prescrito](https://doi.org/10.5281/zenodo.25499827). Para módulo 589824 el mínimo universal pasa de 774 840 994 pasos con 17 impares a 238 977 con 18. Criterio finito y casos certificados en Lean a partir de los módulos del Victus.
+2. [Primera reunión con un menor en cada fecha grande](https://doi.org/10.5281/zenodo.25501036). La masa de cada fecha es del orden de la cola. El teorema 2 controla el error en intervalos. El teorema 9 permite aplicar la prueba a las 6800 clases, con controles independientes del resultado global. Los relojes del visitante quedan libres.
+3. [Constante de cola de la máxima ganancia inversa](https://doi.org/10.5281/zenodo.25500472). Para una raíz de Haar en los enteros ternarios, $K^2\Pr(G>K)$ converge a $c$ con $0{,}3524032414<c<0{,}5403433441$. La prueba de existencia y positividad es analítica. La mejora de las cotas usa recuentos hasta profundidad 30 y aritmética racional.
+4. [Bloques sincronizados a varias escalas](https://doi.org/10.5281/zenodo.25501296). La construcción prescribe la semilla, coordina el destino y el número de impares en varias fracciones diádicas y da una obstrucción para radios fijos.
+5. [Residuos de los relojes dentro de las clases de reunión](https://doi.org/10.5281/zenodo.25501594). Ley condicional en progresiones fijas para cocientes finitos que anulan los retornos del representante.
+
+**Garner.** La prueba directa de Garner de B prescribe ambos recuentos. El [teorema 1 de orbit_margin](https://rstation.ai/problems/collatz/papers/307) ya permite deducir esa existencia a partir de una fusión. Se conserva el interés de la prueba formal independiente.
+
+**Fase 4 ya publicada.** Omar Javier Said Duran, [*A sharp dichotomy for Collatz meeting times modulo 589824*](https://doi.org/10.5281/zenodo.25471307) · [concepto](https://doi.org/10.5281/zenodo.25471306) · [revisión de B](codexB/CodexBPaperF4/CodexBRevisionF4.md). Coinciden las huellas MD5 de Zenodo y del PC para ambos PDF y el suplemento. La familia de 6815 clases sin plazo uniforme se descompone en las 15 geométricas y las 6800 del segundo preprint. El corolario 12 de ese preprint recoge la clasificación completa de los órdenes de frecuencia.
+
 ## Fase 3 del Zorro · 17 de diciembre de 2026
 
 **Publicado en Zenodo.** Omar Javier Said Duran, [*Two rotations and the first connection to a smaller integer in a Collatz graph*](https://doi.org/10.5281/zenodo.25330581), versión 1. [Concepto](https://doi.org/10.5281/zenodo.25330580) · [PDF, suplemento y alcance](papers/fase3_20261217/LEEME.md) · [huellas de ambas descargas públicas](papers/fase3_20261217/deposito.json). El artículo determina la ley de H(m)/m por debajo de dos, la corrección de la mediana y un error uniforme. La finitud para todo terminal sigue abierta.
