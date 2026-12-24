@@ -10,6 +10,11 @@ temporales se crean fuera del repositorio.
 
 ## Controles de enteros y documentación
 
+Los [censos de los dos tableros](CodexBAvocetasMapas.md#reproducción)
+tienen un control acotado por separado. El [contraste de los plazos de
+retorno](CodexBAvocetasTechoDelRetorno.md) incluye intervalos cuyo primer
+regreso queda fuera de la muestra.
+
 ```sh
 python3 -I -B control/CodexBControl.py
 ```
@@ -18,7 +23,8 @@ Usa Python 3 con la biblioteca estándar, Bash y g++ con C++17 para
 los programas heredados. Compara la salida completa con los archivos
 de `evidencia/` y comprueba los enlaces locales y las huellas de las
 fuentes que figuran en el recibo. Con `--rapido` se omite la regeneración
-de las tres tablas heredadas y de los dos recorridos individuales largos. Con `--solo tablas`, `--solo enlaces` o
+de las tablas y los recorridos más costosos, incluido el barrido de
+cuatro prefijos de Avocetas. Con `--solo tablas`, `--solo enlaces` o
 `--solo recibo` se elige una parte. El control del recibo no sustituye
 a recompilar.
 
@@ -233,6 +239,141 @@ descarga.
   [DetectaHoja](lean/CodexBDetectaHoja.lean) una condición a plazo finito.
   [DualV](lean/CodexBDualV.lean) justifica la desigualdad de certificación.
   [TresHojas](lean/CodexBTresHojas.lean) coloca el trío en infinitos niveles.
+
+## Avocetas
+
+Para [R629–2081](CodexBAvocetasIndice.md) se compilaron 1453 módulos
+nuevos con Lean 4.35.0-rc2 y se revisaron con LeanChecker. Las 5428
+consultas nuevas `#print axioms` están incluidas en el recibo acumulado
+de los cruces. Las comprobaciones de enlaces también contrastan el
+índice generado con las cabeceras de los módulos.
+
+En [R1059–1065](CodexBAvocetasTempranas.md) la estimación `Sumas` queda
+explícita como hipótesis en Lean. Su deducción del teorema de Evertse
+es escrita. La decisión de [R1073](CodexBAvocetasPerfiles.md)
+para un peso dado no usa esa estimación.
+
+```sh
+python3 -I -B control/CodexBAvocetasIndice.py --comprobar
+python3 -I -B control/CodexBControl.py --solo enlaces
+python3 -I -B control/CodexBCrucesFase5.py --recibo
+```
+
+Para regenerar el índice se redirige la salida del generador sin
+`--comprobar` a `CodexBAvocetasIndice.md`. Los cinco controles iniciales se
+ejecutan también por separado, con los parámetros por defecto y sin
+objetos de Lean. Para compararlos con la evidencia desde Bash se usa
+
+```sh
+set -eo pipefail
+for nombre in Avocetas AvocetasConteos AvocetasDesfases AvocetasCuatro AvocetasDoce
+do
+    python3 -I -B "control/CodexB${nombre}.py" | cmp - "evidencia/CodexB${nombre}.txt"
+done
+```
+
+| Control | Alcance por defecto | Evidencia |
+|---|---|---|
+| [Avocetas](control/CodexBAvocetas.py) | Plazos, copias, ciclos y señal de los extremos | [Tabla](evidencia/CodexBAvocetas.txt) |
+| [Conteos](control/CodexBAvocetasConteos.py) | Certificados de residuos, árboles de ambos signos y adicionales | [Tabla](evidencia/CodexBAvocetasConteos.txt) |
+| [Desfases](control/CodexBAvocetasDesfases.py) | Relojes tempranos, reconstrucción hasta desfase 18 y conteo por fases | [Tabla](evidencia/CodexBAvocetasDesfases.txt) |
+| [Cuatro](control/CodexBAvocetasCuatro.py) | Intervalos hasta \(K=64\), residuos hasta 12, columnas literales hasta \(d=14\) y códigos hasta \(d=172\) | [Tabla](evidencia/CodexBAvocetasCuatro.txt) |
+| [Doce](control/CodexBAvocetasDoce.py) | Dos pendientes desde \(K=65\) hasta 4096, llegadas por exponente y conteo de las doce familias | [Tabla](evidencia/CodexBAvocetasDoce.txt) |
+
+El [método de búsqueda](CodexBAvocetasCuatro.md) distingue los lemas
+formales de la ejecución del programa. Los nueve orígenes nuevos aparecen
+desde \(K=65\). La [prueba escrita para pendientes distintas](CodexBAvocetasExponente.md)
+usa un resultado externo y su conclusión entra como hipótesis en R830.
+
+Los controles posteriores se pueden contrastar por separado con
+`python3 -I -B control/CodexBAvocetasNombre.py | cmp - evidencia/CodexBAvocetasNombre.txt`,
+sustituyendo `Nombre` por el nombre de la primera columna. El directo
+de nueve bits reconstruye 65 536 bases y lleva varios minutos.
+
+| Control | Alcance | Evidencia |
+|---|---|---|
+| [Pesos](control/CodexBAvocetasPesos.py) | Tabla de R848 y bordes | [Tabla](evidencia/CodexBAvocetasPesos.txt) |
+| [Niveles](control/CodexBAvocetasNiveles.py) | Listas, plazos y propagación local | [Tabla](evidencia/CodexBAvocetasNiveles.txt) |
+| [NivelUnico](control/CodexBAvocetasNivelUnico.py) | Incidencia de R889 por ventanas | [Tabla](evidencia/CodexBAvocetasNivelUnico.txt) |
+| [NivelDirecto](control/CodexBAvocetasNivelDirecto.py) | Segunda eliminación, desde cero por sistema | [Tabla](evidencia/CodexBAvocetasNivelDirecto.txt) |
+| [Borde](control/CodexBAvocetasBorde.py) | Tabla entera de R911 y 19 683 levantamientos | [Tabla](evidencia/CodexBAvocetasBorde.txt) |
+| [Tolerancia](control/CodexBAvocetasTolerancia.py) | Plazos de R922 y contraste literal | [Tabla](evidencia/CodexBAvocetasTolerancia.txt) |
+| [Siete](control/CodexBAvocetasSiete.py) | R944, R955 y las vueltas de R971–976 | [Tabla](evidencia/CodexBAvocetasSiete.txt) |
+| [Parejas](control/CodexBAvocetasParejas.py) | Plazos de R966 y R986, partición y árboles | [Tabla](evidencia/CodexBAvocetasParejas.txt) |
+| [Firmas](control/CodexBAvocetasFirmas.py) | Siete firmas, posiciones y parejas hasta altura 24 y bordes hasta 1024 | [Tabla](evidencia/CodexBAvocetasFirmas.txt) |
+| [Rachas](control/CodexBAvocetasRachas.py) | Longitudes de 2 a 26, pesos, rotaciones y margen mínimo | [Tabla](evidencia/CodexBAvocetasRachas.txt) |
+| [Veintitrés](control/CodexBAvocetasVeintitres.py) | Seis pares y seis alturas hasta 4374020 | [Tabla](evidencia/CodexBAvocetasVeintitres.txt) |
+| [Tempranas](control/CodexBAvocetasTempranas.py) | Franjas hasta peso 35 y contraste por llegadas hasta 10 | [Tabla](evidencia/CodexBAvocetasTempranas.txt) |
+| [Pendientes](control/CodexBAvocetasPendientes.cpp) | Descarte de pesos de 26 a cien millones | [Rangos y candidatas](evidencia/CodexBAvocetasPendientes.txt) |
+| [Mínimos del reflejo](control/CodexBAvocetasMinimos.cpp) | Primer descenso o retorno hasta \(2^{32}\) | [Recorrido](evidencia/CodexBAvocetasMinimos.txt) |
+| [Criba de mínimos](control/CodexBAvocetasMinimos.py) | Levantamiento de paridades hasta 32 bits y control directo hasta 19 | [Criba](evidencia/CodexBAvocetasMinimosCriba.txt) y [muestra](evidencia/CodexBAvocetasMinimosMuestra.txt) |
+
+Los controles de las rachas usan estos parámetros desde esta carpeta.
+El primero requiere NumPy. El segundo comprime las ventanas por firmas.
+El tercero compara enteros completos incluso en las copias grandes.
+
+```sh
+python3 -I -B control/CodexBAvocetasFirmas.py --hasta 24 --literal 16 --bordes 25 31 32 63 64 127 128 255 256 511 512 1023 1024
+python3 -I -B control/CodexBAvocetasRachas.py --hasta 26 --peso-maximo 11 --literal 16
+python3 -I -B control/CodexBAvocetasVeintitres.py --literal 2 --saltos 10 100 1000
+```
+
+El [descarte de pesos](CodexBAvocetasCienMillones.md) se puede
+revisar con [intervalos racionales](control/CodexBAvocetasPendientes.py)
+sin repetir el barrido. La última opción añade el contraste por enteros
+completos con `gmpy2`. [Salida con GMP](evidencia/CodexBAvocetasPendientesGMP.txt).
+El último tramo del barrido necesita unos 1,6 GB
+para la tabla. Se concatenan sólo salidas completas, en el orden indicado.
+
+```sh
+python3 -I -B control/CodexBAvocetasTempranas.py --hasta 35 --literal 10
+python3 -I -B control/CodexBAvocetasPendientes.py evidencia/CodexBAvocetasPendientes.txt --hasta 100000000
+python3 -I -B control/CodexBAvocetasPendientes.py evidencia/CodexBAvocetasPendientes.txt --hasta 100000000 --gmp
+```
+
+Para repetir desde cero con GCC y un directorio temporal nuevo se usa lo siguiente.
+
+```sh
+set -eu
+tmp=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror control/CodexBAvocetasPendientes.cpp -o "$tmp/pendientes"
+{
+    "$tmp/pendientes" 26 50
+    "$tmp/pendientes" 51 100000
+    "$tmp/pendientes" 100001 1000000
+    "$tmp/pendientes" 1000001 16777216
+    "$tmp/pendientes" 16777217 100000000
+} > "$tmp/pendientes.txt"
+cmp "$tmp/pendientes.txt" evidencia/CodexBAvocetasPendientes.txt
+```
+
+En [R1123](CodexBAvocetasPeriodoComun.md) la comprobación de mínimos
+hasta \(2^{32}\) queda como hipótesis explícita en Lean. Las dos
+vías se pueden reproducir así. La segunda necesita NumPy. El núcleo
+de Lean verifica directamente los controles hasta 256 y 512
+para [R1124–1131](CodexBAvocetasOncePasos.md).
+
+```sh
+set -eu
+tmp=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror control/CodexBAvocetasMinimos.cpp -o "$tmp/minimos"
+"$tmp/minimos" 524288 20000 > "$tmp/muestra.txt"
+python3 -I -B control/CodexBAvocetasMinimos.py --bits 19 --bloque 131072 --techo 20000 --literal > "$tmp/literal.txt"
+cmp "$tmp/muestra.txt" "$tmp/literal.txt"
+cmp "$tmp/muestra.txt" evidencia/CodexBAvocetasMinimosMuestra.txt
+"$tmp/minimos" 4294967296 20000 > "$tmp/minimos.txt"
+cmp "$tmp/minimos.txt" evidencia/CodexBAvocetasMinimos.txt
+python3 -I -B control/CodexBAvocetasMinimos.py --bits 32 --bloque 131072 --techo 20000 > "$tmp/criba.txt"
+cmp "$tmp/criba.txt" evidencia/CodexBAvocetasMinimosCriba.txt
+```
+
+R889–895 explicitan `Incidencia` como hipótesis en Lean. La verificación
+de matrices es el tramo externo de [esta prueba](CodexBAvocetasNivelUnico.md).
+La ruta de [R966](CodexBAvocetasParejasConErrores.md) y la de
+[R986](CodexBAvocetasUnResto.md) no usan esa hipótesis. El verificador
+de Parejas carga las funciones de Tolerancia sin lanzar su barrido.
+Las comprobaciones de plazos son mediciones finitas. El recorrido
+directo contrasta los plazos mínimos incluyendo el instante inicial.
 
 ## Cruces de Fase 5 y artículo I
 

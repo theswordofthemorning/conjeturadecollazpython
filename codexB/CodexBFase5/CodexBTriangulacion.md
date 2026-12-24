@@ -28,6 +28,12 @@ posiciones 0 a \(2k-1\) de cada rama. Las dos posiciones comparadas
 pueden pertenecer a la misma rama. El 37 es suficiente. No se ha
 demostrado su optimalidad. [Teorema `triangula`](cruces/CodexBTreintaYSietePorBit.lean).
 
+**Actualización R303–328.** La [distancia mínima entre los sitios
+con el mismo dibujo](CodexBDistanciasDelDibujo.md) permite mejorar
+la cota de 777 a [58 cifras para sitios de 21 bits](CodexBTechoDeLectura.md)
+en el cuadrado. La [pareja 47 y 7](CodexBDosFalsasUves.md) delimita
+qué puede fallar si se intenta leer sólo w más una constante.
+
 ## Ejemplo con dos reuniones
 
 **Recuento exacto.** Raíz → padres 566299, 65535 y 378351 →

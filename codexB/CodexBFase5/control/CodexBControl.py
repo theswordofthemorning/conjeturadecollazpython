@@ -97,6 +97,32 @@ TAREAS = [
     ("FechaDeUnaPareja", "FechaDeUnaPareja.txt"),
     ("FechaDeUnaPareja", "FechaDeUnaPareja.csv", "--tabla"),
     ("Triangulacion", "Triangulacion.txt"),
+    ("ConosFranja", "ConosFranja.txt"),
+    ("DiecisieteVeinte", "DiecisieteVeinte.txt"),
+    ("MargenDeSeis", "MargenDeSeis.txt"),
+    ("DistanciasDelDibujo", "DistanciasDelDibujo.txt"),
+    ("DosFalsasUves", "DosFalsasUves.txt"),
+    ("UnBitPorRama", "UnBitPorRama.txt"),
+    ("Cambios", "Cambios.txt"),
+    ("Cambios", "Cambios.csv", "--tabla"),
+    ("Ampliacion", "Ampliacion.txt"),
+    ("FraccionDelMapa", "FraccionDelMapa.txt"),
+    ("Vecinos", "Vecinos.txt"),
+    ("Vecinos", "Vecinos.csv", "--tabla"),
+    ("SalidasDelMapa", "SalidasDelMapa.txt"),
+    ("SalidasDelMapa", "SalidasDelMapa.csv", "--tabla"),
+    ("ArbolDeDiecinueve", "ArbolDeDiecinueve.txt"),
+    ("PerfilesBinarios", "PerfilesBinarios.txt"),
+    ("FrenteTernario", "FrenteTernario.txt"),
+    ("ElViajeroDeCadaDireccion", "ElViajeroDeCadaDireccion.txt"),
+    ("RecordsYVecinos", "RecordsYVecinos.txt"),
+    ("PlazoEnBits", "PlazoEnBits.txt"),
+    ("SietePasos", "SietePasos.txt"),
+    ("Avocetas", "Avocetas.txt"),
+    ("AvocetasConteos", "AvocetasConteos.txt"),
+    ("AvocetasDesfases", "AvocetasDesfases.txt"),
+    ("AvocetasCuatro", "AvocetasCuatro.txt"),
+    ("AvocetasDoce", "AvocetasDoce.txt"),
     ("EsperaEnLaV", "EsperaEnLaV.txt"),
     ("GeneraCita", "GeneraCita.txt"),
     ("CopiaDeUnGrupo", "CopiaDeUnGrupo.txt"),
@@ -122,7 +148,8 @@ def controles(carpeta, rapido):
     for nombre, tabla, *opciones in TAREAS:
         if rapido and tabla in {"Recorrido6800.txt", "RedFuncional.txt", "GradosExtremos.txt",
                                 "PlazosDeCopias.txt", "CopiasEn6800.txt",
-                                "FechasPorGrupo.txt", "CopiaEn1808.txt", "CopiaDeUno.txt"}:
+                                "FechasPorGrupo.txt", "CopiaEn1808.txt", "CopiaDeUno.txt",
+                                "ConosFranja.txt", "AvocetasCuatro.txt", "AvocetasDoce.txt"}:
             continue
         if rapido and opciones == ["--directa"]:
             opciones = []
@@ -155,6 +182,9 @@ def anclas(archivo):
 
 
 def enlaces():
+    indice = runpy.run_path(str(BASE / "control/CodexBAvocetasIndice.py"))
+    if indice["DESTINO"].read_bytes() != indice["generar"]().encode("utf8"):
+        raise ValueError("Regenerar CodexBAvocetasIndice.md")
     vistos = set()
     problemas = []
     for archivo in sorted(BASE.glob("*.md")):
@@ -242,7 +272,7 @@ def recibo():
 def principal():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--rapido", action="store_true",
-                   help="omite tres tablas heredadas y los dos recorridos individuales largos")
+                   help="omite las tablas y recorridos más costosos, incluida la tabla de nivel 20")
     p.add_argument("--solo", choices=["tablas", "enlaces", "recibo"])
     a = p.parse_args()
     if a.solo in (None, "tablas"):

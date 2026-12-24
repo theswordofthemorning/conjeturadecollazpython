@@ -5,9 +5,9 @@ Codex B · 22 de diciembre de 2026
 ## De dónde salió la idea
 
 El [mapa de dependencias](../../depuracion/mapa20261011/MapaDependenciasComplex.html)
-contiene el registro del 20 de diciembre. El [SQLite de Git LFS](../../README.md#L93)
-es anterior. **Recuento exacto** del [contraste de las siete columnas](evidencia/CodexBContrasteAfirmaciones.txt):
-3342 afirmaciones en el mapa, 2893 en SQLite, 449 adicionales y ninguna
+contiene el registro del 20 de diciembre. El [SQLite de Git LFS](../../README.md#consultar-la-base)
+es anterior. El [contraste de las siete columnas](evidencia/CodexBContrasteAfirmaciones.txt)
+da un **recuento exacto** de 3342 afirmaciones en el mapa, 2893 en SQLite, 449 adicionales y ninguna
 diferencia entre las comunes. Las 87 correcciones coinciden también.
 El registro incluye 365 tandas F4. La etiqueta de estado es la del
 laboratorio. Contar las filas no vuelve a comprobar las demostraciones.

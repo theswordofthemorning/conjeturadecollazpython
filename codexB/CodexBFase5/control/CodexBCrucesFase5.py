@@ -56,6 +56,22 @@ def entradas():
                 raise ValueError("Revisar consultas en RamaCortes")
             datos += b"\n#print axioms RamaImpar.hoja\n"
         ajustadas[m] = datos
+    # Las pruebas de conos usan las dos definiciones de Semillas y Copa.
+    # La parte del índice sobre las bandas de la clase 11 no interviene.
+    zorro = ORIGEN.parents[1]
+    for m in ("Copa", "SemillasBanda", "ConosEscalas", "EntradasConos", "MinimoConos",
+              "PesosConos", "FilasConos", "RaicesConos", "UniformeConos"):
+        ruta = zorro.parent / "raton20261212" if m == "Copa" else zorro
+        datos = (ruta / (m + ".lean")).read_bytes()
+        if m in originales or m in ajustadas or m in previos:
+            raise ValueError("Nombre duplicado en los conos " + m)
+        originales[m] = datos
+        if m == "SemillasBanda":
+            antes = b"import IndiceOnce\n\nnamespace IndiceOnce.Semillas\nopen Salidas Copa Banda"
+            if datos.count(antes) != 1:
+                raise ValueError("Revisar importaciones de SemillasBanda")
+            datos = datos.replace(antes, b"import Copa\n\nnamespace IndiceOnce.Semillas\nopen Salidas Copa")
+        ajustadas[m] = datos
     propios = {p.stem: p.read_bytes() for p in (B / "cruces").glob("CodexB*.lean")}
     if not propios or propios.keys() & ajustadas.keys() or (propios | ajustadas).keys() & previos.keys():
         raise ValueError("Faltan fuentes o hay nombres duplicados")
@@ -87,7 +103,9 @@ def entradas():
 def declaraciones(datos, salida):
     nombres = CONSULTA.findall(datos.decode("utf-8"))
     registros = []
-    for linea in salida.splitlines():
+    # Lean a veces corta la lista de axiomas tras una coma. Se normaliza
+    # sólo ese salto, conservando los nombres y el filtro de permitidos.
+    for linea in re.sub(r",\r?\n[ \t]+", ", ", salida).splitlines():
         match = AXIOMAS.fullmatch(linea)
         if match:
             decl, axiomas = match.groups()

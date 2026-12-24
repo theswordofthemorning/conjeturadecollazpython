@@ -1,16 +1,25 @@
-# Estado de la investigación · 22 de diciembre de 2026
+# Estado de la investigación · 24 de diciembre de 2026
 
 **[Fase 5 · Highway to Hell](fase5.md#las-tres-preguntas).** Astra espera
 la indicación de Omar para arrancar. [Las V lejanas, los nueves y las capas](depuracion/fase5_20261221/UVES_Y_NUEVES.md) ·
 [Árbol](MapaDeAportacionesEInvestigaciones.html) y [fuentes](MapaDeAportacionesEInvestigaciones.md).
 
-**[Codex B, R290](codexB/CodexBFase5/CodexBNotas.md).** Para sitios
-iniciales menores que \(2^w\), la [triangulación en Lean](codexB/CodexBFase5/CodexBTriangulacion.md)
-reconoce las coincidencias entre posiciones 0 a \(k\) de cada rama
-con \(k\ge37w\) cifras por posición. Falta detectar cuándo se han
-visto todas las parejas que se reunirán. En la [muestra con \(t=0\)](codexB/CodexBFase5/evidencia/CodexBTriangulacion.txt)
-de los 6800 padres, 20 cifras distinguen 146314 sitios y 19 fallan.
-B estudia cómo recuperar el origen tras quitar factores de dos.
+**[Codex B · Avocetas](codexB/CodexBFase5/CodexBAvocetas.md).**
+Pausa en R2081. [Cinco fechas](codexB/CodexBFase5/CodexBAvocetasUltimosEmpates.md)
+recogen los empates finales en los últimos 108 013 pasos. Falta
+completar en Lean el [filtro cotejado por dos programas](codexB/CodexBFase5/CodexBAvocetasDistanciasImpares.md).
+R2053 deja [8 777 entradas](codexB/CodexBFase5/CodexBAvocetasCuentaDelLector.md)
+sin cota para la continuación. R653 sigue abierto.
+[Horizontes](codexB/CodexBFase5/CodexBAvocetasSumasLargas.md) ·
+[Rival real](codexB/CodexBFase5/CodexBAvocetasVisitaDelCruce.md) ·
+[Repetición conjunta](codexB/CodexBFase5/CodexBAvocetasVuelvenJuntas.md) ·
+[Primer rival](codexB/CodexBFase5/CodexBAvocetasPrimerRival.md) ·
+[Plazos de las siete tablas](codexB/CodexBFase5/CodexBAvocetasPlazosDeLasSiete.md) ·
+[Tableros](codexB/CodexBFase5/CodexBAvocetasMapas.md) hasta
+binario 36 y ternario 22.
+
+[Balance con los padres](codexB/CodexBFase5/CodexBBalanceDeLosAtaques.md) ·
+[Recibo Lean](codexB/CodexBFase5/evidencia/CodexBCrucesFase5.txt).
 
 **Collatz abierta.** Los **6800 padres** siguen abiertos y en pausa
 desde [F4-365 · Barrio · 2ª](depuracion/fase4_20261218/ESTADO.md).
@@ -74,21 +83,12 @@ Si se reanuda, respetar `codexB/` y leer
 `~/Escritorio/omnisciencia/NOTAS.md` cada 20 tandas propias.
 Última lectura tras F4-361, próxima tras F4-381.
 
-[F4-224](depuracion/fase4_20261218/GIRO_MINIMO.md) da el menor
-superviviente con signo. [F4-275](depuracion/fase4_20261218/MINIMOS_ABIERTOS.md)
-da el primero sin cierre por árbol binario finito a quince precisiones.
-En ambos el primer aumento común desde 373 es a 672 bits.
-El crecimiento sin límite en la criba con signo equivale a Collatz.
-[F4-302](depuracion/fase4_20261218/FECHA_DOBLE.md) distingue la
-espera sin tope del orden máximo de su cola.
-[F4-319](depuracion/fase4_20261218/PRIMER_GLOBAL.md) da el menor
-entero que espera más de 389 pasos, 1200991791.
-[F4-357](depuracion/fase4_20261218/INTERVALOS_GEMELOS.md)
-da una condición necesaria de cambio de clase con relojes idénticos.
-[F4-361](depuracion/fase4_20261218/PRIMER_PRECIO.md) recupera
-la primera derrota por precio al afinar bits y tritos. Coincide
-con la primera visita de un menor de 2 a 2788009000. Las posibles
-diferencias tienen suma armónica finita.
+Quedan los [mínimos con signo](depuracion/fase4_20261218/GIRO_MINIMO.md)
+y [sin cierre](depuracion/fase4_20261218/MINIMOS_ABIERTOS.md) con aumento
+común en 672 bits, [dos fechas](depuracion/fase4_20261218/FECHA_DOBLE.md),
+[el primero con espera mayor que 389](depuracion/fase4_20261218/PRIMER_GLOBAL.md),
+[intervalos gemelos](depuracion/fase4_20261218/INTERVALOS_GEMELOS.md) y
+[primer precio](depuracion/fase4_20261218/PRIMER_PRECIO.md).
 En los [446 pendientes](depuracion/fase4_20261218/RECIBO_16.md)
 el avance común del signo ocurre en 528 bits. Con los socios,
 en 526 hasta cuatro tritos y en 520 desde cinco.

@@ -4,6 +4,163 @@
 [Relaciones entre resultados](CodexBRelaciones.md) ·
 [Mapa del cruce](CodexBMapa.md) · [Verificación y archivos](CodexBPruebas.md)
 
+[Balance de los padres y Avocetas](CodexBBalanceDeLosAtaques.md) ·
+[Ataque múltiple propuesto por Omar](CodexBAtaqueMultiple.md) ·
+Diseño para más adelante. La línea activa es Avocetas.
+
+**[R2081 · Empates cerca de la reunión](CodexBAvocetasUltimosEmpates.md).**
+Tras el [primer desacuerdo](CodexBAvocetasPrimerDesacuerdo.md) y las
+[ocho filas con exceso hasta seis](CodexBAvocetasOchoEmpates.md), se
+estudió el final sin acotar el exceso. Dos [controles independientes](CodexBAvocetasDistanciasImpares.md)
+cubren 16 386 separaciones impares. Queda pendiente certificar en
+Lean los tramos del filtro posteriores al primero.
+
+**[R2053 · La lista de 8 777 entradas en Lean](CodexBAvocetasCuentaDelLector.md).**
+R2045 demuestra que [un camino inverso](CodexBAvocetasCaminoInverso.md)
+con apertura da una reunión real. R2048 permite iniciar la búsqueda
+en los [últimos pasos](CodexBAvocetasDesdeElCruce.md). R2059 fija
+el [tiempo y la altura](CodexBAvocetasVisitaDelCruce.md) exigidos
+al propio rival. Sigue libre la duración del camino hasta la apertura.
+
+**[Los finales comunes a todos los plazos](CodexBAvocetasFinalesFinitos.md).**
+R2030 deja sólo de 10 a 131 pasos tras la última bajada de siete a
+seis impares de ventaja. R2035 sitúa la ficha en la [trayectoria del
+rival](CodexBAvocetasFichaDelRival.md) antes de una primera cita.
+R2036 elimina múltiplos de tres. [Dos recuentos](CodexBAvocetasRecuentoFinales.md)
+dan 8 777 candidatas. Sigue abierto si alguna se alcanza.
+
+**[La frontera de la suma](CodexBAvocetasSumasLargas.md).**
+R2019 descarta plazos rivales hasta 108 013 en Lean y hasta
+52 733 407 bajo la comprobación externa de dos millones de distancias.
+La [mayor suma de la guía](CodexBAvocetasMayorSuma.md) fija la
+frontera de este argumento. Todavía no se sabe si basta algún plazo.
+
+**[R2000 · El rival que llega desde abajo](CodexBAvocetasAlturaYDuracion.md).**
+Frente a una guía y sin gastar más pasos, el [mismo rival](CodexBAvocetasMismoRival.md)
+debe superar 2187 veces el origen y pasar al menos 65 547 veces por
+encima del triple. La versión para rivales tardíos requiere una rama
+inversa y una cota de altura. La [lectura desde el final](CodexBAvocetasExcesoSinDistancia.md)
+deja libre la distancia inicial. Los [dos cálculos externos](CodexBAvocetasCumbres.md)
+suben las cifras a 531 441 veces el origen y 32 000 011 visitas.
+
+**[Las columnas vuelven juntas](CodexBAvocetasVuelvenJuntas.md).**
+R1976 prueba la repetición simultánea de las primeras fechas y
+sus ausencias para cualquier bloque finito de vecinos con pesos
+ordenados. En los primeros 4096 hay [dos listas](CodexBAvocetasDosMinimos.md).
+Se deciden en 33 pasos y se ven ambas en 27 posiciones. Son los
+dos mínimos. Se busca qué fuerza una distancia nueva.
+
+**[Reuniones a distancia seis](CodexBAvocetasDistanciaSeis.md).**
+La columna de control tiene una sola banda. Las [visitas de la
+guía](CodexBAvocetasSeisEnLaGuia.md) vuelven con saltos de 19 o 27
+y se reúnen en 33 pasos. Su vecina carece de la entrada impar que
+se necesita para adelantar el reloj.
+
+**[La matriz de un reloj](CodexBAvocetasMatrizDeUnReloj.md).**
+R1954 permite elegir [un solo origen](CodexBAvocetasUnSoloOrigen.md)
+y R1960 da el cálculo con una trayectoria doble. El [lector
+entero](CodexBAvocetasLectorEntero.md) de Lean certifica el descarte
+hasta 65 547 pasos sin cómputo externo.
+
+**[Cuándo hay un plazo uniforme](CodexBAvocetasPlazosUniformes.md).**
+Con reloj rival fijo, R1943 convierte en una prueba finita la cobertura
+de trayectorias con cualquier presupuesto fijo de pérdida. Mientras
+el resultado para el plazo rival sea negativo, queda una
+[progresión sin reunión](CodexBAvocetasDosSentidos.md), aunque se aumente
+el plazo propio a cualquier valor fijo. Se busca si hay algún plazo mayor
+que sí funcione.
+
+**[Las distancias cuatro módulo seis](CodexBAvocetasCuatroModuloSeis.md).**
+R1915 da un [examen finito por distancia](CodexBAvocetasUnaDistancia.md).
+R1925 decide la existencia de un adelanto en cualquier guía con
+[reloj rival acotado](CodexBAvocetasRelojDelRival.md).
+Dos [controles independientes](CodexBAvocetasFasesPorDistancia.md)
+descartan dos millones de distancias. R2019 aplica esa premisa a
+los adelantos y empates ganadores hasta 52 733 407 pasos rivales.
+
+**[El período mínimo de las esquinas](CodexBAvocetasTercerBit.md).**
+R1881 fija la parte binaria para cualquier par de plazos. La
+[parte ternaria](CodexBAvocetasRamaInversa.md) queda certificada hasta
+el mismo horizonte para cualquier plazo propio. En el cuadrado de
+36 pasos se necesitan 36 bits y 23 tritos.
+
+**[El primer rival](CodexBAvocetasPrimerRival.md).** Para decidir
+una reunión con un menor, por destino y hora rival \(k\) bastan
+\(1+\lfloor k/12\rfloor\) orígenes. Se puede recortar la lista con
+[los primeros bits](CodexBAvocetasBitsDelPrimerRival.md). Queda
+encontrar plazos suficientes para garantizar una respuesta afirmativa.
+
+**[Siete tablas](CodexBAvocetasSieteTablas.md).** Con pérdida de
+hasta dos novenos, se reconstruye la tabla de cualquier largo de
+final desde las de tres bits. En diez bits sólo 67 de los 1024
+restos aparecen alguna vez. Para [cualquier presupuesto fijo](CodexBAvocetasTablasDeFinales.md)
+hay un procedimiento finito de decisión y [retorno de bloques](CodexBAvocetasBloquesDeTablas.md).
+
+**[Un calendario para todas las excepciones](CodexBAvocetasCopiarLaFamilia.md).**
+Vuelven juntas las clases de un largo fijo. El número de las que
+están cerca del máximo tiene [grado exacto](CodexBAvocetasGrado.md).
+Con origen y pérdida acotados hay un [último largo](CodexBAvocetasTechoDeLaFranja.md).
+Lean certifica [seis valores exactos](CodexBAvocetasSeisCierres.md)
+a 44 y 256 bits. El coste creciente queda abierto.
+
+**[Ocho u once](CodexBAvocetasOchoYOnce.md).** Las posiciones de
+las excepciones a menos de un octavo tienen dos esperas posibles.
+Para dos ramas firmes ya reunidas, [R1710](CodexBAvocetasRazonDos.md)
+resuelve cuándo se pueden hacer coincidir los primeros cruces en
+alguna copia. [R1717](CodexBAvocetasTechoDeLaPareja.md) da el
+plazo mínimo para hallar otro largo de cola admisible.
+
+**[Los tableros de cuatro ramas](CodexBAvocetasMapas.md).** Se
+completaron 36 alturas binarias y 23 ternarias. Quince columnas
+consecutivas comparten cuatro destinos a los 34 pasos.
+
+**[La pareja que queda al final](CodexBAvocetasPareja44.md).**
+Se probaron progresiones enteras donde la última reunión del
+mapa se copia y los primeros cruces caen en el mismo destino.
+La [ley de los dos pesos](CodexBAvocetasCrucesEnLaCola.md)
+permite elegir esperas arbitrariamente largas.
+
+**[Los dos plazos hasta 8 006 262 pasos](CodexBAvocetasVentanasConExcepciones.md).**
+Con el [mapa de 44 bits](CodexBAvocetasFinal44.md) y la cuenta por
+[dos conjuntos](CodexBAvocetasDosConjuntos.md), R1679 da un período
+para cada rectángulo desde cualquier origen mayor que uno. La
+existencia de un encuentro con algún menor sigue abierta.
+
+**[Qué excepciones se repiten](CodexBAvocetasOctavo.md).** R1645
+cuenta las clases a menos de un octavo del coste máximo. La [segunda
+clase](CodexBAvocetasSegundas.md) de la franja más estrecha reaparece
+cada dos o tres pasos. Se busca usar esta restricción para descartar
+una [inversión de pendientes](CodexBAvocetasVuelco.md).
+
+**[Base de 36 bits](CodexBAvocetasDosRelojes36.md).**
+El [salto del cuadrado](CodexBAvocetasSaltoDelCuadrado.md) convierte
+un mapa de prefijos firmes en acuerdo a todos los plazos para un
+intervalo de orígenes. Se comprueba también qué orígenes [inician una
+progresión](CodexBAvocetasInicios.md) con su misma lista y cómo puede
+haber [tramos tan largos como se quiera](CodexBAvocetasTramosSinFila.md)
+sin que exista una progresión infinita de esa lista.
+
+**[Avocetas · Repetición de listas completas](CodexBAvocetasListasSinCota.md).**
+R1561 da progresiones enteras con la misma lista exacta de
+[plazos mínimos](CodexBAvocetasDosPlazos.md). La cantidad necesaria
+de pares crece sin cota. R1572 [decide la repetición](CodexBAvocetasPruebaDeRepeticion.md)
+de una lista cualquiera en toda una progresión. [Ocho ejemplos](CodexBAvocetasOchoListas.md)
+del [censo hasta 67 108 864](CodexBAvocetasCensoDeEsquinas.md).
+
+**[Avocetas · Socios sin plazo](CodexBAvocetasMargenParaTodosLosTiempos.md).**
+Una [tabla finita](CodexBAvocetasTablaDelPerfil.md) estima todas las
+respuestas de un origen con una cota conjunta del número de orígenes
+donde se puede fallar. Hay [ley límite](CodexBAvocetasLeyDelPerfil.md)
+incluso al observar las 6800 familias juntas.
+El reconocimiento exacto a fecha fija [exige memoria sin cota](CodexBAvocetasDosLecturas.md)
+en el modelo de una pasada por las cifras.
+
+**[Avocetas · El primer ganador y el primer mapa abierto](CodexBAvocetasLosDosPrimeros.md).**
+Si se separan, el menor contraejemplo termina en un ciclo. Si se
+estacionan juntos, se fuga. El crecimiento sin cota del primer
+ganador equivale a Collatz. Los [máximos globales hasta 96 pasos](CodexBAvocetasPuenteDeCierres.md)
+combinan la cota demostrada con un [censo de primeras visitas](CodexBAvocetasCensoDeCierres.md).
+
 **[Idea rectora de Omar Said · De lo infinito a lo finito por igualdad
 identitaria](CodexBDeLoInfinitoALoFinito.md).** Cada reducción debe
 explicar cómo se conserva la respuesta al pasar al representante y
@@ -29,6 +186,242 @@ quisiera. Todos los viajeros de esas filas podrían bajar por cualquier
 factor fijado de antemano y ninguno llegaría a 1. La construcción
 también da una [prueba directa de las rachas de Garner](CodexBGarnerDirecto.md)
 con el número de impares y el de divisiones elegidos por adelantado.
+
+## El amarre con plazo libre
+
+En el tablero binario, [R1024](CodexBAvocetasMargen.md) recupera
+todas las columnas de un piso si seis pisos más arriba hay un
+acierto en cada par vecino. Sólo [siete firmas](CodexBAvocetasSieteFirmas.md)
+carecen de dos copias vecinas en el piso inmediato. Para cada
+longitud fija, [R1043](CodexBAvocetasRachasMinimas.md) determina
+qué ausencias de copias se repiten y a partir de qué altura se
+obtienen todas las llegadas a cada peso superior.
+Ya se calcula [el menor margen](CodexBAvocetasUltimoHueco.md) entre
+tableros y hay [23 columnas que repiten los tres plazos](CodexBAvocetasVeintitres.md).
+
+Si los cuatro relojes deben terminar antes o en el corte \(d\),
+[R1065](CodexBAvocetasTempranas.md) reduce los aciertos a finitos
+pesos mediante un teorema externo de Evertse. Para un tope dado
+[una altura](CodexBAvocetasPerfiles.md) contiene todos los perfiles
+que se repiten. Hasta [peso cien millones](CodexBAvocetasCienMillones.md)
+sólo sirve [la familia de 13](CodexBAvocetasTrece.md).
+Sigue sin conocerse el tope universal.
+
+Al añadir ocho pasos sí hay pesos arbitrariamente grandes. Las
+[fases de la última columna](CodexBAvocetasUltimaColumna.md)
+se copian en [rachas de largo arbitrario](CodexBAvocetasRachasDeOchoYNueve.md)
+con plazos mínimos conocidos en cada piso suficientemente alto.
+Para cualquier margen fijo, todas las distancias al borde derecho
+acaban repitiendo la respuesta con [un período común](CodexBAvocetasPeriodoComun.md).
+El inicio de la repetición puede variar. [El margen once](CodexBAvocetasOncePasos.md)
+detecta exactamente las órbitas del reflejo que entran en tres ciclos.
+
+Para cubrir todos los tramos del mismo largo, el plazo necesario
+supera \((d-\lfloor\log_2 d\rfloor)\log_2 6-O_L(1)\).
+La prueba por [dos escalas](CodexBAvocetasDosEscalas.md) y el
+[conteo de bloques](CodexBAvocetasSeisParejas.md) producen
+tramos disjuntos donde fallan las seis parejas.
+
+Con plazo libre y sin huecos **[basta una pareja fija](CodexBAvocetasUnaPareja.md)**
+en la misma altura. Para \(D=2^d\), reunir \(2D+i\) con \(3D+i\)
+para \(1\le i<D\) garantiza que todos los positivos menores que
+\(2D\) llegan a 1. Se usan quince tamaños de paso y dieciséis rondas
+por altura. Bastan [las impares y cuatro más](CodexBAvocetasImpares.md).
+Para pasar al piso siguiente sólo se añaden las [preguntas nuevas](CodexBAvocetasNuevas.md)
+cuyas copias resisten. Hasta \(d\) se acumulan a lo sumo \(3\cdot2^{19d/20}\)
+preguntas de reunión entre dos salidas.
+
+La [lista reducida](CodexBAvocetasAntecesores.md) retira infinitas
+preguntas. [Un máximo](CodexBAvocetasPico.md) decide cuáles.
+La lista original, la reducida y los [récords](CodexBAvocetasRecords.md)
+tienen el [mismo exponente exacto](CodexBAvocetasEntropia.md),
+\(0{,}94995552718833\ldots\) bits por altura. Desde \(d=8\),
+las mismas reuniones garantizan
+[un intervalo mayor](CodexBAvocetasAmpliacion.md) que el doble.
+
+[Sólo los récords](CodexBAvocetasFilasDeRecords.md) bastan al cambiar
+las parejas. Elegir el índice menor de cada récord produce un
+[árbol de prefijos](CodexBAvocetasArbolDeRecords.md). Con la
+[cota de Rhin](CodexBAvocetasRhin.md), basta una pareja por récord.
+El [mínimo de cada piso](CodexBAvocetasPrimerIndice.md) tiende a
+infinito si y sólo si toda órbita positiva termina repitiendo.
+
+En el problema de [las reuniones con el vecino](CodexBAvocetasBordeAritmetico.md)
+quedan 13 preguntas hasta el piso 301 992 y se resuelven las 13.
+Para buscar un socio menor del destino de corte hay un
+[período demostrado](CodexBAvocetasPeriodoDelSocio.md) por encima de
+un margen explícito. En [301 993 plazos](CodexBAvocetasPeriodosComprobados.md)
+se extiende a todos los enteros mayores que uno.
+
+En cada clase cíclica la [excepción persistente](CodexBAvocetasExcepcionesPermanentes.md)
+es única. Una franja sin ganadores en un corte encierra todas las
+trayectorias hasta su extremo superior en un [conjunto finito](CodexBAvocetasRecintoFinito.md).
+Basta [una vuelta](CodexBAvocetasUnaVuelta.md) para leer las
+excepciones de ese conjunto. Falta certificar escalas arbitrariamente grandes.
+
+Cada una tiene [pocas copias cercanas](CodexBAvocetasDistancias.md).
+Cuando se fija el número \(s\) de pasos pares, todos los
+[perfiles de copias](CodexBAvocetasPerfilesDeCopias.md) se alcanzan
+en alturas a lo sumo \(s+(s+1)^3\). El perfil determina si la
+firma aparece por primera vez. [Dos lecturas finitas](CodexBAvocetasDatos.md)
+deciden la resistencia de todas las copias para \(s\) fijo. Queda
+por controlar la reunión de las dos salidas.
+
+También bastaría [un número fijo de estados](CodexBAvocetasEstados.md)
+para reconocer las excepciones definitivas de esa pareja, incluso
+cambiando las reglas de un piso a otro. Para las excepciones por
+[plazo corto](CodexBAvocetasPlazoEstados.md) desde \(d+4\) y con
+pendiente menor que \(\log_2 6\) se demuestra lo contrario.
+
+[R986](CodexBAvocetasUnResto.md) permite fijar \(\ell\ge1\) dígitos
+ternarios y elegir un solo resto unitario por altura \(w=\ell+t\).
+Basta que las \(3^{t+1}-1\) primeras parejas de su lista se reúnan
+a algún plazo común para \(t\) sin cota. El [trío de R967–979](CodexBAvocetasDistinta.md)
+explica la repetición y el caso en que se añade otro dígito.
+[R1000](CodexBAvocetasPrefijoConErrores.md) permite también que
+crezca el prefijo y tolera fallos dentro de la lista elegida.
+Para la lista completa de [dos parejas fijas](CodexBAvocetasParejas.md),
+[R966](CodexBAvocetasParejasConErrores.md) admite hasta
+\(K(3^w)^{4/5}\) columnas fallidas para cualquier entero fijo \(K\ge0\).
+
+[Dos alturas](CodexBAvocetasNiveles.md) bastan en Lean para recuperar
+todo su intervalo de unidades. [Una altura](CodexBAvocetasNivelUnico.md)
+basta con una incidencia verificada por dos programas. Si aparece un
+fallo de paridad, cada nivel posterior contiene uno. Para el tablero
+binario, [R856 y R863](CodexBAvocetasHuecos.md) toleran una cantidad
+exponencial de huecos. Queda probar el éxito a alturas arbitrarias.
+
+## Qué excepciones vuelven
+
+[Avocetas](CodexBAvocetas.md). Para cada órbita que ya
+entró en un ciclo, [una tabla finita](CodexBAvocetasCiclos.md)
+reproduce todas las reuniones y fallos entre prefijos acotados con
+margen fijo. Para cuatro prefijos de la fila de las V con plazo \(d+5\),
+[110 semillas](CodexBAvocetasSemillas.md) dan tres familias de
+emparejamientos válidos a cualquier altura. [R807](cruces/CodexBAvocetasLaCuartaEnSetenta.lean)
+da un caso fuera de ellas en profundidad 70. Cada excepción se copia
+cada seis niveles. [R810](cruces/CodexBAvocetasDesdeSetentaYDos.lean)
+prueba que las hay en todos los niveles desde 72.
+
+## Una tabla repetible y un reloj elegible
+
+[R614–628 y relevo del 23](CodexBTandas20261222.md#lo-que-faltaba-anotar).
+Al dejar libre la franja binaria se pueden fijar a la vez el número
+de impares y la fecha de primera llegada a 1 de una racha. Para cada
+longitud hay constantes \(W,C\). Bastan \(w\ge W\) impares y una
+fecha \(d\ge\lceil7w/3\rceil+C\) del atajo. También se pueden pedir
+filas completas de los 6800 padres, ajustando las constantes.
+
+[Elegir el tiempo de primera llegada](CodexBElegirElTiempoDeUnaRacha.md).
+Bajo cualquier prefijo y en cada profundidad n suficientemente grande,
+se puede pedir una racha con fecha de primera llegada al 1 entre n y
+3n, con un error acotado independiente de n y del plazo. R605 da una
+tabla de 4782 hojas que puede repetirse indefinidamente hacia atrás
+desde cualquier unidad. R611 conecta esas rutas con los prefijos.
+
+## Dos límites al buscar al vecino
+
+[Los récords del saldo](CodexBLaMarcaDeLosRecords.md) producen V
+de la clase de 1 que descartan toda una franja alrededor del cociente
+por nueve para una fusión de peso ajustado, incluso con tiempo
+ilimitado. Si un vecino llega a reunirse con la V, [el mayor de los dos
+relojes](CodexBCuantosPasosExigeLaUve.md) debe alcanzar al menos
+65/89 del logaritmo binario entero de la V salvo una constante que
+depende del radio. Al permitir cualquier cita con dos relojes, hay otras V
+donde [todos los vecinos llegan a 1 y ninguno se reúne en el plazo](CodexBTodosDespuesDelCorte.md).
+Los dos resultados son incondicionales. El criterio siguiente sigue
+siendo una vía abierta porque sólo exige que se conserve la clase.
+
+## Una V y el vecino de su cociente
+
+[Al borrar dos tritos](CodexBUnVecinoBajoLaUve.md) de cada posición
+y de dos ramas que llega a 1, ¿hay siempre un número que llega a 1
+a distancia acotada de \(\lfloor y/9\rfloor\)? R581 demuestra en
+Lean que un radio uniforme, desde cualquier umbral, bastaría para
+Collatz. Si hubiera otra clase, faltarían vecinos simultáneamente
+en tantas escalas ternarias como se pida.
+
+El [viajero que reconstruye el mapa](CodexBElViajeroDeCadaDireccion.md)
+permite poner cualquier prefijo sobre una dirección. El plano tiene
+[tres copias por punto](CodexBTresCopias.md). En un conjunto finito
+de puntos basta demostrar que las respuestas conjuntas favorables se
+conservan al leer el siguiente bit. Tanto el radio como la implicación
+uniforme siguen abiertos.
+
+## Cómo leer cada altura con menos representantes
+
+En una potencia de cuatro, [insertar un cero tras el primer uno](CodexBLaMarcaDelMenor.md)
+y conservar la llegada a 1 en una dirección basta para certificar todo
+el intervalo asociado. El [frente de destinos](CodexBFrenteTernario.md)
+conserva sus clases con una lista de tamaño sublineal. Cada destino
+tiene dirección en [el mapa de las V](CodexBVueltasDeDosYCuatro.md).
+La vuelta completa por cada piso se divide en bloques de dos y cuatro.
+Queda por decidir qué pasa entre pisos sin límite de altura.
+
+## La igualdad de un solo par de prefijos bastaría
+
+[El teorema de los dos prefijos](CodexBDosPrefijos.md) distingue
+la identidad de dos viajeros de la identidad de todas sus
+continuaciones binarias. Para resolver Collatz sería suficiente
+encontrar dos prefijos distintos con esa segunda propiedad.
+**Sigue abierto** probarla para un par fijo.
+
+[Cada prefijo](CodexBCadaPrefijo.md) admite cualquier clase, incluso
+fijando las últimas cifras. En [una sola subfamilia](CodexBPerfilesDeUnaSubfamilia.md)
+bastaría un acuerdo por cada tramo de tamaño fijo a profundidades
+sin cota. Si se escogen los prefijos después de fijar el corte,
+hay [copias perfectas hasta ese corte](CodexBCopiasHastaElCorte.md)
+aunque Collatz fuera falsa.
+
+## Una tabla finita de V que se repite a toda profundidad
+
+Con [18 fórmulas](CodexBArbolDeDiecinueve.md) se construye un árbol
+binario completo dentro de cualquier clase. En cada tramo hay 19 pasos
+y dos impares. Las direcciones de dos puntos indican dónde y cuándo se
+juntan. Un posible escape tendría el mismo árbol.
+
+[El mapa completo de una subfamilia](CodexBMapaUniversal.md) permite
+elegir [un representante por clase](CodexBPrimeraUveDeCadaClase.md).
+Si se demuestra que una racha sin representantes nuevos se prolonga
+siempre bajo una regla concreta, queda un chequeo finito. La existencia
+de esa regla sigue abierta.
+
+## Cómo se cuentan las V de un mapa
+
+[Ordenar las ramas por tritos](CodexBTriangulacionPorTritos.md)
+permite reconstruir todas las parejas a partir de los vecinos.
+En los 6800 orígenes de padre, 6799 bordes recuperan los 23 116 600
+pares. [Las V que faltan](CodexBConservacionDeLasUves.md) cuentan
+exactamente los grupos que quedan separados. El número de grupos
+en los primeros viajeros de [una sola subfamilia](CodexBMesetaDelMapa.md)
+se estabiliza si y sólo si finitos representantes bastan para todos
+los positivos. La estabilización sigue abierta.
+
+[Las capas nuevas](CodexBCapasDeEscape.md) cuentan cuántas clases
+escaparían en una muestra. Los representantes de los 6800 padres
+cerraron el grafo en la fecha 158. [Cómo reconocer una primera V](CodexBUvesEnLaVentana.md)
+y [cuántas se fuerzan en tiempo finito](CodexBDosLimitesDelMapa.md)
+separan la mejora del porcentaje de la prueba de cierre.
+
+## Leer el tiempo de una V en una fracción
+
+[La fracción del mapa](CodexBFraccionDelMapa.md) guarda el tiempo
+hasta la primera entrada en el ciclo de 1 y 2 en el exponente de
+tres del denominador reducido. [La clasificación](CodexBCicloPorDenominador.md)
+distingue una órbita que se repite de un posible escape sin
+repeticiones. Falta demostrar que cada entero positivo tiene una
+fracción con el factor 55 y sólo potencias de tres adicionales.
+
+[La diferencia entre dos mapas](CodexBLaFraccionDeDosViajeros.md)
+guarda la fecha de su primera V para cada desfase, incluso si
+se unieran antes de escapar juntos. [El umbral de lectura](CodexBUmbralDeUnaUve.md)
+dice qué longitud basta hasta una fecha fijada. En la igualdad
+del umbral hay falsas V que se deshacen con una cifra más.
+
+[Primera pareja de cada ancho](CodexBCambiosDePareja.md) ·
+[Máximo por franja](CodexBCuatroEsOptimo.md) ·
+[Copias de altura opuesta](CodexBSubidaYBajada.md) ·
+[Control por enteros](control/CodexBFraccionDelMapa.py).
 
 ## Las V y la pizarra de Omar
 

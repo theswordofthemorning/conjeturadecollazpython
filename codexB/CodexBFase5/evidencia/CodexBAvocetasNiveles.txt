@@ -1,0 +1,28 @@
+R865, 4 listas y 128 pares de residuos comprobados por multiplicidad.
+R876–R883, 24 listas regeneradas, 256 casos y 262 órdenes con cociente.
+T par x/2, impar (3x+1)/2. Cuatro ramas x+j*3^w, 0≤j≤3.
+Relojes independientes de 0 a 512. Se continúa tras 1.
+Hijas tras cancelar pares. q es el mínimo que cubre el nivel completo.
+w D columnas hijas_min hijas_max q primer_x_con_ese_plazo
+1 3 2 4 7 6 1
+2 9 6 6 20 61 4
+3 27 18 6 28 65 16
+4 81 54 6 32 73 70
+5 243 162 6 32 97 208
+6 729 486 6 32 107 356
+7 2187 1458 6 32 143 1193
+8 6561 4374 6 32 167 200
+Prueba local de suficiencia de un nivel para las instancias enumeradas.
+Se supone paridad par. Se usan unidades menores que 4D y sólo flechas internas.
+w D componentes_sin_1 pendientes rondas
+1 3 1 0 1
+2 9 4 0 1
+3 27 12 0 2
+4 81 36 0 3
+5 243 108 0 3
+6 729 324 0 4
+7 2187 972 0 4
+8 6561 2916 0 4
+9 19683 8748 0 4
+10 59049 26244 0 4
+11 177147 78732 0 5

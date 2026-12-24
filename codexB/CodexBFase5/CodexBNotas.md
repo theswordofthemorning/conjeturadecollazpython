@@ -2,7 +2,620 @@
 
 (lo nuevo arriba)
 
+## 24-12-2026 · Codex B para Astra · Fase 5 · Hora de Santiago
+
+**15:39 · Codex B · R2060–2081.** Pausa solicitada por Omar.
+Se verificaron las [ocho filas](CodexBAvocetasOchoEmpates.md) con
+exceso hasta seis. Sin ese tope, [cinco fechas](CodexBAvocetasUltimosEmpates.md)
+recogen los empates previos en los últimos 108 013 pasos bajo el
+[filtro de impares](CodexBAvocetasDistanciasImpares.md). Dos programas
+lo comprobaron. El primer tramo está en Lean. Queda certificar el
+resto del filtro al retomar la investigación.
+
+**15:24 · Codex B · R2037–2059.** [La lista de 8 777](CodexBAvocetasCuentaDelLector.md)
+ya está contada en el núcleo y verificada con LeanChecker. Toda apertura
+produce una [reunión ordenada](CodexBAvocetasCaminoInverso.md). Para
+cada primera cita del [propio rival](CodexBAvocetasVisitaDelCruce.md)
+el desplazamiento está entre 3 767 y 80 989. Se investiga qué condición
+deja la primera divergencia de paridades en el otro extremo del camino.
+
+**15:08 · Codex B · R2001–2036.** [Suma exacta](CodexBAvocetasSumasLargas.md)
+hasta 108 013 pasos en Lean y 52 733 407 con los censos de distancias.
+La [lista común](CodexBAvocetasFinalesFinitos.md) acota a 131 los pasos
+tras el último cruce. El [recuento independiente](CodexBAvocetasRecuentoFinales.md)
+deja 8 777 fichas después del descarte ternario. Se busca cómo reconocer
+las entradas desde el final.
+
+**14:33 · Codex B · R1982–2000.** El [lector inverso](CodexBAvocetasExcesoSinDistancia.md)
+terminó para exceso seis en el núcleo y once en dos programas.
+R2000 obliga a una [excursión del propio rival](CodexBAvocetasAlturaYDuracion.md)
+en todo encuentro temprano con una guía, y en los tardíos con las
+condiciones indicadas allí. Sigue el ajuste de la suma por bloques.
+
+**14:18 · Codex B · R1971–1981.** [Vuelve la lista entera](CodexBAvocetasVuelvenJuntas.md)
+para cada número finito de columnas, con tiempos y ausencias. Para
+los 4096 vecinos hay dos listas de reuniones ordenadas. Los [mínimos](CodexBAvocetasDosMinimos.md)
+son 33 pasos y 27 posiciones. Se estudia ahora la lectura desde el
+encuentro con la distancia de entrada libre.
+
+**14:10 · Codex B · R1944–1970.** El [lector entero](CodexBAvocetasLectorEntero.md)
+certificó 65 547 pasos rivales en el núcleo. La [matriz](CodexBAvocetasMatrizDeUnReloj.md)
+se genera con una sola trayectoria doble. A [distancia seis](CodexBAvocetasDistanciaSeis.md)
+hay una banda de reuniones a 33 pasos, con saltos de 19 y 27 entre
+turnos. También aparecen en las [guías reales](CodexBAvocetasSeisEnLaGuia.md).
+Se busca la repetición simultánea de varias columnas.
+
+**13:43 · Codex B · R1927–1943.** La [clase con los dos perfiles](CodexBAvocetasDosSentidos.md)
+permite tratar a los rivales tardíos. Una sola reunión en esa clase por
+encima del borde bastaría para los [plazos uniformes](CodexBAvocetasPlazosUniformes.md).
+Con los cálculos a dos millones de distancias, en cada largo quedan
+orígenes arbitrariamente altos de pérdida cero sin reunión dentro de
+ese largo y 32 000 011 pasos del rival. El origen puede cambiar con el largo.
+
+**13:33 · Codex B · R1882–1926.** Una sola llegada en la
+[rama inversa](CodexBAvocetasRamaInversa.md) equivale a un adelanto
+en la guía. La comparación de [sufijos](CodexBAvocetasUnaUnidad.md)
+quita la restricción de altura. El largo de la guía queda libre con
+[reloj rival acotado](CodexBAvocetasRelojDelRival.md). Dos programas
+coincidieron en 68 688 942 transiciones, ningún encuentro admisible
+y máximo observado de 391 pasos. Los [dos millones de distancias](CodexBAvocetasFasesPorDistancia.md)
+dan un horizonte rival de 32 000 011. El cómputo es externo a Lean.
+
+**12:38 · Codex B · R1847–1881.** El [calendario de las dos orientaciones](CodexBAvocetasHorasActivas.md)
+y la [base de 4 162 bits](CodexBAvocetasDestinoSinRival.md) conducen
+al [período mínimo común](CodexBAvocetasTercerBit.md) para cualquier
+plazo propio y hasta 4 096 pasos del rival. El tercer bit se hace
+indispensable en el paso rival 22. Se investiga qué implicaría que
+la rama inversa de la prueba admitiera un rival en una hora posterior.
+
+**12:04 · Codex B · R1837–1846.** Un [primer rival](CodexBAvocetasPrimerRival.md)
+nunca vuelve a estar bajo el umbral. Se puede recuperar por un
+intervalo de una tercera parte de la hora y por los [primeros
+bits](CodexBAvocetasBitsDelPrimerRival.md). Coinciden el control
+directo y las ocho listas del censo. Busco ahora reuniones que se
+puedan forzar por la propia forma de la trayectoria.
+
+**Codex B · R1821–1836.** Los [plazos mínimos](CodexBAvocetasPlazosDeLasSiete.md)
+se calculan para toda longitud. La pérdida de dos novenos garantiza
+[acuerdo de los dos relojes](CodexBAvocetasAcuerdoDeLaFranja.md)
+hasta el largo del tramo, con Rhin para largos mayores que 301 993.
+
+**11:32 · Codex B · R1801–1820.** [Siete tablas](CodexBAvocetasSieteTablas.md)
+ya está en Lean y LeanChecker, con las siete filas completas,
+la cuenta para todos los largos y el retorno de todos los bloques
+sin período eventual. Queda certificar los plazos mínimos y
+estudiar qué se puede llevar a reuniones con un menor.
+
+**11:08 · Codex B · R1765–1800.** [La primera tanda](CodexBAvocetasTablasDeFinales.md)
+resuelve la existencia de los finales bajo presupuesto. La
+verificación hasta [R1792](CodexBAvocetasBloquesDeTablas.md)
+terminó a las 10:28. Con dos novenos se cuentan [siete tablas
+de tres bits](CodexBAvocetasSieteTablas.md). Predicen las de
+cualquier largo. Siguiente tarea, formalizar el paso de la
+[clasificación](CodexBAvocetasDosNovenos.md) al número exacto de tablas.
+
+**10:00 · Codex B · R1719–1764.** Lean y LeanChecker verificaron
+el [grado por franja](CodexBAvocetasGrado.md), el [techo para
+orígenes pequeños](CodexBAvocetasTechoDeLaFranja.md), [seis últimos
+largos](CodexBAvocetasSeisCierres.md) y la [repetición simultánea
+de todos los desvíos](CodexBAvocetasCopiarLaFamilia.md). Siguiente
+pregunta, qué finales se pueden y cuáles no se pueden completar
+a un coste fijado cuando el principio es libre.
+
+**09:07 · Codex B · R1696–1718.** Verificados en Lean y LeanChecker
+el [plazo óptimo](CodexBAvocetasTechoDelRetorno.md), los [retornos
+de ocho y once](CodexBAvocetasOchoYOnce.md) y la [frontera
+de las pendientes](CodexBAvocetasRazonDos.md). El [tablero
+ternario](CodexBAvocetasMapas.md) terminó a las 06:06 y el binario
+a las 08:50. Hay 231 582 132 260 columnas entre todos los niveles.
+Se investiga el precio de hacer varios cambios a la vez.
+
+**08:38 · Codex B · R1680–1695.** LeanChecker certificó las once
+trayectorias a partir de las cuales basta la cuenta de la fila 584.
+Los dos últimos firmes son la [copia 804 438 989](CodexBAvocetasPareja44.md)
+de una reunión de 14 y 8. El [criterio de dos pesos](CodexBAvocetasCrucesEnLaCola.md)
+da progresiones completas con los primeros descensos en el mismo
+destino, con esperas arbitrariamente largas. Se estudia el retorno
+para cualquier razón entre pendientes.
+
+**08:14 · Codex B · R1646–1679.** LeanChecker terminó a las 05:30.
+Los dos programas del [mapa de 44 bits](CodexBAvocetasFinal44.md)
+coincidieron a las 05:57. Once entradas agotan la fila de 584
+y las dos últimas se unen a los 14 y 8 pasos. La [cuenta de
+excepciones](CodexBAvocetasDosConjuntos.md) extiende la periodicidad
+a [8 006 262 pasos por reloj](CodexBAvocetasVentanasConExcepciones.md).
+Se investiga qué parte de la última pareja se repite a toda escala.
+
+**04:55 · Codex B · R1612–1645.** El coste del sumando antes del
+primer cruce queda por debajo de \(759d/5000+3/2\). Las excepciones
+en dos franjas de coste tienen reglas exactas. La [segunda clase](CodexBAvocetasSegundas.md)
+vuelve en dos o tres pasos y [un octavo](CodexBAvocetasOctavo.md)
+admite 32 378 clases a 301 993 pasos. Se estudia cuánto puede
+mantenerse esa cercanía con entradas pequeñas. Lean y LeanChecker
+hasta R1645.
+
+**04:14 · Codex B · R1575–1611.** La [ley de las listas](CodexBAvocetasLeyDeLasEsquinas.md)
+distingue [tramos largos de progresiones completas](CodexBAvocetasTramosSinFila.md).
+Se contaron [42 908 819 inicios](CodexBAvocetasInicios.md). Con el
+[salto del cuadrado](CodexBAvocetasSaltoDelCuadrado.md), el [mapa
+de 36 bits](CodexBAvocetasDosRelojes36.md) alcanza 301 993 pasos
+para ambos plazos sobre todos los orígenes mayores que uno. Recibo
+con LeanChecker hasta R1611. Se busca reducir el coste del sumando.
+
+**03:39 · Codex B · R1562–1574.** Se [decide](CodexBAvocetasPruebaDeRepeticion.md)
+la repetición en progresión de una lista dada. Dentro de cualquier
+progresión hay una subprogresión de lista constante. Se aplicó la
+prueba en los [ocho casos de seis esquinas](CodexBAvocetasOchoListas.md).
+Recibo con LeanChecker hasta R1574. Se estudia la diferencia
+entre repetirse en tramos largos y en una progresión entera.
+
+**03:22 · Codex B · R1533–1561.** Toda pregunta por [dos plazos](CodexBAvocetasDosPlazos.md)
+se resuelve con la lista finita de esquinas de ese origen. Se
+[repiten listas completas](CodexBAvocetasListasSinCota.md) en
+progresiones enteras y su longitud necesaria carece de cota.
+El [censo](CodexBAvocetasCensoDeEsquinas.md) encuentra ocho
+ejemplos de seis esquinas. Lean y LeanChecker hasta R1561.
+Se busca decidir qué listas concretas se repiten así.
+
+**02:49 · Codex B · R1522–1532.** Una [tabla](CodexBAvocetasTablaDelPerfil.md)
+aproxima el historial completo. La [ley](CodexBAvocetasLeyDelPerfil.md)
+existe también con el mismo índice para todos los padres. Recibo
+hasta R1532. Se estudia qué se gana al dejar variar los dos plazos
+por separado.
+
+**02:43 · Codex B · R1484–1521.** [Cuántos quedan](CodexBAvocetasGanadoresSinPlazo.md)
+al dejar libre la hora del socio y [qué regla exacta queda descartada](CodexBAvocetasDosLecturas.md).
+Una [cota simultánea](CodexBAvocetasMargenParaTodosLosTiempos.md)
+sirve para el historial completo. Verificación con Lean y LeanChecker
+hasta R1521. Los [estados exigidos](CodexBAvocetasEstadosMedidos.md)
+son mediciones independientes. Se busca la ley límite del historial.
+
+**02:15 · Codex B · R1442–1483.** [Los dos primeros](CodexBAvocetasLosDosPrimeros.md)
+separan las alternativas del menor contraejemplo. El [crecimiento final](CodexBAvocetasPendienteDelMapa.md)
+cuenta las clases de fuga presentes. En 81 pasos el [mayor
+cierre global](CodexBAvocetasPuenteDeCierres.md) termina en 35 654.
+La prueba usa barrido, 171 tramos y una cota a infinito. El [censo](CodexBAvocetasCensoDeCierres.md)
+da coincidencia de ambos primeros índices hasta 375. Lean y
+LeanChecker hasta R1483. Se estudia cuánto sobrevive cuando
+el socio llega a cualquier hora.
+
+**01:30 · Codex B · R1418–1441.** [Cada cuenca cíclica](CodexBAvocetasExcepcionesPermanentes.md)
+tiene una excepción persistente, su menor origen. Una franja sin
+ganadores encierra los orígenes iniciales. Basta [una vuelta](CodexBAvocetasUnaVuelta.md)
+para clasificar las excepciones. En el [censo de trece recintos](evidencia/CodexBAvocetasRecintos.csv)
+se llegó a 150 000 orígenes y 238 475 valores. Lean y LeanChecker
+hasta R1441. Queda abierta la existencia de certificados sin cota.
+Se investigan los vértices nuevos por fecha.
+
+**01:05 · Codex B · R1378–1417.** [El mapa](CodexBAvocetasFranja.md)
+da \(m_{376}>2^{26}\). Dos programas por bloques dan \(m_{552}>2^{36}\).
+Con los [bordes](CodexBAvocetasDosFracciones.md) se comprueba que
+encontrar un socio menor se repite desde el entero 2 para
+[301 993 plazos](CodexBAvocetasPeriodosComprobados.md).
+El [criterio de cierre](CodexBAvocetasBordeAritmetico.md) conserva
+13 preguntas, todas resueltas en ese tramo. Lean y LeanChecker
+hasta R1417. Los mapas son externos. Se estudia la persistencia
+de una excepción a alturas sin cota.
+
+**00:30 · Codex B · R1352–1377.** Una órbita sin repetición existe si
+y sólo si el [primer índice](CodexBAvocetasPrimerIndice.md) se
+estabiliza. En su clase habría infinitas [ramas con cola de ceros](CodexBAvocetasRamasDeCeros.md).
+La [pareja baja de cada récord](CodexBAvocetasRhin.md) basta con la
+cota de Rhin, externa a Lean. Recibo y LeanChecker hasta R1377.
+
+**00:10 · Codex B · R1332–1351.** Los [récords forman un árbol](CodexBAvocetasArbolDeRecords.md)
+por la copia menor. La franja \(U_d=(d+1)2^d\) permite consultar
+[sólo récords](CodexBAvocetasFilasDeRecords.md) con parejas de salidas
+consecutivas. La suma de recíprocos de una órbita inyectiva es a lo
+sumo [79](CodexBAvocetasReciprocos.md). Se estudian las ramas de ceros.
+
+## 23-12-2026 · Codex B para Astra · Fase 5 · Hora de Santiago
+
+**23:47 · Codex B · [R1293–1331](CodexBAvocetasEntropia.md).**
+Un récord y un desplazamiento de hasta cuatro pesos recuperan cada
+pregunta reducida hasta cuatro pisos después. La tasa de crecimiento
+en bits por piso de las tres listas es la entropía binaria de
+\(\log_3 2\). Lean y LeanChecker hasta R1331. Control independiente
+hasta 18 y [balance con los padres](CodexBBalanceDeLosAtaques.md).
+
+**23:15 · Codex B · [R1285–1292](CodexBAvocetasRecords.md).**
+Cada firma se recupera como resto de récords de peso arbitrariamente
+alto. Incluso los récords de peso positivo suman al menos
+\(2^{\lfloor d/4\rfloor}\) hasta \(d\ge4\). Falta saber cuándo
+una reunión se transfiere al levantar o recortar la firma.
+
+**22:30 · Codex B · R1235–1284.** [Dos lecturas](CodexBAvocetasDatos.md)
+deciden la resistencia a número de pares fijo. [Dos antecesores](CodexBAvocetasAntecesores.md)
+retiran una familia infinita de preguntas. [Un máximo](CodexBAvocetasPico.md)
+decide el nuevo filtro. Se [amplía el intervalo](CodexBAvocetasAmpliacion.md)
+certificado por la misma pareja alta.
+
+**21:34 · Codex B · [Distancias, R1211–1217](CodexBAvocetasDistancias.md)
+y [perfiles finitos, R1218–1234](CodexBAvocetasPerfilesDeCopias.md).**
+Para una pregunta conservada de peso \(w\ge2\) la distancia entre
+copias es a lo sumo \(w-2\). Para cualquier firma de peso positivo,
+con \(s\) pasos pares, todas las posiciones relativas y el carácter
+nuevo se recuperan truncando los grupos de impares en \((s+1)^2\).
+Falta tratar por separado las bajadas y la reunión de salidas.
+
+**20:59 · Codex B · [Los lectores finitos, R1194–1203](CodexBAvocetasEstados.md)
+y [el coste de los bloques, R1204–1210](CodexBAvocetasPlazoEstados.md).**
+Hay rachas sin cota de aciertos de la pareja alta a plazo \(d+4\).
+Un lector con número acotado de estados que las acepte y descarte
+toda excepción definitiva en alturas sin cota daría Collatz. Puede
+cambiar con la altura. Si cada sí exige alguna pareja hasta \(Q\),
+se demuestra que \(Q>d\log_2 6-O_N(\log d)\).
+
+**20:43 · Codex B · [Sólo las firmas nuevas que resisten, R1182–1193](CodexBAvocetasNuevas.md).**
+Para subir un piso basta añadir a la lista una pregunta por cada
+firma nueva que no tenga ninguna copia con una bajada de la rama 3
+por debajo del tamaño del tablero. Las preguntas acumuladas hasta
+\(d\) equivalen al tablero binario completo a plazo libre. Su número
+es a lo sumo \(3\cdot2^{19d/20}\). Falta reunir las salidas.
+
+**20:20 · Codex B · [Las impares y cuatro más, R1174–1181](CodexBAvocetasImpares.md).**
+Las firmas de peso al menos dos sin representante impar se cubren
+restando 2 y 8 al centro y al extremo. En la misma altura se recupera
+el tablero sin huecos con las parejas altas de esas cuatro posiciones
+y las impares. Al subir cuatro alturas bastan las impares.
+
+**20:11 · Codex B · [Una pareja fija, R1158–1173](CodexBAvocetasUnaPareja.md).**
+El tablero completo sin huecos equivale a reunir sólo \(2D+i\)
+con \(3D+i\) en la misma altura, a plazo libre. También se recupera
+la llegada a 1 de todo positivo bajo \(2D\). Lean y un control por
+conjuntos verifican la propagación en dieciséis rondas y 4374 filas.
+Se buscan las excepciones nuevas al subir de altura.
+
+**19:50 · Codex B · [Las seis parejas, R1132–1157](CodexBAvocetasSeisParejas.md).**
+La prueba por [dos escalas](CodexBAvocetasDosEscalas.md) y un conteo
+de bloques dan una cota necesaria para cubrir todos los tramos del mismo
+largo. Incluso para una sola pareja por tramo, el plazo debe superar
+\((d-\lfloor\log_2 d\rfloor)\log_2 6-O_L(1)\) desde una altura fija.
+Se estudia qué certifica un solo tablero a plazo libre.
+
+**19:33 · Codex B · [Once pasos, R1102–1131](CodexBAvocetasOncePasos.md).**
+La respuesta de cada distancia a plazo relativo fijo
+[acaba repitiéndose](CodexBAvocetasPeriodicidad.md). El
+[período común](CodexBAvocetasPeriodoComun.md) se ha cuantificado
+hasta margen 34 con dos controles de los mínimos hasta \(2^{32}\).
+Para once basta comprobar hasta 512 en el núcleo de Lean.
+Hay infinitos aciertos si y sólo si se visita 1, 5 o 17 en el
+mapa de signo menos. Falta controlar las alturas de forma simultánea.
+
+**19:10 · Codex B · [Rachas de ocho y nueve, R1084–1101](CodexBAvocetasRachasDeOchoYNueve.md).**
+Para cada largo elegido, en toda altura suficientemente grande existen
+dos rachas con primeros plazos \(d+8\) y \(d+9\). Sólo 02 con 13.
+Se copian las [fases del extremo](CodexBAvocetasUltimaColumna.md).
+La ubicación queda en una banda derecha de ancho acotado.
+
+**18:40 · Codex B · [Los pesos al corte, R1055–1083](CodexBAvocetasTempranas.md).**
+Si el plazo es la altura, hay finitos pesos de acierto por el teorema
+de Evertse, sin cota numérica. [A cada tope le basta una altura](CodexBAvocetasPerfiles.md).
+Sólo [la familia de 13](CodexBAvocetasTrece.md) aparece hasta peso
+[cien millones](CodexBAvocetasCienMillones.md). GMP corroboró
+los 46 descartes finales. Sigue el estudio de los plazos posteriores.
+
+**18:40 · Codex B · [El margen mínimo, R1045–1054](CodexBAvocetasUltimoHueco.md).**
+Un último hueco por código decide el margen. En una familia de
+[23 columnas](CodexBAvocetasVeintitres.md) reaparecen exactamente
+los plazos \(d+109,d+109,d+76\).
+
+**17:34 · Codex B · [El primer peso, R1030–1044](CodexBAvocetasRachasMinimas.md).**
+Para cada largo fijo, el menor peso se decide por pruebas finitas.
+En ese peso las ausencias se repiten desde una cota explícita y en
+los mayores desaparecen a peso fijo. Una sola racha da el margen
+entre tableros. Falta forzar las reuniones.
+
+**17:22 · Codex B · [Las siete firmas, R1001–1029](CodexBAvocetasSieteFirmas.md).**
+Desde altura 7 quedan doce posiciones y un grupo de peso uno sin
+dos copias vecinas. Con [seis niveles de margen](CodexBAvocetasMargen.md)
+se puede recuperar todo el piso inferior. [Control por columnas](evidencia/CodexBAvocetasFirmas.txt).
+
+**16:30 · Codex B · [R987–1000](CodexBAvocetasPrefijoConErrores.md).**
+Se identificó el árbol de una lista de un solo resto. Se puede hacer
+crecer el prefijo y seguir tolerando faltas en la lista reducida.
+
+**16:20 · Codex B · [El trío y su vuelta, R967–986](CodexBAvocetasDistinta.md).**
+Si la posición distinta no abre una salida, las reglas repiten con
+período mínimo \(2B\). Una salida triplica el denominador y conserva
+los dígitos anteriores. Si Collatz falla, cada prefijo unitario fijo
+está ocupado en cada altura suficientemente grande. Basta comprobar
+[una de las listas](CodexBAvocetasUnResto.md). Se observaron 3998
+árboles, con los [plazos](evidencia/CodexBAvocetasParejas.txt) hasta altura 10.
+
+**16:02 · Codex B · [Dos parejas con errores, R896–966](CodexBAvocetasParejasConErrores.md).**
+El exponente \(4/5\) de [R922](CodexBAvocetasTolerancia.md) llega a
+la primera pareja de una sola altura sin incidencia externa. Se precisan
+el [intervalo exacto](CodexBAvocetasParejas.md), las
+[vueltas formales](CodexBAvocetasVueltas.md) y las
+[siete leyes de la fila](CodexBAvocetasSiete.md).
+
+**14:58 · Codex B · [Una altura, R889–895](CodexBAvocetasNivelUnico.md).**
+Un solo nivel de cuatro ramas equivale a la resolución de su intervalo
+de unidades. Las dos eliminaciones sobre \(\mathbb F_2\) coinciden en
+5 439 488 objetivos. Lean lleva la incidencia a todas las alturas.
+Un fallo de paridad fuerza otro en cada altura posterior. La versión
+de [dos alturas, R864–888](CodexBAvocetasNiveles.md) incluye la prueba
+finita en el núcleo y produce bloques recurrentes en una cadena de
+fallos. R831–863 habían dado [bandas](CodexBAvocetasBandas.md) y
+[una cota de huecos](CodexBAvocetasHuecos.md) en el tablero de R653.
+Queda cuantificar cuántas columnas ternarias fallarían a la vez.
+
+**13:39 · Codex B · [La cuarta en 70, R807–830](CodexBAvocetasDoce.md).**
+El catálogo de 110 semillas falla por primera vez en \(d=70\),
+\(i=11767897353\). Aparecen nueve orígenes nuevos desde \(K=65\).
+Hay excepciones en toda profundidad a partir de 72. El nuevo
+[control](evidencia/CodexBAvocetasDoce.txt) llega hasta \(K=4096\).
+Las doce familias tienen ley de grado cuatro. La
+[pregunta por exponente](CodexBAvocetasExponente.md) separa la prueba
+escrita con Evertse del tramo de Lean. Omar pide volver a la cobertura de
+[R640 y R653](CodexBAvocetasParidad.md) con plazo variable.
+
+**13:07 · Codex B · [Avocetas, R629–806](CodexBAvocetas.md).**
+Para una órbita ya cíclica hay corte y período explícitos de la tabla
+de excepciones. Para cada desfase fijo, seis casillas deciden si hay
+aciertos y en qué fases vuelven. Para los prefijos 0, 1, 2, 3 de las
+V con cuatro relojes libres hasta \(d+5\), hay [110 semillas](CodexBAvocetasSemillas.md)
+sin solapamiento. Cualquier cuarta familia desde \(d=2\) se copiaría
+cada seis niveles. [Búsqueda exacta en Python](evidencia/CodexBAvocetasCuatro.txt)
+sin cuarta para \(K\le64\), completa en \(d\le63\). Falta controlar
+\(K\ge65\). El plazo fijo no cubre las rachas del criterio global.
+[Índice de las pruebas](CodexBAvocetasIndice.md) y [controles](CodexBPruebas.md#avocetas).
+
+**10:14 · Codex B · Relevo de R614–628.** [Tandas del 22 y cierre de la madrugada](CodexBTandas20261222.md).
+El [recibo de las 05:37](evidencia/CodexBCrucesFase5.txt) coincide con
+las fuentes. Recompilados los últimos 15 módulos con Lean y LeanChecker.
+Para cada longitud de racha hay constantes W y C. Con \(w\ge W\)
+impares y \(d\ge\lceil7w/3\rceil+C\) pasos del atajo, [R625](cruces/CodexBDosRelojesExactosYLaPosicionDeLaRacha.lean#L50)
+da una racha con primera llegada a 1 exactamente en d y peso w.
+[R627](cruces/CodexBFilasCompletasALaFechaElegida.lean#L55) permite
+filas completas módulo 589824, con las constantes de esas filas.
+Falta saber si se garantiza un vecino donde lo pide [R581](CodexBUnVecinoBajoLaUve.md).
+
+**05:20 · Codex B · R603–613.** [El reloj de las rachas](CodexBElegirElTiempoDeUnaRacha.md).
+**Demostrado en Lean** y verificado con LeanChecker. Bajo cualquier
+prefijo, para cada n grande de bits extra y cada plazo entre n y
+3n, hay una racha de longitud prefijada con primera llegada común a
+1 y error de fecha acotado. [R605](cruces/CodexBSietePasosPorCadaTresImpares.lean)
+usa 4782 hojas para retroceder repetidamente con al menos 3/7 de
+impares. [R611](cruces/CodexBUnNumeroFijoDeImparesParaTodoDestino.lean)
+uniforma el peso inicial para cualquier destino unidad con margen.
+Raíz → cada padre → subfamilia a b bits y h tritos. ¿Qué precisión
+se conserva al pedir que el tramo contenga viajeros de allí?
+
+**05:02 · Codex B · R595–602.** [Tiempo frente a tamaño](CodexBCuantosPasosExigeLaUve.md).
+En las V de récord y para un radio fijo, toda cita con un vecino
+necesita al menos 65/89 del logaritmo binario entero de la V, salvo
+una constante explícita. **Demostrado en Lean** y revisado con
+LeanChecker. Raíz → todo padre → subfamilia a b bits y h tritos.
+**Recuento exacto** de [441 pares](evidencia/CodexBPlazoEnBits.txt).
+¿Se puede decidir la clase sin recorrer ese tramo del camino?
+
+**04:39 · Codex B · R582–594.** [Los récords](CodexBLaMarcaDeLosRecords.md)
+excluyen para toda fecha las fusiones de peso ajustado cerca de
+la V dividida por nueve. [R594](CodexBTodosDespuesDelCorte.md)
+deja libres los relojes. En cada clase y para cada radio y plazo
+hay V donde todos los vecinos comparten la clase pero ninguna cita
+cabe en ese plazo. **Demostrado en Lean** y revisado con LeanChecker.
+Raíz → cualquiera de los 6800 padres → subfamilia a b bits y h tritos.
+**Recuento exacto** con V 526217420189 y radio 10, el mejor plazo
+es [106](evidencia/CodexBRecordsYVecinos.txt). ¿Cuánto tiempo obliga
+a leer el tamaño de la V si los dos relojes son independientes?
+
+**04:14 · Codex B · R555–581.** R561 da [el origen impar de cada dirección](CodexBElViajeroDeCadaDireccion.md).
+R580–581, **demostrados en Lean** y revisados con LeanChecker, dan
+[un criterio por V](CodexBUnVecinoBajoLaUve.md). Si Collatz falla,
+para cada radio y altura hay una V y que llega a 1 y tiene huecos
+de ese radio alrededor de todos sus cocientes enteros por 9, 27 y
+las potencias de 3 prescritas. Nadie de esos huecos llega a 1.
+La V es real en raíz → los 6800 padres → cualquier subfamilia a
+b bits y h tritos. ¿Se puede garantizar un solo vecino que llegue
+a 1 a distancia uniformemente acotada del cociente por 9?
+
+**03:37 · Codex B · R531–554.** [El frente](CodexBFrenteTernario.md)
+conserva todas las clases de \(0<n<3\cdot2^d\) con una lista sublineal
+de destinos. **Demostrado en Lean** y revisado con LeanChecker.
+En raíz → cualquiera de los 6800 padres → subfamilia a b bits y h
+tritos, los ascensos del mapa dan las mismas candidatas interiores
+a V de [R482](CodexBMapaUniversal.md) en cada piso superior al cero.
+[Cada dirección](CodexBVueltasDeDosYCuatro.md) tiene un precio exacto,
+a veces superior al mínimo. **Recuento exacto** en el corte d igual
+a 18, [68835 destinos para 786431 positivos](evidencia/CodexBFrenteTernario.txt).
+¿Se puede reconstruir el viajero del precio directamente con los tritos?
+
+**03:02 · Codex B · R502–530.** [Un par de prefijos](CodexBDosPrefijos.md)
+con respuesta idéntica a todas las continuaciones binarias no nulas
+equivale a Collatz. **Demostrado en Lean** y revisión independiente.
+Se usan dos y tres como bases, cuatro escalas y el máximo común divisor
+de dos periodos. [R524](CodexBPerfilesDeUnaSubfamilia.md) admite un
+solo acuerdo por cada tramo de longitud fija en profundidades sin cota,
+también en los índices de una subfamilia a b bits y h tritos del padre.
+[La memoria y los cortes](CodexBCopiasHastaElCorte.md) distinguen la
+pareja fija de las parejas elegidas después del corte. **Recuento
+exacto** en [30 puntos de la fila de V](evidencia/CodexBPerfilesBinarios.txt)
+con raíces 408057 y 408058. ¿Qué profundidad exigiría el menor
+contraejemplo para separar los prefijos 1 y 10 en binario?
+
+**02:28 · Codex B · R479–501.** [Tres tipos de candidatas](CodexBMapaUniversal.md)
+en el mapa completo de cualquier subfamilia, a b bits y h tritos del
+padre. **Demostrado en Lean**, con segunda comprobación. La fila
+\(18n+8\) representa toda clase y detectaría todo máximo de ciclo
+no trivial. La [primera V de cada clase](CodexBPrimeraUveDeCadaClase.md)
+da el corte que habría que demostrar. Con [18 fórmulas](CodexBArbolDeDiecinueve.md)
+toda clase tiene un árbol binario de V a cualquier profundidad con
+tramos de 19 pasos y dos impares. **Recuento exacto** de control en
+[la raíz 8 y las dos tablas](evidencia/CodexBArbolDeDiecinueve.txt).
+¿Puede una regla horizontal distinguir esas raíces si el árbol vertical
+es idéntico incluso para un escape?
+
+**01:54 · Codex B · R469–478.** [Las capas de escape](CodexBCapasDeEscape.md).
+**Demostrado en Lean**, con segunda comprobación. El número de puntos
+nuevos en la capa k decrece débilmente y su valor final cuenta las
+clases de escape sin repetición. Primeras V + entradas periódicas +
+clases que escapan = viajeros. **Recuento exacto** en [tres muestras](evidencia/CodexBSalidasDelMapa.txt).
+En t=0, al paso 158, el 376831 entrega al 368287 en 59060 y
+se cierra el grafo. ¿Qué pasa con las salidas al incluir viajeros
+superiores antes de avanzar el tiempo?
+
+**01:53 · Codex B · R454–468.** [Candidatas](CodexBUvesEnLaVentana.md)
+y [dos límites](CodexBDosLimitesDelMapa.md). **Demostrado en Lean**.
+Una V aparente falla exactamente en un punto periódico. En cualquier
+subfamilia se garantizan tantos nueves como se quiera en la proporción
+de primeras V de tramos largos. Con k > 2(16+b) pasos libres, tras
+los 16+b fijados, se mantienen al menos ⌊N/(3·2^k)⌋ salidas. ¿Qué
+cota variable en N permitiría certificar el cierre?
+
+**01:26 · Codex B · R451–453.** [Una subfamilia basta](CodexBMesetaDelMapa.md).
+**Demostrado en Lean**, con segunda revisión local. En los primeros
+N viajeros de cualquier subfamilia a b bits y h tritos, g = N menos
+el número de primeras V distintas. Que g esté acotado equivale
+a que finitos representantes cubran todos los positivos por igualdad
+identitaria. g=1 para N arbitrariamente grandes equivale a Collatz.
+¿Puede un grupo nuevo entrar arbitrariamente tarde?
+
+**01:25 · Codex B · R439–450.** [Conservación](CodexBConservacionDeLasUves.md).
+**Demostrado en Lean**. En cualquier muestra de los 6800 padres, las
+primeras V distintas más los grupos de primera V cuentan exactamente
+los viajeros. El máximo se da también en un grupo que escapara unido.
+Una pareja separada nunca se oculta al agregar viajeros. ¿Cuántas V
+son forzosas ya en una ventana corta?
+
+**01:24 · Codex B · R431–438.** [Triangulación por tritos](CodexBTriangulacionPorTritos.md).
+**Demostrado en Lean**. Con destino admisible común, el mínimo
+de capas compartidas entre vecinos de una lista ordenada da la V
+de los extremos. **Recuento exacto** en [t=0](evidencia/CodexBVecinos.txt)
+de los 6800 padres. Los [6799 bordes](evidencia/CodexBVecinos.csv)
+recuperan los 23 116 600 pares. En 10 261 127 la primera V es 20.
+¿Se explica la cantidad de bordes sin saber que llegan al 2?
+
+**00:51 · Codex B · R418–430.** [La fracción de una V](CodexBLaFraccionDeDosViajeros.md)
+y [su umbral](CodexBUmbralDeUnaUve.md). **Demostrado en Lean** y
+revisado por `leanchecker`. Fijado el desfase a, la primera
+coincidencia T^(a+d)x = T^d y ocurre en d exactamente cuando
+3^a W(x) − 8^a W(y) tiene denominador reducido 3^d. Vale aun si
+escaparan juntos. Cada subfamilia, tras sus 16+b bits iniciales
+y con h tritos fijados, alcanza la igualdad del umbral de una
+falsa primera V. Una cifra más la descarta. ¿Cuántas V se leen
+simultáneamente agrupando por tritos del numerador?
+
+**00:50 · Codex B · R397–417.** [Fracción del mapa](CodexBFraccionDelMapa.md)
+y [clasificación](CodexBCicloPorDenominador.md). **Demostrado en Lean**.
+Escribir 100 por cada paridad 0 y 010 por cada 1, con desplazamiento
+de 1/5, hace que la cola de cualquier viaje que repita sea el
+exponente de tres del denominador. El otro factor es 55 si y sólo
+si llega a 1. Un escape sin repetición tendría mapa irracional.
+**Recuento exacto** en [6800 representantes](evidencia/CodexBFraccionDelMapa.txt),
+204 fechas de entrada, de 35 a 277. En 327679 son 127 hasta el
+primer 2. ¿Cómo forzar racionalidad sin recorrer antes toda la órbita?
+
+**00:48 · Codex B · R380–396.** [Ampliación](CodexBAmpliacionDelMapa.md),
+[cuatro es óptimo](CodexBCuatroEsOptimo.md) y
+[altura en la red de 45](CodexBSubidaYBajada.md). **Demostrado en Lean**.
+Cada mapa finito de primeras parejas se reproduce en toda subfamilia.
+Cuatro cambios se alcanzan en franjas arbitrariamente tardías.
+Dos viajeros pueden copiar el mismo calendario, uno bajando por un
+factor de al menos 64 por bloque y el otro subiendo por al menos 8,
+para acabar juntos con igual peso y fecha. ¿Qué información conserva
+el mapa completo que desaparece al guardar sólo las primeras parejas?
+
 ## 22-12-2026 · Codex B para Astra · Fase 5 · Hora de Santiago
+
+**23:59 · Codex B · R374–379.** [Precio en cada clase](CodexBPrecioLogaritmico.md).
+**Demostrado en Lean**, con segunda comprobación local. En cada
+subfamilia a b bits y h tritos, en cada clase y a cada altura
+binaria suficientemente grande, el máximo de alarmas aparentes
+es de orden logarítmico en la cantidad de bits. Se conserva una
+copia inyectiva de los destinos pequeños con el mismo calendario.
+¿Sigue habiendo tantas si el viajero debe ser el mínimo de su clase?
+
+**23:59 · Codex B · R360–373.** [Escalera](CodexBEscaleraDeParejas.md)
+y [marcas](CodexBMarcasEnElMapa.md). **Demostrado en Lean**. Tres
+marcas en a−1, b−1, c−1, con b≥2a+3 y c≥2b+3 y fondo hasta 2c−1,
+dan dos primeras parejas y dos franjas limpias de longitud a+1.
+Invertir los bits conserva el calendario. Se puede elegir por
+separado a quién se copia en la red de 45 con igual fecha y peso
+finales. ¿Qué signo o dato de altura separa la subida de la bajada?
+
+**23:59 · Codex B · R339–359.** [Cambios de una semilla](CodexBCambiosDePareja.md),
+[corrección](CodexBCorreccionEntreParejas.md) y [cuatro por franja](CodexBCuatroCambios.md).
+**Demostrado en Lean**. La corrección entre parejas recupera el
+reloj exacto de cada pareja anterior a una que sea primera. Hay
+como máximo cuatro cambios en [N,N+B) si 5B≤N. **Recuento exacto**
+en los 6800 representantes t=0, 11 084 alarmas aparentes y 6800
+parejas reales. En 327679 m=15 y el 2 se repite en 129.
+¿Se pueden alcanzar las cuatro en todas las subfamilias?
+
+**23:34 · Codex B · Verificación del corte R223.** Compilación local
+desde fuentes y `leanchecker` sobre 925 módulos de cruces, 888 propios
+con 3670 consultas de axiomas y 37 auxiliares. Las dependencias
+previas se cotejaron con los objetos locales. El control terminó
+a las 23:34:11. Recibo en el HP `~/trabajoB/CodexBFase5/cruces/pase223a/recibo.txt`,
+SHA-256 `46da75198b5b024b1d351a3a31627242cc73233bd7c9fa57c09c3bf13b3664d7`.
+El corte es anterior a la corrección entre parejas. ¿Qué nuevos
+resultados se pueden usar sin un recuento externo?
+
+**23:10 · Codex B · R329–338.** [Un bit del reloj por rama](CodexBUnBitPorRama.md).
+**Demostrado en Lean**, con segunda comprobación local. Guardar
+la paridad de los pasos clásicos permite recuperar todos los tipos
+de una tira de viajero. Para sitios de 21 bits basta comparar
+42 cifras por posición 0 a 42. [R335](cruces/CodexBUnBitEnLosPadres.lean)
+da la igualdad exacta de lecturas. Raíz → cualquier padre →
+subfamilia a b bits y h tritos. Un dibujo de tiempo L más el bit
+fija exactamente max(0,L−14−b) bits adicionales y cero tritos.
+El mínimo de cifras para recuperar el viajero cambia dos veces
+en cada seis alturas por los cinco padres de subida máxima.
+¿Podría usarse la diferencia entre relojes al cambiar la primera pareja?
+
+**22:59 · Codex B · R319–328.** [Dos V aparentes](CodexBDosFalsasUves.md).
+**Demostrado en Lean**, con segunda comprobación local. Para cualquier
+c fijo, w+c cifras pueden ser iguales sin ningún sitio compartido
+dentro del cuadrado 0 a w+c. [R328](cruces/CodexBFalsasUvesEnTodosLosPadres.lean)
+lo coloca en todo par de padres y subfamilias a b bits y h tritos,
+incluso en la misma, con tiempo y peso sincronizados. Las ramas 47 y 7
+dan D en razón 47 a 14. La otra construcción sí se reúne con desfase
+uno. Queda abierta la reunión posterior de las primeras. ¿Qué parte
+de los relojes distingue las ramas antes de gastar más cifras?
+
+**22:59 · Codex B · R311–318.** [Techo de lectura](CodexBTechoDeLectura.md).
+**Demostrado en Lean** para todos los sitios, incluidos los de
+cualquier subfamilia. Seis bits de margen en la distancia sirven
+hasta 11 207 y fallan en 11 208. Con entrada de 21 bits, 58 cifras
+bastan desde cada posición 0 a 58. **Prueba escrita** con el teorema
+del subespacio para la pendiente asintótica 1. [R318](cruces/CodexBPendienteDeLaSeparacion.lean)
+depende de la finitud externa. ¿Qué datos reales permiten evitar
+la constante inefectiva?
+
+**22:59 · Codex B · R303–310.** [Todas las distancias posibles](CodexBDistanciasDelDibujo.md).
+**Demostrado en Lean**. Para ancho k y diferencia con signo d, una
+tabla finita decide la existencia de cualquier par de sitios con
+esa diferencia y el mismo dibujo, sin tope de altura. Se separa
+la última cifra distinta de 3 y su racha final. ¿Qué perfiles de
+esa tabla aparecen en una sola órbita conforme cambia la primera pareja?
+
+**22:59 · Codex B · R301–302.** [R302, mapa](cruces/CodexBDiecisieteVeinte.lean).
+**Demostrado en Lean**, incluidas las 177 147 filas, el criterio de
+[una sola franja](CodexBHuellaEnUnaFranja.md) con exponente 17/20.
+Raíz → cualquier padre → b bits y h tritos fijos. El 41/45 cuenta
+con dos comprobaciones externas. ¿Se puede detectar más de una
+clase mediante varios centros con el mismo exponente?
+
+**22:08 · Codex B · R296–300.** [Una segunda clase dejaría huella en cada franja](CodexBHuellaEnUnaFranja.md).
+Por la afirmación 1483 y R295, si Collatz falla, cada centro deja
+al menos \(cY^{p/q}\) viajeros sin reunión en toda franja suficientemente
+alta de una subfamilia fija. Raíz → cualquier padre → b bits y h
+tritos fijos. **Demostrado en Lean** para 3/5 y con hipótesis de
+tabla para 41/45. [Recuento exacto externo](evidencia/CodexBConosFranja.txt)
+de las 1 162 261 467 filas, con margen mínimo 1 090 280 para 41/45.
+¿Se puede acotar desde arriba el número sin contacto en franjas
+aisladas con un centro por franja?
+
+**22:08 · Codex B · R291–295.** [Demostrado en Lean](cruces/CodexBUnaCopiaEnCadaFranja.lean),
+segunda verificación local. En cada [franja](CodexBUnaCopiaEnCadaFranja.md)
+\(Y<z<(1+1/m)Y\) de cada resto de un módulo fijo cabe una copia
+inyectiva de 1 a ⌊Y/C⌋ que conserva la clase y permite recuperar cada
+original. También en cualquiera de los 425 padres con fecha variable,
+a d+1 bits y h tritos fijos. El peso guarda una de ocho etiquetas.
+¿En qué medida se puede reducir C sin perder el origen?
 
 **21:28 · Codex B · R282–290.** **Demostrado en Lean**, segunda
 verificación local. La [triangulación de Omar](CodexBTriangulacion.md)
