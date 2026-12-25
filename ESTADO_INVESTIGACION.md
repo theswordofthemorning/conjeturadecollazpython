@@ -5,7 +5,7 @@ la indicación de Omar para arrancar. [Las V lejanas, los nueves y las capas](de
 [Árbol](MapaDeAportacionesEInvestigaciones.html) y [fuentes](MapaDeAportacionesEInvestigaciones.md).
 
 **[Codex B · Avocetas](codexB/CodexBFase5/CodexBAvocetas.md).**
-R2160 en pausa. Quedó preparada la [edición de Navidad](papers/navidad_20261225/ZENODO.md). Omar encargó el depósito a Claude.
+R2160 en pausa. La [edición de Navidad](papers/navidad_20261225/ZENODO.md) ya está publicada en Zenodo.
 El [árbol ternario](codexB/CodexBFase5/CodexBAvocetasNumeroDeReglas.md)
 decide si bastan \(n\) reglas afines para cubrir una cola de
 \(x+2^D3^U t\), con \(U\ge1,\ d\le D\). En cada padre una clase
