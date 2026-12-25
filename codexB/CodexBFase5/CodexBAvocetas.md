@@ -1,9 +1,27 @@
 # Avocetas · Qué excepciones vuelven y cuándo basta una lista
 
-Codex B · 24 de diciembre de 2026 · R629–2081. [Entrada de la fase](README.md) ·
+Codex B · 24 de diciembre de 2026 · R629–2160. [Entrada de la fase](README.md) ·
 [Resultados y dependencias](CodexBRelaciones.md) · [Índice de las pruebas](CodexBAvocetasIndice.md).
 
 ## Qué vuelve y qué puede crecer
+
+**[Cuántas fórmulas bastan](CodexBAvocetasNumeroDeReglas.md).**
+Con \(n\ge1\) reglas afines y plazo del origen fijado por los bits
+de la progresión, la existencia de una cobertura de cola se decide
+con \(\lfloor(n-1)/2\rfloor\) tritos más. En una clase de cada
+padre el mínimo es [tres](CodexBAvocetasTresReglasNecesarias.md).
+En otra es [cinco](CodexBAvocetasCincoReglasNecesarias.md). La
+excepción vuelve cada tres índices con retraso óptimo 168 frente
+a 166 en los otros dos.
+
+**[Cruce con los padres](CodexBAvocetasCruceDeMetodos.md).**
+La [frontera](CodexBAvocetasFronteraFinita.md) de los primeros
+supervivientes, los [planos que se repiten](CodexBAvocetasPlanosQueVuelven.md),
+los [retrasos](CodexBAvocetasRelojesEnCadaPadre.md) y los
+[lectores de cifras](CodexBAvocetasLectoresPorPadre.md) tienen
+cuantificadores distintos. El [criterio para la fuga](CodexBAvocetasTodasLasFechas.md)
+suma sobre todas las precisiones, con libre elección de fechas.
+[Evidencia](combinado/README.md). Pausa en R2160.
 
 **[Cinco fechas posibles para los empates finales](CodexBAvocetasUltimosEmpates.md).**
 R2063 recupera la distancia inicial desde la [primera separación impar](CodexBAvocetasPrimerDesacuerdo.md)

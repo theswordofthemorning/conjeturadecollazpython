@@ -92,7 +92,24 @@ En [Gatas y Ratón](depuracion/zorro20261213/CONTINUACIONES.md), bajo las hipót
 
 Para consultar las **3342 afirmaciones y las 365 tandas de fase 4** basta abrir el [mapa Complex](depuracion/mapa20261011/MapaDependenciasComplex.html#fase4) en un navegador local. Los datos van incluidos en el HTML.
 
-La copia de [afirmaciones.db](afirmaciones.db) en Git LFS corresponde al 18 de diciembre de 2026 y contiene 2893 afirmaciones. Para obtener la versión del 20 de diciembre, de unos 660 MiB, se puede regenerar desde el [registro](depuracion/coherencia20260913/registro.json), los [lotes de fase 3](depuracion/zorro20261213/series.json) y la [planilla de fase 4](depuracion/fase4_20261218/tandas.json). Una referencia histórica requiere el archivo `../zootheorem/verify/verify_strata.py` del [repositorio compañero](https://github.com/theswordofthemorning/zootheorem). Desde la raíz del laboratorio se ejecuta
+El [cruce de Avocetas y los padres](codexB/CodexBFase5/combinado/README.md)
+del 24 de diciembre de 2026 añade 381819 observaciones a
+`ataque_combinado` en [afirmaciones.db](afirmaciones.db).
+La vista `ataque_catalogo` reúne 3342 afirmaciones aunque la tabla
+original de la copia del 18 de diciembre conserve sus 2893 filas.
+Para incorporar el cruce a una copia anterior sin reemplazarla se usa
+
+~~~sh
+python3 -I -B codexB/CodexBFase5/combinado/registro.py --raiz "$PWD" --base afirmaciones.db
+~~~
+
+La regeneración completa usa el [registro](depuracion/coherencia20260913/registro.json),
+los [lotes de fase 3](depuracion/zorro20261213/series.json), la
+[planilla de fase 4](depuracion/fase4_20261218/tandas.json) y el
+[registro del cruce](codexB/CodexBFase5/combinado/registro.json).
+Una referencia histórica requiere el archivo `../zootheorem/verify/verify_strata.py`
+del [repositorio compañero](https://github.com/theswordofthemorning/zootheorem).
+Desde la raíz del laboratorio se ejecuta
 
 ```sh
 python3 -B guardarafirmaciones.py

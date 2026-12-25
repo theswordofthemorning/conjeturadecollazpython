@@ -242,11 +242,19 @@ descarga.
 
 ## Avocetas
 
-Para [R629–2081](CodexBAvocetasIndice.md) se compilaron 1453 módulos
-nuevos con Lean 4.35.0-rc2 y se revisaron con LeanChecker. Las 5428
+Para [R629–2160](CodexBAvocetasIndice.md) se compilaron 1532 módulos
+nuevos con Lean 4.35.0-rc2 y se revisaron con LeanChecker. Las 5720
 consultas nuevas `#print axioms` están incluidas en el recibo acumulado
 de los cruces. Las comprobaciones de enlaces también contrastan el
 índice generado con las cabeceras de los módulos.
+
+El [cruce con los padres](combinado/README.md) añade en R2082–2160
+79 módulos con 292 consultas. El recibo completo de cruces llega a
+2827 módulos propios y 11532 consultas, con otros 46 auxiliares.
+Las ausencias a fecha 16 de las dos colecciones de 6800 ejemplos
+se contrastan fuera del núcleo. Las implicaciones de esas premisas
+están en [R2144](cruces/CodexBAvocetasElPasoDeTodaSubreglaEnLosPadres.lean), [R2155](cruces/CodexBAvocetasUnaSolaExclusionParaLasCincoEnLosPadres.lean)
+y [R2156](cruces/CodexBAvocetasLaCifraExcepcionalFijaLosDosRetrasos.lean).
 
 En [R1059–1065](CodexBAvocetasTempranas.md) la estimación `Sumas` queda
 explícita como hipótesis en Lean. Su deducción del teorema de Evertse

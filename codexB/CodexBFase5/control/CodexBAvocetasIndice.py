@@ -250,9 +250,19 @@ PARTES = [
     (2068, "OchoEmpates", "Los ocho empates de la fase completa"),
     (2072, "UltimosEmpates", "Cinco fechas posibles para los empates finales"),
     (2080, "DistanciasImpares", "Dos clases impares y el primer tramo certificado"),
+    (2082, "CruceDeMetodos", "El cruce de los métodos sobre los mismos orígenes"),
+    (2098, "FronteraFinita", "Todos los plazos en los primeros supervivientes"),
+    (2106, "RelojesEnCadaPadre", "Una regla en cada progresión y los retrasos necesarios"),
+    (2121, "SieteReglas", "Siete esquinas al cambiar el origen"),
+    (2122, "LectoresPorPadre", "Errores de un lector con memoria fija"),
+    (2123, "PlanosQueVuelven", "Cuándo se repiten las respuestas de un plano entero"),
+    (2133, "TresReglasNecesarias", "Tres identidades necesarias en cada padre"),
+    (2145, "NumeroDeReglas", "Decidir si bastan n reglas para cubrir una cola"),
+    (2152, "CincoReglasNecesarias", "Cinco reglas y dos retrasos que se repiten"),
+    (2157, "TodasLasFechas", "Un presupuesto común para todas las fechas"),
 ]
-ULTIMO = 2081
-CABECERA = re.compile(r"^/- Codex B · R(\d+) · Avocetas\. (.+) -/$", re.M)
+ULTIMO = 2160
+CABECERA = re.compile(r"^/- Codex B · R(\d+) · Avocetas\. ((?:(?!-/|/-)[\s\S])+?) -/$", re.M)
 
 
 def modulos():
@@ -269,7 +279,7 @@ def modulos():
         consultas = len(re.findall(r"^#print axioms\b", fuente, re.M))
         if not consultas:
             raise ValueError(f"Faltan consultas en {archivo.name}")
-        datos[numero] = archivo.name, frase.replace("|", r"\|"), consultas
+        datos[numero] = archivo.name, frase.replace("\n", " ").replace("|", r"\|"), consultas
     previstos = set(range(PARTES[0][0], ULTIMO + 1))
     if set(datos) != previstos:
         raise ValueError(f"Revisar el intervalo de módulos {sorted(previstos ^ set(datos))}")

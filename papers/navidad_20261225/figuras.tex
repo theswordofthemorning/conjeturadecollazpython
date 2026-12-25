@@ -1,0 +1,80 @@
+% Dibujos de los recorridos y los árboles del artículo.
+\newcommand{\avoceta}[1][1]{%
+\begin{tikzpicture}[scale=#1,line cap=round,line join=round]
+ \fill[hielo] (1.38,1.47) circle (1.24);
+ \foreach \a/\b/\r in {.13/2.46/.09,.64/2.95/.06,2.57/2.64/.10,2.97/1.6/.065,.13/.97/.058,3.57/2.68/.04}{
+   \begin{scope}[shift={(\a,\b)},scale=\r]
+   \fill[oro] (0,1.4)--(.27,.3)--(1,0)--(.27,-.3)--(0,-1.4)--(-.27,-.3)--(-1,0)--(-.27,.3)--cycle;
+   \end{scope}}
+ \draw[humo,line width=1.04pt] (1.12,1.03)--(1.27,.56)--(1.04,.19)--(1.34,.19)
+             (1.41,1.09)--(1.58,.62)--(1.58,.19)--(1.88,.19);
+ \filldraw[fill=white,draw=tinta,line width=.72pt] (.15,1.41) ..controls(.74,1.41) and (1.68,1.09)..(1.67,1.9)
+  ..controls(1.65,2.84) and (2.59,2.66)..(2.53,2.06)
+  ..controls(2.48,1.77) and (2.15,1.84)..(2.1,1.65)
+  ..controls(1.98,.73) and (.96,.7)..(.15,1.41);
+ \fill[tinta] (.15,1.41)..controls(.81,1.35) and (1.25,1.65)..(1.68,1.43)
+   ..controls(1.21,1.04) and (1.0,1.06)..(.15,1.41);
+ \draw[white,line width=1pt](.55,1.36)..controls(.93,1.3) and (1.31,1.55)..(1.55,1.44);
+ \fill[tinta] (1.67,1.94)..controls(1.64,2.81) and (2.58,2.7)..(2.53,2.12)
+ ..controls(2.21,2.21) and (2.06,1.85)..(1.81,1.85)--cycle;
+ \fill[white](2.21,2.25) circle (.057);
+ \fill[granada!30] (2.25,2.02) ellipse (.084 and .038);
+ \fill[tinta] (2.49,2.15) ..controls(2.97,2.10) and (3.41,2.12)..(3.92,2.48)
+   ..controls(3.47,2.05) and (3.06,2.03)..(2.49,2.05)--cycle;
+ \fill[granada] (1.65,1.87)..controls(1.31,1.72) and (.93,2.15)..(.73,1.77)
+ --(.9,1.66)..controls(1.06,1.9) and (1.27,1.49)..(1.8,1.69)--cycle;
+ \filldraw[fill=granada,draw=granada,line width=2.2pt] (1.65,1.9)..controls(1.8,1.8) and (2.04,1.83)..(2.14,1.8)
+ --(2.08,1.68)..controls(1.87,1.66) and (1.75,1.66)..(1.6,1.74)--cycle;
+ \draw[white,line width=.83pt](1.76,1.85)--(1.69,1.69) (1.94,1.81)--(1.88,1.67);
+ \draw[pino,line width=.85pt] (.8,.15)--(2.53,.15) (.32,.15)--(.59,.15) (1.2,.06)--(1.94,.06) (2.18,.06)--(2.32,.06);
+\end{tikzpicture}}
+\newcommand{\encuentro}{%
+\begin{tikzpicture}[x=2.05cm,y=1cm, line width=1.15pt, line cap=round]
+ \draw[pino] (0,.62)--(5,.62)--(6,0);
+ \draw[granada] (0,-.62)--(5,-.62)--(6,0);
+ \draw[tinta,->] (6,0)--(6.66,0);
+ \foreach \x/\a/\b in {0/14/15,1/7/23,2/11/35,3/17/53,4/26/80,5/13/40}{
+ \node[circle,inner sep=0pt,minimum size=8mm,fill=hielo,text=musgo,font=\bfseries] at (\x,.62) {\a};
+ \node[circle,inner sep=0pt,minimum size=8mm,fill=rosa,text=granada,font=\bfseries] at (\x,-.62) {\b};}
+ \node[circle,inner sep=0pt,minimum size=9mm,fill=tinta,text=white,font=\bfseries] at (6,0) {20};
+ \foreach \x in {0,1,...,6} \node[humo,font=\sffamily\footnotesize] at (\x,-1.4) {\x};
+ \node[humo,font=\small] at (-.54,-1.4) {\(j\)};
+\end{tikzpicture}}
+\newcommand{\intercala}{%
+\begin{tikzpicture}[x=3.35cm,y=.83cm,line cap=round]
+ \foreach \i/\j in {0/{d+2},2/{d+1},4/{d}}{
+   \node[rounded corners=3pt,fill=hielo,minimum width=1.9cm,minimum height=.88cm,text=musgo] (z\i) at (\i,0) {\(\mathsf P_{\j}\)};}
+ \foreach \i/\j in {1/{d+1},3/d}{
+   \node[rounded corners=3pt,fill=rosa,minimum width=1.9cm,minimum height=.88cm,text=granada] (z\i) at (\i,-1.02) {\(\mathcal B_{\j}\)};}
+ \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[tinta,line width=1pt,->] (z\i)--(z\j);
+\end{tikzpicture}}
+\newcommand{\dosfiltros}{%
+\begin{tikzpicture}[x=1.45cm,y=.95cm,line cap=round]
+ \foreach \x in {0,5.1}{
+   \draw[raya] (\x,1.55)--(\x+2.2,1.55);
+   \foreach \w in {0,1,2,3}{
+     \draw[raya,line width=.65pt] (\x+\w,0)--(\x+\w+1,0);
+     \draw[raya,line width=.65pt] (\x+\w,0)--(\x+\w+1,.7);
+     \fill[raya] (\x+\w+1,.7) circle (2pt);
+   }}
+ \draw[line width=1.25pt,pino,->] (0,0)--(4.5,0);
+ \draw[line width=1.25pt,granada,->] (5.1,0)--(9.6,0);
+ \foreach \i/\n in {0/1,1/3,2/7,3/15,4/31}{
+   \node[circle,fill=hielo,inner sep=0pt,minimum size=.7cm,text=musgo,font=\bfseries] at (\i,0){1};
+   \node[circle,fill=rosa,inner sep=0pt,minimum size=.7cm,text=granada,font=\bfseries] at (\i+5.1,0){\n};}
+ \node[anchor=west,pino] at (0,1.2) {\(t\equiv1\pmod {2^k}\)};
+ \node[anchor=west,granada] at (5.1,1.2) {\(t\equiv-1\pmod {2^k}\)};
+\end{tikzpicture}}
+\newcommand{\cincohojas}{%
+\begin{tikzpicture}[x=1.15cm,y=1.12cm,line cap=round]
+ \draw[tinta,line width=.92pt](-4.45,0)--(0,1.1)--(4.45,0) (0,1.1)--(0,0);
+ \draw[granada,line width=.92pt](-2.25,-1.15)--(0,0)--(2.25,-1.15) (0,0)--(0,-1.15);
+ \node[rounded corners=3pt,fill=tinta,text=white,minimum width=1.25cm,minimum height=.66cm] at(0,1.1){\(q\)};
+ \node[rounded corners=3pt,fill=granada,text=white,minimum height=.66cm] at(0,0){\(q=e+3v\)};
+ \foreach \x/\r in {-4.45/1,4.45/2}{
+ \node[rounded corners=3pt,fill=hielo,text=musgo,minimum width=2.7cm,minimum height=.76cm] at(\x,0){\(q\equiv e+\r\)};
+ \node[musgo,font=\bfseries] at(\x,-.68){166};}
+ \foreach \x/\r in {-2.25/0,0/1,2.25/2}{
+ \node[rounded corners=3pt,fill=rosa,text=granada,minimum width=1.9cm,minimum height=.7cm] at(\x,-1.15){\(v\equiv\r\)};
+ \node[granada,font=\bfseries] at(\x,-1.8){168};}
+\end{tikzpicture}}

@@ -1,0 +1,88 @@
+% Formato común. Compilar un documento principal, no este archivo.
+\documentclass[12pt,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,microtype}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\definecolor{pino}{HTML}{006157}
+\definecolor{musgo}{HTML}{104C47}
+\definecolor{tinta}{HTML}{183445}
+\definecolor{hondo}{HTML}{112B3C}
+\definecolor{granada}{HTML}{A53146}
+\definecolor{cobre}{HTML}{8E4A20}
+\definecolor{oro}{HTML}{DC963E}
+\definecolor{hielo}{HTML}{E8F4F0}
+\definecolor{rosa}{HTML}{FCEFF0}
+\definecolor{nieve}{HTML}{F2F7F7}
+\definecolor{humo}{HTML}{496471}
+\definecolor{raya}{HTML}{B9CEC9}
+\usepackage[unicode,colorlinks=true,linkcolor=pino,citecolor=pino,urlcolor=pino,bookmarksopen=true,bookmarksopenlevel=0,bookmarksnumbered=false]{hyperref}
+\newcommand{\dos}[2]{\ifEnglish#2\else#1\fi}
+\newcommand{\titulo}{\dos{El mismo entero}{The Same Integer}}
+\newcommand{\coleccion}{\dos{Un cuaderno de Navidad}{A Christmas notebook}}
+\hypersetup{pdftitle={\titulo\ifArchivo\space / Historia completa\fi},pdfauthor={Laboratorio de Collatz de Omar Javier Said Duran},pdfsubject={\dos{Familias infinitas y certificados finitos en el problema 3x+1}{Infinite families and finite certificates in the 3x+1 problem}},pdfkeywords={Collatz, stopping time, coalescence, finite certificates, Lean, 3x+1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\pref}{\mathsf P}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\si}{\Longrightarrow}
+\newcommand{\sii}{\Longleftrightarrow}
+\newcommand{\ii}{\textit}
+\newcommand{\negrita}[1]{\textbf{\color{hondo}#1}}
+\newcommand{\tema}[1]{{\sffamily\bfseries\color{pino}#1}}
+\newcommand{\marca}[1]{{\sffamily\bfseries\color{granada}#1}}
+\newcommand{\cifra}[1]{{\sffamily\bfseries\color{tinta}#1}}
+\newcommand{\refe}[1]{{\sffamily\small\color{pino}\mbox{[#1]}}}
+\newcommand{\ficha}[1]{\hyperlink{ref-#1}{\refe{#1}}}
+\newcommand{\salto}[2]{\hyperlink{#1}{#2}}
+\newcommand{\tituloPagina}{}
+\newcommand{\folio}[1]{\ifnum#1<10 0\fi#1}
+\makeatletter
+\def\ps@navidad{%
+\def\@oddhead{\sffamily\small\color{humo}\hyperlink{portada}{\bfseries\color{pino}\titulo}\hfill\color{humo}\coleccion\hspace{9pt}\color{raya}\vrule width.9pt height7pt depth1pt\hspace{9pt}\color{humo}\textbf{2026}}%
+\def\@oddfoot{\sffamily\small\color{humo}\hyperlink{guia}{\dos{Índice}{Contents}}\hfil\color{pino}\textbf{\folio{\thepage}}\hfil\color{humo}\hyperlink{fuentes}{\dos{Fuentes}{Sources}}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{navidad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus .5pt minus .7pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{nosep,leftmargin=1.52em,itemsep=4pt,topsep=3pt}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\AtBeginDocument{\color{hondo}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus .5pt minus .7pt}\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}\linespread{1.085}\selectfont}
+\newcommand{\inicio}[3]{\clearpage\renewcommand{\tituloPagina}{#2}\hypertarget{#1}{}\label{p:#1}\pdfbookmark[1]{#3}{b:#1}%
+{\noindent\color{granada}\sffamily\bfseries\small #2\par}\vspace{-1pt}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries\color{tinta}#3\par}\vspace{1pt}
+{\color{raya}\hrule height.65pt}\vspace{7pt}}
+\newcommand{\parte}[2]{\clearpage\pdfbookmark[0]{#2}{pt:#1}}
+\newcommand{\corte}[1]{\par\addvspace{8pt}{\noindent\color{musgo}\sffamily\bfseries\fontsize{12}{14}\selectfont #1\par}\nobreak\vspace{-1pt}}
+\newcommand{\fecha}[2]{\par\addvspace{6pt}\noindent{\sffamily\bfseries\color{granada}#1}\enspace{\bfseries\color{tinta}#2}\par\nobreak\vspace{-2pt}}
+\newcommand{\foto}[1]{\par{\small\color{humo}\raggedright #1\par}}
+\newcommand{\pie}[1]{\par\vfill\noindent{\color{raya}\hrule height.5pt}\vspace{5pt}\foto{#1}}
+\newcommand{\banda}[2][hielo]{\par\addvspace{5pt}\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{3pt}\color{tinta}#2\end{minipage}}\par\endgroup}
+\newcommand{\fin}{\nobreak\hspace{.4em}{\color{pino}\(\square\)}}
+\newcommand{\codigo}[1]{{\small\ttfamily #1}}
+\newcommand{\ver}[2]{\hyperlink{#1}{#2}\nobreak\hfill\pageref{p:#1}}
+\newcommand{\ir}[1]{\hyperlink{#1}{\dos{pág.}{p.}~\pageref*{p:#1}}}
+\newcommand{\renglon}[2]{\par\noindent\hangindent=11mm\makebox[11mm][l]{\cifra{#1}}#2\par}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\zen}[1]{\doi{10.5281/zenodo.#1}}
+\newcommand{\trazo}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\destaca}[1]{{\color{granada}\bfseries #1}}
+\newcommand{\gitdato}{8bc99e4}
+\newcommand{\repourl}{https://github.com/theswordofthemorning/conjeturadecollazpython}
+\newcommand{\repositorio}{\href{\repourl/tree/8bc99e4e471f469256db67f1e2dbd4fb7984fbda}{\texttt{conjeturadecollazpython} @ \texttt{8bc99e4}}}
+\newcommand{\archivopdf}[3]{\ifArchivo\hyperlink{#1}{#2}\else#3\fi}
+\input{figuras.tex}
+
+\newcommand{\fuente}[1]{\hypertarget{ref-#1}{\refe{#1}}\enspace}

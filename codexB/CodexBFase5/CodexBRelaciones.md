@@ -1249,6 +1249,29 @@ El mismo argumento funciona en la otra orientación. Que una serie
 diverja no afirma que haya una proporción positiva de cambios. Tampoco
 afirma que existan dos grupos. La hipótesis de partida sigue abierta.
 
+## R2082–2160 · 24 de diciembre de 2026 · Avocetas y los padres
+
+* [R2082–2097](CodexBAvocetasCruceDeMetodos.md) compara redes,
+  plazos y reglas afines con los mismos orígenes. [R2098–2105](CodexBAvocetasFronteraFinita.md)
+  prolonga las citas a una visita al destino y certifica fronteras
+  para los primeros supervivientes. El extremo sin límite ternario
+  utiliza un dato externo sobre el primer descenso.
+* [R2106–2120](CodexBAvocetasRelojesEnCadaPadre.md) combina una
+  inversión por restos con las cotas de presión. Se aplica al
+  [lector](CodexBAvocetasLectoresPorPadre.md) y a la
+  [repetición de planos](CodexBAvocetasPlanosQueVuelven.md).
+  El [ejemplo de siete](CodexBAvocetasSieteReglas.md) cuenta
+  esquinas en un plano de dos precisiones.
+* [R2145–2151](CodexBAvocetasNumeroDeReglas.md) fija una sola
+  progresión y cuenta reglas para cubrir su cola. El [caso de tres](CodexBAvocetasTresReglasNecesarias.md)
+  y el [caso de cinco](CodexBAvocetasCincoReglasNecesarias.md)
+  requieren las exclusiones de cada padre. El [descuento a 50 tritos](CodexBAvocetasCincuentaTritos.md)
+  usa los saldos de F4-362 y otros cálculos.
+* [R2157–2160](CodexBAvocetasTodasLasFechas.md) combina la
+  coordenada límite de R1354 con el corte de F4-361. Una sola
+  cota controla una fecha por precisión en los permanentes de
+  coordenada acotada. Queda abierta la existencia de un permanente.
+
 ---
 
 Cada entrada conserva su número. Al revisar un cruce se añade la fecha,

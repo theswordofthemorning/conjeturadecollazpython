@@ -5132,6 +5132,12 @@ if configuracion.get('fase4_tandas'):
         planilla, CARPETA, archivo_mapa, configuracion['altas'])
     esquema += esquema_fase4
     tablas.update(tablas_fase4)
+if configuracion.get('ataque_combinado'):
+    from codexB.CodexBFase5.combinado.registro import preparar_ataque
+    archivo_ataque = Path(argumentos.registro).resolve().parent / configuracion['ataque_combinado']
+    esquema_ataque, tablas_ataque = preparar_ataque(archivo_ataque, CARPETA, configuracion)
+    esquema += esquema_ataque
+    tablas.update(tablas_ataque)
 guardar_base(ruta, esquema, tablas)
 print("BASE ESCRITA ATOMICAMENTE: %s; registro %s" % (ARCHIVO, VERSION_REGISTRO))
 print("COMPROBACION 3 OK: todas las tablas, integridad y referencias verificadas.")

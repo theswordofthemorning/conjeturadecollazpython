@@ -3,7 +3,7 @@
 [Entrada y alcance](CodexBAvocetas.md) · [Recibo](evidencia/CodexBCrucesFase5.txt) ·
 [Generador](control/CodexBAvocetasIndice.py).
 
-R629–2081. Hay 1453 módulos Lean y 5428 consultas
+R629–2160. Hay 1532 módulos Lean y 5720 consultas
 `#print axioms`. Cada fila reproduce la cabecera de una prueba. Las
 hipótesis completas y los enunciados se encuentran en el módulo enlazado.
 Las notas explican el razonamiento de cada grupo.
@@ -3154,3 +3154,152 @@ Las notas explican el razonamiento de cada grupo.
 |---|---|---|
 | [R2080](cruces/CodexBAvocetasCadaSeisDistanciasBastaLeerDos.lean) | Para impedir un empate impar inesperado se comprueban dos posiciones de cada bloque de seis. Las ramas de nueve y once ya tienen un certificado de fecha propio. | 3 |
 | [R2081](cruces/CodexBAvocetasLosDosRestosSeMiranPorTramosCortos.lean) | El primer tramo de 2048 distancias fija el convenio de extremos. El cálculo se hace por reducción en el núcleo. | 1 |
+
+## El cruce de los métodos sobre los mismos orígenes
+
+[Ver la explicación](CodexBAvocetasCruceDeMetodos.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2082](cruces/CodexBAvocetasUnaCasillaFijaDelPadreOchentaYNueveMilOchentaYTres.lean) | Una casilla fija del padre 89083 contiene testigos para todo plazo propio con el socio limitado a 108013 pasos. | 5 |
+| [R2083](cruces/CodexBAvocetasDosGuiasYUnRestoAjenoAlDosYAlTres.lean) | Una casilla de cualquier precisión compatible con las dos guías admite testigos en todo resto adicional coprimo con seis. | 2 |
+| [R2084](cruces/CodexBAvocetasUnSoloRestoDeUnaCasillaDecideElPlazoRival.lean) | Para cada reloj rival basta comprobar las guías de una sola casilla, incluso tras imponer un resto coprimo con seis. | 3 |
+| [R2085](cruces/CodexBAvocetasGaoReuneTodaUnaFranjaDeCadaProgresion.lean) | En cada progresión se puede elegir otra en la que un intervalo de cualquier ancho prefijado se reúne a una hora común. | 2 |
+| [R2086](cruces/CodexBAvocetasLasGuiasEnElCentroDeUnIntervaloQueSeReune.lean) | Dentro de cada casilla compatible hay progresiones enteras de guías prolongadas que se reúnen a la vez con todos los vecinos de un radio prescrito. | 2 |
+| [R2087](cruces/CodexBAvocetasElRelojFallaInclusoEnProgresionesConReunion.lean) | El fallo de un reloj rival equivale a retrasos sobre progresiones ya resueltas por Gao, incluso en la misma casilla y en el mismo resto adicional. | 3 |
+| [R2088](cruces/CodexBAvocetasElArbolInversoCompruebaLosDosRelojes.lean) | Un árbol inverso finito certifica la ausencia de todo socio menor en el cuadrado, y el período la extiende a una progresión. | 3 |
+| [R2089](cruces/CodexBAvocetasUnaRedDeDosEnlacesEnTresPadres.lean) | Dos enlaces cortos que pasan por un mayor dan una reunión con un menor fuera del cuadrado. El certificado conserva los tres padres. | 5 |
+| [R2090](cruces/CodexBAvocetasCincoCadenasSobreLosDiecisietePasos.lean) | Cinco testigos del cruce a diecisiete pasos. Para cada uno, aplicar persiste a cualquier índice natural. | 5 |
+| [R2091](cruces/CodexBAvocetasSieteCadenasSobreLosDieciochoPasos.lean) | Siete testigos a dieciocho pasos. Cuatro orígenes aparecen también a diecisiete. | 7 |
+| [R2092](cruces/CodexBAvocetasElSocioYElPadreDePaso.lean) | El caso de control de Omar. Distinguir el paso por el segundo padre del socio menor, que se encuentra a los cinco pasos. | 3 |
+| [R2093](cruces/CodexBAvocetasElRegresoDesdeElUnoTambienSeDeshace.lean) | Una visita desde el uno trasladado a una columna con incremento suficiente se refleja en una visita desde el uno original. | 4 |
+| [R2094](cruces/CodexBAvocetasUnParametroParaTodoElMapa.lean) | El mismo parámetro recorre un mapa entero de visitas. Las condiciones locales bastan para transportar todos los arcos hasta el uno. | 6 |
+| [R2095](cruces/CodexBAvocetasNingunEnlaceNuevoTrasLaMetaComun.lean) | El grafo con los dos relojes libres hasta H se conserva exactamente, aun contando las visitas posteriores a la primera llegada al uno. | 3 |
+| [R2096](cruces/CodexBAvocetasDiecinuevePorEnlaceYVeinticincoDeFrente.lean) | El primer adelanto observado entre los 446 persiste en una progresión. El mismo menor llega con dos enlaces hasta diecinueve y en directo a los veinticinco. | 3 |
+| [R2097](cruces/CodexBAvocetasElMismoSocioYaLoContabaLaCribaTernaria.lean) | Al olvidar el veto hasta 24 crece mucho la clase. Llevada a la fecha 16, su igualdad cumple el criterio de F4-76. | 3 |
+
+## Todos los plazos en los primeros supervivientes
+
+[Ver la explicación](CodexBAvocetasFronteraFinita.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2098](cruces/CodexBAvocetasTodasLasEsquinasPasanPorUnSoloDestino.lean) | Antes del primer descenso se prolonga cada esquina hasta una misma visita. Ningún paso intermedio del socio puede estar bajo el origen. | 1 |
+| [R2099](cruces/CodexBAvocetasUnIntervaloPorPesoYLongitudParaElMapaEntero.lean) | Para cualquier par de plazos basta una sola visita, con un intervalo explícito por longitud y peso del visitante. | 2 |
+| [R2100](cruces/CodexBAvocetasElRelojProlongadoDivideLaPendiente.lean) | Una identidad afín con cualquiera de las fechas propias hasta J obliga a una pendiente divisible por dos elevado al reloj prolongado del socio. | 4 |
+| [R2101](cruces/CodexBAvocetasUnaIdentidadInfinitaEquivaleAUnCuadroFinito.lean) | Una sola igualdad afín para la progresión entera equivale a una prueba finita. Hasta 187 tritos del índice bastan 688 pasos del socio. | 5 |
+| [R2102](cruces/CodexBAvocetasElMismoPerfilEnCadaColaDeLaProgresion.lean) | Una regla del punto inferior basta tras trasladar el origen. De un punto superior con fallos cofinales quedan fallos arbitrariamente lejos después de toda traslación compatible. | 5 |
+| [R2103](cruces/CodexBAvocetasCopiasDeTodoElPlanoDesdeUnRectangulo.lean) | Una clasificación local con techo binario, techo ternario y fallos cofinales vale para infinitas traslaciones del mapa completo, incluso más allá de ambos techos si se dispone de los dos extremos. | 4 |
+| [R2104](cruces/CodexBAvocetasUnaPrimeraBajadaDelSocioRecortaSuReloj.lean) | Un récord de primera bajada para el intervalo de los socios recorta su reloj aun si la cita original tiene longitud arbitraria. La hipótesis se mantiene visible. | 3 |
+| [R2105](cruces/CodexBAvocetasLaCitaYLosPesosDanLaReglaEnLaEsquina.lean) | Las dos pendientes del certificado se obtienen de una cita, los pesos y la desigualdad de precios. Se admiten tanto relojes largos del socio como relojes nulos. | 3 |
+
+## Una regla en cada progresión y los retrasos necesarios
+
+[Ver la explicación](CodexBAvocetasRelojesEnCadaPadre.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2106](cruces/CodexBAvocetasUnaEntradaImparPorCadaTritoImpuesto.lean) | Se puede consumir exactamente una cifra ternaria en cuatro pasos inversos como máximo y quedar de nuevo fuera de los múltiplos de tres. | 2 |
+| [R2107](cruces/CodexBAvocetasUnaContinuacionTernariaDaLaRachaElegida.lean) | En una progresión de paso potencia de dos se puede elegir una sola de las continuaciones ternarias para anteponer una racha de entradas impares de largo prescrito. | 3 |
+| [R2108](cruces/CodexBAvocetasNuevePasosPorTritoBastanParaSerMenor.lean) | Dos tercios en cada paso de la racha compensan los pasos inversos. El socio obtenido al final es positivo y menor incluso en el primer punto de la progresión. | 2 |
+| [R2109](cruces/CodexBAvocetasCadaProgresionImparContieneUnaReglaAlPrimerPaso.lean) | Cada progresión de impares fijada en ambas bases contiene otra con socio menor en el primer paso. No hace falta fijar un solo bit adicional. | 2 |
+| [R2110](cruces/CodexBAvocetasUnSocioDePasoBinarioParaTodosLosIndices.lean) | Se conservan el mismo reloj y el mismo socio afín desde el primer miembro de la subprogresión. El paso del socio es una potencia de dos. | 3 |
+| [R2111](cruces/CodexBAvocetasSiempreQuedaUnaContinuacionConFallos.lean) | Si quedan fallos arbitrariamente lejos, al refinar los tritos hay una continuación en la que siguen quedando. El mismo argumento sirve para cualquier factor. | 2 |
+| [R2112](cruces/CodexBAvocetasLaReservaExcluyeTodaDerrotaConLosTritosDisponibles.lean) | Una derrota por precio que cabe en los tritos disponibles se transmite a toda la cola. Quedan excluidas tales derrotas en cada punto de una casilla con fallos cofinales. | 2 |
+| [R2113](cruces/CodexBAvocetasLaLongitudCortaNoPuedeEsconderMasTritos.lean) | Si el reloj usa demasiados impares se recorta a un sufijo que consume exactamente los tritos disponibles. La comparación corta prohíbe incluso este último caso. | 3 |
+| [R2114](cruces/CodexBAvocetasElPlazoDelOrigenSeQuedaYElDelSocioCrece.lean) | Con fecha propia fija y todo reloj rival K, una casilla impar con fallos cofinales contiene progresiones donde K nunca basta, pero en el primer paso propio se tiene una identidad con reloj lineal en la precisión. | 3 |
+| [R2115](cruces/CodexBAvocetasCincoTritosGobiernanElPasoInverso.lean) | Dos tablas de dígitos hexadecimales de menor a mayor posición. Con cinco tritos se consume uno y se compensa su coste con una función de los cuatro tritos siguientes. Se verifican los 243 restos, incluyendo las posiciones sin uso. | 4 |
+| [R2116](cruces/CodexBAvocetasCadaDosTritosCuestanCincoPasosConUnaReservaFija.lean) | Sumar el potencial de los restos da una cota para cualquier longitud. Se fija además cuánta racha impar basta al terminar el tramo sin tritos libres. | 4 |
+| [R2117](cruces/CodexBAvocetasElLectorAceleraLaIdentidadDelPrimerPaso.lean) | El lector de cinco tritos reduce el número de cifras que hay que fijar. El socio sigue llegando al primer paso del origen con una sola identidad para toda la clase. | 4 |
+| [R2118](cruces/CodexBAvocetasMenosTritosParaConservarLaAusencia.lean) | Para trasladar una ausencia hasta K pasos del rival bastan U tritos cuando dos elevado a K es menor que tres elevado a U. Se deshacen los pesos reales del visitante. | 2 |
+| [R2119](cruces/CodexBAvocetasElRetrasoSeConservaHastaLaUltimaVisita.lean) | Una sola visita al destino a fecha fija se puede decidir por los precios hasta el reloj de la consulta. La ausencia se hereda por todos los plazos con el mismo retraso. | 4 |
+| [R2120](cruces/CodexBAvocetasLaMismaIdentidadResisteUnRetrasoPrescrito.lean) | Un retraso arbitrario entre las dos fechas es compatible con una igualdad en el primer paso. Para los 6800 cortes se especializa en retraso 618 y 1024 tritos del índice. | 4 |
+
+## Siete esquinas al cambiar el origen
+
+[Ver la explicación](CodexBAvocetasSieteReglas.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2121](cruces/CodexBAvocetasSieteIdentidadesEnUnSoloOrigen.lean) | Siete identidades en el mismo padre, con cada vez más plazo propio y menor precisión ternaria. Los cortes que prueban su necesidad se comprueban aparte. | 2 |
+
+## Errores de un lector con memoria fija
+
+[Ver la explicación](CodexBAvocetasLectoresPorPadre.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2122](cruces/CodexBAvocetasUnaPalabraCortaLlegaAlMismoEstado.lean) | El efecto de una palabra desde un estado concreto se reproduce con menos letras que estados. | 1 |
+
+## Cuándo se repiten las respuestas de un plano entero
+
+[Ver la explicación](CodexBAvocetasPlanosQueVuelven.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2123](cruces/CodexBAvocetasUnaReglaInicialEnCadaSucesionDeTraslaciones.lean) | En toda sucesión aritmética de traslaciones de un origen impar se alcanza una regla en la fila inicial. La precisión necesaria depende del paso de traslación. | 2 |
+| [R2124](cruces/CodexBAvocetasCuandoEsPosibleRepetirElPlanoEntero.lean) | La repetición exacta de todo el plano a lo largo de una progresión exige una regla en la primera fila. Con el extremo binario y el rectángulo decidido también basta. | 3 |
+| [R2125](cruces/CodexBAvocetasLosDosMapasSeEstabilizanPorSeparado.lean) | Trasladar siempre por el paso de un rectángulo deja fijas al fin las dos respuestas en todo el rectángulo. La prueba no presupone que ambas respuestas sean iguales. | 4 |
+| [R2126](cruces/CodexBAvocetasDiezBitsParaUnaCaidaEnVeintiseis.lean) | Fijando diez bits más, cada clase a fecha dieciséis contiene una regla a veintiséis que usa sólo los dos tritos del padre. La regla es la propia caída en esa fecha. | 4 |
+| [R2127](cruces/CodexBAvocetasElPrecioConTritosSuficientesDaUnaRegla.lean) | Un visitante que cabe por precio ya da una regla sobre el borde. Si el origen había bajado se usa esa bajada, aunque el visitante elegido no fuese menor. | 2 |
+| [R2128](cruces/CodexBAvocetasLaPrimeraVisitaResuelveLaPreguntaDeLaIdentidad.lean) | Para decidir la existencia de una identidad afín sobre el borde basta la visita física al destino por el primer socio. No hay que imponer pesos ni buscar otras visitas. | 2 |
+| [R2129](cruces/CodexBAvocetasDosExtremosFijanLosDosPlanos.lean) | Cuando hay una regla en la primera fila y otra en la primera columna, una cola aritmética conserva cada uno de los dos planos completos. | 2 |
+| [R2130](cruces/CodexBAvocetasMapasEstablesQuePidenMasTritos.lean) | Con fallos arbitrariamente altos a fecha dieciséis se obtienen dos planos estables. La primera fila aún falla en la precisión pedida y se cubre al refinarla. A veintiséis ya hay una regla sin tritos extra. | 1 |
+| [R2131](cruces/CodexBAvocetasInfinitosPlanosRepetidosEnUnSoloPadre.lean) | En cada padre con fallos cofinales hay infinitos planos completos y diferentes que se repiten en sendas progresiones. Ocurre para las visitas libres y para la regla única. | 4 |
+| [R2132](cruces/CodexBAvocetasTreceVecinosParaDescartarElPrecio.lean) | Por encima del borde, un corte sin socio libre se certifica también por precio comprobando las bajadas de un intervalo finito. En los cortes elegidos ocupa hasta trece sitios. | 3 |
+
+## Tres identidades necesarias en cada padre
+
+[Ver la explicación](CodexBAvocetasTresReglasNecesarias.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2133](cruces/CodexBAvocetasElArbolSeDetienePorAltura.lean) | Para excluir un reloj del rival se recorta todo subárbol por encima de la mayor subida posible. El árbol no usa pesos ni presupone que la conjetura sea cierta. | 2 |
+| [R2134](cruces/CodexBAvocetasElPrimerPasoTrasElPresupuestoAunNoSirve.lean) | Si la clase no tiene regla única, también queda excluido un paso más del rival. Un peso excesivo dejaría un sufijo prohibido. | 1 |
+| [R2135](cruces/CodexBAvocetasCuatroMilSetecientosQuinceNodosParaElPrimerCorte.lean) | El centro del padre 424603 no recibe una visita desde abajo en los primeros cuarenta pasos del socio hacia el destino de fecha veintitrés. | 4 |
+| [R2136](cruces/CodexBAvocetasQuitarDeUnaIdentidadElPasoCoprimoConTres.lean) | Al refinar el índice, sólo influye la potencia de tres de su paso. Con relojes fijos y socio afín, se puede suprimir todo factor coprimo con tres. | 2 |
+| [R2137](cruces/CodexBAvocetasTresReglasYUnMismoParDeRelojes.lean) | La progresión del padre 424603 tiene un socio menor a las fechas veintitrés y cuarenta y dos para cada índice. Todo reloj del socio paga al menos diecinueve pasos más hasta esa fecha propia. Ninguna regla afín única sirve. | 6 |
+| [R2138](cruces/CodexBAvocetasDosSubprogresionesSiempreDejanUnResto.lean) | Si no hay identidad en ninguna cola, todo paso admisible consume un trito. Dos progresiones dejan siempre una clase entera descubierta, aunque se permitan pasos diferentes. | 3 |
+| [R2139](cruces/CodexBAvocetasLaSegundaTernaSeReuneEnCinco.lean) | Una segunda terna usa sólo cinco bits. Sus tres reglas cubren toda la progresión con una diferencia de treinta y ocho pasos y conservan la igualdad tras fijar más bits. | 7 |
+| [R2140](cruces/CodexBAvocetasDosReglasFaltanTambienALosDieciseis.lean) | Un corte de reloj 52 verifica el mismo fenómeno en la fila 16. La instancia del padre 51963 se calcula aquí en el núcleo, con cualquier índice posterior. | 7 |
+| [R2141](cruces/CodexBAvocetasElIntervaloPasaAlNucleo.lean) | El intervalo de la primera visita da un verificador de ausencias. Para cada par de peso y longitud se prueban como máximo un entero más que el tercio del peso. | 5 |
+| [R2142](cruces/CodexBAvocetasCincoPlantillasConUnSoloParDeRelojes.lean) | Cinco entradas, una por cada resto módulo nueve de los padres. En cada una bastan tres instrucciones afines con los mismos relojes uno y ochenta y cinco. | 7 |
+| [R2143](cruces/CodexBAvocetasNingunaPlantillaAdmiteDosSubreglas.lean) | Cinco verificaciones por intervalos excluyen toda cita con retraso inferior a 84 cuando el plazo del origen es uno. Incluyen todas las colas de cada progresión. | 4 |
+| [R2144](cruces/CodexBAvocetasElPasoDeTodaSubreglaEnLosPadres.lean) | Tras fijar los dieciséis bits, una ausencia hasta 98 da la clasificación completa de subprogresiones en cualquier cola. El paso admite regla si y sólo si lo divide tres. | 6 |
+
+## Decidir si bastan n reglas para cubrir una cola
+
+[Ver la explicación](CodexBAvocetasNumeroDeReglas.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2145](cruces/CodexBAvocetasSepararUnCatalogoEnTresListas.lean) | Cualquier catálogo finito de subprogresiones con fórmula afín se separa por el primer trito si no existe una fórmula única en ninguna cola. Se conserva el coste. | 7 |
+| [R2146](cruces/CodexBAvocetasLaRecurrenciaExactaDelNumeroDeReglas.lean) | Para cubrir una cola sin sobrepasar n fórmulas, basta una identidad eventual o tres cubiertas de coste total a lo sumo n. Los pasos de entrada son arbitrarios. | 5 |
+| [R2147](cruces/CodexBAvocetasUnaPruebaFinitaParaCualquierCola.lean) | Una sola prueba finita decide si alguna cola de una progresión admite una regla. Vale para cualquier origen, al menos un trito y ambos relojes sin cota previa. | 9 |
+| [R2148](cruces/CodexBAvocetasUnArbolFinitoParaUnNumeroDadoDeReglas.lean) | Un árbol ternario de profundidad acotada decide la cobertura eventual con n reglas. Todo coste positivo que devuelve viene con una cubierta y es impar. | 4 |
+| [R2149](cruces/CodexBAvocetasDosReglasPorNivelBastanParaAcotarLaProfundidad.lean) | Con hasta dos reglas por nivel más dos, toda clase de la última profundidad tiene una regla eventual. En el sentido contrario basta una regla por cada clase. | 4 |
+| [R2150](cruces/CodexBAvocetasUnPresupuestoDeReglasAcotaTodosLosRelojes.lean) | Tener un catálogo finito en una cola equivale a un reloj uniforme del rival en ella, a plazo del origen fijado. Se dan cotas efectivas en los dos sentidos. | 6 |
+| [R2151](cruces/CodexBAvocetasElPrimerTritoQueCierraFijaLaDiferencia.lean) | Cuando un hijo tiene regla y el nodo anterior carece de ella en cualquier cola, el reloj máximo permitido aumenta en dos. Todos los miembros altos del hijo tienen el mismo retraso óptimo contra cualquier rival. | 3 |
+
+## Cinco reglas y dos retrasos que se repiten
+
+[Ver la explicación](CodexBAvocetasCincoReglasNecesarias.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2152](cruces/CodexBAvocetasCincoSonNecesariasCuandoUnHijoPideTres.lean) | Si un hijo necesita tres reglas y los otros dos una cada uno, el mínimo del nodo es exactamente cinco. La cota inferior admite cualquier comienzo, paso y reloj del rival. | 4 |
+| [R2153](cruces/CodexBAvocetasDosReglasYUnaExcepcionQueSeRepite.lean) | Las dos clases simples se resuelven en los relojes uno y 167. El tercer resto se abre en tres clases de relojes uno y 169. Las veinticinco identidades valen para todo índice. | 7 |
+| [R2154](cruces/CodexBAvocetasCincoReglasSonElMinimoAlPrimerPaso.lean) | El núcleo excluye los visitantes hasta 167 de cada plantilla. El mínimo de cinco reglas con fecha propia hasta uno vale aun si se omite cualquier prefijo finito. | 5 |
+| [R2155](cruces/CodexBAvocetasUnaSolaExclusionParaLasCincoEnLosPadres.lean) | En cualquier resto de dieciséis bits un solo corte a 182 sobre la clase excepcional certifica el mínimo de cinco. Las otras dos clases son simples. | 7 |
+| [R2156](cruces/CodexBAvocetasLaCifraExcepcionalFijaLosDosRetrasos.lean) | El retraso óptimo en la progresión de cada padre vale exactamente 166, salvo una cifra de cada tres en la que sube a 168. El mismo corte controla todos los índices. | 3 |
+
+## Un presupuesto común para todas las fechas
+
+[Ver la explicación](CodexBAvocetasTodasLasFechas.md)
+
+| Módulo | Resultado | Consultas |
+|---|---|---|
+| [R2157](cruces/CodexBAvocetasUnSoloCortePorCentroEnTodasLasFechas.lean) | Al cortar una inversión en los impares fijados, cada centro determina el origen permanente, el número de tritos y la diferencia de relojes aun cambiando de fecha. | 4 |
+| [R2158](cruces/CodexBAvocetasElCosteEsElCuadradoDeUnCociente.lean) | La raíz cuadrada del coste de un centro es el cociente de dos coordenadas límite. Cada centro permite cobrar a lo sumo uno y su coordenada domina su altura. | 4 |
+| [R2159](cruces/CodexBAvocetasLaSumaDeLosCostesDeTodosLosImpares.lean) | Con un presupuesto B par, todos los centros impares juntos cuestan a lo sumo B al cobrar el menor de uno y el cuadrado del cociente B sobre el centro. | 4 |
+| [R2160](cruces/CodexBAvocetasUnPresupuestoComunParaTodosLosPermanentes.lean) | Se pueden sumar simultáneamente los costes de los cortes de todos los orígenes permanentes de coordenada acotada, sobre todos los tritos y con fechas distintas. | 2 |

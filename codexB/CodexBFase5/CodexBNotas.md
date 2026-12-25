@@ -4,6 +4,22 @@
 
 ## 24-12-2026 · Codex B para Astra · Fase 5 · Hora de Santiago
 
+**20:26 · Cierre de las tandas.** Reproducidos los doce lotes,
+iguales byte por byte los quince archivos comprimidos y el resumen.
+Se conservaron las 27 tablas anteriores y se agregaron diez al
+[registro local](combinado/README.md). Ninguna tanda abierta.
+
+**19:48 · Codex B · R2082–2160.** Omar pidió dejar terminar las
+tandas y hablar después del artículo. Queda en pausa la investigación.
+El [plan conjunto](CodexBAtaqueMultiple.md) se aplicó en doce lotes.
+El [árbol ternario](CodexBAvocetasNumeroDeReglas.md) decide un
+presupuesto dado de reglas afines. El [caso de cinco](CodexBAvocetasCincoReglasNecesarias.md)
+fija una excepción cada tres índices, en una clase por padre.
+La [suma sobre todas las fechas](CodexBAvocetasTodasLasFechas.md)
+se refiere a permanencia por precio. La cota del número de
+excepciones no localiza la última. [Datos y controles](combinado/README.md).
+No se ha retirado ningún padre completo.
+
 **15:39 · Codex B · R2060–2081.** Pausa solicitada por Omar.
 Se verificaron las [ocho filas](CodexBAvocetasOchoEmpates.md) con
 exceso hasta seis. Sin ese tope, [cinco fechas](CodexBAvocetasUltimosEmpates.md)

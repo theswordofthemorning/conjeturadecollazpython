@@ -1,0 +1,1548 @@
+\thispagestyle{empty}
+\hypertarget{portada}{}\label{p:portada}\pdfbookmark[0]{El mismo entero}{port}
+\begin{minipage}[c]{.76\linewidth}
+{\sffamily\bfseries\small\color{granada}CUADERNO DE NAVIDAD\enspace / \enspace25 DE DICIEMBRE DE 2026\par}
+\vspace{9pt}{\fontsize{32}{36}\selectfont\bfseries\color{tinta}El mismo entero\par}
+\vspace{4pt}{\large\color{pino}Familias infinitas y certificados finitos\\[2pt]en el problema \(3x+1\)\par}
+\end{minipage}\hfill\begin{minipage}[c]{.23\linewidth}\avoceta[.89]\end{minipage}
+
+\vspace{7pt}{\color{raya}\hrule height.8pt}\vspace{7pt}
+{\sffamily\small\color{humo}Laboratorio de Collatz de Omar Javier Said Duran\hfill Edición de Navidad\par}
+
+\vspace{10pt}
+\noindent{\large\ii{Para quienes han pasado la noche siguiendo a un entero,\\ y por la mañana han vuelto a buscarlo.}\par}
+\vspace{6pt}
+
+El 14 y el 15 se encuentran en el 20. Antes de ese encuentro, el 15 ha subido hasta 80. ¿Cuánto de su futuro hace falta conocer para dejar de perseguirlo?
+
+\trazo{\encuentro}
+
+\noindent Si ya sabemos qué ocurre con el 14, basta llegar al 20. La idea parece pequeña. Permite demostrar algo sobre los quince primeros enteros, luego sobre una progresión infinita y, por último, formular una pregunta que sobrevive a todos los plazos.
+
+\corte{Resumen}
+Reconstruimos quince líneas de trabajo desarrolladas entre julio y diciembre de 2026. Para siete formas de certificar enteros probamos que, si hubiese un primer contraejemplo, las siete acabarían señalando \ii{el mismo entero}. Una reducción por parejas de columnas sitúa la primera altura que falla a lo sumo a un nivel binario de la predicha por esos certificados.
+
+Al cambiar el orden en que se atienden los casos, la cobertura en densidad puede tender a cualquier valor entre cero y uno, aun conservando el veredicto final de cada entero. En la dirección opuesta, un árbol ternario decide si un número dado de reglas afines alcanza para cubrir una cola infinita.
+
+El relato distingue resultados del laboratorio, demostraciones de síntesis y pruebas por ordenador. La conjetura sigue abierta. El obstáculo que estudiamos es el paso de una afirmación a plazo finito a otra sobre cada origen.
+
+\pie{\salto{guia}{Guía de lectura en la página 2}\hfill\ifArchivo Historia completa con archivo documental\else Edición de lectura\fi}
+
+\inicio{guia}{Entrada}{Guía de lectura}
+
+Empiece por \salto{principio}{el encuentro de 14 y 15}. Si busca la historia, siga el orden de los capítulos. Para ver qué límites pueden identificarse matemáticamente, empiece en el capítulo VII y vuelva a las pruebas que le interesen.
+
+\corte{De julio a Nochebuena}
+\renglon{I}{\ver{julio}{De las paridades a la pregunta de Gao}}
+\renglon{II}{\ver{ocelotas}{Ciclos, fuga y reescritura}}
+\renglon{III}{\ver{vicunas}{La igualdad identitaria y los 6800 padres}}
+\renglon{IV}{\ver{espera}{Qué compra un plazo}}
+\renglon{V}{\ver{nueves}{Avocetas y las excepciones que se repiten}}
+\renglon{VI}{\ver{cruce}{Quince métodos y el árbol de reglas}}
+\renglon{VII}{\ver{comun}{El mismo entero y los dos tableros}}
+\renglon{VIII}{\ver{fuentes}{Fuentes y material de apoyo}}
+
+\corte{Cuatro preguntas de Omar}
+\ver{quince}{¿Cómo se retira una familia infinita entera?}\par
+\ver{padres}{¿Qué parte de los padres cubren los nueves?}\par
+\ver{cinco}{¿Cuándo bastan cinco reglas?}\par
+\ver{umbral}{¿Dónde puede volver una excepción?}
+
+\ifArchivo
+\corte{Archivo de la investigación}
+\ver{archivo}{Sesenta aportes de Omar, uno por uno}\par
+\ver{muros}{Veintiocho episodios y sus límites}\par
+\ver{catalogo}{Inventario de las tres primeras fases}
+\else
+\corte{Archivo de la investigación}
+La edición \ii{Historia completa} añade sesenta aportes de Omar, veintiocho episodios y el inventario de las tres primeras fases. Los identificadores O y M remiten a ese archivo.
+\fi
+
+\banda{Las iniciales entre corchetes enlazan a las fuentes. Las referencias F4 y R siguen la numeración del laboratorio. Los nombres de animales permiten volver a encontrar las pruebas en el archivo original.}
+
+\pie{Edición de Navidad de 2026. Los números de página y los encabezados permiten desplazarse dentro del documento.}
+
+\inicio{principio}{Preludio}{Lo que supimos en el veinte}
+
+Llamaremos \ii{atajo} a la función sobre los enteros positivos
+\[
+ T(x)=
+ \begin{cases}x/2&\text{si \(x\) es par},\\
+ (3x+1)/2&\text{si \(x\) es impar}.\end{cases}
+\]
+Contamos desde \(T^0x=x\) y seguimos en \(1,2,1,\ldots\). El mapa clásico \(C\) deja la división del paso impar para la fecha siguiente. Los dos mapas tienen la misma propiedad de llegada a 1. Sus relojes difieren. Toda letra temporal y todo presupuesto de pasos es un entero no negativo, salvo aviso expreso. Escribimos \(\N=\{0,1,\ldots\}\).
+
+\corte{Una pregunta que cabe en la palma de la mano}
+En la portada, a fecha seis tenemos \(T^6(15)=T^6(14)\). Ya se puede retirar al 15 de la lista de candidatos a \ii{primer} entero que nunca llega a 1. El 14 se reuniría con él y es menor. Esta conclusión ni siquiera necesita que conozcamos el destino del 14.
+
+Escribamos \(x\sim y\) si \(T^i x=T^j y\) para ciertos \(i,j\in\N\). Unimos dos igualdades recorriendo el tramo suplementario en ambos lados,
+\[
+  T^i x=T^j y,\quad T^k y=T^\ell z
+       \quad\Longrightarrow\quad T^{i+k}x=T^{j+\ell}z .
+\]
+Esta identidad prueba la transitividad. La simetría y la reflexividad son inmediatas. Cada clase tiene un mínimo. Una clase que contiene a 1 es precisamente la de todos los que llegan a 1, ya que después de visitar el 1 sólo se puede estar en 1 o en 2.
+
+\banda{\tema{El criterio de inducción.} Todos los positivos llegan a 1 si y sólo si para cada \(x>1\) hay un \(0<y<x\) con \(x\sim y\). En un sentido se toma \(y=1\). En el otro, la clase de cualquier contraejemplo tendría un mínimo mayor que 1, imposible bajo el criterio.}
+
+La expresión \ii{igualdad identitaria} es el nombre de trabajo que Omar dio a la posibilidad de transferir el destino. En este libro se formaliza por \(\sim\). No supone igualdad de las alturas, de los pesos de paridad ni del número de pasos.
+
+\pie{\ficha{RAT} Ratón, \codigo{ley\_iff\_collatz}, con el mapa clásico. La supresión de las divisiones intermedias conserva los encuentros libres, pues toda visita omitida puede prolongarse hasta la división siguiente.}
+
+\parte{sec0}{I   De las paridades a la pregunta de Gao}
+\inicio{julio}{I   /   29--31 de julio}{Once trayectorias y un dibujo que engaña}
+
+La historia guardada en Git empieza el 29 de julio. Una de las primeras imágenes fue una malla. Si en un tramo clásico contamos \(A\) multiplicaciones impares y \(B\) divisiones por dos, las entradas y salidas están ligadas por \(2^B y=3^A x+c\). Dibujar el par \((A,B)\) sitúa la pendiente. El entero \(c\) conserva el orden de los pasos.
+
+En otra imagen, un coral, parecía haber direcciones privilegiadas. Al cambiar los ángulos del dibujo cambiaba el fenómeno. El 1 de agosto se retiró esa lectura. La rueda aritmética sí resistió. En el árbol inverso clásico, \(z\) siempre tiene por antecesor a \(2z\), y tiene uno impar exactamente cuando \(z\equiv4\pmod6\). Esa aritmética reaparecería en las V de diciembre.
+
+\corte{La diferencia entre ver y obligar}
+El 30 de julio se guardaron en SQLite las once trayectorias de 100000 a 100010. Seis consecutivos, del 100002 al 100007, tardaban 53 pasos clásicos. El dato sugería contar encuentros. Omar formuló entonces su cuarto camino, buscar reglas que permitieran hablar de trayectorias enteras sin generarlas completas.
+
+Consideremos el atajo. Una palabra \(\omega\) de \(j\) paridades, con \(w\) unos y posiciones contadas desde cero, da
+\[
+  2^jT^jx=3^wx+c_\omega,\qquad
+  c_\omega=\sum_{i=0}^{j-1}\omega_i2^i3^{\sum_{h>i}\omega_h}.
+\]
+Se comprueba añadiendo una letra. La palabra selecciona exactamente un resto módulo \(2^j\). En efecto, para dos levantamientos que difieren en \(2^j\), tras las primeras \(j\) letras la diferencia es \(3^w\), impar. Por inducción, cada hijo elige una paridad distinta. De ahí la regla
+\[
+ \boxed{T^j(x+2^jt)=T^jx+3^{w_j(x)}t\qquad(t\in\N).}
+\]
+Aquí \(w_j(x)\) cuenta entradas impares antes del paso \(j\). La igualdad hace algo que los once hilos no podían hacer. Responde a la vez por una infinidad de inicios.
+
+\pie{\ficha{HIS} Mallas, coral e hilos, archivo de julio, líneas 809--904 de los derivados. \ficha{TER} Aritmética de paridades. \tema{O01} identifica la primera pregunta en el registro de Omar.}
+
+\inicio{razon}{I   /   30 de julio al 3 de agosto}{Lo que no decide la razón dos}
+
+Para contar vecinos que ya se fundieron, pidamos en el atajo igual fecha e igual peso. Sea \(a_k\) el número de residuos \(r\bmod 2^k\) en que \(T^k r=T^k(r+1)\) y \(w_k(r)=w_k(r+1)\). Podemos usar \(r=0\) extendiendo \(T(0)=0\) sólo para calcular residuos. La traslación demuestra que la propiedad vale para la clase entera y que se hereda en los dos hijos.
+
+Escribiendo \(b_k=a_{k+1}-2a_k\) y \(f_k=2^{-k}a_k\), queda
+\[
+       f_{k+1}-f_k=\frac{b_k}{2^{k+1}},\qquad
+       f_\infty=f_0+\sum_{k\ge0}\frac{b_k}{2^{k+1}}\le1.
+\]
+El cociente entre recuentos sucesivos de clases nuevas pasó de 1,8427 a 1,9390 entre los índices 17 y 31 de la tabla histórica. La nota de julio sugirió que llegar a razón dos decidiría la suma. Vale la pena dejar visible el error.
+
+\banda[rosa]{\marca{Control independiente.} Tómese \(b_k=\lfloor 2^k/(k(k+1))\rfloor\) para \(k\ge2\) y cero antes. Entonces \(b_{k+1}/b_k\to2\), pero la suma de incrementos es a lo sumo \(1/4\), por telescopaje. Con \(a_0=0\) se puede realizar la recurrencia marcando hijos libres de un árbol binario. Es un modelo del recuento, sin imponer las ecuaciones de \(T\).}
+
+Como \(b_k\ge0\), la sucesión \(f_k\) crece en sentido amplio y está acotada por 1. Luego converge. Lo difícil es probar el \ii{valor} del límite. Septiembre lo consiguió para la fusión estudiada por una vía probabilística con transferencia exacta a residuos.
+
+\corte{Descartar una falsa dimensión}
+El 3 de agosto Omar preguntó qué añadía la nueva coordenada \(H\) de un par \(s<l\). Las definiciones de esa época dan
+\[
+  D=l-3s-1,\qquad E=l-6s-1,\qquad H=2D-E=l-1.
+\]
+Reaparecía el valor mayor. Se midieron diez comportamientos en un mapa auxiliar de \(E\) entre \(-10^5\) y \(10^5\). El censo no probaba que el catálogo estuviera completo. La pregunta por la finitud ya estaba allí.
+
+\pie{\ficha{HIS} Episodios M01--M02 y preguntas O04--O05. Los cocientes son datos del archivo, el ejemplo telescópico es un control de la inferencia.}
+
+\inicio{conejas}{I   /   9 de agosto}{Un regalo de las Conejas}
+
+Volvamos a la portada. Cualquier persona que sepa contar hasta seis puede comprobar el dibujo. Con una sola cuenta se pueden colgar infinitos dibujos parecidos en la misma página.
+
+\banda{\tema{Proposición 1.} Para todo \(h\ge2\) par, \(x=2^h-1\) e \(y=x-1\) se reúnen. El menor \(s\) para el que \(T^i x=T^j y\) con \(0\le i,j\le s\) es exactamente \(h+2\).}
+
+\negrita{Demostración.} La primera división de \(y\) produce \(2^{h-1}-1\). Para \(0\le i\le h\) y \(1\le j\le h\), la regla \(T(z)+1=3(z+1)/2\) en un impar da
+\[
+  T^i x+1=3^i2^{h-i},\qquad T^j y+1=3^{j-1}2^{h-j}.
+\]
+Si coincidieran, la valoración en dos daría \(i=j\) y la de tres daría \(i=j-1\). Tampoco \(y\) puede encontrarse con ese tramo de \(x\), que parte de un valor mayor y crece.
+
+A fecha \(h\) tenemos \(3^h-1\) y \(3^{h-1}-1\), ambos pares. A fecha \(h+1\) tenemos dos números distintos congruentes con 1 módulo 3. Ningún punto anterior tiene ese resto. En efecto \(x\equiv0\pmod3\), \(y\equiv2\pmod3\) y las dos fórmulas cubren el resto del tramo.
+
+Pongamos \(3^{h-1}=4u+3\). En \(h+1\) los valores son \(6u+4\) y \(2u+1\). Un paso después ambos dan
+\[
+                        3u+2=\frac{3^h-1}{4}.
+\]
+Para \(h=4\) aparece el 20. Para \(h=2\) el par es \(3,2\), y seguir después del 1 es esencial para esta cita.\fin
+
+\corte{Una primera derrota del plazo fijo}
+Toda pareja de esta familia tiene un encuentro, pero cada cuadrado finito de relojes deja infinitas parejas sin él. Aquí se compara al vecino prefijado. La afirmación más fuerte que admite cualquier socio menor requiere un argumento diferente.
+
+\pie{\ficha{CON} La igualdad final es la construcción de \codigo{conejas.lean}. La exclusión de todo el cuadrado anterior se ha escrito aquí por separado.}
+
+\inicio{cadena}{I   /   4--12 de agosto}{La moneda y el espejo}
+
+Para seguir dos vecinos, escribamos su estado actual como
+\[
+                       (v,\,3^k v+c).
+\]
+El ancla \(v\) se elige en el lado con menos entradas impares, y en empate se toma el menor. El desnivel \(k\) es la diferencia de esos recuentos. ¿Qué sucede si se olvida el valor de \(v\) pero se retiene su siguiente bit?
+
+Si \(c\) es par, las paridades coinciden. En el caso par ambas ramas se dividen y \(c\) pasa a \(c/2\). En el impar pasa a \((3c+1-3^k)/2\). Con paridades opuestas cambia el desnivel y a veces hay que intercambiar los papeles. Las seis leyes de Leonas fijan la contabilidad. Hormigas estudia qué palabras permiten alcanzar un estado favorable.
+
+\corte{De dónde viene el azar}
+En la cadena auxiliar se da al ancla un bit justo e independiente cada vez. La justificación aritmética para contar familias es que, en la representación afín tras una palabra, el coeficiente del parámetro del ancla es impar. Partir ese parámetro en pares e impares ofrece exactamente un hijo por bit.
+
+Omar pidió revisar desde las ramas hasta el tronco qué resultados se referían a una clase y cuáles servían para una instancia. Elegir el hijo favorable en un árbol es lícito cuando se busca \ii{algún} origen. Un entero fijado ya trae decididos todos sus bits.
+
+\corte{El control con el otro signo}
+Sea \(T_-\) el atajo con \((3x-1)/2\) en impares. La identidad \(T_-(-x)=-T(x)\) transforma el par \((r,r+1)\) en el par invertido \((-r-1,-r)\). Respeta los pesos y da una permutación módulo \(2^k\). Por tanto los dos mapas tienen el mismo \(a_k\) para todo \(k\). Sin embargo, \(T_-\) admite el ciclo \(5,7,10,5\).
+
+\banda{\tema{Primera limitación exacta.} La sucesión entera de esos recuentos no distingue los dos signos. Tampoco afirma que las reuniones observadas desemboquen en la clase de 1.}
+
+\pie{\ficha{CON} \codigo{cadenakc.lean} y \codigo{espejoak.lean}. El argumento del reflejo usa enteros con signo sólo para permutar los restos. M03--M08 documentan los intentos de agosto.}
+
+\inicio{erizas}{I   /   Agosto y primera mitad de septiembre}{Una estimación que tenía que fallar}
+
+El problema de la cadena se dividió en dos. Había que demostrar retornos a una zona baja y hacer que alguna visita terminara en fusión. En la cadena modificada se podía regresar al fondo. Para el empalme faltaba controlar el estado que llegaba allí, incluido el término aditivo que había acumulado.
+
+\corte{Cuánto se puede pagar por una racha}
+En el modelo de bits justos, condicionar al estado de entrada \((k,c)\), \(k\ge2\). Sean \(L\) los pasos compartidos antes del siguiente paso mixto, \(A=\nu_2(3^k-1)\) y \(r=\min(\nu_2(c),A)\), con \(\nu_2(0)=\infty\). Mangostas obtuvo
+\[
+ L=r\ (r<A),\qquad L=A+G\ (r=A),\qquad
+ \Pr(G=j)=2^{-j-1}\quad(j\ge0).
+\]
+Al principio se pierde una potencia de dos por paso. Tras agotar las \(A\), en la segunda alternativa sólo una de las dos actualizaciones conserva la paridad necesaria para proseguir. El siguiente bit justo vuelve a ofrecer la misma elección. Condicionar además a sobrevivir mucho tiempo puede sesgar esa ley.
+
+\corte{La obstrucción de Erizas}
+Al iniciar la excursión en \((2,c_0)\) y detenerla en \(k=1\), se quiso controlar la concentración de \(c\bmod 2^m\) dentro de cada altura. Erizas descarta, para cada \(c_0\) fijo, una contracción
+\[
+             e_{t+1}(m)\le\rho e_t(m+1),\quad
+             \rho<1/2,\quad t\ge t_0,\quad m\ge1
+\]
+para la energía cuadrática de su ficha. El argumento usa dos hechos. Para \(t\) fijo y \(m\) grande, la energía es \(2^m A_t-1\), donde \(A_t\) mide colisiones del entero condicionado a la altura entre supervivientes. Las cotas de concentración dan \(A_t^{1/t}\to1\). Dividir por \(2^m\) y tomar el límite daría \(A_{t+1}\le2\rho A_t\), una contradicción.
+
+Se había pedido demasiado a la estimación. Dos semanas después, el problema de densidad se resolvió sin usarla.
+
+\pie{\ficha{EXC} Mangostas, Gacelas y Erizas. La demostración de Erizas es escrita con ingredientes en Lean. M05--M10 separan las propuestas de Foster, los controles y el problema de la salida.}
+
+\inicio{gao}{I   /   20--26 de septiembre}{La pregunta exacta de Gao}
+
+Se había perdido mucho tiempo tratando de adivinar la distribución en una visita al fondo. En septiembre cambió la pregunta. ¿Cuántas oportunidades de fusión desperdicia una trayectoria que sobrevive?
+
+\corte{El resultado que importamos}
+Sea \(\sigma\) el tiempo de fusión equilibrada en la cadena desde \((0,1)\), con bits independientes y justos. Lagartijas da, para \(N=2^m\), \(m\ge10\), \(h=N^6\), una cota
+\[
+ \Pr(\sigma>h)\le 3/N+66/h+1/(4h^3)+(1-p)^J .
+\]
+Los tres primeros sumandos cubren la escasez de entradas controladas a nivel dos con \(|c|\le9h^4\). El último cobra \(J\) ensayos separados, cada uno con probabilidad condicional de éxito al menos \(p\). Ambos parámetros dependen de \(m\). Martas prueba que pueden elegirse con \(Jp\to\infty\). Importamos esta prueba larga en Lean. En particular, \(\Pr(\sigma\le t)\to1\).
+
+\corte{Del azar a una pareja de carne y hueso}
+El reparto en dos hijos en la \ir{cadena} da por inducción
+\[
+                      a_t=2^t\Pr(\sigma\le t).
+\]
+Cada palabra de bits del ancla tiene un único resto y el estado final calcula la fusión con pesos iguales. Fijado \(t\), en esas clases las dos ramas coinciden en el mapa clásico a fecha \(j=t+w_t\le2t\), con \(t\) divisiones en cada una.
+
+Omar consiguió el texto de Gao. Había que exigir también que ninguna rama visitara 1, ni siquiera al encontrarse. Para \(n>4^t\) esto es automático, pues \(C^i n\ge n/2^i>1\) hasta \(j\). Así, la densidad inferior de parejas válidas es al menos \(a_t/2^t\) para cada \(t\).
+
+\banda{También en \([1,2^k-2]\), contando sólo coalescencias hasta \(k\) y dividiendo por \(2^k\), el límite es 1. Primero se fija \(t\), luego \(k\to\infty\) con \(k\ge2t\), al final \(t\to\infty\).}
+
+\pie{\ficha{GAO} O11. Tejonas, Hienas y \codigo{GaoLiteral.lean}. Damos un atajo escrito para el último paso usando el equilibrio ya disponible. El archivo formal prueba además el puente desde encuentros tempranos sin suponer equilibrio.}
+
+\inicio{alpacas}{I   /   26 de septiembre}{Cómo se fabrica una racha}
+
+\negrita{Alpacas.} Dados \(L,N\), existen \(L+1\) enteros consecutivos por encima de \(N\) que llegan por primera vez a 1 en el mismo paso clásico y con igual número de divisiones.
+
+\negrita{Prueba.} Elijamos \(t\) grande. Como hay \(o(2^t)\) comienzos malos en un período, existe un bloque de \(L+1\) parejas buenas consecutivas dentro del período. En efecto, cada comienzo malo arruina a lo sumo \(L+1\) bloques y perdemos a lo sumo \(L+1\) en el borde. Llamemos \(r\) al comienzo del bloque.
+
+Encadenar las igualdades da, simultáneamente para \(0\le i\le L\),
+\[
+ T^t(2^t u+r+i)=3^a u+A,\qquad w_t(2^t u+r+i)=a .
+\]
+Hay una entrada impar en la primera pareja, de modo que \(a>0\). Una vez ocurrido un paso impar, ningún paso posterior puede devolver un múltiplo de tres. Luego \(3\nmid A\).
+
+Las potencias de dos recorren las unidades módulo \(3^a\). En efecto, \(4^{3^j}=1+3^{j+1}e_j\) con \(3\nmid e_j\), por inducción al elevar al cubo. El orden de 4 es \(3^{a-1}\), y el de 2 es el doble pues es par. Elijamos \(m\) arbitrariamente grande con \(2^m\equiv A\bmod 3^a\) y tomemos \(u=(2^m-A)/3^a\).
+
+A fecha clásica \(t+a\), todos valen \(2^m>4\). Ninguno pudo pasar antes por 1, cuyo ciclo tiene máximo 4. Faltan \(m\) divisiones para todos. Se obtiene altura \(t+a+m\) y \(t+m\) divisiones.\fin
+
+\banda{\tema{Dos preguntas de Wu.} La longitud máxima observada antes de \(M\) tiende a infinito. Que casi todo entero pertenezca a una racha de longitud al menos dos equivale a que casi todos lleguen a 1. En un sentido basta la definición. En el otro se intersecta la llegada con la coalescencia de Gao, que preserva la primera altura.}
+
+\pie{\ficha{GAO} Alpacas y Cóndoras. Las formulaciones exactas de Garner y Wu son las de \codigo{GarnerEnunciado.lean} y \codigo{WuEnunciado.lean}. La segunda pregunta del recuadro queda abierta.}
+
+\parte{sec1}{II   Ciclos, fuga y reescritura}
+\inicio{ocelotas}{II   /   28 de septiembre al 16 de octubre}{La racha número veinticinco}
+
+A Omar le preocupaba el siguiente movimiento. Si después de controlar veinticuatro rachas hacía falta la número veinticinco, ¿qué impediría tener que controlarlas todas? Ocelotas da dos respuestas de alcance muy distinto.
+
+Escribamos \(x_j=T^jx\), \(G_j=3^{w_j(x)}/2^j\). Siempre \(x_j\ge xG_j\). Si \(k\) es el primer índice con \(G_k<1\), el valor no pudo descender antes. El término aditivo podría, en principio, retrasar el descenso.
+
+\banda{\tema{Resultado local.} Para cualquier \(x\ge2\), si ese primer \(k\) existe y \(k\le13\,132\), entonces \(x_k<x\). El tamaño de \(x\) queda libre.}
+
+\corte{Cómo se compra un plazo con un intervalo}
+Lean cubre directamente hasta \(N=4\,912\,740\). Si un \(x>N\) fallara al primer cruce, todos los valores hasta allí serían al menos \(N\). Multiplicando las razones de paso y llamando \(s=w_k(x)\) se obtiene
+\[
+ s\log 3<k\log 2\le s\log(3+1/N)\le s(\log3+1/(3N)).
+\]
+Este intervalo fuerza
+\[
+ \frac{a}{b}=\frac{7621}{12079}< \frac{s}{k}<
+ \frac{665}{1054}=\frac{c}{d},\qquad bc-ad=1.
+\]
+Las comparaciones de logaritmos constan en el certificado. Luego \(k=d(bs-ak)+b(ck-ds)\ge b+d=13\,133\). La contradicción termina la prueba.\fin
+
+\corte{Ochenta y tres rachas}
+Si se limita a 83 el número de comienzos de tramos impares antes de \(k\), el laboratorio obtuvo el mismo descenso sin tope de fecha, bajo dos entradas externas. Una es una estimación de formas logarítmicas, por ejemplo la de Rhin con exponente 13,3. La otra es una cobertura clásica hasta \(46\,645\,791\,847\,966\,786\,687\) en 2480 pasos. La implicación está en Lean. Persiste la pregunta de Omar incluso si se conceden ambos datos.
+
+\pie{\ficha{CST} O12, O14 y O17. La aportación del original permitió comprobar el umbral \(H\ge2\) de Rhin. Ninguno de los dos resultados garantiza que exista \(k\).}
+
+\inicio{perdices}{II   /   4--10 de octubre}{La Casa y la fuga}
+
+Omar propuso inventariar las propiedades de un mismo fugitivo y hacerlas chocar. Si alguien nunca llega a 1, o repite un valor y cae en otro circuito o visita enteros distintos para siempre. En el segundo caso hay una restricción inesperada.
+
+\negrita{Perdices.} Si \(x_i=T^ix\), \(x>0\), es inyectiva sobre todos los índices, entonces
+\[
+ \sum_{i\ge0}1/x_i<\infty,\qquad x_k/G_k\to\xi\in(0,\infty),
+ \qquad G_k\to\infty .
+\]
+
+\negrita{Prueba.} Cada \(T^k\) es inyectiva en los valores de la órbita, pues una colisión hoy sería una repetición futura. Acotemos la imagen de \([0,2^k)\) con \(k=100r\). Las palabras con al menos \(60r\) impares suman a lo más
+\[
+    2^{-60r}\sum_\omega 2^{w(\omega)}
+      = 2^{-60r}3^{100r}\le 2^{99r}.
+\]
+Para las demás, \(c_\omega\le3^k-2^k\) por inducción al añadir una letra. Así \(T^k n+1\le 3^{60r}+(3/2)^{100r}\le2\cdot 2^{96r}\). A lo sumo \(3\cdot2^{99r}\) valores de la órbita son menores que \(2^{100r}\).
+
+En la franja de \(2^{100(r-1)}\) a \(2^{100r}-1\), \(r\ge1\), la suma de recíprocos cuesta a lo más \(3\cdot2^{100-r}\). Sumemos la serie geométrica. Después usemos
+\[
+ \frac{x_k}{G_k}=x\prod_{\substack{i<k\\x_i\ {\rm impar}}}
+                       (1+1/(3x_i)).
+\]
+El producto tiene límite positivo finito y \(x_k\to\infty\) por inyectividad. De aquí la tercera conclusión.\fin
+
+\banda{En un prefijo sin repetición podría haber dos valores que se fundieran mañana. Aquí la hipótesis se refiere a la órbita entera.}
+
+\pie{\ficha{PER} O13--O15. El principio de colisión tiene un antecedente en Garcia y Tal. Las constantes dan una prueba corta de sumabilidad, sin atribuir azar al fugitivo.}
+
+\inicio{casa}{II   /   10--12 de octubre}{Dos puertas para salir de la Casa}
+
+\negrita{Proposición 2.} Llamemos \(U\) a la afirmación \guillemotleft{}para cada \(x\ge2\) existe \(k\) con \(G_k(x)<1\)\guillemotright{}. En los documentos de octubre se llama MuroB. Entonces
+\[
+ U\ \sii\ \text{no existe órbita positiva inyectiva}.
+\]
+En particular, Collatz equivale a \(U\) junto a la ausencia de circuitos positivos distintos de \(1,2\).
+
+\negrita{Prueba.} Si una órbita es inyectiva, sus coeficientes tienden a infinito por Perdices. Escojamos un índice \(i\) donde \(G_i\) es mínimo. Al reiniciar en \(y=x_i\), que necesariamente es mayor que 1,
+\[
+                         G_j(y)=G_{i+j}(x)/G_i(x)\ge1
+\]
+para todo \(j\). Esto contradice \(U\).
+
+En cualquier circuito de longitud \(L\), al tomar una vuelta desde \(z\) se tiene \(2^Lz=3^wz+c\) con \(c>0\). En efecto, un circuito positivo necesita alguna entrada impar. El coeficiente de vuelta \(3^w/2^L\) es menor que 1. Una órbita que se repite admite tantas vueltas como queramos. El producto del coeficiente inicial por esas potencias termina bajando de 1. Así, la negación de \(U\) obliga a una órbita inyectiva.\fin
+
+\corte{Qué obtiene Ocelotas de un circuito}
+En un ciclo ajeno, tome el mínimo \(z\). Su predecesor es par, pues un paso impar viene de más abajo. Contar tramos impares desde \(z\) da entonces el recuento cíclico exacto. El primer cruce del coeficiente ocurre dentro de una vuelta. Si bastaran \(R\) rachas para garantizar el descenso al cruce y el ciclo tuviera a lo sumo \(R\), caeríamos por debajo de su mínimo.
+
+\banda[rosa]{El mismo argumento que impide una órbita inyectiva con coeficiente recurrente permite el cruce en \ii{todo} circuito. Por eso la segunda puerta sigue siendo necesaria en esta descomposición.}
+
+\pie{\ficha{PER} Mínimos. \ficha{CST} \codigo{OcelotasCiclos.lean}, \codigo{ciclo\_exige}. Restricción sobre un ciclo hipotético, con las condiciones de la página \pageref{p:ocelotas} si se toma \(R=83\).}
+
+\inicio{judas}{II   /   16--26 de octubre}{El veintitrés que pasó 1391 pruebas}
+
+\corte{Una palabra que no le pertenece}
+Sea \(A=1\), \(B=110\), en bits de paridad del atajo. La palabra de 33 bloques y 53 pasos
+\[
+                   \texttt{AABAAABBAAAAAABAAAAABABAAABAAABBB}
+\]
+sirvió para contrastar dos maneras de conservar la aritmética. En una ventana expansiva de esa palabra, \(N v=d u+e\), con \(N\) potencia de dos y \(d>N\) potencia de tres. Ponga \(g=\gcd(d-N,e)\), \(q=(d-N)/g\), \(b=e/g\). Si la ventana es genuina, \(N\mid qu+b\), pues \(g\) es impar. De ahí \(N\le qu+b\).
+
+Sustituyendo \(u\) por la expresión afín de su prefijo en el inicio \(n\), cada ventana da una desigualdad. La mayor de las 1391 cotas inferiores en pasos individuales resultó ser \(3964757/177147\). El 23 las cumple todas. Sin embargo,
+\[
+ 23\ \ra\ 35\ \ra\ 53,\qquad B(53)=(9\cdot53+5)/8=241/4 .
+\]
+El segundo bit del bloque ya es imposible, pues \(T(53)=80\). El menor representante de la palabra completa módulo \(2^{53}\) es \(6\,416\,623\).
+
+\banda{El paso de divisibilidad a desigualdad borró justo la información que exigía el problema. El certificado de tamaño admite el 23. La palabra lo rechaza en cuatro pasos.}
+
+\corte{Otra mezcla difícil}
+Judas codificó en reglas de reescritura una función auxiliar que envía \(z\) a \(3z/2\) en pares, a \((9z+1)/8\) para \(z\equiv7\bmod 8\), y se detiene en el resto. El buscador SAT obtuvo pruebas de terminación de las ramas por separado. Con ambas quedaron once reglas tras ensayar 22 configuraciones de dimensión a lo sumo tres. Esto informa del alcance de esa búsqueda. La terminación del sistema mixto queda fuera de ese certificado.
+
+\pie{\ficha{BAL} O16, O18. Ventanas simultáneas, Balance y Judas. El puente escrito para el mapa auxiliar y las salidas del buscador se distinguen del sistema para Collatz de Yolcu, Aaronson y Heule.}
+
+\inicio{noviembre}{II   /   22 de noviembre}{Lo que devuelve el palomar}
+
+Omar sugirió leer fuera del problema. Una comparación con trabajos sobre Riemann motivó un modelo en polinomios sobre \(\mathbb F_2\) y una vuelta a la integridad. No usamos ninguna afirmación sobre Riemann. La pieza que conservamos se puede probar dentro de una sola órbita.
+
+Fijemos \(a\ge1\), \(r\ge0\), \(d\ge2\) coprimo con 6. En cada fecha \(i\ge a\) guardemos las \(a\) paridades anteriores y tres datos
+\[
+                x_i\bmod 2^r,\quad x_i\bmod d,\quad
+                       2^i3^{-w_i}\bmod d .
+\]
+Hay a lo sumo \(2^{a+r}d^2\) registros. Si dos fechas \(i<j\) repiten uno, sean \(h=j-i,\ q=w_j-w_i\) y \(s\) el peso del pasado común. Entonces
+\[
+ 2^r3^sd\mid x_j-x_i,\qquad d\mid 2^h-3^q.
+\]
+El primer y el segundo resto dan dos factores. Al restar las fórmulas afines de los pasados queda \(2^a(x_j-x_i)=3^s(x_{j-a}-x_{i-a})\). Esto da el tercero. El último dato da la segunda divisibilidad.
+
+\corte{Incluso se puede exigir una espera corta}
+Si la órbita es inyectiva, Perdices implica \(\liminf w_i/i\ge\log_3 2\). Al promediar las ventanas de longitud \(a\), salvo bordes cada bit se cuenta \(a\) veces. Por tanto una proporción inferior de al menos \((\log_3 2-3/5)/(2/5)>1/16\) tiene \(s\ge3a/5\).
+
+Añada \(i\bmod a\) al registro y ponga \(L=a2^{a+r}d^2\). Antes de \(M\), las esperas completas entre visitas suman a lo sumo \(M\) por tipo. Hay a lo sumo \(L+M/32\) fechas sin sucesora igual en \(32L\) pasos. Queda densidad temporal inferior al menos \(1/32\) con \(a\le h\le32L\) y pasado rico.
+
+\banda{Se repiten etiquetas del mismo viajero. Falta forzar \(|x_j-x_i|<2^r3^sd\). Entonces y sólo entonces la divisibilidad obliga a una repetición exacta.}
+
+\pie{\ficha{NOV} O19. Retornos con tres divisores, prueba escrita. La densidad es en fechas de una sola órbita hipotética.}
+
+\parte{sec2}{III   La igualdad identitaria y los 6800 padres}
+\inicio{vicunas}{III   /   10--12 de diciembre}{La copa del árbol}
+
+Si una rama de un árbol infinito pudiera reconocer a una rama más baja, ¿para qué viajar hasta la raíz? La pregunta de Omar convirtió la llegada a 1 en una visita. Vicuñas separó cuatro casos, ahora con \(x>1\).
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Origen & Qué se comprueba & Qué se gana\\
+\midrule
+\(x\) par & \(Tx=x/2\) & Descenso\\
+\(x=4k+1\) & \(T^2x=3k+1\) & Descenso\\
+\(x=12k+11\) & \(T(8k+7)=x\) & Visita a fecha cero\\
+\(x\equiv3,7\bmod 12\) & Queda buscar un menor & Dos clases\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En la tercera fila el recién llegado hizo el trabajo. La órbita de \(x\) ni siquiera ha comenzado a moverse. El permiso de usar relojes distintos cambia lo que se puede ver.
+
+\corte{Un uso insólito de la tabla}
+\negrita{Tritonas.} Para probar Collatz bastaría demostrar \(n\sim3n\) para todo impar positivo. La recíproca es inmediata.
+
+\negrita{Prueba.} La hipótesis se extiende a pares quitando potencias comunes de dos. En la primera clase pendiente, \(3\mid x\), basta \(x/3\). Para \(x=12k+7\), tome
+\[
+               y=(2x+1)/3=8k+5<x.
+\]
+Una cuenta directa da \(T^2x=27k+17=T^3(9y)\). La hipótesis dos veces da \(9y\sim 3y\sim y\). En consecuencia \(x\sim y\). Termina la inducción de la página \pageref{p:principio}.\fin
+
+\banda{\tema{Una precaución que volverá.} Se usó el triple de \(3y\), que puede ser mayor que \(x\). Esta prueba transfiere una ley global. No dice que verificar los triples hasta \(x\) resuelva el intervalo hasta \(x\).}
+
+\pie{\ficha{RAT} O20--O22. Cobertura de visitas, \codigo{IgualdadIdentitaria.lean} y \codigo{EscalaTres.lean}. En adelante las fechas se miden en pasos del atajo.}
+
+\inicio{raton}{III   /   12 de diciembre}{Un mapa con 96 filas}
+
+La propuesta de una base \(X\) tomó una forma manejable. Dividir \(x-1\) por \(96=32\cdot3\) ubica a cada positivo una vez en
+\[
+               F_r(k)=r+96k,\quad 1\le r\le96,\quad k\ge0 .
+\]
+Con cinco bits y un resto ternario, Ratón pudo leer las reglas de esta tabla en orden, usando cada fila sólo para los orígenes aún libres, \(x>1\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Condición & Filas nuevas & Menor \(y\)& Fechas de \(x,y\)\\
+\midrule
+\(x\) par &48&\(x/2\)& \(1,0\)\\
+\(x\equiv1\bmod 4\) &24&\((3x+1)/4\)& \(2,0\)\\
+\(x\equiv3\bmod 16\)&6&\((9x+5)/16\)&\(4,0\)\\
+\(x=32v+23\)&3&\(16v+11\)&\(5,4\)\\
+\(x\equiv2\bmod 3\)&5&\((2x-1)/3\)&\(0,1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+En la cuarta regla el sitio de reunión es \(27v+20\). Sobreviven los diez rótulos \(7,15,27,31,39,43,63,75,79,91\). Basta una regla de reunión con un menor para cada miembro de esas diez filas.
+
+\corte{Y también se puede elegir una sola fila}
+Fijado \ii{cualquier} \(r\), Collatz equivale a \(F_r(k+1)\sim F_r(k)\) para todo \(k\). El certificado \codigo{MapaFamilias} proporciona, para cada positivo \(z\) primo con 3, un visitante de la fila \(r\) que llega a \(z\) en a lo sumo 35 pasos. Todo \(x\) alcanza algún \(z\) así. Basta dividir hasta un impar y dar un paso si aún hace falta. El visitante se reúne con \(r\) por transitividad, y las 96 bases llegan a 1.
+
+\banda{Si cada fila toca todas las clases de encuentro, la dificultad pasa a unir sus propios miembros. Por ejemplo, el 3271 de la fila 7 visita el 41 en 19 pasos. El 27 lo hace en uno. Ese visitante es demasiado grande para descontar al 27 por inducción.}
+
+\pie{\ficha{RAT} O23--O25. El certificado usa cubrimientos ternarios del destino. La suficiencia de progresiones tiene antecedentes, entre ellos Monks.}
+
+\inicio{fuego}{III   /   12--13 de diciembre}{Siete candidatos al fuego}
+
+Ratón amplió la tabla de reglas a un árbol. Un nodo \(x=r+Mt\) se divide en \(r+2Mu\) y \(r+M+2Mu\). En una hoja resuelta se sigue al origen y a un menor afín en \(t\), se comprueban las paridades y se igualan pendientes y términos independientes al cabo de los dos relojes. Una hoja abierta no se descarta.
+
+\[
+ \begin{array}{c}
+       9\cdot 2^{16}=589\,824\text{ clases}\\[2pt]
+       1\,363\text{ restos binarios}\ \times\
+       5\text{ restos módulo 9}\ =\ 6\,815\text{ abiertos}.
+ \end{array}
+\]
+Los cinco son \(0,1,3,6,7\). El certificado deja el \(98{,}84\,\%\) de las clases cubiertas, redondeando. El predicado pagado es \ii{tener un menor}, que por sí solo no afirma llegada.
+
+\corte{El ensayo que pidió Omar}
+Otra reducción admite un socio mayor. Con \(R(x)=9x+2\), es equivalente a Collatz que cada \(x=15k+11\), \(k\ge0\), cumpla \(x\sim R^d(x)\) para algún \(1\le d\le7\). La suficiencia requiere el certificado de bandas de \codigo{FamiliaOnce}. La fila es estable bajo \(R\).
+
+¿Qué ocurre en los positivos \(x=2^A t-h\) que copian \(A\) pasos del ciclo negativo de \(-h\)? Para cualquier \(A\) podemos elegir \(t\) impar, grande y en el resto correcto módulo 15. El control de las quince fases dio lo siguiente.
+
+\banda[rosa]{En trece fases, ninguna de las siete parejas se reúne si ambos relojes son \(\le A\). En \(-37\) y \(-82\) sirve sólo \(d=1\), desde \((8,8)\) y \((6,6)\), respectivamente. Las excepciones son identidades de clases.}
+
+Este resultado prohíbe una fecha uniforme para los siete saltos. Permanece la posibilidad de una reunión después de salir de la copia.
+
+\pie{\ficha{RAT} O26--O27. \codigo{Contraofensiva.lean} y \codigo{FamiliaOnce.lean}. Para Fuego Once, el plazo \(A\) usa prueba escrita y tabla finita. Lean cubre el corte \(A-33\) para \(A\ge33\), la versión equilibrada y las dos identidades.}
+
+\inicio{mersenne}{III   /   13 de diciembre}{La familia que escondía un Mersenne}
+
+Omar y Claude propusieron seguir la larga subida de \(X_A=27\cdot2^A-88\), \(A\ge8\). El secreto está en el signo. Desde \(-88\) los valores absolutos son
+\[
+                  88,\ 44,\ 22,\ 11,\ 16,\ 8,\ 4,\ 2,\ 1.
+\]
+Hay una salida impar. Trasladar la palabra por \(27\cdot2^A\) da el primer miembro de la identidad central
+\[
+ T^8 X_A=81\cdot2^{A-8}-1=T^4 M_{A-4},
+                     \qquad M_b=2^b-1.
+\]
+La segunda igualdad se debe a que
+\[
+              T^i M_b=3^i2^{b-i}-1\qquad(0\le i\le b).
+\]
+En particular, quedan exactamente \(A-8\) salidas impares consecutivas y \(T^A X_A=3^{A-4}-1\). Como \(M_1,M_2,M_3\) llegan a 1, la llegada de todos los \(X_A\) equivale a la de todos los Mersenne positivos.
+
+\banda{Se identificó una familia infinita con otra, incluidas las fechas del encuentro. Sigue abierta la llegada de todos los Mersenne. Esta igualdad sola tampoco reduce todos los positivos a ellos.}
+
+\corte{Qué ocurre al cambiar de copia}
+Camaleonas permite que un positivo imite por trozos las paridades de cualquiera de las quince fases de los ciclos de \(-1,-5,-17\). Se cobra una pieza por cada tramo no vacío. Entre las palabras de longitud 70 con 41 impares hay costes mínimos desde 3 hasta 31. El 27, detenido en su primera visita a 1, cuesta exactamente 17.
+
+El resultado general dice más. Si \(j>0\) y \(T^j x\le x\), toda partición de esos \(j\) pasos en tales imitaciones necesita más de \(j/352\) piezas. Un tramo largo se puede copiar. Encadenar copias hasta bajar exige cambiar con suficiente frecuencia.
+
+\pie{\ficha{RAT} O28--O29. \codigo{PruebaMersenne.lean}, Murciélagas, Camaleonas y su espectro de costes. El primer tramo usa el mapa extendido a enteros con signo sólo como identidad afín.}
+
+\inicio{quince}{III   /   13--18 de diciembre}{Quince menos, sin añadir un bit}
+
+¿Por qué querríamos dos visitantes si basta uno? Para que el entero pueda elegir. El Zorro aprovechó una regla de Leonas que da una respuesta finita con un tiempo de reunión sin cota.
+
+\negrita{Tres familias.} Sea \(x=65\,536t+r\), \(t\ge0\), y ponga \(b=(x-3)/4\). La tabla proporciona otro candidato \(l\), y ambos son positivos y menores que \(x\).
+
+\begin{center}\small
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+\(r\)&\(a\)&\(l\)&\(i\)&\(b\)\\
+\midrule
+39423&\(59049t+35522\)&\(59049t+35521\)&0&\(16384t+9855\)\\
+52223&\(59049t+47055\)&\(34992t+27883\)&4&\(16384t+13055\)\\
+59135&\(59049t+53283\)&\(39366t+35521\)&1&\(16384t+14783\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por traslación afín, comprobando primero \(t=0\), se tiene
+\[
+                   (T^i l,T^{16}x,T^{14}b)=(a-1,3a-1,9a-1).
+\]
+Los pesos son \(0,3,1\) en la columna izquierda según la fila, 11 en el centro y 12 a la derecha.
+
+Escriba \(a=2^s q\) con \(q\) impar y \(u=3^s q\). Tras \(s\) pasos comunes de entrada impar y una división se obtiene
+\[
+           ((u-1)/2,\ (3u-1)/2,\ (9u-1)/2).
+\]
+Si \(u\equiv3\bmod4\), izquierda y centro van a \((3u-1)/4\). Si \(u\equiv1\bmod4\), centro y derecha van a \((9u-1)/4\). El centro siempre gana.\fin
+
+\banda{Cada fila retira cinco restos módulo \(589\,824\). Quedan \(6815-15=6800\) padres. Como \(59049\) es impar, la valoración \(s\) puede ser arbitrariamente grande en cada fila. La prueba termina antes de conocerla.}
+
+\pie{\ficha{ZOR} O30--O32. \codigo{QuinceMenos.lean}, \codigo{cuenta} y \codigo{reduccion}. Más adelante veremos que incluso la primera fecha con un menor cualquiera es no acotada en estos quince restos.}
+
+\inicio{salon}{III   /   18 de diciembre}{Las tres horas del salón de Omar}
+
+Omar propuso mirar el salón desde la primera canción. Si sólo seguimos a quienes continúan en la pista, perdemos a los que ya se sentaron. El cuaderno del cantinero debía guardar la bajada, la primera unión de dos ramas y la llegada a 1.
+
+\corte{Dos vecinos de 2472 cifras}
+Tomemos \(t=\lfloor(\sqrt{19}-3)2^{8192}\rfloor\), \(B=212383+589824t\) y \(A=B-1\). La ficha conserva estos tiempos exactos de \(T\).
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Qué ocurrió & \(A\) & \(B\)\\
+\midrule
+Primera bajada bajo el origen &1&21\\
+Entrada en el 5 y en el 16, respectivamente &39\,709&39\,303\\
+Primera reunión de ambos, en el 8 &39\,710&39\,304\\
+Primera visita a 1 &39\,713&39\,307\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para verificar la prioridad de la reunión basta mirar a los dos predecesores. Ninguna órbita contiene al 5 y al 16. Desde cualquiera de ellos se va al 8 y luego se queda entre 4, 2 y 1. Tampoco se vuelve de allí a un predecesor. Esto excluye cualquier empalme anterior, incluso con relojes libres.
+
+\corte{Dos ángulos sobre una misma población}
+Otra propuesta fue sumar las fracciones logradas por descenso \(F\) y por cierre de las dos ramas de una casilla \(C\). En la prueba de Tres Cimas se toma \(x=8^ku-5\), \(y=9^ku-5\equiv4\bmod64\), con peso uniforme en los restos admisibles de \(y\bmod2^h\) y \(h\) pasos extra.
+
+\banda[rosa]{Si \(I\) es el solapamiento y \(H\) el hueco, \(F+C=1+I-H\). Para \((k,h)=(22,8)\), la suma fue 1 y no quedó hueco. Para \((23,9)\), la suma subió a \(5/4\) y faltó \(1/8\).}
+
+Para la unión de métodos importará conservar el nombre de cada caso que queda fuera. Dos porcentajes lo pueden olvidar.
+
+\pie{\ficha{ZOR} O32--O34. \codigo{SALON.md}, ejemplo calculado y argumento de prioridad. \codigo{TRES\_CIMAS.md}, tabla exacta.}
+
+\parte{sec3}{IV   Qué compra un plazo}
+\inicio{espera}{IV   /   18--21 de diciembre}{Una espera que siempre termina}
+
+Pongamos
+\[
+ H(x)=\min\{i\ge0:\ \exists\,0<y<x,\ \exists j\ge0,\ T^ix=T^jy\},
+ \qquad \min\varnothing=\infty .
+\]
+El reloj del visitante está libre. La distinción importa. Una fórmula torpe puede hacer esperar a quien ya tenía otro visitante.
+
+\corte{La dicotomía de diciembre}
+Escriba \(P_r(t)=r+589824t\), \(t\ge0\), omitiendo \(x<2\). Denote por \(\LL\) la lista original de Ratón y por \(\mathcal F\) los quince restos retirados. En lo que sigue \(\Pr_r\) es densidad natural en \(t\) para \(r\) fijo. Importamos de \ficha{F4} los siguientes resultados.
+
+\begin{itemize}
+\item Fuera de \(\LL\), en 583\,009 restos, \(H\le16\). Se alcanza la cota en \(x=559\).
+\item Para \ii{cada} \(r\in\LL\) y cada \(n\ge0\),
+\[
+        \Pr_r(16+n<H<\infty)\ \ge\ \frac{1423}{16384}\,2^{-n}.
+\]
+\item Para \(r\in\mathcal F\), con \(k=\nu_2(T^{16}x+1)\), \(H\le18+k\) siempre y \(\Pr_r(H=18+n\mid k=n)\ge2167201/4194304>1/2\).
+\end{itemize}
+
+\corte{Dónde se esconde la tardanza}
+En esas quince clases \(T^{16}P_r(t)+1\) es afín de pendiente impar. Para \(k\ge K\) hay un único resto de \(t\bmod2^K\). En los demás \(H\le17+K\). En el único restante se siguen dando esperas sin cota, pues las otras clases ya tienen plazo. Ningún \(t\) natural pertenece a esos restos para todo \(K\). Exigiría \(T^{16}P_r(t)+1=0\).
+
+\banda{En el propio mapa de Collatz tenemos \(\forall t\,\exists i\) con éxito y el fracaso de \(\exists i\,\forall t\) con éxito hasta \(i\). La solución de Quince menos sobrevive a esa diferencia.}
+
+\pie{\ficha{F4} Teoremas 1 y 2, corolario 10. Cálculos finitos certificados y argumento de densidad escrito. Esta consecuencia utiliza sólo el plazo superior y la falta de plazo común.}
+
+\inicio{padres}{IV   /   Fase 4 y corrección del 24 de diciembre}{El denominador de los nueve}
+
+Un \ii{padre} es una progresión \(P_r(t)\) con \(r\in\LL\setminus\mathcal F\). Se fija el resto del parámetro \(t\) módulo \(2^{373}3^b\). Una casilla así contiene infinitos orígenes. Sólo se cuenta como ganada cuando \ii{cada} uno tiene socio menor, con fechas libres. Los 373 bits son del parámetro. Se suman a los 16 bits del resto inicial.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Tritos \(b\)& Peor piso (\%)& Media de pisos (\%)& Sobre la meta\\
+\midrule
+14 & \(99{,}999955747328\)& \(99{,}999996228052\)& 6354\\
+50 & \(99{,}999955784299\)& \(99{,}999996228424\)& 6354\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Son cotas inferiores con doce decimales truncados. La media da a cada padre el mismo peso. En ambos cortes el peor piso es el del 262143. La meta \(99{,}99999\,\%\) se planteó \ii{dentro de cada padre}. Las cotas de 446 padres no la alcanzan. Para los 14 tritos, incluyendo en la raíz todos los restos ya resueltos, el piso conjunto superó el \(99{,}999999956513\,\%\).
+
+\corte{Un límite que sí se pudo demostrar}
+F4-295 estudió los cinco padres con 16 entradas impares iniciales. Si para cerrar una casilla se exige \ii{algún} plazo común del origen, permitiendo un plazo distinto por casilla y dejando libre al visitante, ni siquiera tritos adicionales en número fijo bastan para la meta a 373 bits. En el 262143 resisten al menos \(123{,}502125\) partes por mil millones. La meta permite 100.
+
+\banda{Una casilla resistente a ese tipo de prueba puede estar enteramente ganada con fechas variables. Las quince familias de la página \pageref{p:quince} muestran cómo. Los porcentajes miden cobertura por una colección de certificados.}
+
+\pie{\ficha{F4} Cuadro previo, F4-295 y su cómputo externo. \ficha{CRU} Revisión a 50 tritos, recuento externo del 24, posterior al artículo de fase 4. Se cotejaron las cifras conservadas sin repetir el censo.}
+
+\inicio{compacto}{IV   /   19--21 de diciembre}{El bit que conserva al entero}
+
+Los restos de \(t\bmod2^k\) que sobreviven a una criba hereditaria forman un árbol. Cada \(a\), \(0\le a<2^k\), admite los hijos \(a\) y \(a+2^k\). El primero añade un cero. Es el único que conserva el representante mínimo.
+
+\trazo{\dosfiltros}
+
+\negrita{Lema de las dos columnas.} Supongamos que a cada nivel queda al menos una casilla y que el padre de toda casilla superviviente también sobrevive. Hay una rama infinita. Hay un mismo \(t\in\N\) en todos los niveles si y sólo si existe una rama eventualmente de ceros, o equivalentemente si los menores representantes de los niveles están acotados.
+
+\negrita{Prueba.} Parta de la raíz. De sus hijos elija uno con descendientes a profundidades arbitrarias, que existe por ramificación finita. Repita. Es el argumento de König. A lo largo de una rama los representantes sólo aumentan al añadir un uno. Una rama acotada termina por estabilizarse y da el \(t\) requerido. A la inversa los restos de un \(t\) fijo se estabilizan. Si los mínimos de los niveles están acotados, uno de ellos reaparece arbitrariamente lejos y, por herencia a los niveles anteriores, sirve en todos.\fin
+
+El dibujo ofrece dos filtros con la misma fracción \(2^{-k}\) y los mismos árboles si se borran las etiquetas. A la izquierda queda \(t=1\). A la derecha, el único límite en los enteros 2-ádicos es \(-1\). Sus representantes \(2^k-1\) tienen las primeras \(k\) entradas impares. Ningún positivo las tiene todas impares para siempre.
+
+\banda{La compacidad entrega una dirección infinita. Para obtener el viajero buscado hay que retener el valor del bit del parámetro. Ese bit puede ser distinto de la paridad orbital que se está leyendo.}
+
+\pie{\ficha{F4} Patrones y mínimos, F4-215 y ColaCeros. El dibujo representa dos filtros ilustrativos. En Quince menos aparece dentro del problema el fenómeno de la derecha, con otra etiqueta 2-ádica.}
+
+\inicio{criba}{IV   /   F4-57 a F4-64}{La criba que mira el signo}
+
+La siguiente criba busca una condición necesaria para que un entero \(x\) sea el menor de su clase de reunión. Si el entero la infringe, hemos encontrado una razón para retirarlo. El resultado de la criba puede certificar la existencia de un socio sin exhibirlo.
+
+\corte{La convención exacta}
+Para \(x=P_r(t)\) en uno de los 6800 padres se empieza en \(j=16\). Se vigila el peso \(w_j(x)\) frente a
+\[
+                        c_j=\lfloor4961j/7863\rfloor+1.
+\]
+Se exige \(w_j\ge c_j\). Cuando hay empate se pide que el primer sitio de resto 1 módulo 3 desde \(j\) tenga entrada impar. La petición sigue pendiente sobre el resto 2. Al cortar en \(16+s\) se usa el peso pero no la paridad que vendrá. Una petición pendiente sobrevive. La definición operativa, también para \(s=0\), es \codigo{Letras.ciclo}.
+
+Llamemos \(S_s(x)\) al éxito si la criba ya eliminó a \(x\) como candidato a mínimo, o si \(x>1\) está fuera de los padres. Usamos tres hechos de \codigo{ColaCeros} y la reducción de Quince menos.
+
+\begin{enumerate}
+\item El éxito persiste al aumentar el corte.
+\item El éxito implica que existe un socio positivo menor. Dentro de un padre incluso sirve para toda la casilla \(t+2^s q\), \(q\ge0\).
+\item Llegar a 1 fuerza el éxito eventual. El peso medio termina en \(1/2\) y el umbral tiene pendiente mayor.
+\end{enumerate}
+
+\banda{\tema{El resultado del piloto.} En \(r=212383\), \(0\le t<2^{32}\), a fecha 389 quedaban 35 de esos parámetros. El último cayó a fecha 494. En la prueba de descenso el último cayó a fecha 501. La identidad del último se conservó en ambas pruebas, \(t=1744070623\).}
+
+La ley universal requiere que para \ii{cada} \(B\) haya un corte que vacíe simultáneamente los \(t<B\) de todos los padres. La muestra trató un solo \(B\) y un solo padre.
+
+\pie{\ficha{F4} \codigo{ColaCeros.criterio}. La exhaustividad de la muestra es externa. La periodicidad, la implicación de familia y el criterio general están en Lean.}
+
+\inicio{inverso}{IV   /   F4-102 a F4-105}{Leer el árbol hacia atrás}
+
+Al origen se le había pedido encontrar un menor. Ahora se fija el destino \(y\) y se pregunta cuánto gana el mejor antecesor al permitirle un paso más. Sean
+\[
+ V_d(x)=3^{w_d(x)}x,\qquad
+ M_d(y)=\min_{T^dx=y} V_d(x),\qquad
+ A_d(y)=\frac{M_d(y)}{2^dy}.
+\]
+Hay al menos un antecesor, \(2^dy\). Ninguno lo supera. Anteponer una división muestra \(0<A_{d+1}(y)\le A_d(y)\le1\).
+
+\negrita{Proposición 3.} Collatz equivale a que para todo entero \(q\ge1\) exista \(d\ge0\) tal que
+\[
+             A_d(y)\le (1+1/q)A_{d+1}(y)\qquad(y\ge3). \tag{1}
+\]
+Para cada par \(q,d\) propuesto, la comprobación es finita.
+
+\negrita{Prueba.} El mínimo se calcula separando el último paso. Los candidatos vienen de \(2y\) con coste \(M_d(2y)\) y, si \(y\equiv2\bmod3\), de \((2y-1)/3\) con coste \(3M_d((2y-1)/3)\). El menor da \(M_{d+1}(y)\).
+
+Tome ahora un origen \(x\) que realiza este último mínimo. Su sufijo desde \(Tx\) es candidato en el reloj corto. Por tanto
+\[
+ \frac{A_d(y)}{A_{d+1}(y)}\le
+ \frac{2V_d(Tx)}{V_{d+1}(x)}
+ =\begin{cases}1& x\text{ par},\\1+1/(3x)& x\text{ impar}.\end{cases}
+\]
+Sólo hay que recorrer los impares \(x\ge3\) con \(3x<q\). Para \(y=T^{d+1}x\ge3\), compruebe \(2qM_d(y)\le(q+1)V_{d+1}(x)\). Es también necesario por la definición de mínimo. Si todos llegan a 1, basta elegir \(d\) tan grande que ninguno de esos pocos \(x\) termine fuera de \(\{1,2\}\).
+
+\pie{\ficha{F4} PrecioInverso y LeyInversa. Sigue la prueba. Aquí \(M_d\) es un mínimo ponderado. La variable \(q\) mide precisión, no tiempo.}
+
+\inicio{inverso2}{IV   /   Los dos obstáculos de octubre}{Una precisión que delata al fugitivo}
+
+\negrita{Recíproca.} Supongamos el criterio. Si (1) se cumple en \(d\), se conserva en \(d+1\). Aplique la desigualdad a cada preimagen directa de \(y\ge3\), que también es \(\ge3\), multiplique por el factor del último paso y tome mínimos. En particular
+\[
+             A_d(y)\le (1+1/q)^\ell A_{d+\ell}(y). \tag{2}
+\]
+En un ciclo ajeno de longitud \(\ell\) y peso \(w\), añadir la vuelta a un camino óptimo da \(A_{d+\ell}(y)\le(3^w/2^\ell)A_d(y)\) en un punto del ciclo. El factor es menor que uno. Un \(q\) grande contradice (2).
+
+\corte{La dificultad es una trayectoria sin repeticiones}
+Escoja un impar \(x\) en ella. Ponga \(c=3x/(3x+1)<1\) y \(c'=(1+c)/2\). En toda órbita inyectiva la suma de recíprocos de los valores sobre un piso \(R\) tiende uniformemente a cero con \(R\), por las franjas de la página \pageref{p:perdices}. Escoja \(R\) de modo que el producto de los factores \(3u/(3u+1)\) sobre entradas impares \(\ge R\) de tal órbita sea mayor que \(c'\). Basta acotar la suma de \(\log(1+1/(3u))\) por \(-\log c'\) estrictamente.
+
+Para cada \(z<R\) que se reúna con \(x\), el desfase \(b-a\) en \(T^az=T^bx\) es único por inyectividad. Escoja \(\ell>0\) mayor que todos esos desfases. Ponga \(y=T^{d+\ell}x\). Ningún camino de longitud \(d\) a \(y\) pasa por un \(z<R\) en el paso \(i\), pues daría desfase \(\ell+i\). Su órbita completa es inyectiva porque acaba compartiendo la de \(x\).
+
+Así \(A_d(y)>c'\), por el producto, mientras el camino desde \(x\) da \(A_{d+\ell}(y)\le c\) por su primer paso. Elija \(q\) con \((1+1/q)^\ell c<c'\) y luego su \(d\). Contradicción.\fin
+
+\pie{\ficha{F4} Versión escrita usando Perdices para el control uniforme. \codigo{LeyInversa.prueba\_finita} usa una cota explícita diferente. El destino \(y\) se elige después de la fecha.}
+
+\inicio{flecha}{IV   /   F4-342 a F4-345}{La flecha que una densidad no ve}
+
+\negrita{Proposición 4.} Sea \(f\) una función de positivos en positivos. Supongamos \(f(z)<z\) y que ningún inicio positivo menor que \(z\) alcanza \(z\). Cambie únicamente \(g(z)=z\). Para cada rectángulo \(J,K\ge0\), considere
+\[
+     \exists\,0<y<x,\quad \exists\,i\le J,\ j\le K,
+                    \qquad f^i x=f^j y .
+\]
+Su verdad para \(f\) y \(g\) coincide en todo \(x\ne z\). En \(z\) difiere tan pronto como \(J\ge1\).
+
+\negrita{Prueba.} Si \(x<z\), ambas órbitas permanecen intactas. En \(z\), el primer paso de \(f\) da un menor y la órbita de \(g\) está inmóvil sin visitantes menores. Para \(x>z\), si el origen usó la flecha cambiada antes de la cita, en ese paso ambos mapas ya alcanzan algo menor que \(x\). Sirve reloj cero del visitante. Si sólo el visitante la usó, vuelva a empezar al otro lado de su último uso. El nuevo visitante es menor que \(x\) y su tramo restante está intacto. Se razona en ambos sentidos.\fin
+
+\corte{Un punto de contacto con el atajo}
+Para \(f=T\) sirven todos los \(z=6r,\ r\ge1\). La única preimagen de un múltiplo de tres es su doble, de nuevo múltiplo de tres. Los dos mapas tienen idénticas densidades de éxito para todos esos plazos en toda progresión, siempre que existan. Difieren en la existencia de un socio para \(z\).
+
+\banda[rosa]{Para separar además las respuestas universales, conserve \(T\) en una unión finita de órbitas comprobadas que llegan a 1, incluido su ciclo. Fuera ponga \(f=1\). Elija \(z\) mayor que toda la unión y haga el cambio. Todos llegan a 1 para \(f\). Para \(g\), \(z\) queda fuera. Todas las densidades anteriores coinciden.}
+
+\pie{\ficha{F4} Variante de RelojLocal. \ficha{NUE} \codigo{UnaFlecha.lean} certifica la proposición y el ejemplo \(6r\). F4-345 conserva además la regla par y otras restricciones mediante permutaciones impares. El ejemplo varía la función. No decide la conjetura para \(T\).}
+
+\parte{sec4}{V   Avocetas y las excepciones que se repiten}
+\inicio{nueves}{V   /   21 de diciembre, la pregunta de Omar}{Tantos nueves como se quiera}
+
+Para \(D>0\), una columna \(s\bmod D\) reúne las casillas \(t=s+Dj\) de los 6800 padres. Sea \(F(D)\) el número de columnas que contienen al menos un entero sin socio menor. Se cuenta la propiedad matemática, cualquiera que sea el estado de nuestra búsqueda.
+
+\banda{\tema{Las dos resoluciones.} Para \(N,h\ge0\), si \(k\ge120(N+6)\), entonces \(10^N F(2^k3^h)<2^k3^h\). Para \ii{cada} \(D>0\), en cambio, \(F(D)=0\) equivale a Collatz.}
+
+\negrita{Prueba.} Ponga \(M=589824,\ c=100000,\ n=24(N+6)\). Empecemos con \(0\le t<32^n\). Aparte los \(t<c27^n\) y los que admiten algún \(0\le r<M\) con más de \(3n\) impares en los \(5n\) pasos de \(x=r+Mt\).
+
+Hay a lo sumo \(29^n\) palabras de peso alto. En efecto, la suma de \(3^w2^{5n-w}\) sobre las palabras es \(5^{5n}\). Cada una de peso alto aporta al menos \(108^n\), y \(5^5\le108\cdot29\). Cada resto de \(x\bmod32^n\) aparece \(M\) veces antes de \(M32^n\). Se apartan a lo sumo \(c27^n+M29^n\) columnas.
+
+En el resto, \(T^{5n}x<3^w M\) por inducción desde \(x<2^{5n}M\). Luego \(cT^{5n}x<c27^n M\le x\). Se conserva en la casilla entera por traslación, pues \(c3^w\le t<32^n\). Como \(M+c<10^6\) y \(10\cdot29^{24}<32^{24}\), la fracción apartada es menor que \(10^{-N}\). Refinar el módulo no la aumenta.
+
+Finalmente Quince menos deja todo posible primer contraejemplo en un padre. Su mismo parámetro marca una columna en cada resolución. Si todos llegan, no marca ninguna.\fin
+
+\pie{\ficha{RED} O37--O38. Nueves. Para siete nueves bastan 1560 bits en esta prueba. A denominador fijo \(D\), un déficit estricto menor que \(1/D\) ya implica cero.}
+
+\inicio{red}{V   /   21--22 de diciembre, hasta R154}{El número 45 tiene una unidad}
+
+La fase 5 pidió conservar la igualdad al simplificar el dibujo. La primera pregunta era si se podía sustituir un viaje largo por enlaces cortos. Llamemos \ii{viajero} a un miembro de los 6800 padres. En la red de plazo \(D\) enlazamos a dos viajeros cuando se reúnen en tiempos independientes de a lo sumo \(D\) por lado.
+
+\banda{\tema{R71--R72.} Todo positivo se reúne con algún viajero. Entre viajeros la conectividad de la red coincide con \(\sim\) exactamente para \(D\ge45\). En 44 se pierden relaciones. En 45 cada enlace cuesta poco, pero el número de enlaces no está acotado por la afirmación.}
+
+\corte{Tres maneras de hacer pequeña una red}
+\negrita{39 patrones.} En la red auxiliar de fechas 14 y 28, R54 pide reproducir para cada padre la sucesión que dice si un viajero es mínimo de su componente. Se permite trasladar el índice por una constante distinta por padre. Aun admitiendo sucesiones inventadas, el mínimo es 39.
+
+\negrita{Un viajero o infinitos.} En la red de 45, R124 mira bolas alrededor de un viajero. Se ocultan los enteros y se conservan padres, orden, fechas, pesos y enlaces. Una inversión entre el orden de valores y el de las pendientes permite identificar al centro. Mientras la vista sea ambigua admite copias arbitrariamente altas en toda clase. Cada viajero acaba por identificarse a radio finito. Falta un radio común que ofrezca un representante de cada clase.
+
+\negrita{Seis calendarios.} R153--154 pregunta, fijados el peso positivo y la fecha adicional tras los bits iniciales, si desde la clase se alcanza cada destino positivo primo con 3. El origen puede cambiar con el destino. Con parte impar del módulo fija, el calendario distingue exactamente el peso inicial. Los padres dan los pesos 11 a 16. Al añadir \(b\) bits aparecen \(b+6\) calendarios.
+
+\pie{\ficha{RED} O39--O47. Los números 39, 45 y 6 cuentan objetos distintos. Para la red de 45 véanse \codigo{CodexBUmbralExacto} y \codigo{CodexBUnoOInfinitos}.}
+
+\inicio{bucles}{V   /   22--23 de diciembre, R155--628}{Cien vueltas y una salida}
+
+Omar invirtió la prueba. En lugar de buscar un ciclo mientras avanzamos, prescribamos la repetición y preguntemos quién podría realizarla.
+
+\corte{Un viajero de 211 cifras}
+En R165, una vuelta cerrada de etiquetas de la red transforma el punto de unión \(z\) en \((3^p z+b)/2^\ell\). Volver para siempre en la misma fase fuerza
+\[
+                           (2^\ell-3^p)z=b.
+\]
+Hay a lo sumo un candidato. Se comprueban signo, integridad, ruta y regreso. Para la palabra \(01\) se obtiene \(z=2\). Para \(10101\), \(z=37/5\). Para \(111101\), \(z=-227/179\).
+
+La tercera palabra corresponde al recorrido por los padres 28699, 36123 y 481051. Un viajero de 211 cifras del primero hizo cien vueltas completas y llegó a 1 en 4287 pasos. La construcción admite cualquier número finito positivo de copias antes de llegar a 1, cambiando el viajero.
+
+\corte{Triangular el encuentro}
+R287--290 toma los sitios de resto 2 u 8 módulo 9. Sea \(U\) el siguiente retorno a esos sitios y \(D_k\) la palabra de \(k\) etiquetas de salida del código de la ficha. Para sitios iniciales \(x,y<2^w\), con \(k\ge37w\), el resultado formal dice
+\[
+ D_k(U^i x)=D_k(U^j y)\ \sii\ U^i x=U^j y,\qquad 0\le i,j\le k.
+\]
+Ya se pueden comparar simultáneamente muchas ramas en esa ventana sin falsos positivos. Sigue faltando que el encuentro ocurra.
+
+\banda{\tema{R581.} Collatz equivale a que existan \(R,N\) tales que todo \(y>N\) que llega a 1 y vale 2 u 8 módulo 9 tenga algún \(x>0\) que llegue a 1 con \(|x-\lfloor y/9\rfloor|\le R\). R614--628 afinó relojes y filas sin obtener ese radio.}
+
+\pie{\ficha{RED} O48--O52. Bucles de uves, Triangulación y Un vecino bajo la uve. Las dos equivalencias se importan del archivo. Las cien vueltas son un ejemplo comprobado.}
+
+\inicio{amarre}{V   /   23 de diciembre, R629--653}{Que las excepciones se repitan}
+
+La propuesta de Omar era buscar regularidad en las excepciones. Avocetas la convirtió en una pregunta de paridad, y después en una prueba que se puede ejecutar.
+
+Fijemos \(x>0\), \(a\ge0\), \(m>0\), \(L\ge0\) y un conjunto finito no vacío \(S\subset\N\). Para \(D=2^d\) y \(1\le i<D\), forme una columna con
+\[
+          y_p=a+m(pD+i),\quad b_p=[y_p\sim x],\quad p\in S .
+\]
+La suma de bits \(\oplus\) se hace módulo dos.
+
+\negrita{R640.} Collatz equivale a que, en alturas \(d\) arbitrariamente grandes, cada bloque de \(L+1\) sufijos consecutivos contenga un \(i\) con
+\[
+                    \bigoplus_{p\in S}b_p=|S|\bmod2 .
+\]
+La parte difícil dice que, si hay dos clases, en \ii{cada} nivel suficientemente alto aparecen bloques enteros de ambas paridades. El argumento elimina filas por diferencias \(\Delta_h f(t)=f(t+h)\oplus f(t)\). Una ley de diferencias válidas en dos escalas produciría periodicidad rígida, incompatible con la marca de una clase propia. El transporte usa las potencias de tres de la página \pageref{p:julio}.
+
+\corte{R653, cuatro ramas}
+Tome \(S=\{0,1,2,3\}\). Una columna gana con plazo \(q\) si alguno de los repartos \(01|23,\ 02|13,\ 03|12\) da dos reuniones, con cuatro relojes de 0 a \(q\). Toda pareja reunida tiene marcas iguales. Por R640 basta que
+\[
+  \forall H\;\exists d\ge H\;\exists q\quad
+  \text{cada bloque de \(L+1\) columnas contenga una ganadora.}
+\]
+La recíproca se obtiene tomando máximos en cada tablero si todos llegan a 1. El reparto puede cambiar en cada columna. Dos marcas cero, por sí solas, no aseguran una cita.
+
+\pie{\ficha{AVO} O53--O54. El teorema de paridad se importa de R629--640. El último argumento deduce R653. Los parámetros \(a,m,L\) se fijan antes de elegir alturas y plazos.}
+
+\inicio{semillas}{V   /   R764--817 y R1045--1083}{La columna que faltaba}
+
+Se intentó generar todas las soluciones a partir de una colección finita de semillas. La siguiente familia tiene bordes y presupuesto propios,
+\[
+ V_i=8+18i,\quad 0\le i<2^d,\qquad N_p=V_i+18\cdot2^dp,
+ \quad p=0,1,2,3.
+\]
+Se piden dos reuniones en parejas, con los cuatro relojes a lo sumo \(d+5\).
+
+\corte{El catálogo y el caso que escapó}
+R806 contiene 110 semillas distintas. Dos familias vienen de potencias de dos y las otras 108 semillas de alcanzar 152 con dos entradas impares. En esta última construcción las tres rachas de pasos pares se pueden alargar independientemente en múltiplos de 6, 18 y 54. R807 encontró un éxito fuera del catálogo. Tome \(d=70,\ i=11\,767\,897\,353\). Entonces
+\[
+ \begin{aligned}
+ T^2N_0&=T^{75}N_3=158\,866\,614\,272,\\
+ T^{74}N_1&=T^{75}N_2=35\,303\,692\,061 .
+ \end{aligned}
+\]
+También se puede repetir la excepción. En la construcción, desde \(d\ge2\), el paso a \(d+6,\ i'=64i+28\) conserva el hecho de estar fuera del catálogo y ganar. El barrido ampliado pasó de tres orígenes a doce y cubrió todos los relojes pertinentes hasta \(d=4095\). El límite de profundidad es computacional.
+
+\corte{Otra finitud, sin valor para la cota}
+En el tablero ordinario \(i+p2^d,\ 1\le i<2^d\), si las dos reuniones ya ocurren para \(q\le d\), el peso \(w_d(i)\) está acotado independientemente de \(d\). R1059--1065 reduce la afirmación a una desigualdad para sumas de unidades con primos 2 y 3. La deducción escrita usa el teorema 2 de Evertse. El módulo Lean conserva la estimación como hipótesis.
+
+\banda{Una cota de peso que existe pero cuyo valor se desconoce no dice hasta dónde enumerar. Tampoco incluye las reuniones tardías.}
+
+\pie{\ficha{AVO} Semillas, Doce y Tempranas. El ejemplo y las reglas de repetición están en Lean. La exhaustividad hasta el corte utiliza un programa externo. \ficha{EVE}}
+
+\inicio{mapas}{V   /   R856--966 y los censos del 23--24 de diciembre}{¿Qué mostraron los mapas grandes?}
+
+Se contaron \(231\,582\,132\,260\) columnas con su nivel. Un mismo entero puede figurar varias veces. En binario se probaron los niveles 1 a 36 de R653 con \(a=0,m=1\). En la serie ternaria del censo se tomaron \(D=3^w\), \(0\le w\le22\), \(1\le i\le2D\), ramas \(4(i+pD)-1\) y parejas fijas \(01|23\).
+
+\corte{La forma de los huecos}
+A una columna se le asignó el menor plazo en el que gana. Para obtener un acierto en cada ventana de largo \(l\), sin unir los extremos, se toma el máximo de los mínimos de las ventanas. En los últimos tableros los resultados fueron
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Plazo necesario & Binario 36 & Ternario 22\\
+\midrule
+Todas las columnas &799&819\\
+Una en cada 4 &752&697\\
+Una en cada 16 &611&484\\
+Una en cada 64 &401&310\\
+Una en cada 1024 &233&222\\
+Mediana de las columnas &190&223\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Las ventanas miden la disposición de las excepciones. El percentil de una lista desordenada no la recupera. La tabla no da la ley de su crecimiento a nuevas alturas.
+
+\corte{La otra tabla ternaria}
+R887 usa una geometría distinta. Sea \(D=3^w\), \(w\ge1\). En cada altura \(N=3D,9D\) tome todas las columnas \(x+pN\), \(0<x<N\), \(3\nmid x\), con reparto libre. Que ganen todas las columnas de las dos alturas con algún plazo equivale a que lleguen a 1 todas las unidades módulo tres menores que \(36D\). Esto abarca a todo positivo hasta \(24D\). En efecto, divida hasta un impar si es múltiplo de tres y aplique \(T\) una vez. El resultado es una unidad menor que \(36D\).
+
+\pie{\ficha{AVO} O55. Mapas, censo externo. Niveles, equivalencia formal R880--887. La última comparación usa que \(24D\) es par.}
+
+\inicio{superior}{V   /   R1158--1173}{Una sola pareja en lugar de dos}
+
+En el tablero binario ordinario escribiremos \(x\sim_q y\) si ambos relojes se pueden tomar en \([0,q]\). Para \(D=2^d\) definimos
+\[
+   \BB_d(q)\quad\sii\quad
+   \forall\,1\le i<D,\quad 2D+i\sim_q3D+i,
+       \qquad \BB_d=\exists q\,\BB_d(q).
+\]
+\negrita{Resultado importado.} A la misma altura \(d\), \(\BB_d\) equivale al tablero completo de R653 con \(a=0,m=1,L=0\) y algún plazo. Además \(\BB_d(q)\) implica que todo \(1\le x<2D\) llega a 1 en a lo sumo
+\[
+                         81+16\max(d-7,0)\,q \tag{3}
+\]
+pasos. Los relojes pueden cambiar al convertir el tablero.
+
+\corte{Por qué una tabla puede duplicar un intervalo}
+La condición usada en R1171 es aún más débil. Cada entrada alta tiene compañía dentro de la columna. Si las dos bajas ya llegan al ciclo y una alta también, se puede marcar la restante. Basta seguir su encuentro con una marcada. El coste extra es a lo sumo \(q\) para entrar en el ciclo.
+
+Las columnas se transportan aplicando \(T\) a sus cuatro entradas. Una columna con paso \(2S\) que empieza en \(2x\) da otra de paso \(S\) que empieza en \(x\). También se invierten pasos impares cuando lo permite el resto ternario.
+
+Para \(d\ge8\), escriba \(D=128E\). En cada fila \(x+kE\), \(0<x<E\), se empieza con \(0\le k<128\) marcado. Quince tamaños de paso, \(x\bmod81\) y los 54 restos posibles de \(E\bmod81\) bastan para marcar todos los \(k<256\) en 16 rondas. Los múltiplos de \(E\) se dividen por dos. La base de 255 enteros entra en el ciclo en 80 pasos. Una aplicación adicional basta para visitar 1 si se está en 2.
+
+\pie{\ficha{AVO} Esquema de la tabla, cuyas máscaras y propagación están en R1161--1171. \codigo{Avocetas.lean} importa el resultado y comprueba el cambio de notación.}
+
+\inicio{listacorta}{V   /   R1183--1193}{Una pregunta por firma}
+
+En la altura \(m\), ponga \(D=2^m\). Asigne a \(1\le i<D\) la firma \((w,y)=(w_m(i),T^mi)\). La pareja alta, después de \(m\) pasos, pide exactamente
+\[
+                         y+2\cdot3^w\sim y+3\cdot3^w .
+\]
+\negrita{Regla de Omar llevada a la lista.} Si se repite una excepción, ¿cuándo se puede archivar su respuesta? R1187 conserva la primera altura de cada firma. Incluso ahí la retira si \ii{alguna} copia cumple \(T^k(3D+i)<D\) para \(0\le k\le m\). En esa fecha la otra entrada alta es todavía menor. Una vez resuelto el piso inferior, esas dos órbitas llegan a 1. Toda otra copia hace la misma pregunta al completar su propio corte.
+
+El resultado preciso dice que resolver la lista acumulada hasta \(d\) equivale a \(\BB_d\). Para detectar el nacimiento de una firma basta mirar el piso actual. Una aparición en un índice par baja al piso anterior por división. A la inversa, doblar el índice conserva la firma. El cero queda fuera.
+
+\corte{Cuánto se ahorra}
+R1191 acota el número acumulado \(N_d\) de preguntas distintas mediante
+\[
+                N_d^{20}\le 3^{20}2^{19d},
+                \qquad N_d/2^d\le3\cdot2^{-d/20}.
+\]
+He aquí el origen del exponente. Cada candidato nuevo tiene índice impar y cumple \(2^m<4\cdot3^w\). Déle peso \(V=362^w209^{m-w}\). Entonces \(F^m\le4V^2\) para \(F=2\cdot209^2\). Los índices impares de altura \(m+1\) suman \(362\cdot571^m\) en ese peso. Sumando sobre alturas y usando \(571^{20}\le2^{19}F^{10}\) se obtiene la cota. El factor 3 absorbe esa suma.
+
+\banda{Desde \(d=497\), la razón baja de \(10^{-7}\). El denominador es el tamaño binario de referencia. El numerador cuenta preguntas y podría crecer sin límite. Los porcentajes de \ir{padres} cuentan casillas cubiertas.}
+
+\pie{\ficha{AVO} Nuevas y DiecinueveVeinteavos. El detalle de la suma figura en R1189--1191. La cota tampoco mide el trabajo de construir la lista.}
+
+\inicio{lector}{V   /   R1194--1210}{Qué es un autómata}
+
+Imagine \(N\) casillas. En cada una hay dos flechas, una para cero y otra para uno. Se empieza en la casilla inicial y se leen los \(d\) bits de \(i\), de mayor a menor, incluidos los ceros iniciales. La última casilla responde sí o no. Sólo importa la respuesta en \(1\le i<2^d\).
+
+\negrita{R1202.} Collatz equivale a que, con \(N\) fijo y en alturas sin cota, exista un lector que acepte toda pareja alta reunida hasta \(d+4\) y rechace toda pareja alta que jamás se reúne. Puede hacer lo que quiera con las tardías. Incluso se permite cambiar todas las flechas en cada altura.
+
+\corte{Por qué se puede acortar un prefijo}
+Sea \(E(t)\) el conjunto de estados alcanzables en exactamente \(t\) bits y \(S(t)\) el de estados que aceptan todas las continuaciones de longitud \(t\). Hay un prefijo de \(r\) bits cuyas \(2^k\) terminaciones se aceptan si y sólo si
+\[
+                             E(r)\cap S(k)\ne\varnothing .
+\]
+El par de conjuntos se actualiza determinísticamente. Tiene a lo sumo \(4^N\) valores. Por palomar hay un período \(c>0\) desde algún \(a\) con \(a+c\le4^N\). Si \(k\ge4^N\) y \(r>4^N\), cambiar \((r,k)\) por \((r-c,k+c)\) conserva la intersección y la altura.
+
+R1195 da bloques alineados de \(2^k\) aciertos tempranos para \(k=4^N\) fijo en cada nivel grande. Acortando se obtiene un prefijo de a lo sumo \(4^N\) bits cuyas extensiones positivas se reúnen. R1196 excluye esto si Collatz falla. Si es cierta, un estado que siempre acepta basta.
+
+\banda[rosa]{Pedir que el lector distinga \ii{exactamente} los aciertos hasta \(d+4\) cambia la respuesta. R1210 demuestra que el número de estados debe crecer sin cota, incluso si todos llegaran a 1.}
+
+\pie{\ficha{AVO} O56. Estados y PlazoEstados. El argumento del palomar se da aquí. Se importan los bloques, la obstrucción aritmética y la cota inferior para el lector exacto.}
+
+\inicio{meseta}{V   /   R1211--1483}{El árbol que sí detectaría una fuga}
+
+\negrita{Primer recorte, R1234.} Para \(0\le i<2^d\) con firma \((w,T^d i)\), \(w=w_d(i)>0\), guarde por cada \(j\) de igual firma el par \((\nu_2(j),j-i)\). Fijado el número de pares \(s=d-w\), \ii{todos} los perfiles resultantes aparecen ya hasta altura \(s+(s+1)^3\). La altura y la firma pueden cambiar. Lo que se conserva es la lista de copias.
+
+\corte{Los récords que sobreviven}
+La pregunta de octubre reaparece en R1352--1369. Sea \(B(d,y)\) el menor origen no negativo que alcanza \(y\) en a lo sumo \(d\) pasos. Se admite cero en esta máquina auxiliar. Se empieza en \(B(0,y)=y\). La recurrencia es
+\[
+ B(d+1,y)=\min\big\{y,\ B(d,2y),\
+                         B(d,(2y-1)/3)\big\},
+\]
+con el último término sólo para \(y\equiv2\bmod3\).
+
+Para \(0\le i<2^d\) tome \(n=i+2^d(d+1)\). Conserve el índice si \(B(d,T^dn)=n\). El extremo \(2^d-1\) siempre pasa. Sea \(m_d\) el menor índice conservado. Al borrar el bit alto se conserva un índice del piso anterior. Así \(m_d\) nunca disminuye.
+
+\banda{\tema{R1360 y R1369.} Hay una órbita positiva inyectiva si y sólo si \(m_d\) acaba por ser constante. En ese caso el valor de la meseta infinita tiene órbita inyectiva.}
+
+La parte profunda construye en toda clase inyectiva un entero cuyos restos pasan para siempre. Reutiliza el límite normalizado de Perdices. A partir de ahí basta el argumento de los ceros de la página \pageref{p:compacto}. Un entero permanente acota los mínimos y el mínimo estabilizado da un entero permanente. Una meseta finita puede romperse mañana.
+
+\pie{\ficha{AVO} PerfilesDeCopias, RamasDeCeros y PrimerIndice. R1418--1483 estudia cierres y extremos. El criterio decide qué habría de pasar en el límite para la fuga. Los circuitos se tratan aparte.}
+
+\inicio{esquinas}{V   /   R1484--1611}{La lista completa de un viajero}
+
+En los dos relojes hay un orden natural. Si un encuentro con un menor cabe en \([0,D]\times[0,K]\), cabe en todo rectángulo mayor. Llamemos \ii{esquinas} de \(n>1\) a los pares mínimos \((d,k)\) de tiempos reales con algún menor, en el orden coordenada a coordenada.
+
+\negrita{Lema.} La lista de esquinas es finita incluso si se ignora si \(n\) llega a 1. Y determina todas las respuestas rectangulares de ese origen.
+
+\negrita{Prueba.} Cada rectángulo con éxito contiene un par mínimo. Ordenar los pares mínimos por primera coordenada creciente obliga a que la segunda disminuya estrictamente. No hay sucesión infinita estrictamente decreciente de naturales.\fin
+
+Si no hay ningún menor la lista es vacía. El argumento no avisa cuándo se ha visto la última esquina. R1561 aporta una dificultad adicional. Para cada \(m\) existe una progresión infinita de orígenes con una misma lista completa que requiere al menos \(m\) pares.
+
+\corte{Se puede decidir una pregunta en la dirección inversa}
+Dada una lista finita \(I\) sin repeticiones, ¿existe una progresión de paso positivo que la tenga exactamente? R1569--1572 responde. Sea \(H\) el máximo de 1 y sus coordenadas. Ponga \(P=6^H\). Busque \(P\le n<2P\) que cumpla las tres condiciones siguientes.
+
+\begin{enumerate}
+\item \(I\) contiene algún \((D,0)\).
+\item Contiene un \((0,k)\), o bien \(3\mid n\) y contiene un \((1,k)\).
+\item Las esquinas en el cuadrado de lado \(H\) son exactamente \(I\).
+\end{enumerate}
+
+\banda{Si pasa algún \(n\), funciona toda la progresión \(n+Pq\), \(q\ge0\). Si no pasa ninguno, no hay tal progresión. En particular la lista vacía nunca ocupa una progresión entera.}
+
+\pie{\ficha{AVO} DosPlazos, ListasSinCota, PruebaDeRepeticion. La necesidad y suficiencia del algoritmo son resultados importados. El tamaño del bloque puede hacer inviable su enumeración.}
+
+\inicio{periodos}{V   /   R1612--1881}{Repetirse sin tener período}
+
+Para separar el precio de la pendiente del de la suma, sea
+\[
+ m_j=\lceil j\log_3 2\rceil,\qquad
+ S_h(n)=\frac{2^hT^hn}{3^{w_h(n)}}-n .
+\]
+Aquí \(m_j\) vuelve a ser un peso. Exijamos \(w_j(n)\ge m_j\) para \(j<h\). El último paso puede cruzar. Entre estos restos módulo \(2^h\), para \(h\ge1\), el máximo de \(S_h\) se alcanza en un solo resto. Sus pesos son los mínimos hasta \(h-1\) y la última entrada es impar. Todo otro resto admisible pierde al menos \(1/27\) en unidades de origen.
+
+\corte{Siete tablas que vuelven}
+Para \(i\ge2,\ h\ge3\), seleccione las palabras de longitud \(i+h\) con la restricción anterior y pérdida respecto del máximo de a lo sumo \(2/9\). La tabla \(A_i^h\) reúne los \(T^i n\bmod2^h\) que aparecen, recorriendo \(0\le n<2^{i+h}\). Cada entrada puede proceder de un origen distinto.
+
+R1819--1820 da \(2h+1\) tablas distintas y exactamente \(2(h+H)-1\) bloques de \(H\ge1\) tablas consecutivas. Cada bloque reaparece con espera acotada para ese bloque. En particular hay siete tablas de tres bits. El número de bloques crece sin cota con \(H\). Una sucesión de período eventual \(p\) y prefijo de largo \(u\) admitiría a lo sumo \(p+u\) bloques de cada longitud.
+
+\banda{\tema{Sí hay períodos para otra pregunta.} Dados dos topes \(d,k\), el éxito con un menor dentro del rectángulo es eventualmente periódico en el origen. Con los controles de 36 y 44 bits, para ambos topes hasta \(8\,006\,262\) se puede usar el período \(2^d3^k\) ya desde \(n=2\). Se repite tanto el sí como el no.}
+
+\pie{\ficha{AVO} CosteExtremo, SieteTablas y VentanasConExcepciones. Los controles de 36 y 44 bits son entradas computacionales. R1881 estudia el período mínimo común, con una hipótesis adicional para la divisibilidad ternaria.}
+
+\inicio{dosmil}{V   /   R1882--2081}{Qué pedía realmente R2000}
+
+Una \ii{guía} de longitud \(d\) es un \(n\) con \(w_i(n)=\lceil i\log_3 2\rceil\) para todo \(0\le i\le d\). Cada nuevo bit de paridad queda prescrito. R1925--1942 convirtió la búsqueda con reloj rival acotado en una decisión finita y comparó seis formulaciones. Una de ellas pregunta por un solo encuentro de una guía con un menor en el destino y con el rival a tiempo.
+
+\corte{Una restricción sobre el mismo rival}
+Fijemos \(n>1\) guía de longitud \(d\). Si \(0<x<n\), \(k\le d\) y \(T^k x=T^d n\), la parte sin hipótesis externas de R2000 obliga simultáneamente a
+\[
+ \begin{aligned}
+ \#\{0\le s<k:T^s x>3n\}&\ge65\,547,\\
+ T^i x&\ge2187n+1093 \quad\text{para algún }0<i<k.
+ \end{aligned}
+\]
+Se cuentan visitas, incluso si repiten valor. El segundo renglón pide altura. El primero, duración. Ambos recaen en el viajero que realmente se reúne. Una visita muy alta de otro origen no paga el precio.
+
+\corte{El alcance de las exclusiones}
+R2019 comprueba para \(S_H=\sum_{i=0}^{H-1}2^i/3^{\lceil i\log_3 2\rceil}\) la última fecha con \(3(S_H-1)<8j_0\) en dos casos. Con \(j_0=24\,580\) es \(108\,013\). Con \(j_0=12\,000\,004\) es \(52\,733\,407\). Para aplicar la segunda a la reunión se usó además un descarte externo de distancias. Pasar ese horizonte sólo agota esta desigualdad.
+
+\banda{R2036--2053 redujo 13\,084 fichas de finales a 8777. R2060--2081 volvió al primer desacuerdo de paridad. Si la separación inicial es \(2^s u\) con \(u\) impar, al cabo de \(s\) pasos la distancia es \(3^{w_s}u\), impar. El primer bit diferente está localizado. El empalme sigue pendiente.}
+
+\pie{\ficha{AVO} AlturaYDuracion, SumasLargas, CuentaDelLector y PrimerDesacuerdo. Hemos enunciado sólo la alternativa \(k\le d\) de R2000.}
+
+\parte{sec5}{VI   Quince métodos y el árbol de reglas}
+\inicio{cruce}{VI   /   24 de diciembre, R2082--2160}{Quince métodos en una mesa}
+
+Omar preguntó si se podían cruzar las estrategias y guardar cada observación junto a las afirmaciones. Para poder compararlas hacía falta un nombre común para el caso, la pregunta concreta, las fechas y la población. La versión \codigo{2026-12-24-b1} de \codigo{ataque\_combinado} conserva doce lotes, 75\,072 casos de lote y 381\,819 observaciones de 64 pruebas repartidas entre los quince métodos. Hay 28 resúmenes de resultados. Son cuentas diferentes de los 28 episodios históricos de este libro.
+
+\corte{La red frente al encuentro directo}
+Para cada padre se eligió primero el representante \(r\). Después se hizo otra lista con el primer superviviente de la criba con signo a 373 bits. Sea \(\lambda\) el menor plazo cuadrado que da un socio menor cualquiera. Sea \(\rho\) el primer plazo en que la componente del origen en la red de su lista contiene un menor. Cada enlace debe caber en el cuadrado de lado \(\rho\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Población & \(\rho<\lambda\)&\(=\)&\(\rho>\lambda\)&Sin menor en lista\\
+\midrule
+Representantes &550&968&5281&1\\
+Supervivientes &13&311&6475&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\destaca{Ni un solo padre} mejoró por red en ambas listas. Entre los trece de la segunda, once habían perdido y dos empatado en la primera. El 362343 ahorró 91 pasos por enlace entre representantes, 74 frente a 165. Una cadena de esos enlaces puede costar más al componerlos.
+
+\banda{La clave de unión importa. Dos filas de la base con el mismo padre pueden hablar de subprogresiones disjuntas. Una medición ausente tampoco significa fracaso. La comparación honesta sigue al mismo origen o demuestra la traducción entre poblaciones.}
+
+\pie{\ficha{CRU} O57--O59. CruceDeMetodos, manifiesto de lotes y consultas. Recuentos del laboratorio. Las últimas páginas del capítulo explican qué pregunta infinita de este cruce quedó decidida.}
+
+\inicio{regla}{VI   /   R2128--2148}{Una sola regla para una cola infinita}
+
+Fijemos \(x\ge1,\ D\ge0,\ U\ge1\) enteros. Sea \(P(t)=x+Mt\), \(M=2^D3^U,\ t\ge0\). Una regla da un comienzo \(u\), un paso \(a>0\), dos fechas \(d\le D,\ k\ge0\) y un socio \(Y(q)=y+Bq\) con datos enteros no negativos. Debe cumplir para \ii{cada} \(q\ge0\)
+\[
+                 0<Y(q)<P(u+aq),\qquad
+                 T^kY(q)=T^dP(u+aq).                       \tag{4}
+\]
+Una colección cubre una cola si alcanza todos los índices salvo, a lo sumo, un segmento inicial finito. Se permiten solapamientos.
+
+\corte{La fórmula que no deja libertad}
+Prolongue la cita \(D-d\) pasos. Ponga \(\ell=k+D-d\), \(Z=T^Dx\), \(W=w_D(x)\). El destino es \(Z+3^{W+U}t\). Para cada palabra rival \(\omega\) de largo \(\ell\), peso \(p\) y constante \(c_\omega\), sólo puede servir
+\[
+             F_\omega(t)=\frac{2^\ell Z-c_\omega}{3^p}
+                             +2^\ell3^{W+U-p}t.             \tag{5}
+\]
+Si da un entero positivo, la palabra es legal. En efecto, la condición \(2^\ell\mid 3^p F_\omega(t)+c_\omega\) selecciona exactamente su resto de paridades.
+
+\negrita{Prueba para una regla.} Si una sola cubre una cola, \(a=1\). Una de las palabras del reloj prolongado ocurre infinitas veces. Su función (5) coincide en dos puntos y por tanto en todos con la recta del visitante en el índice original. Pendiente e intercepto son enteros. Así \(p\le W+U\) y \(3^p\mid2^\ell Z-c_\omega\). La pendiente es menor que \(M\), o igual con \(F_\omega(0)<x\). Por tanto \(2^\ell\le M\).
+
+Recíprocamente estas condiciones dan un visitante positivo menor desde algún índice computable. Basta enumerar las palabras hasta
+\[
+                \ell\le D+\lfloor\log_2(3^U)\rfloor .       \tag{6}
+\]
+\pie{\ficha{CRU} Demostración escrita por palabras. El algoritmo formal de R2128 y R2147 usa una comparación de pendientes y una visita sobre un umbral.}
+
+\inicio{ternario}{VI   /   R2145--2148}{El árbol ternario sabe cuándo parar}
+
+\negrita{Teorema 5.} Dado \(n\), es decidible si una cola de \(P\) se cubre con a lo sumo \(n\) reglas de (4). En caso afirmativo se obtiene el mínimo exacto, siempre impar. Se dejan libres el comienzo de la cola y las fechas del visitante.
+
+\negrita{Prueba.} Suponga que alguna regla de paso \(a\) coprimo con 3 funciona en una subprogresión. Como antes, una palabra fuerza la recta (5). Su pendiente multiplicada por \(a\) es entera y el único primo que puede aparecer en el denominador es 3. Luego la pendiente es entera. Una evaluación entera da también el intercepto entero. La desigualdad estricta para índices arbitrariamente grandes se extiende a toda una cola. Basta una regla en el nodo completo.
+
+Si la prueba para una regla falla, \ii{cada} paso debe ser múltiplo de tres. Cada regla cae en exactamente uno de los hijos
+\[
+          t=r+3v,\qquad P_r^*(v)=x+Mr+2^D3^{U+1}v,
+                         \quad r=0,1,2 .
+\]
+En ese hijo se divide su paso por tres. En la otra dirección se juntan las tres cubiertas a partir del mayor de los umbrales trasladados. Por tanto, si una regla no basta, el coste mínimo es la suma de los tres mínimos, con \(\infty\) si falta algún hijo.
+
+Cada nivel de una rama cuesta al menos dos hojas para sus hermanos. Una hoja de profundidad \(j\) cuesta así \(2j+1\) hojas como mínimo. Para \(n\ge1\) basta cortar en
+\[
+ m=\lfloor(n-1)/2\rfloor,\qquad
+ \#\text{nodos}\le(3^{m+1}-1)/2.
+\]
+Un nodo sin cerrar al corte implica fracaso para el presupuesto. Si todos cierran, se cuenta y compara con \(n\). Cada división incrementa en dos la cuenta de hojas. Cero reglas nunca bastan.\fin
+
+\banda{Para siete u ocho reglas bastan 40 nodos. La prueba de un nodo puede ser costosa. Preguntar si basta \ii{alguna} cantidad finita sin fijar \(n\) deja sin determinar la profundidad de parada.}
+
+\pie{\ficha{CRU} R2136, R2145--2148. La paridad corresponde al mínimo. Una cubierta redundante puede tener un número par de reglas.}
+
+\inicio{tope}{VI   /   La finitud y la fecha}{Lo que cuesta una lista finita}
+
+\negrita{Corolario.} Para \(P\) y \(D\) fijos hay un catálogo finito que cubre una cola si y sólo si, para algún \(L\), desde algún índice cada origen tiene una reunión con un positivo menor a fechas \(d\le D,\ k\le L\).
+
+\negrita{Prueba.} En un sentido se toma el máximo de los relojes del catálogo. En el otro se prolonga hasta \(D\). Sólo hay finitas palabras hasta \(L+D\). Para cada (5), los índices en que da enteros forman, si existen, una progresión de paso \(3^{\max(0,p-W-U)}\). Las desigualdades \(0<F_\omega(t)<P(t)\) dejan un tramo finito o una cola en ella. Los tramos finitos no influyen al final. Las colas son reglas y juntas cubren desde un mismo umbral.\fin
+
+\corte{Una manera de abaratar la prueba de un nodo}
+Probar todas las palabras de (6) sería costoso. Vamos a justificar por qué basta una sola búsqueda en un representante grande. Para \(L\ge0\) defina
+\[
+ C_L=\max\!\left(\{1\}\cup
+ \left\{\left\lceil\frac{\min(2^a,3^b)}{|2^a-3^b|}\right\rceil:
+         0\le a,b\le L,\ 2^a\ne3^b\right\}\right),\quad
+ B_L=\lfloor LC_L/3\rfloor .
+\]
+Dos multiplicadores distintos de longitud a lo sumo \(L\) están separados por un factor de al menos \(1+1/C_L\), cancelando potencias comunes. Además
+\[
+ T^i z=G_i(z)(z+\theta_i(z)),\qquad
+ \theta_i(z)=\frac13\sum_{\substack{a<i\\T^az\ {\rm impar}}}
+                              \frac1{G_a(z)}.
+\]
+La identidad se obtiene sumando los incrementos del valor normalizado.
+
+Si \(z\le X,\ X>B_L\) y todos los pasos de 1 a \(i\le L\) dan valores al menos \(X\), entonces \(G_j(z)\ge1\) hasta \(i\). El primer cruce produciría \(T^j z\le C_L(X+L/3)/(C_L+1)<X\). En particular \(\theta_i(z)\le L/3\).
+
+\pie{\ficha{CRU} Forma escrita de la comparación de los relojes. Los enteros \(C_L,B_L\) se calculan sin aproximar logaritmos.}
+
+\inicio{margen}{VI   /   R2128 y R2134}{El paso adicional tampoco sirve}
+
+\negrita{Proposición 6.} Sean \(H=D+\lfloor\log_2(3^U)\rfloor,\ L=H+1\) y \(X=P(t)>B_L\). Son equivalentes
+\begin{enumerate}
+\item Una sola regla cubre una cola.
+\item Un positivo menor que \(X\) llega a \(T^DX\) en a lo sumo \(H\) pasos.
+\item Un positivo menor que \(X\) llega a \(T^DX\) en a lo sumo \(H+1\) pasos.
+\end{enumerate}
+
+\negrita{Prueba.} Si \(X\) baja en el paso \(a\le D\), entonces \(G_a(X)<1\). El mismo descenso sirve en toda la progresión desde \(X\) por traslación y \(T^a X\) visita el destino en \(D-a\). Supongamos que no baja.
+
+De 1 se obtiene una palabra de la página \pageref{p:regla}. Al evaluarla en \(t\) da un entero positivo. En efecto, al deshacer la palabra desde un destino positivo cada paso inverso entero es \(z\mapsto2z\) o \(z\mapsto(2z-1)/3\) con \(z\equiv2\bmod3\). Si las pendientes empatan, se conserva el orden de los orígenes. Si la del visitante es menor, su multiplicador es mayor. Por separación,
+\[
+       F_\omega(t)\le\frac{G_D(X)}{G_\ell(F_\omega(t))}
+        (X+\theta_D(X))\le \frac{C_L}{C_L+1}(X+L/3)<X.
+\]
+Así 1 implica 2 y claramente 2 implica 3.
+
+En 3 elija una visita de tiempo mínimo \(\ell\), desde \(y<X\). Todo paso no vacío hasta llegar vale al menos \(X\), o se podría acortar. Luego \(\theta_\ell(y)\le L/3\). Si \(G_\ell(y)<G_D(X)\) haría falta \(y+\theta_\ell(y)\ge(1+1/C_L)X>X+L/3\).
+
+Si \(p=w_\ell(y)\le W+U\), (5) tiene pendiente entera a lo sumo \(M\) y es menor en el punto probado. Si \(p>W+U\), conserve sólo el sufijo desde el primero de los últimos \(W+U\) impares. Se quitó al menos un paso. Su recta es entera y su pendiente es a lo sumo \(2^H<M\). En ambos casos se obtiene una regla eventual.\fin
+
+\pie{\ficha{CRU} El margen de un paso será el que convierta una sola ausencia en una cota inferior para todas las citas.}
+
+\inicio{intervalos}{VI   /   Verificación de un representante}{Cómo comprobar una ausencia}
+
+La proposición 6 hace una pregunta finita, pero \(X\) puede tener más de cincuenta cifras. Hay una forma de evitar el examen de todos sus menores.
+
+Tome \(X>B_{H+1}\) y compruebe que no desciende hasta \(D\). Sea \(z=T^DX\). Si hay una visita de un menor a \(z\) de reloj mínimo \(\ell\le H\), entonces \(\ell>0\). La primera entrada del visitante \(y\) ha de ser impar, pues \(Ty\ge X>y\). En particular \(3y+1\ge2X\). Para su peso \(1\le p\le\ell\), la demostración precedente da
+\[
+          y+\theta_\ell(y)=2^\ell z/3^p,\qquad
+          0\le\theta_\ell(y)\le p/3 .
+\]
+Así, con \(A=2^\ell z,\ G=3^p\), basta ensayar los enteros de
+\[
+ \max\left(\left\lceil\frac{2X-1}{3}\right\rceil,
+          \left\lceil\frac{3A-pG}{3G}\right\rceil\right)
+ \le y\le
+ \min\left(X-1,\left\lfloor\frac AG\right\rfloor\right).
+\]
+Para cada \((\ell,p)\) hay a lo sumo \(1+\lfloor p/3\rfloor\) candidatos. Verificar una llegada desde abajo bastaría aunque el peso real difiriese del supuesto. Si no aparece ninguna, hemos eliminado cualquier posible visita mínima.
+
+\corte{Control independiente que acompaña este libro}
+\codigo{comprobar\_ejemplos.py} usa enteros, calcula el borde y verifica los dos ejemplos de las páginas siguientes. En el padre 262143, la revisión de tres reglas necesita 436 candidatos contando multiplicidades. La de cinco, 1416. También comprueba las identidades de cada regla por pendiente e intercepto.
+
+\banda{Lo que evita la búsqueda hasta \(X\) es la elección de la visita más corta. Si se permitiera un paso intermedio por debajo de \(X\), la cota utilizada para \(\theta_\ell\) perdería su justificación.}
+
+\pie{\ficha{CRU} El inventario de programas de esta edición distingue el control breve de los dos pares de programas históricos para los 6800 padres.}
+
+\inicio{tres}{VI   /   R2144 y las plantillas de 50 tritos}{Tres reglas son necesarias}
+
+\negrita{Resultado del cruce.} Para cada uno de los 6800 padres hay \(0\le t_0<3^{50}\) de modo que en la progresión
+\[
+                   X(q)=P_r(t_0+3^{50}q)
+\]
+se necesitan exactamente tres reglas, incluso para una cola y aun permitiendo \(d\le16\). El menor retraso \(k-d\) de un visitante positivo menor es 84 en \ii{cada} índice.
+
+\corte{Un ejemplo completo en el peor padre}
+Para \(r=262143\) tome \(t_0=337198438675955042420004\). Si \(q=j+3v,\ 0\le j<3\), la regla es
+\[
+  Y_j(v)=y_j+2^{100}v,\qquad T^{85}Y_j(v)=TX(j+3v),
+\]
+con
+\[
+ \begin{aligned}
+ y_0&=198472861284888157003851525787,\\
+ y_1&=621023061360964624169419260911,\\
+ y_2&=1043573261437041091334986996039.
+ \end{aligned}
+\]
+Para verificar cada identidad basta iterar desde las constantes y comprobar las pendientes por la fórmula de julio. Para el orden estricto se comparan también interceptos y pendientes. La prueba se reproduce en el control breve de esta edición.
+
+\corte{Cómo se excluyen dos}
+Aquí \(D=16,\ U=52,\ H=98\). En cada padre se verificó que ningún positivo menor que \(X(0)\) alcanza \(T^{16}X(0)\) hasta 98. Las bases superan el umbral de comparación. La proposición 6 excluye una sola regla para cualquier cola. El árbol ternario excluye dos. El mismo margen descarta 99 en cada representante. Prolongar una cita a 16 haría que el visitante llegara en \(16+k-d\). Por tanto \(k-d\ge84\), y las fórmulas lo alcanzan.
+
+\pie{\ficha{CRU} TresReglasNecesarias. El contraste histórico examinó 2\,743\,852 candidatos y 20\,400 identidades. Las ausencias se verificaron por programas externos. Lean prueba la implicación bajo esa hipótesis.}
+
+\inicio{cinco}{VI   /   R2152--2156}{Una excepción cada tres}
+
+En cada padre se eligió otra progresión
+\[
+                     X(q)=P_r(t_0+3^{102}q),\qquad 0\le t_0<3^{102}.
+\]
+Hay una cifra \(e\in\{0,1,2\}\) tal que el menor \(k-d\), con \(0<y<X(q)\), \(d\le16\) y \(T^ky=T^dX(q)\), es 168 si \(q\equiv e\bmod3\) y 166 en los demás casos. El mínimo se alcanza con \(d=1\). Todas las congruencias del dibujo son módulo tres.
+
+\trazo{\cincohojas}
+
+\corte{Por qué el mínimo es cinco}
+La raíz tiene \(U=104,\ H=180\). El hijo excepcional tiene \(U=105,\ H=182\). Se comprobó una ausencia por padre. Ningún menor que \(X(e)\) alcanza \(T^{16}X(e)\) hasta 182. Por la proposición 6 el hijo no admite una regla eventual. Tampoco la raíz, pues se restringiría a él. Cada regla de la raíz se queda en un hijo y las del excepcional en un nieto. Se necesitan \(1+3+1\). Las cinco identidades construidas certifican la igualdad. Los márgenes de un paso en ambos niveles dan los dos retrasos óptimos.
+
+En el padre 262143 la cifra es cero y el índice inicial es
+\[
+                  4628772389693589864072508162351564463055015115351.
+\]
+El patrón \(168,166,166\) continúa para siempre en esa progresión.
+
+\banda{Aquí la excepción efectivamente se repite. Se ha cubierto una fracción \(3^{-102}\) de cada padre con este patrón. El resto del padre no queda cubierto por esa afirmación.}
+
+\pie{\ficha{CRU} CincoReglasNecesarias. El contraste externo reconstruyó 34\,000 identidades y examinó 9\,144\,000 candidatos a las ausencias. R2155--2156 usa la hipótesis de ausencia.}
+
+\inicio{diagonal}{VI   /   R2157--2160}{Una diagonal para la fuga}
+
+La última tanda cambió el orden de las sumas. En un encuentro \(T^dy=T^jx\) se dice que \(y\) vence a \(x\) \ii{por precio} si \(G_d(y)>G_j(x)\), o si empatan y \(y<x\). Se admite \(y=x\) con otras fechas. Es permanente por precio quien jamás pierde. Esta noción difiere del mínimo ordinario de una clase. Por ejemplo, nadie es menor que 1, pero el 1 se vence a sí mismo comparando las fechas cero y dos.
+
+\corte{Una sola sucesión por origen}
+Para \(x>0,\ u\ge1\) y \(j\ge0\), sea
+\[
+ E_j^x(u)=\operatorname{dens}_{q\ge0}\{H(x+2^j3^u q)\le j\},
+                 \qquad E^x(u)=\sup_j E_j^x(u).
+\]
+Se usa densidad natural en \(q\). Por F4-361 existe, y añadir bits al paso no altera esa densidad con la fecha fija. Por tanto \(E_j^x(u)\) no decrece con \(j\).
+
+\banda{\tema{Dicotomía de R2160.} Si \(x\) es permanente por precio, \(\sum_{u\ge1}E^x(u)<\infty\). Si pierde por precio, \(E_u^x(u)=1\) desde alguna precisión. En particular la convergencia de la suma diagonal \(\sum_{u\ge1}E_u^x(u)\) caracteriza la permanencia.}
+
+La segunda implicación usa una victoria concreta. Tras fijar suficientes tritos para su palabra, el competidor de mejor precio crece con pendiente menor en la familia trasladada, o conserva su ventaja si hay empate. Salvo un inicio finito se obtiene densidad uno y se prolonga la cita.
+
+Un resultado del 18 de diciembre sitúa exactamente un permanente por precio en cada clase inyectiva y ninguno en las que se repiten. Cualquier permanente pertenece a los padres. Así, habría una fuga si y sólo si la suma diagonal es finita para \ii{algún} entero de los padres.
+
+\pie{\ficha{DIA} Permanencia, F4-361 y TodasLasFechas. La primera implicación se explica a continuación. También aquí la ausencia de fugas dejaría la cuestión de otros ciclos.}
+
+\inicio{cobro}{VI   /   El argumento de R2160}{Cada centro se cuenta una vez}
+
+Sobre una órbita inyectiva, \(A(x)=\lim_j T^jx/G_j(x)\) es finito por Perdices. Para todo entero par \(B>0\), R2160 da el presupuesto compartido
+\[
+         \sum_{\substack{x\text{ permanente por precio}\\ A(x)\le B}}
+                         \sum_{u\ge1}E^x(u)\le B .            \tag{7}
+\]
+
+\negrita{Argumento.} Elija finitos pares \((x,u)\) y una fecha \(j\) por par. Importamos el corte de F4-361. Si \(x\) es permanente, para contribuir a la densidad hay que invertir más de \(w_j(x)+u\) pasos impares. Al consumir exactamente ese peso se obtiene un centro impar \(c\) con
+\[
+ T^d c=T^j x,\quad w_d(c)=w_j(x)+u,\qquad
+                   \lambda=2^{d-j}/3^u>1.
+\]
+La contribución de cada palabra de corte es a lo sumo \(\lambda^{-2}\). En efecto, una continuación de largo \(l\) con \(i\) impares ocupa masa \(3^{-i}\). En el primer cruce de \(3^i/2^l\ge\lambda\),
+\[
+             \lambda^2 3^{-i}\le(3/4)^i(1/4)^{l-i}.
+\]
+Las palabras de primer cruce son incompatibles por prefijos. La suma del lado derecho es a lo sumo uno. La aproximación de F4 permite pasar de relojes acotados al reloj libre.
+
+Si aparece el mismo \(c\), los dos permanentes se reúnen y coinciden por el orden de precios. Por inyectividad coinciden los desfases y al comparar pesos también \(u\). Para la fecha elegida queda la misma palabra. Cada centro se cobra una vez, con coste
+\[
+     \lambda^{-2}=(A(x)/A(c))^2\le\min(1,B^2/c^2).
+\]
+Escriba \(B=2b,\ c=2i+1\). Los primeros \(b\) impares cuestan a lo sumo \(b\). El resto cuesta a lo sumo \(\sum_{i\ge b}b^2/(i(i+1))=b\). Tomar supremos sobre centros, fechas y conjuntos finitos da (7).\fin
+
+\pie{\ficha{DIA} En Lean están la unicidad, la razón y la suma finita. El paso de densidades, los primeros cruces y los supremos son escritos. Acotar cuántas excepciones hay no localiza la última.}
+
+\parte{sec6}{VII   El mismo entero y los dos tableros}
+\inicio{comun}{VII   /   Síntesis de este artículo}{El mismo entero}
+
+La pregunta de Navidad era si los muros de los distintos métodos podían ser el mismo. Para compararlos necesitamos algo más preciso que la frase \guillemotleft{}ambos son equivalentes a Collatz\guillemotright{}. Dos problemas pueden tener la misma verdad global y discrepar en todas sus instancias pequeñas.
+
+Para \(N\ge1\) sea \(\CC(N)\) la afirmación de que todo \(1\le x\le N\) llega a 1. Llamaremos \ii{admisible} a una familia de pruebas \(E_s(x)\), con \(s\in\N,\ x\ge2\), que satisfaga
+\begin{enumerate}
+\item \negrita{Persistencia.} Un éxito a \(s\) permanece al aumentar \(s\).
+\item \negrita{Cobertura.} Si \(\CC(x)\), algún \(s\) da éxito en \(x\).
+\item \negrita{Reducción.} Un éxito en \(x\) implica \(x\sim y\) para algún \(0<y<x\).
+\end{enumerate}
+En la parte lógica basta un predicado. En las siete aplicaciones, cada caso a plazo dado se decide con trabajo finito.
+
+\banda{\tema{Teorema 7.} Para toda prueba admisible y todo \(N\ge1\),
+\[
+ \CC(N)\quad\sii\quad \exists s\;\forall\,2\le x\le N,\quad E_s(x).
+\]
+El primer \(m\ge2\) en que fracasan \ii{todos} los plazos, si existe, es el primer positivo que no llega a 1. La conclusión se conserva al unir o intersectar una colección finita no vacía de pruebas admisibles.}
+
+\negrita{Prueba.} Si vale \(\CC(N)\), por cobertura hay un presupuesto para cada entero del intervalo. Tome el mayor, o cero en el intervalo vacío, y aplique persistencia. En sentido inverso, un primer entero que no llegara a 1 tendría un socio menor. Éste llegaría a 1 por minimalidad y transferiría su destino. La conclusión sobre el primer fallo sigue comparando los prefijos hasta \(m-1\) y \(m\).
+
+En una unión basta un éxito. En una intersección tomamos el mayor de los presupuestos y cualquiera de los socios certificados.\fin
+
+\pie{\ficha{NUE} \codigo{prefijo\_equivalente}, \codigo{mismo\_entero}, \codigo{combinar}. La conjunción certifica por varios caminos. La disyunción permite que gane el más rápido.}
+
+\inicio{siete}{VII   /   Instancias del teorema 7}{Siete maneras de retirar un nombre}
+
+En las siete pruebas \(x\ge2\) y el presupuesto común es \(s\). Si se menciona un menor, debe ser positivo. Dos pruebas pueden usar presupuestos de unidades distintas.
+
+\renglon{R}{Llegar a la raíz. Algún \(i\le s\) da \(T^i x=1\).}
+\renglon{D}{Descender. Algún \(i\le s\) da \(T^i x<x\).}
+\renglon{M}{Encontrar un menor. Existe \(y<x\) con \(x\sim_s y\).}
+\renglon{V}{Encontrar al vecino. Se pide \(x\sim_s(x-1)\).}
+\renglon{G}{Conectar en un grafo. Se toman las aristas no dirigidas \(\{z,Tz\}\) para \(1\le z\le s\), con ambos extremos aunque \(Tz>s\). Desde \(x\) hay camino a un menor.}
+\renglon{S}{Pasar la prueba de la página \pageref{p:criba}. Fuera de los padres basta Quince menos. Dentro se exige el rechazo por la criba tras leer \(s\) bits del parámetro.}
+\renglon{F}{Exhibir una familia afín. Para algunos \(i,j,B\le s\) y \(0<b<x\), se cumple para todo \(t\ge0\)}
+\[
+ b+Bt<x+9\cdot2^i t,\qquad T^j(b+Bt)=T^i(x+9\cdot2^i t).
+\]
+
+\corte{Comprobación de las hipótesis}
+Las cuatro primeras son inmediatas. Para V se usa que los dos vecinos llegan a 1 bajo \(\CC(x)\). Para G todo camino da encuentro por transitividad. Si \(x\) llega a 1, el máximo valor de su recorrido hasta allí acota las fuentes necesarias. S se justificó en fase 4.
+
+En F basta comparar las pendientes para la desigualdad y, para la igualdad, comprobar dos puntos consecutivos en cada resto de \(t\bmod2^j\). En ese resto ambas funciones son afines. Tomar \(t=0\) da el socio. Si \(T^i x=1\), tome \(j=0,\ b=1,\ B=9\cdot3^{w_i(x)}\). Funciona porque \(3^{w_i(x)}x\le2^i\). En todos los casos aumentar \(s\) conserva los testigos.\fin
+
+\pie{\ficha{NUE} \codigo{siete} en el espacio de nombres \codigo{Vicunas.Navidad}. Lean verifica la admisibilidad. El procedimiento finito de evaluación de F se argumenta aquí.}
+
+\inicio{escala}{VII   /   El enlace entre los padres y Avocetas}{A lo sumo un nivel de distancia}
+
+Para cualquiera de las siete pruebas escribamos \(\pref_d\) si algún presupuesto certifica a todos los \(2\le x<2^{d+1}\). Por el teorema 7 esto es independiente de la prueba. En particular se puede aplicar S, que sólo necesita leer la criba en los padres.
+
+\banda{\tema{Teorema 8.} A cada altura binaria,
+\[
+                     \pref_{d+1}\ \si\ \BB_d\ \si\ \pref_d .
+\]
+Si la primera altura fallida de \(\pref\) es \(h\), la primera de \(\BB\) es \(h-1\) o \(h\). El fallo aquí significa fracaso para \ii{todo} presupuesto.}
+
+\trazo{\intercala}
+
+\negrita{Prueba.} Sea \(D=2^d\). Bajo \(\pref_{d+1}\) todos los positivos menores que \(4D\) llegan a 1. Las dos entradas altas de cada columna están ahí. Se toma el máximo de las fechas en esa lista finita. En sentido inverso (3) da la llegada por debajo de \(2D\). El diagrama muestra la herencia \(\BB_{d+1}\Rightarrow\BB_d\) y localiza el primer fallo. Para \(d=0\) no hay columnas y el prefijo es vacío.\fin
+
+\corte{Dos conversiones con reloj}
+Si M con presupuesto \(s\) certifica un intervalo hasta \(N\), encadene los socios decrecientes. En a lo sumo \(N-1\) enlaces se alcanza la etiqueta 1. Al componer las citas se suman los tiempos de cada lado. El punto final de la órbita de 1 es 1 o 2. Así todos llegan a 1 en a lo sumo \((N-1)s+1\) pasos.
+
+En concreto, M hasta \(4D-1\) da \(\BB_d((4D-2)s+1)\). Y \(\BB_d(q)\) da R hasta \(2D-1\) con presupuesto \(81+16\max(d-7,0)q\). Las unidades y los intervalos se han hecho explícitos.
+
+\pie{\ficha{NUE} \codigo{plazo\_lineal}, \codigo{dos\_relojes}, \codigo{intercalacion}, \codigo{primera\_falla} y \codigo{padres\_y\_avocetas}. Si el primer entero malo es \(m\), entonces \(2^h\le m<2^{h+1}\).}
+
+\inicio{primero}{VII   /   De una tabla finita a una pregunta universal}{Guardar el primer nombre pendiente}
+
+Para un test admisible \(E\), a cada presupuesto \(s\ge1\) anote
+\[
+ f_E(s)=\min\big(\{2\le x\le s:\neg E_s(x)\}\cup\{s+1\}\big).
+\]
+Si toda la página está resuelta se apunta el siguiente nombre. La persistencia impide retroceder. Un registro de puro porcentaje perdería este dato.
+
+\negrita{Corolario 9.} Si todos llegan a 1, \(f_E(s)\to\infty\). En otro caso \(f_E(s)\) se estabiliza en el mismo primer contraejemplo \(m\), para cualquiera de las siete pruebas.
+
+\negrita{Prueba.} Para cualquier prefijo ya resuelto hay un presupuesto común por el teorema 7. En adelante, cuando la página lo incluye, \(f_E\) lo ha sobrepasado. Si existe \(m\), aplique esto hasta \(m-1\). El propio \(m\) no se puede retirar.\fin
+
+\corte{Una fracción que conserva al individuo}
+Asigne a cada \(x\ge2\) la masa \(2^{1-x}\). La suma es 1. Cobre todos los pendientes, incluidos los que aún no se han leído. La cuenta es finita,
+\[
+     W_E(s)=2^{1-s}+
+        \sum_{\substack{2\le x\le s\\ \neg E_s(x)}} 2^{1-x}.
+\]
+El primer término es la cola exacta. Si \(f=f_E(s)\), entonces
+\[
+                    2^{1-f}\le W_E(s)\le 2^{2-f}.
+\]
+La primera cota es el peso de un nombre. La otra, todo el peso desde ese nombre en adelante.
+
+\banda{Por tanto \(W_E(s)\to0\) equivale a Collatz. En esta escala un único entero omitido conserva un coste fijo. El precio es que demostrar el límite exige acabar resolviendo cada prefijo.}
+
+\pie{\ficha{NUE} O41. \codigo{PrimerPendiente.lean} prueba el corolario y el criterio de masa con numeradores enteros. La meseta de la página \pageref{p:meseta} usa otro árbol y detecta sólo fuga. Ninguna meseta observada durante tiempo finito prueba permanencia.}
+
+\inicio{natural}{VII   /   El otro orden de los límites}{Cero y uno con un criterio común}
+
+Sea \(\delta(A)=\lim_{N\to\infty}\#(A\cap[1,N])/N\) cuando exista. Al medir \(\delta(E_s)\) se deja fijo \(s\). Sólo después se aumenta el presupuesto.
+
+\negrita{Lema.} Para cada \(s\ge1\) existen las densidades de R, D y M, y
+\[
+       \delta(\mathrm R_s)=0,\qquad
+       1-\frac{25}{s}\le\delta(\mathrm D_s)
+                      \le\delta(\mathrm M_s)\le1.
+\]
+
+\negrita{Prueba.} Cada valor tiene a lo sumo dos preimágenes. Las ramas inversas hasta profundidad \(s\) desde 1 forman un conjunto finito. En cambio cada pregunta de descenso a una fecha \(i\le s\) es una desigualdad lineal en cada resto módulo \(2^i\). Una unión finita de esos conjuntos es periódica a partir de cierto punto.
+
+Para M, fije \(i,j\le s\) y dos palabras de esos largos. Escribiendo los pesos \(w,p\) y las constantes \(c,e\), la igualdad exige
+\[
+                    y=\frac{2^j(3^wx+c)-2^i e}{2^i3^p}.
+\]
+La integridad y las palabras de \(x,y\) dan congruencias en \(x\). Las condiciones \(0<y<x\) son lineales. Hay finitas elecciones. M es por ello eventualmente periódica. Contiene D por el reloj cero del socio.
+
+Para la cota inferior se cuentan las \(2^s\) palabras equiprobables bajo el reparto uniforme de restos. El peso tiene media \(s/2\) y varianza \(s/4\). Si \(w\le3s/5\), la pendiente \(3^w/2^s\) es menor que uno, pues \(27<32\). Salvo finitos comienzos de cada una de esas clases hay descenso en el paso \(s\). Chebyshev acota la fracción restante por
+\[
+                (s/4)/(s/10)^2=25/s .\quad\square
+\]
+\pie{\ficha{TER} Prueba elemental de la parte de densidad que necesitamos. El límite para D pertenece a la teoría de tiempos de parada. La ley binomial es un recuento sobre clases. No se asigna una moneda a un entero fijo.}
+
+\inicio{porcentaje}{VII   /   Un control para las comparaciones}{Escoja el porcentaje}
+
+\negrita{Teorema 10.} Para cualquier \(0\le\alpha\le1\) hay una forma de programar M que conserva su tabla en \(2\le x\le s\) a cada \(s\), y el veredicto eventual de M para \ii{cada} \(x\), pero cuya densidad a plazo fijo tiende a \(\alpha\).
+
+\negrita{Construcción.} Escriba \(\alpha=\sum_{j\ge1}b_j2^{-j}\) en binario, con todos los bits iguales a uno para \(\alpha=1\). A fecha \(s\), abra las clases
+\[
+ A_s=\bigcup_{\substack{1\le j\le s\\b_j=1}}\{x\ge2:\nu_2(x)=j-1\},
+ \qquad Q_s(x)=\mathrm M_s(x)\ \land\ (x\le s\ \lor\ x\in A_s).
+\]
+Una clase con \(\nu_2(x)=j-1\) tiene densidad \(2^{-j}\). Son disjuntas. Por tanto \(\delta(A_s)=\alpha_s=\sum_{j\le s}b_j2^{-j}\).
+
+El test es persistente y coincide con M en el prefijo leído. Si M tiene éxito en \(x\) a fecha \(t\), \(Q\) lo tiene a más tardar en \(\max(t,x)\). La implicación inversa es inmediata. Por periodicidad eventual existe \(\delta(Q_s)\). Al intersectar con M se pierde a lo sumo \(1-\delta(\mathrm M_s)\), sin hipótesis de independencia. El prefijo finito no cambia la densidad. Así
+\[
+        0\le\alpha-\delta(Q_s)\le 2^{-s}+25/s .\quad\square
+\]
+
+\banda{\tema{Cómo leerlo.} La programación se eligió deliberadamente. Para \(\alpha=0\) sólo se trabaja hasta \(s\). Para \(\alpha=1\) se abren todas las clases de valoración menor que \(s\). Las dos agendas dan el mismo primer pendiente y el mismo coste \(W\) en todas las fechas.}
+
+Cada etapa usa sólo \(s\) bits. Una agenda algorítmica uniforme requiere que podamos generar los bits elegidos, por ejemplo para todo porcentaje racional.
+
+\pie{\ficha{NUE} \codigo{Programado}, \codigo{misma\_tabla}, \codigo{mismos\_veredictos}. La construcción y la estimación de densidad se demuestran por escrito. El resultado no presupone Collatz.}
+
+\inicio{mapa1}{VII   /   Las quince líneas, 1--8}{Qué comparte cada línea}
+
+La numeración sigue el inventario que Omar llevó al laboratorio. Las siete pruebas del teorema 7 son \ii{procedimientos} y pueden proceder de una misma línea. Una línea, a su vez, puede contener decenas de intentos.
+
+\fecha{01}{Paridades y fórmula afín \hfill\ir{julio}}
+La fórmula de julio está detrás de F. Una palabra cubre una progresión cuando también se conservan la integridad, el orden y los dos relojes. El ejemplo del 23 muestra qué se pierde al borrar la integridad.
+
+\fecha{02}{Reunirse con un menor \hfill\ir{vicunas}}
+D, M y V tienen exactamente el primer fallo de R. Elegir a un vecino en V puede retrasar la reunión. Los quince restos dan la prueba más nítida de que un tiempo sin cota es compatible con éxito universal en una familia.
+
+\fecha{03}{Cambiar el par que hay que unir \hfill\ir{amarre}}
+El triple y los siete candidatos son equivalencias globales. Para Avocetas se conoce además el desfase de a lo sumo un nivel entre prefijos y parejas altas. Es información local adicional.
+
+\fecha{04}{Imitación de ciclos negativos \hfill\ir{fuego}}
+Da una obstrucción de plazo dentro del mapa positivo. Copiar una fase hasta una fecha no obliga a seguir copiándola después.
+
+\fecha{05}{Excluir la fuga \hfill\ir{diagonal}}
+Perdices, la meseta y la diagonal son tres formulaciones de la parte inyectiva. Probar que todas las clases repiten deja por identificar sus ciclos.
+
+\fecha{06}{Excluir circuitos positivos ajenos \hfill\ir{casa}}
+La cota de rachas restringe al mismo circuito que se está investigando. No da una cota para el número de rachas de todos los circuitos posibles.
+
+\fecha{07}{Densidad y casi todos \hfill\ir{gao}}
+La fusión de vecinos tiene densidad uno. La intersección con llegadas finitas sigue siendo una condición adicional. El teorema 10 limita las comparaciones basadas sólo en porcentajes.
+
+\fecha{08}{Probabilidad y excursiones \hfill\ir{erizas}}
+La cadena de bits justos sirve cuando se demuestra el transporte a residuos. Condicionar a sobrevivir cambia la población. La absorción casi segura sigue permitiendo itinerarios excepcionales.
+
+\pie{\ficha{CRU} Las quince líneas son una taxonomía histórica. Estas páginas clasifican el alcance lógico de sus resultados más relevantes.}
+
+\inicio{mapa2}{VII   /   Las quince líneas, 9--15}{Dónde termina la equivalencia}
+
+\fecha{09}{Contracción y matrices \hfill\ir{erizas}}
+Erizas contradice una desigualdad uniforme con \(\rho<1/2\) para la energía especificada. Refutar una herramienta no produce un contraejemplo al problema en que se quería usar.
+
+\fecha{10}{Reescritura y SAT \hfill\ir{judas}}
+Judas logró terminación en ramas auxiliares separadas. La mezcla dejó una búsqueda sin certificado en una familia de interpretaciones. Aquí ni siquiera hay una hipótesis de imposibilidad general que haga falta adoptar.
+
+\fecha{11}{Comparar otros mapas \hfill\ir{flecha}}
+El espejo conserva recuentos y el cambio de una flecha conserva densidades. Ambos delimitan la información que se debe añadir para volver al mapa original.
+
+\fecha{12}{Redes de encuentros \hfill\ir{red}}
+G satisface el teorema 7. La red de 45 es otra construcción, con ventanas locales fijas en un conjunto infinito de viajeros. Fijar la longitud de cada enlace deja libre el número de enlaces.
+
+\fecha{13}{Plazos y cobertura \hfill\ir{padres}}
+La criba S conserva el primer fallo. El límite de 373 bits restringe una clase de certificados por casillas. Una cobertura con espera variable podría superarlo.
+
+\fecha{14}{Finitud \hfill\ir{ternario}}
+Se decide una lista de esquinas para toda una progresión y un presupuesto de reglas para toda una cola. Dos ejemplos afirmativos. Para los autómatas, el éxito depende de qué distinción se obliga a leer.
+
+\fecha{15}{Leer y cotejar trabajos ajenos \hfill\ir{fuentes}}
+Gao precisó el suceso. Rhin permitió verificar una constante bajo hipótesis externas. Evertse aportó una cota de existencia. Cada entrada necesita su propio control del enunciado y del dominio.
+
+\banda{Se puede identificar un fallo común en siete pruebas y comparar su escala con un tablero. Declarar equivalentes los quince renglones mezclaría teoremas de densidad, condiciones parciales, controles negativos y técnicas de lectura. El inventario conserva esas diferencias.}
+
+\pie{\ficha{NUE} En el registro español cada idea se acompaña de su alcance y de una pista documental. Los códigos O y M identifican preguntas e incidentes, respectivamente.}
+
+\inicio{regreso}{VII   /   Volver a la propuesta de Omar}{Que vuelva la excepción}
+
+Imagine que al final queda una sola instrucción. Cada vez que aparece la pregunta \(P(n)\), con \(n>0\), el libro la remite a \(P(n+1)\). La primera página demuestra \(P(0)\). ¿Ha terminado el libro?
+
+Ponga \(P(n)\equiv(n=0)\). Se cumplen la base y todas las implicaciones \(P(n+1)\Rightarrow P(n)\) para \(n>0\). Se repite exactamente la misma regla. Aun así, la primera pregunta sin respuesta es \(P(1)\).
+
+\corte{El ejemplo del laboratorio}
+A altura \(h\ge1\), ponga \(H=3^h\). Para \(0<x<H\) con \(3\nmid x\), marque cada \(x+jH\), \(0\le j<4\), según llegue o no a 1. La columna falla si la suma de sus cuatro marcas es impar. Ningún reparto puede reunirla en dos parejas. R881--882 transportan una excepción concreta a una hija impar en una de las dos alturas siguientes.
+
+Hay 262 pares de cociente y orden. Si se anotan también el salto de altura y dos restos módulo 32, sigue habiendo un alfabeto finito. En una cadena infinita, para \ii{cada} longitud, algún bloque de esa longitud reaparece infinitas veces. Basta mirar los bloques que empiezan en cada posición y aplicar el palomar.
+
+\banda{\tema{R888.} La existencia de una cadena de fallos de ese tipo, con esas repeticiones, equivale a que falle Collatz. Se conoce así una repetición que un contraejemplo estaría obligado a exhibir. Lo que vuelve es la instrucción. Sus operandos pueden haber cambiado.}
+
+\corte{Una pregunta precisa para quien abra este regalo}
+¿Se puede transportar cada excepción, conservando lo que se afirma del viajero, a una lista finita de casos cerrados o a casos de rango natural estrictamente menor?
+
+Si cada regla está demostrada en todo su dominio y se demuestra que cubren todos los casos, bastaría escoger un fallo de rango mínimo. No podría ser una base. Una de sus obligaciones tendría que fallar con rango menor. La contradicción sería finita. Lo que falta es construir esas reglas y justificar esa cobertura.
+
+\pie{\ficha{AVO} O53. Niveles, R874 y R881--888. Dentro de una ventana fija sí hubo un rango que se agotaba, los dígitos ternarios disponibles. El ejemplo lógico del comienzo es independiente de \(T\).}
+
+\inicio{umbral}{VII   /   Un corte exacto para la repetición}{Dónde puede empezar la cadena}
+
+Escriba \(J_w\), para \(w\ge1\), si una cadena de la página anterior, con bloques recurrentes de toda longitud, puede \ii{empezar} en al menos una de las alturas \(w+1,w+2\). Ponga \(D=3^w\). Llamamos \ii{unidad} a un positivo no divisible por 3. En este párrafo \guillemotleft{}fallar\guillemotright{} para un entero significa no llegar nunca a 1.
+
+\banda{\tema{Teorema 11.} El registro \(f_E\) de cualquier prueba admisible se estabiliza si y sólo si ocurre algún \(J_w\). En ese caso su valor final \(m\) está en uno de los 6800 padres. Existe una primera unidad que falla, \(u\), y
+\[
+ m\le u\le(3m+1)/2,\qquad J_w\ \sii\ u<36D .
+\]
+En particular \(m\le24D\Rightarrow J_w\Rightarrow m<36D\). Si \(3\nmid m\), el propio \(m\) decide el corte exacto.}
+
+\negrita{Prueba.} R880 establece que la paridad es par en todas las columnas de ambas alturas si y sólo si todas las unidades menores que \(36D\) tienen la marca de 1. R884 prolonga \ii{cualquier} columna impar en la cadena requerida. Por tanto \(J_w\) equivale a la existencia de una unidad fallida bajo \(36D\). R887 da otra lectura de su negación, un mismo plazo para reunir las dos parejas de cada columna en ambos tableros.
+
+Por el corolario 9, la estabilización equivale a que haya un primer fallo \(m\). La prueba S lo sitúa en un padre. Es impar, pues un par se retira por descenso. Entonces \(T(m)=(3m+1)/2\) es una unidad y también falla. Existe así \(u\) con las cotas indicadas. Recíprocamente, cualquier \(J_w\) da un fallo y por buen orden hay un primero.
+
+Si \(m\le24D\), al ser impar \(m\le24D-1\), de donde \(u\le36D-1\). Esto justifica el extremo inclusivo.\fin
+
+\pie{\ficha{NUE} \codigo{DosAlturas.lean}, \codigo{unidad}, \codigo{inicios}, \codigo{localiza} y \codigo{umbral}. \ficha{AVO} Importa los transportes de R875--888. La cadena inicial puede variar con \(w\). No se supone que exista ningún fallo.}
+
+\parte{sec7}{VIII   Fuentes y material de apoyo}
+\inicio{fuentes}{VIII   /   Bibliografía}{Lecturas y antecedentes}
+
+\fuente{TER} R. Terras (1976). \ii{A stopping time problem on the positive integers}. Acta Arithmetica 30, 241--252. \doi{10.4064/aa-30-3-241-252}.
+
+G.-G. Gao (1993). \ii{On consecutive numbers of the same height in the Collatz problem}. Discrete Mathematics 112, 261--267. \doi{10.1016/0012-365X(93)90240-T}.
+
+M. Garcia, F. Tal (1999). \ii{A note on the generalized \(3n+1\) problem}. Acta Arithmetica 90, 245--250. \doi{10.4064/aa-90-3-245-250}.
+
+G. Rhin (1987). \ii{Approximants de Padé et mesures effectives d'irrationalité}, p. 160, (7). \doi{10.1007/978-1-4757-4267-1_11}.
+
+\fuente{EVE} J.-H. Evertse (1984). \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf}{\ii{On sums of S-units and linear recurrences}}. Compositio Mathematica 53, 225--244, Thm. 2.
+
+K. Monks. \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{\ii{The sufficiency of arithmetic progressions for the \(3x+1\) conjecture}}, Thm. 1.1.
+
+T. Tao. \href{https://arxiv.org/abs/1909.03562}{\ii{Almost all orbits of the Collatz map attain almost bounded values}}. arXiv 1909.03562.
+
+E. Yolcu, S. Aaronson, M. J. H. Heule. \href{https://arxiv.org/abs/2105.14697}{\ii{An Automated Approach to the Collatz Conjecture}}. arXiv 2105.14697.
+
+\corte{La pregunta de Conway}
+J. H. Conway (1972), \ii{Unpredictable Iterations}, pp. 49--52, véase la \href{https://arxiv.org/pdf/math/0309224\#page=19}{bibliografía anotada de J. C. Lagarias}, entrada 43. S. A. Kurtz y J. Simon, \href{https://people.cs.uchicago.edu/~simon/RES/collatz.pdf}{\ii{The Undecidability of the Generalized Collatz Problem}}. Esos resultados tratan familias de funciones. La indecidibilidad del problema generalizado no se transfiere al mapa fijo de estas páginas.
+
+\pie{\ver{fuenteslab}{Archivo del laboratorio}\par\ver{fuentesb}{Fase 5 y formalizaciones del artículo}}
+
+\inicio{fuenteslab}{VIII   /   Fuentes primarias}{El archivo de julio a diciembre}
+
+\fuente{HIS} \codigo{PREMISA\_DE\_INVESTIGACION.md}, \codigo{archivo/contexto\_20260913}. \dos{Notas fechadas y primeras tablas.}{Dated notes and early tables.}
+
+\fuente{CON} \codigo{clasesfusion.py}, \codigo{cadenakc.lean}, \codigo{espejoak.lean}. \dos{Fusión y balance.}{Merging and balance.} \zen{25058809}.
+
+\fuente{EXC} \codigo{depuracion/frente20260910/Erizas.md}. \dos{Ensayos de contracción y sus hipótesis.}{Contraction estimates and their assumptions.}
+
+\fuente{GAO} \codigo{depuracion/gao20260920/formal/GaoLiteral.lean}. \dos{Gao, Garner y Wu. Pruebas y artículos del laboratorio.}{Gao, Garner and Wu. Laboratory proofs and papers.} \zen{23003500}, \zen{23003524}, \zen{23003526}.
+
+\fuente{CST} \codigo{depuracion/cst20260930}. Ocelotas, \dos{racha 25, revisión de Rhin y cierre condicional de 83 rachas.}{run 25, the Rhin audit and the conditional result for 83 runs.}
+
+\fuente{PER} \codigo{depuracion/casa20261004}, \codigo{perdices20261007}. \dos{Colisiones en órbitas inyectivas.}{Collisions in injective orbits.} \zen{25071970}.
+
+\fuente{BAL} \codigo{depuracion/balance20261025}, \codigo{judas20261016}. \dos{Balance, ventanas y registro de la reescritura.}{Balance, windows and rewriting records.}
+
+\fuente{NOV} \codigo{depuracion/exploracionriemann20261122}. \dos{Cuaderno de noviembre.}{November notebook.}
+
+\fuente{RAT} \codigo{depuracion/raton20261212}. \codigo{IgualdadIdentitaria.lean}, \codigo{PruebaMersenne.lean}. \zen{25173189}.
+
+\fuente{ZOR} \codigo{depuracion/zorro20261213}. \codigo{QUINCE\_MENOS.md}, \codigo{QuinceMenos.lean}.
+
+\fuente{F4} \codigo{depuracion/fase4\_20261218}. \codigo{fichas.json}, \codigo{tandas.json}, \codigo{RECIBO\_16.md}, \codigo{LIMITE\_RELOJ.md}, \codigo{lean/RelojLocal.lean}. \zen{25471307}.
+
+\pie{\dos{Base histórica}{Historical base}\enspace \repositorio. \dos{Las referencias DOI identifican versiones depositadas por el laboratorio.}{The DOIs identify versions deposited by the laboratory.}}
+
+\inicio{fuentesb}{VIII   /   Evidencia}{De las preguntas a las pruebas}
+
+\fuente{RED} \codigo{codexB/CodexBFase5}. \codigo{CodexBRelaciones.md}, \codigo{CodexBNueves.md}, \codigo{CodexBMinimo.md}. \dos{Redes, calendarios y reducciones.}{Networks, schedules and reductions.}
+
+\fuente{AVO} \codigo{CodexBAvocetasIndice.md}. R629--2160. \dos{Las 1532 entradas remiten a módulos de la carpeta}{The 1532 entries point to modules under} \codigo{cruces}. \dos{Las 5720 consultas de axiomas son del registro histórico.}{The 5720 axiom queries are from the historical record.}
+
+\fuente{CRU} \codigo{CodexBBalanceDeLosAtaques.md}, \codigo{CodexBAvocetasCincoReglasNecesarias.md}. \dos{Cruce de métodos y lotes del 24 de diciembre.}{Combined methods and 24 December data sets.}
+
+\fuente{DIA} R2157--2160. \codigo{CodexBAvocetasTodasLasFechas.md}. \dos{El corte incluye material de trabajo posterior a la revisión Git citada.}{This edition includes working files beyond the cited Git revision.}
+
+\corte{\dos{Suplemento de esta edición}{Supplement to this edition}}
+\fuente{NUE} Lean 4.35.0-rc2. \dos{Seis módulos de síntesis y 45 consultas}{Six synthesis modules and 45} \codigo{\#print axioms}\dos{, sin}{ queries, without} \codigo{sorryAx}.
+
+\begin{itemize}
+\item \codigo{ElMismoEntero.lean}, \codigo{SietePruebas.lean}. \dos{Prefijos, combinaciones y siete aplicaciones.}{Prefixes, combinations and seven applications.}
+\item \codigo{Avocetas.lean}, \codigo{DosAlturas.lean}. \dos{Tableros binarios, padres y repetición ternaria.}{Binary boards, parents and ternary recurrence.}
+\item \codigo{PrimerPendiente.lean}, \codigo{UnaFlecha.lean}. \dos{Masa, estabilización y control por perturbación.}{Mass, stabilization and the perturbation example.}
+\end{itemize}
+
+\dos{El programa}{The program} \codigo{comprobar\_ejemplos.py} \dos{reproduce ejemplos seleccionados. Las pruebas escritas, las entradas externas y los recuentos históricos mantienen el alcance indicado en cada página.}{reproduces selected examples. Written arguments, external inputs and historical counts retain the scope stated on each page.}
+
+\pie{\dos{Preguntas y dirección de investigación de Omar Javier Said Duran. Reconstrucción histórica, redacción y formalización de síntesis con asistencia de Codex. Las atribuciones son paráfrasis documentales.}{Research questions and direction by Omar Javier Said Duran. Historical reconstruction, writing and synthesis formalizations with Codex assistance. Attributions are documentary paraphrases.}}

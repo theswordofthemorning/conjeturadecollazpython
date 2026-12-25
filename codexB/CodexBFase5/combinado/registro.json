@@ -1,0 +1,1240 @@
+{
+  "version": "2026-12-24-b1",
+  "registro": "2026-12-20",
+  "base_local": 2893,
+  "ultimo_id": 3342,
+  "descripcion": "Cruce de Avocetas con los 6800 padres de Ratón y Quince menos. Los censos de representantes no alteran la cobertura de F4. Incluye el árbol de reglas, las identidades con tres y cinco instrucciones y el refinamiento a 50 tritos.",
+  "mapa": "T(x)=x/2 en pares y (3x+1)/2 en impares. Continuar tras 1. Relojes independientes desde cero salvo indicación.",
+  "metodos": [
+    "Paridades y fórmula afín",
+    "Reunión con un menor",
+    "Reformulaciones y pareja de la columna",
+    "Imitación de ciclos negativos",
+    "Repetición y fuga",
+    "Ciclos positivos",
+    "Densidad y cobertura",
+    "Excursiones y continuaciones inversas",
+    "Comparación de multiplicadores",
+    "Reescritura y satisfacibilidad",
+    "Mapas de control",
+    "Red de encuentros",
+    "Plazos y cobertura",
+    "Finitud y transporte",
+    "Contraste con otros trabajos"
+  ],
+  "insumos": {
+    "depuracion/zorro20261213/padres_tres_20261215.txt": "6155a48e607d8f126452d26eea16f472e6afa457f773fe5318ad252327c80d08",
+    "depuracion/fase4_20261218/evidencia/recibo16/pendientes.csv": "ec5a234a31e6b685a8dbd0268e246c0f23bdbfc7513239a519f8bf1cee44e5ee",
+    "codexB/CodexBDieciseis/CodexBPendientes16.csv": "bf777444e3f74857a2a2f131dc185e09dfb9954b25b2ccac089de974270584e0",
+    "codexB/CodexBFase5/combinado/esquinas.jsonl.gz": "cd306222099bbdace1aa75d554ab10fed16a02df43f3e3bd8efd0cfc2ff35604",
+    "codexB/CodexBFase5/combinado/exclusiones.jsonl.gz": "147cd217b46dab3e87ffd6c56861341eee8b00b221071d92cbf3f961c6e1d2ae",
+    "codexB/CodexBFase5/combinado/exclusiones389.jsonl.gz": "9d56a013433e666fba54b7c22c34e312c0a05e46c0a2275fd223aeb858ccec34",
+    "depuracion/fase4_20261218/evidencia/76.csv": "90312df377292a9a47ea3f4e88412ad6a4d88872a8e82c6298f83f2cd1f39c85",
+    "depuracion/fase4_20261218/evidencia/minimos373.csv": "c9414a4ca09cb070d1f0f00f9b7fe11bc477e8f2c2007d5013a1e9c7b54100df",
+    "depuracion/fase4_20261218/evidencia/visitasCompletas.csv": "ce75a987f0c4b684ccebdae4fad2a86ff7d4d3e6bcf102d6364a24675a7cf656",
+    "depuracion/fase4_20261218/evidencia/siguientes/primeros.csv": "92d57999a8c6fa4d900423590e86b084f454f380bd603a40d4027acdb66ded51",
+    "depuracion/fase4_20261218/evidencia/dobles/primeroH.csv": "62ae99060d1d9d7043e0b54136aa58f2bf27855f085cd783acf036da16eceea1",
+    "codexB/CodexBFase5/combinado/presion.py": "6c57dc41e76f5dcf2654c1157861eb8a41bf188e52f0335ef2989cc627226c24",
+    "codexB/CodexBFase5/combinado/contraste_presion.py": "9b833ed1156e3b9be1b651f50be7d92ce57c2c967866b1bf8463bb350b118699",
+    "codexB/CodexBFase5/combinado/retrasos.py": "23070af775d76ab657cf7ee3e896cb073de2b5acae26303f2f75a767eedafe18",
+    "codexB/CodexBFase5/combinado/contraste_retrasos.py": "f3c5260d3e0057160e280b9e5f62ed12f2b7b47dade743eb4cd7d733254c7dc1",
+    "codexB/CodexBFase5/combinado/escalones.py": "228e7c838c5af5b9860b85e7cf420ce9d953979a0bf6d61f4831dab6d6955c88",
+    "codexB/CodexBFase5/combinado/ensayo.py": "cc021873bf17d4ba6049b008010f23385d0fde4658107014c5f53c9786efe8cc",
+    "codexB/CodexBFase5/combinado/mapa.py": "fb4afafd69d2a900244def598d110d95ec9ae8959a23bc73e4387f27fd3c362b",
+    "codexB/CodexBFase5/combinado/contraste.py": "6cac2f82d6353c5b2b11b46e48acb330e07894d06210c15a27887bcba76b2fbd",
+    "codexB/CodexBFase5/combinado/destino.py": "e021a752b96e91301964eb953dec4d9ca39ed3c453369697bce885b547faaa4c",
+    "codexB/CodexBFase5/combinado/negativos.py": "3e3d6387a3f50b26b58269f5a5ae4f71c193d539dcf809a7b053af60fdb7e218",
+    "codexB/CodexBFase5/combinado/centros.py": "e5856d6b7f652e8fb60415fd48fcc6eb9595895067353578df870d3ae181bb7d",
+    "codexB/CodexBFase5/combinado/contraste_frontera.py": "77f31c904015920844762c20fc57741fe299caaad7814465a33056baeb60489e",
+    "codexB/CodexBFase5/combinado/minimos.py": "7fc5bcc4b7b3e6535a7165e958950b13ef53b150171f9c4b86444d3dfee51227",
+    "codexB/CodexBFase5/combinado/contraste_red.py": "bcbebe9b8d0ebe082165d862c9c884130c929e851f27cd8495fd5f8a6b74a301",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCincoTritosGobiernanElPasoInverso.lean": "3b782e9c7c3eae407860189d2cac208f091e1aa170afad47b6aab8d40c43fcc5",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCadaDosTritosCuestanCincoPasosConUnaReservaFija.lean": "86e2404242c1eea20424e5aee33037bb26484537a5d6da74252f3fbbd981de86",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElLectorAceleraLaIdentidadDelPrimerPaso.lean": "45b55da4f16cd8f7cf7d458cd455ccf92e0fa5fb8e0debb5e7037c5cb803f843",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasMenosTritosParaConservarLaAusencia.lean": "0159b4238260759d260c28575f235583bc6a83f3fed9d6b8d7d1d32dc1ec7732",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElRetrasoSeConservaHastaLaUltimaVisita.lean": "7ad2c7df0f212932807d5bfd214b3c3a729280b4045927c7edb7a9d31dccdde0",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaMismaIdentidadResisteUnRetrasoPrescrito.lean": "0108eb37127be77d6f82234f3f9110450749c2d76db15744fc14932c86813731",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasSieteIdentidadesEnUnSoloOrigen.lean": "2b101f3a9200bfbe07797b09408a326635b4c0ae9a63a847300f6651d41342da",
+    "codexB/CodexBFase5/combinado/diferencias.py": "76e3c6ee98c06efbe66835074dd6eb4858dbc529abd9ac3eb46078cafdeb2315",
+    "codexB/CodexBFase5/combinado/contraste_diferencias.py": "d206d551c63b92f1af47333904469530392abb9af81ef7d6f822ccded01853df",
+    "codexB/CodexBFase5/combinado/alturas.py": "6c553282e21107b5843ff866702756b5109bfe55a1625cdc48dd432bbf340d30",
+    "codexB/CodexBFase5/combinado/contraste_alturas.py": "25139b19a9467c0abfa6fbf4ebe91e8a004e41362bf93df358a4dcf34bc3d368",
+    "codexB/CodexBFase5/combinado/ternas.py": "e4d6ebedfa43713d2286b9c9cd8fdc51b75fd90e173488f6ab951e754616946f",
+    "codexB/CodexBFase5/combinado/contraste_ternas.py": "e1ff44fe8285dd196ba035a0eedb2ab410257a245cb441638b3c3de545f01174",
+    "codexB/CodexBFase5/combinado/plantillas.py": "efb481c196b34249f3b987a3a6c2ab73e599d1f97b002e9265fb2f90468783a4",
+    "codexB/CodexBFase5/combinado/contraste_plantillas.py": "e1bd8d4545d14b4edc2a62a90493f79e22f07e320e73b426fe20166a799d0cdc",
+    "codexB/CodexBFase5/combinado/descuento.py": "e17293013a50d2c80e409860616bad78d12a46401bee250f7033c8dd2b4ae0b3",
+    "codexB/CodexBFase5/combinado/contraste_descuento.py": "a097b15e590164ddde1f28b6eafeebb1bbe7ec48c89ca22f436e651b63fd16a8",
+    "codexB/CodexBFase5/combinado/cinco.py": "a071a0f435b2403a2c4224739aadd8486b6b4896c530026022492293f0e03595",
+    "codexB/CodexBFase5/combinado/contraste_cinco.py": "cd3d75e45fd811f6b08ac933dd78e617bda7aa8579351154d70a1ff343b5d653",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnaPalabraCortaLlegaAlMismoEstado.lean": "dcb4b66b04eee9633ebdcb2bcd95d6c10aff3da2ec022f2aff9cb7857c405277",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnaReglaInicialEnCadaSucesionDeTraslaciones.lean": "a08fcac5d685751c257c2eec96613a3e7667390e2674b3e60c1afe5a1dff8f71",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCuandoEsPosibleRepetirElPlanoEntero.lean": "d8992f2928f59fd7c196082a0969529779191849f472691214c56f6660d0581d",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLosDosMapasSeEstabilizanPorSeparado.lean": "3fd384c6feb65dd2fca532d3dac4045ca50c44807f1d9774fa1c1a1311830061",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDiezBitsParaUnaCaidaEnVeintiseis.lean": "6c4d2c3c21bbc8a92780a315f31c89138a85e3b86706bb94f15b25fd7a83042d",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElPrecioConTritosSuficientesDaUnaRegla.lean": "be251aae5997ff213bcd805bf39dfe6f2c06b0a1ba30e1eed8083bba10dc8a41",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaPrimeraVisitaResuelveLaPreguntaDeLaIdentidad.lean": "2f49db7d1a490cbec66871c9ec0328ebe5f04c3c28e783382e82148ee8828b95",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDosExtremosFijanLosDosPlanos.lean": "80be1b2af0e81195e912fb50765af8fa22b337b63d1ab2e8d4ffee3d9aca34c3",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasMapasEstablesQuePidenMasTritos.lean": "9856886197686b1fed115c0c77fba8112ccb6c3e6903fadda056c43d97c9fc86",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasInfinitosPlanosRepetidosEnUnSoloPadre.lean": "6537952614e8537b67954a5f8e11b0dcf25e54803ff4588f416724684c3d4af0",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasTreceVecinosParaDescartarElPrecio.lean": "26d5cfacb0d6ff992e07345c739773689119699b8160228f580f703b84a6f227",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElArbolSeDetienePorAltura.lean": "27d9ca3d01df82f726d998463bfc4422f499a7ceb7908104a686ad7ef2263075",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElPrimerPasoTrasElPresupuestoAunNoSirve.lean": "a1d1526651879bf8742fbdc8d4afaf5186cf6e6ae673aa61c59597aa272d9d2c",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCuatroMilSetecientosQuinceNodosParaElPrimerCorte.lean": "8f53dc64cb73f7d85c2d3279ada397207f8eec377cf54990f2244dbc01a7d5c9",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasQuitarDeUnaIdentidadElPasoCoprimoConTres.lean": "fb9198815050dddd2dcc5d328405c1071003cbcb4bf7645ccd7f7de2a7ec3b64",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasTresReglasYUnMismoParDeRelojes.lean": "c57d45ab9c9960d7021afe1bce9bfe16c8a80bf71880e6121a9f0ca6c719ab8d",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDosSubprogresionesSiempreDejanUnResto.lean": "9de2bae28b2208163db46ead78826a594b45216bff01e46bd4d0bb469ed44296",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaSegundaTernaSeReuneEnCinco.lean": "d87765142e96b05e0781f0af04ec4a3a653d773760b262955e4cce5813dc9607",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDosReglasFaltanTambienALosDieciseis.lean": "b2eeea5e90a351e420292919a6d03893c90672d5c774f97653697ba8a15f359a",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElIntervaloPasaAlNucleo.lean": "8b2188157e9001e828d1c5c9d2e3bcb641099920bd0aa342372b3bda4e6b54e7",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCincoPlantillasConUnSoloParDeRelojes.lean": "5000791e2091bc504747691b815c7ed154aaab80e17bea6252c2f12110e8d051",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasNingunaPlantillaAdmiteDosSubreglas.lean": "bc08820dba5c4e7f428f12aa6a29b99ed5733b6b1e075201112f1d6cf25fc751",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElPasoDeTodaSubreglaEnLosPadres.lean": "7052f05e8c78c4e8d38c128373604aefef6f310fe45cf9392b5105f48e9ceacc",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasSepararUnCatalogoEnTresListas.lean": "18691e73fddae00a6d5752943b0b2715bd9b8cb0b5aa28681c14c4cb9a8cf1f2",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaRecurrenciaExactaDelNumeroDeReglas.lean": "681fa5a225696d5e0807a4cf43f76dabde0bf4fc5f55035fe1a2a8bdc860d792",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnaPruebaFinitaParaCualquierCola.lean": "6375ab9ac0fefb3e101daa9f54e41f36c143df2fed1a25e015457441d9fe36dc",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnArbolFinitoParaUnNumeroDadoDeReglas.lean": "cb21fc7e45119716905a03be3344059fb50ca7a5149482cf239e76ce3f2e16a8",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDosReglasPorNivelBastanParaAcotarLaProfundidad.lean": "5495d39879bec305dc6254cb14adc2df0c5cb86f705daf5a731a6a107a0d608d",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnPresupuestoDeReglasAcotaTodosLosRelojes.lean": "4e7f89b83c182a70e72ecff95f67f2bccc86387f931e56d3310a1dec3ff94de1",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElPrimerTritoQueCierraFijaLaDiferencia.lean": "69b4ce340fbb8c8d10b0034dd47046460a4f6ce27bd37bbb22ce0e57d0ffe9ae",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCincoSonNecesariasCuandoUnHijoPideTres.lean": "2987760627b9d2a164ab6009cb265b7484a7a93aa08fe94541b54e66dac7a4ef",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasDosReglasYUnaExcepcionQueSeRepite.lean": "4dc6322e59876c4aca2457a478d87409cfaf7412d75a19c869fd6b29839aef8c",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasCincoReglasSonElMinimoAlPrimerPaso.lean": "3f0593a0b82053a9d40a9e7f733395bc049fea616c09bf0b26566610bb27f97b",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnaSolaExclusionParaLasCincoEnLosPadres.lean": "6801d298ab537b96c64a94a391315e73168b4850b3e7a1d51990e90117456e3e",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaCifraExcepcionalFijaLosDosRetrasos.lean": "5206ca4d04b37df3db138169f2703751a5fc1d60170dd022f866f2466ced03e5",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnSoloCortePorCentroEnTodasLasFechas.lean": "27cae9aafe3a6b7a43a65fc3811cc4f54ad6e8c46275e653fdc2045697653164",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasElCosteEsElCuadradoDeUnCociente.lean": "98e3bab1f260cf637a0a7966d8fce2fc3669cf4fde67bb3b0070a88a927880a1",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasLaSumaDeLosCostesDeTodosLosImpares.lean": "dfc6d3c6127be4d82826826759c4e355c6490ae71a3873540b3f7150df1f40fa",
+    "codexB/CodexBFase5/cruces/CodexBAvocetasUnPresupuestoComunParaTodosLosPermanentes.lean": "3ae867c876fee9ca22896b6c64cd485c2e807b171c56ab195eae8f66ac05f281",
+    "codexB/CodexBFase5/combinado/busca_ternas.py": "042d442c7bb7acad8c91054e5efeec0e81dba1117ce2cdf0f9054fa25df4a21f",
+    "codexB/CodexBFase5/combinado/descuento.csv": "6709d3a94392806e4e95e3d49abce52901a03500ddc9a6e84abd750f8c8165f1",
+    "codexB/CodexBDieciseis/CodexBUnion16.csv": "a77187be6f8ac12caab3e23bbf522fc7bf485c600b11145ebb6b42031e712844",
+    "codexB/CodexBDieciseis/CodexBSaldo16.csv": "6075682197d8e5a2e49de68ecdc7fdb321ec111383e1d3fedf941a9e50751bac",
+    "depuracion/fase4_20261218/evidencia/recibo16/balance.csv": "1aaf61f30485c87fd76e8adcf5ce81411887f436565fac1331c299856d726924",
+    "codexB/CodexBFase5/combinado/reproducir.py": "6516c4d8e5c37e0f91d78e37f0e00dbe4c4c2eaf405ca01d402a57a36faf62cd",
+    "codexB/CodexBFase5/combinado/esquema.sql": "1be1018a54d8badfbb00194467caa2be300c92abb0c307976e3b097c0f4f81fe"
+  },
+  "huellas_claves": {
+    "casa_terras_densidad_lean": "67e3bfab7e2231e39f4be467e4571db0aa77c8e65329e742b1e912e9aee84fd4",
+    "zorro_reduccion_6800": "d438cc6ef91c2a7a1f0be0ba3cc44972af4cd216e2442b2af47c0058a0f66088",
+    "camaleonas_intervalos_fases": "e13d58d149b6798c3c928cbcd7396b545276b0b3575a3ea4e824e76dc378706c",
+    "fase4_recibo_16_saldos": "4ff1dad839cdd3edd1fbc7e9c3527f4f44a721e9f798d5feb629b17b4d58f2dd",
+    "zorro_representantes_red": "06e0ea12a2fa2274057f3d5caaf58fb2f0bfb81b62602c3d4f078b22a6a59e67",
+    "hienas_gao_literal": "52df17ec8e0c4ad9e5b2bad5747dcbf8a633a071a52e5edf041ff889462a0110",
+    "fase4_cruce_doce": "d97f0aa5c4cb45c3cea943257f6e4e206ce3f85d00a8b0ad7d46a99ef54f9793",
+    "fase4_visita_intervalo": "145194349dad23d4067bc8d93daa4b34fc4f0d483111399640cd41b9c0bf6f95",
+    "fase4_fecha_doble_minimos": "62265ba363880eaa3fc5d805902a91cf0c038c2417aa5d68d45e6b76cb258136",
+    "fase4_fecha_doble_reserva": "1a5c7d0760ecd83b819d6db3876dbaa9619f76541e65f6952b730b03187f3187",
+    "fase4_reloj_natural_densidad": "50721910def98ee626d52872732e3b76e623cd8b31edf9935432e4bc303690c2",
+    "fase4_visita_sin_reloj": "39478bc3a2f4d3bd650e9ca615a7cbf3e7e8a605390001157ca64df060238a7a",
+    "fase4_primer_precio_ley": "ea201eda54e8491e20a20c127e4f56cb0d9b01208df415a3eebddeecbc43d2dc"
+  },
+  "lotes": {
+    "inicial": {
+      "poblacion": "Los 6800 padres y sus representantes de índice cero",
+      "archivo": "codexB/CodexBFase5/combinado/inicial.jsonl.gz",
+      "sha256": "b8b89b18bc65f79a48c79bfb3de88f244623b7abe1b059260a5ac2101ed64718",
+      "casos": 13600,
+      "pruebas": 150715,
+      "ruta": "codexB/CodexBFase5/combinado/ensayo.py",
+      "lecturas": [
+        {
+          "metodo": 1,
+          "prueba": "prefijo",
+          "dominio": "padre",
+          "parametros": "16 pasos. Bits en orden de lectura, w impares, 2^16 T^16(x) = 3^w x + c.",
+          "veredictos": [
+            "exacto"
+          ],
+          "referencias": {
+            "casa_terras_densidad_lean": "Regla de elevación a paridad fija."
+          }
+        },
+        {
+          "metodo": 2,
+          "prueba": "socio16",
+          "dominio": "representante",
+          "parametros": "Primer (d,k,y) lexicográfico con 0<y<n y 0≤d,k≤16. Incluye socios ajenos al catálogo.",
+          "veredictos": [
+            "sin_socio",
+            "reunion"
+          ],
+          "referencias": {
+            "zorro_reduccion_6800": "Población de partida, sin concluir la reducción de un padre."
+          }
+        },
+        {
+          "metodo": 2,
+          "prueba": "socio17",
+          "dominio": "representante",
+          "parametros": "Primer (d,k,y) lexicográfico con 0<y<n y 0≤d,k≤17. Incluye socios ajenos al catálogo.",
+          "veredictos": [
+            "sin_socio",
+            "reunion"
+          ],
+          "referencias": {
+            "zorro_reduccion_6800": "Población de partida, sin concluir la reducción de un padre."
+          }
+        },
+        {
+          "metodo": 2,
+          "prueba": "socio18",
+          "dominio": "representante",
+          "parametros": "Primer (d,k,y) lexicográfico con 0<y<n y 0≤d,k≤18. Incluye socios ajenos al catálogo.",
+          "veredictos": [
+            "sin_socio",
+            "reunion"
+          ],
+          "referencias": {
+            "zorro_reduccion_6800": "Población de partida, sin concluir la reducción de un padre."
+          }
+        },
+        {
+          "metodo": 3,
+          "prueba": "pareja",
+          "dominio": "representante",
+          "parametros": "Columna 2D+i, 3D+i que contiene n. Buscar un cruce hasta 64 en ambos relojes.",
+          "veredictos": [
+            "sin_cita",
+            "reunion"
+          ]
+        },
+        {
+          "metodo": 4,
+          "prueba": "negativos",
+          "dominio": "representante",
+          "parametros": "Mayor prefijo compartido con una fase de los ciclos de −1, −5 y −17. Empates por mayor raíz y mayor fase.",
+          "veredictos": [
+            "exacto"
+          ],
+          "mapa": "Atajo T extendido a los enteros.",
+          "referencias": {
+            "camaleonas_intervalos_fases": "Lista de fases de control."
+          }
+        },
+        {
+          "metodo": 5,
+          "prueba": "fuga",
+          "dominio": "representante",
+          "parametros": "Primera visita repetida hasta 128 inclusive. Agotar el plazo deja la pregunta abierta.",
+          "veredictos": [
+            "sin_repeticion",
+            "repeticion"
+          ]
+        },
+        {
+          "metodo": 6,
+          "prueba": "retorno",
+          "dominio": "padre",
+          "parametros": "Excluir T^j(x)=x en 1≤j≤16 con pendiente >1 y constante positiva.",
+          "veredictos": [
+            "excluido"
+          ],
+          "referencias": {
+            "casa_terras_densidad_lean": "Regla de elevación a paridad fija."
+          }
+        },
+        {
+          "metodo": 7,
+          "prueba": "recibo",
+          "dominio": "padre",
+          "parametros": "F4-362. Cota de abiertas para los 446 pendientes. Denominador 2^373 3^14. Se pasa si 10^7 a < N.",
+          "veredictos": [
+            "sobre",
+            "pendiente"
+          ],
+          "evidencia": "Lectura de cotas externas",
+          "referencias": {
+            "fase4_recibo_16_saldos": "Nivel 14 y umbral estricto."
+          }
+        },
+        {
+          "metodo": 8,
+          "prueba": "excursion",
+          "dominio": "padre",
+          "parametros": "Tener 3^w(j)≥2^j hasta j=32. Se ha comprobado el prefijo de 16.",
+          "veredictos": [
+            "exacto"
+          ],
+          "ley": "Índice t uniforme módulo 2^16 dentro del padre. Cada palabra de extensión tiene una preimagen."
+        },
+        {
+          "metodo": 9,
+          "prueba": "cadena17",
+          "dominio": "representante",
+          "parametros": "R2090 y R2091. Regla entre extremos y pasos de los tres padres con veto hasta 17.",
+          "veredictos": [
+            "familia",
+            "puntual"
+          ],
+          "evidencia": "Cálculo y certificados en Lean de las cadenas exclusivas",
+          "ruta": "codexB/CodexBFase5/cruces/CodexBAvocetasCincoCadenasSobreLosDiecisietePasos.lean",
+          "referencias": {
+            "casa_terras_densidad_lean": "Regla de elevación a paridad fija."
+          }
+        },
+        {
+          "metodo": 9,
+          "prueba": "cadena18",
+          "dominio": "representante",
+          "parametros": "R2090 y R2091. Regla entre extremos y pasos de los tres padres con veto hasta 18.",
+          "veredictos": [
+            "familia",
+            "puntual"
+          ],
+          "evidencia": "Cálculo y certificados en Lean de las cadenas exclusivas",
+          "ruta": "codexB/CodexBFase5/cruces/CodexBAvocetasSieteCadenasSobreLosDieciochoPasos.lean",
+          "referencias": {
+            "casa_terras_densidad_lean": "Regla de elevación a paridad fija."
+          }
+        },
+        {
+          "metodo": 9,
+          "prueba": "directa17",
+          "dominio": "representante",
+          "parametros": "Ajustar pendientes en la primera cita a plazo 17. Se conserva el padre del origen.",
+          "veredictos": [
+            "familia",
+            "puntual"
+          ],
+          "referencias": {
+            "casa_terras_densidad_lean": "Regla de elevación a paridad fija."
+          }
+        },
+        {
+          "metodo": 10,
+          "prueba": "horn16",
+          "dominio": "representante",
+          "parametros": "Implicaciones en los dos sentidos sobre visitas compartidas de los 6800 hasta 16. Fijar n verdadero y sus menores falsos. SAT de Horn.",
+          "veredictos": [
+            "sat",
+            "insat"
+          ]
+        },
+        {
+          "metodo": 10,
+          "prueba": "horn17",
+          "dominio": "representante",
+          "parametros": "Implicaciones en los dos sentidos sobre visitas compartidas de los 6800 hasta 17. Fijar n verdadero y sus menores falsos. SAT de Horn.",
+          "veredictos": [
+            "sat",
+            "insat"
+          ]
+        },
+        {
+          "metodo": 10,
+          "prueba": "horn18",
+          "dominio": "representante",
+          "parametros": "Implicaciones en los dos sentidos sobre visitas compartidas de los 6800 hasta 18. Fijar n verdadero y sus menores falsos. SAT de Horn.",
+          "veredictos": [
+            "sat",
+            "insat"
+          ]
+        },
+        {
+          "metodo": 11,
+          "prueba": "menos17",
+          "dominio": "representante",
+          "parametros": "Menor en [0,17] por [0,17], mismos representantes.",
+          "veredictos": [
+            "reunion",
+            "sin_socio"
+          ],
+          "mapa": "Pares x/2, impares (3x−1)/2. Se continúa al llegar a 1."
+        },
+        {
+          "metodo": 12,
+          "prueba": "red16",
+          "dominio": "representante",
+          "parametros": "Búsqueda en anchura sobre representantes, dos relojes por enlace hasta 16.",
+          "veredictos": [
+            "minimo",
+            "cadena"
+          ],
+          "referencias": {
+            "zorro_representantes_red": "Precedente de redes. Aquí se usan sólo representantes."
+          }
+        },
+        {
+          "metodo": 12,
+          "prueba": "red17",
+          "dominio": "representante",
+          "parametros": "Búsqueda en anchura sobre representantes, dos relojes por enlace hasta 17.",
+          "veredictos": [
+            "minimo",
+            "cadena"
+          ],
+          "referencias": {
+            "zorro_representantes_red": "Precedente de redes. Aquí se usan sólo representantes."
+          }
+        },
+        {
+          "metodo": 12,
+          "prueba": "red18",
+          "dominio": "representante",
+          "parametros": "Búsqueda en anchura sobre representantes, dos relojes por enlace hasta 18.",
+          "veredictos": [
+            "minimo",
+            "cadena"
+          ],
+          "referencias": {
+            "zorro_representantes_red": "Precedente de redes. Aquí se usan sólo representantes."
+          }
+        },
+        {
+          "metodo": 13,
+          "prueba": "balance16",
+          "dominio": "representante",
+          "parametros": "Contrastar socio y componente con los dos relojes hasta 16.",
+          "veredictos": [
+            "ambas",
+            "solo_red",
+            "solo_socio",
+            "sin_cierre"
+          ]
+        },
+        {
+          "metodo": 13,
+          "prueba": "balance17",
+          "dominio": "representante",
+          "parametros": "Contrastar socio y componente con los dos relojes hasta 17.",
+          "veredictos": [
+            "ambas",
+            "solo_red",
+            "solo_socio",
+            "sin_cierre"
+          ]
+        },
+        {
+          "metodo": 13,
+          "prueba": "balance18",
+          "dominio": "representante",
+          "parametros": "Contrastar socio y componente con los dos relojes hasta 18.",
+          "veredictos": [
+            "ambas",
+            "solo_red",
+            "solo_socio",
+            "sin_cierre"
+          ]
+        },
+        {
+          "metodo": 14,
+          "prueba": "guias",
+          "dominio": "padre",
+          "parametros": "Ras 16 y Extremo 4. La columna inversa impone n≡1 módulo 9.",
+          "veredictos": [
+            "compatible",
+            "fuera"
+          ],
+          "ruta": "codexB/CodexBFase5/cruces/CodexBAvocetasUnaCasillaFijaDelPadreOchentaYNueveMilOchentaYTres.lean",
+          "evidencia": "Cálculo y criterio de R2082"
+        },
+        {
+          "metodo": 15,
+          "prueba": "vecino",
+          "dominio": "representante",
+          "parametros": "Primera reunión de n y n−1 con igual reloj y peso hasta 128. No estima una densidad natural.",
+          "veredictos": [
+            "equilibrado",
+            "sin_balance"
+          ],
+          "referencias": {
+            "hienas_gao_literal": "La igualdad de peso permite volver al reloj clásico. Se usa un plazo finito."
+          }
+        }
+      ]
+    },
+    "mapa": {
+      "poblacion": "Representantes de índice cero de los 6800 padres",
+      "archivo": "codexB/CodexBFase5/combinado/mapa.jsonl.gz",
+      "sha256": "f246a2c9d1999c338fffb605acd3f2c3ea41de448e577fd246177fb66aaa4c13",
+      "casos": 6800,
+      "pruebas": 47600,
+      "ruta": "codexB/CodexBFase5/combinado/mapa.py",
+      "lecturas": [
+        {
+          "metodo": 1,
+          "prueba": "altura",
+          "dominio": "representante",
+          "parametros": "Primera llegada h a 1, peso p e incremento V=2^h 3^(311−p).",
+          "veredictos": [
+            "exacto"
+          ],
+          "referencias": {
+            "casa_terras_densidad_lean": "Transporte por las paridades."
+          }
+        },
+        {
+          "metodo": 2,
+          "prueba": "primero",
+          "dominio": "representante",
+          "parametros": "Mínimo lexicográfico (max(d,k),d,k,y) sobre todos los positivos y<n. La búsqueda cubre hasta 167 y tiene éxito para todos.",
+          "veredictos": [
+            "reunion"
+          ]
+        },
+        {
+          "metodo": 7,
+          "prueba": "paso16",
+          "dominio": "representante",
+          "parametros": "Llevar la primera cita a 16 si d≤16. Criterio de F4-76 hasta 12 tritos y F4-237 hasta 14. Un resultado posterior no mide la unión previa.",
+          "veredictos": [
+            "F4-76",
+            "F4-237",
+            "mas_tritos",
+            "posterior"
+          ],
+          "referencias": {
+            "fase4_cruce_doce": "Condición de la criba, aplicada a un testigo."
+          }
+        },
+        {
+          "metodo": 9,
+          "prueba": "traslado",
+          "dominio": "representante",
+          "parametros": "Incrementos del socio y del destino común para la primera cita de cada columna.",
+          "veredictos": [
+            "familia"
+          ],
+          "evidencia": "Identidad afín comprobada con enteros"
+        },
+        {
+          "metodo": 12,
+          "prueba": "umbral",
+          "dominio": "representante",
+          "parametros": "Primera conexión a un representante menor. Conservar también el mínimo según el incremento. Las rutas son testigos en un bosque.",
+          "veredictos": [
+            "cadena",
+            "minimo"
+          ]
+        },
+        {
+          "metodo": 13,
+          "prueba": "diferencia",
+          "dominio": "representante",
+          "parametros": "Primer plazo directo menos primer plazo de la red. Nulo en el mínimo global si el segundo no existe.",
+          "veredictos": [
+            "adelanta",
+            "empata",
+            "retrasa",
+            "sin_menor"
+          ]
+        },
+        {
+          "metodo": 14,
+          "prueba": "periodo",
+          "dominio": "representante",
+          "parametros": "Comparar x con el borde de R1590. Bajo el borde controlar también los rivales de R1601.",
+          "veredictos": [
+            "rival",
+            "borde"
+          ]
+        }
+      ]
+    },
+    "minimos": {
+      "poblacion": "Primeros parámetros que pasan la criba con signo a 373 bits",
+      "archivo": "codexB/CodexBFase5/combinado/minimos.jsonl.gz",
+      "sha256": "c6d38333d5a8ba3d1bbac1be09535ca59c00a8758e378fd1afafd1e2e0189758",
+      "casos": 6800,
+      "pruebas": 67356,
+      "ruta": "codexB/CodexBFase5/combinado/minimos.py",
+      "lecturas": [
+        {
+          "metodo": 1,
+          "prueba": "minimo373",
+          "dominio": "superviviente",
+          "parametros": "Primer parámetro con signo de F4. Primera fecha con T^d(x)<x.",
+          "veredictos": [
+            "seleccionado"
+          ]
+        },
+        {
+          "metodo": 2,
+          "prueba": "esquinas",
+          "dominio": "superviviente",
+          "parametros": "Todas las esquinas ordenadas por d hasta la primera bajada y k≤721. Cada fila es [d,k,socio,w,p].",
+          "veredictos": [
+            "exacto"
+          ],
+          "referencias": {
+            "fase4_visita_intervalo": "Intervalo del visitante en un destino común."
+          }
+        },
+        {
+          "metodo": 7,
+          "prueba": "recibo373",
+          "dominio": "superviviente",
+          "parametros": "Comparar con F4-302 y F4-362 en b=14. El índice parte en 0.",
+          "veredictos": [
+            "pendiente",
+            "sobre"
+          ],
+          "referencias": {
+            "fase4_fecha_doble_minimos": "Primeros parámetros con reloj no acotado.",
+            "fase4_recibo_16_saldos": "Separación de los 446."
+          }
+        },
+        {
+          "metodo": 8,
+          "prueba": "corte389",
+          "dominio": "superviviente",
+          "parametros": "J=389. Comprobar la ausencia en J hasta k=J+299. Sumar costes a partir de las 189 cifras absolutas.",
+          "veredictos": [
+            "reserva"
+          ],
+          "ruta": "codexB/CodexBFase5/combinado/centros.py",
+          "evidencia": "Certificado finito, recuento externo y demostración escrita",
+          "ley": "Cifras ternarias uniformes del índice en la subprogresión del testigo. Margen como fracción entera.",
+          "referencias": {
+            "fase4_fecha_doble_reserva": "Corte inverso por centros y cota cuadrática.",
+            "fase4_reloj_natural_densidad": "Relación con la densidad en los enteros, aquí para fecha fija."
+          }
+        },
+        {
+          "metodo": 8,
+          "prueba": "cortes",
+          "dominio": "superviviente",
+          "parametros": "Extremos de la frontera de D y b. Comprobar la ausencia en J hasta k=J+299. Sumar costes a partir de las 189 cifras absolutas.",
+          "veredictos": [
+            "reserva"
+          ],
+          "ruta": "codexB/CodexBFase5/combinado/centros.py",
+          "evidencia": "Certificado finito, recuento externo y demostración escrita",
+          "ley": "Cifras ternarias uniformes del índice en la subprogresión del testigo. Margen como fracción entera.",
+          "referencias": {
+            "fase4_fecha_doble_reserva": "Corte inverso por centros y cota cuadrática.",
+            "fase4_reloj_natural_densidad": "Relación con la densidad en los enteros, aquí para fecha fija."
+          }
+        },
+        {
+          "metodo": 9,
+          "prueba": "reglas",
+          "dominio": "superviviente",
+          "parametros": "Pares mínimos (D,b) e identidad afín con socio menor. D cuenta todos los bits y b sólo los tritos bajo el padre.",
+          "veredictos": [
+            "una",
+            "dos"
+          ],
+          "evidencia": "Prueba escrita de frontera con recuentos y lemas en Lean"
+        },
+        {
+          "metodo": 12,
+          "prueba": "red373",
+          "dominio": "superviviente",
+          "parametros": "Primera conexión a un menor entre los 6800 supervivientes. El parámetro común traslada la meta a 1+3^1245 t.",
+          "veredictos": [
+            "minimo",
+            "cadena"
+          ]
+        },
+        {
+          "metodo": 13,
+          "prueba": "balance373",
+          "dominio": "superviviente",
+          "parametros": "Comparación de los plazos mínimos sobre los supervivientes.",
+          "veredictos": [
+            "adelanta",
+            "empata",
+            "retrasa",
+            "sin_menor"
+          ]
+        },
+        {
+          "metodo": 14,
+          "prueba": "precio389",
+          "dominio": "superviviente",
+          "parametros": "Primer b de una regla con D=389. El testigo usa [d,k,socio,w,p]. Sin regla en el barrido si b es nulo.",
+          "veredictos": [
+            "sin_regla",
+            "previo",
+            "refinado"
+          ],
+          "referencias": {
+            "fase4_visita_sin_reloj": "Comparación con la cuenta de 1361 a 14 tritos."
+          }
+        },
+        {
+          "metodo": 15,
+          "prueba": "oliveira",
+          "dominio": "superviviente",
+          "parametros": "El récord de primera bajada acota el reloj del socio del representante fijo. No se aplica a los trasladados.",
+          "veredictos": [
+            "cota_externa"
+          ],
+          "evidencia": "Extensión por la tabla 4 de Oliveira e Silva, 1999, pág. 381"
+        }
+      ]
+    },
+    "presion": {
+      "poblacion": "Cada padre a fecha 16 y sus tritos",
+      "archivo": "codexB/CodexBFase5/combinado/presion.jsonl.gz",
+      "sha256": "8d01e80553205c8d251a570cb785f436eb26f7fe8832e887f11b5acebc9daff6",
+      "casos": 6800,
+      "pruebas": 20400,
+      "ruta": "codexB/CodexBFase5/combinado/presion.py",
+      "lecturas": [
+        {
+          "metodo": 14,
+          "prueba": "centros16",
+          "dominio": "padre",
+          "parametros": "Corte inverso al impar w+2 desde T^16(r). Cuentas por reloj de 20 a 27. Ninguna victoria previa por precio.",
+          "veredictos": [
+            "sin_previo"
+          ],
+          "referencias": {
+            "fase4_fecha_doble_reserva": "Cortar al agotar los tritos conocidos y acotar los centros de la cola."
+          }
+        },
+        {
+          "metodo": 8,
+          "prueba": "coste16",
+          "dominio": "padre",
+          "parametros": "Cota menor que 2/5 en cada padre. Precio inverso al cuadrado con 64 pasos de ajuste y resto geométrico. Fracción en dos cadenas.",
+          "veredictos": [
+            "menos_dos_quintos"
+          ],
+          "referencias": {
+            "fase4_reloj_natural_densidad": "Pasar al reloj libre en una progresión fija."
+          },
+          "ley": "En el índice del padre, frecuencia uniforme de restos módulo 3^b. Para reloj sin tope se toma la densidad natural relativa y el límite de los cortes.",
+          "evidencia": "Cota racional verificada y argumento de densidad escrito"
+        },
+        {
+          "metodo": 7,
+          "prueba": "tasa16",
+          "dominio": "padre",
+          "parametros": "Mayorante menor que 7/4 para las primeras entradas ponderadas por 3^(e/20), con e impares adicionales y exponente de coste 29/20. El veredicto conserva el umbral inicial 2.",
+          "veredictos": [
+            "menos_dos"
+          ],
+          "referencias": {
+            "fase4_visita_sin_reloj": "Separar la visita física de los cortes finitos."
+          },
+          "ley": "En el índice del padre, frecuencia uniforme de restos módulo 3^b. Para reloj sin tope se toma la densidad natural relativa y el límite de los cortes.",
+          "evidencia": "Raíces acotadas mediante potencias enteras. Extensión a todos los tritos por escrito"
+        }
+      ]
+    },
+    "retrasos": {
+      "poblacion": "Una familia explícita con retraso mayor que 618 en cada padre",
+      "archivo": "codexB/CodexBFase5/combinado/retrasos.jsonl.gz",
+      "sha256": "964d59284b31b34bfa3e98004d61a76e2e5e1e5a9d1bb38e2a010045ce834031",
+      "casos": 6800,
+      "pruebas": 13600,
+      "ruta": "codexB/CodexBFase5/combinado/retrasos.py",
+      "lecturas": [
+        {
+          "metodo": 13,
+          "prueba": "veto618",
+          "dominio": "padre",
+          "parametros": "Último corte con J entre 16 y 687. En T^J(x) ningún positivo menor llega hasta J+618.",
+          "veredictos": [
+            "libre"
+          ],
+          "referencias": {
+            "fase4_visita_intervalo": "Acotar la inversión antes de la primera bajada."
+          }
+        },
+        {
+          "metodo": 14,
+          "prueba": "tabla243",
+          "dominio": "padre",
+          "parametros": "Sobre X+2^J 3^1026 t, cita a fecha 1 con Y+2^(J-1+k)t y k≤1618. El veto en el corte se transporta por R2119.",
+          "veredictos": [
+            "identidad"
+          ],
+          "referencias": {
+            "casa_terras_densidad_lean": "Extensión afín con paridades fijas."
+          },
+          "evidencia": "Regla general R2115–2120 en Lean y verificación entera de cada instancia"
+        }
+      ]
+    },
+    "escalones": {
+      "poblacion": "Siete padres elegidos para cambiar de centro. Ocho ensayos con controles",
+      "archivo": "codexB/CodexBFase5/combinado/escalones.jsonl.gz",
+      "sha256": "1865608496db3f69e4901e8ce777ea12afeda499858b3e3d74079295b32c629d",
+      "casos": 7,
+      "pruebas": 8,
+      "ruta": "codexB/CodexBFase5/combinado/escalones.py",
+      "lecturas": [
+        {
+          "metodo": 14,
+          "prueba": "tres",
+          "dominio": "padre",
+          "parametros": "Cinco índices elegidos al buscar un tercer escalón. Se verifican todas las respuestas a D≥16 y b≥0 con cortes negativos y reglas afines.",
+          "veredictos": [
+            "exacto"
+          ],
+          "referencias": {
+            "fase4_fecha_doble_reserva": "Mismo certificado del lado negativo con reloj libre."
+          },
+          "ley": "Selección dirigida, sin extrapolación de frecuencias",
+          "evidencia": "Demostración escrita y dos controles de los cortes"
+        },
+        {
+          "metodo": 14,
+          "prueba": "insertadas",
+          "dominio": "padre",
+          "parametros": "Tres construcciones con anchura limitada y nueva verificación de la frontera. Completo indica tantas reglas mínimas como fechas pedidas más una última. Solapado indica pérdida de reglas.",
+          "veredictos": [
+            "completo",
+            "solapado"
+          ],
+          "referencias": {
+            "fase4_fecha_doble_reserva": "Restar también el coste de los centros encontrados."
+          },
+          "ley": "Selección dirigida, sin extrapolación de frecuencias",
+          "evidencia": "Búsqueda heurística. Verificación exacta posterior de reglas y cortes"
+        }
+      ]
+    },
+    "diferencias": {
+      "poblacion": "6800 orígenes de la criba, ocho cambios de origen y 6800 proyecciones con diez bits nuevos",
+      "archivo": "codexB/CodexBFase5/combinado/diferencias.jsonl.gz",
+      "sha256": "9e274e9643f2289e8a1f3ca8b93ba37694a845fd322f61d97f12ad0c040c9754",
+      "casos": 6800,
+      "pruebas": 20400,
+      "ruta": "codexB/CodexBFase5/combinado/diferencias.py",
+      "lecturas": [
+        {
+          "metodo": 13,
+          "prueba": "reloj",
+          "dominio": "padre",
+          "veredictos": [
+            "coincide"
+          ],
+          "parametros": "Recuperar las fronteras de las 6800 filas y ocho ensayos adicionales usando k−d en todos los candidatos. Comparar con las esquinas en (d,k).",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "fase4_fecha_doble_minimos": "Población de supervivientes sobre la que se vuelven a calcular los dos relojes."
+          }
+        },
+        {
+          "metodo": 1,
+          "prueba": "diez_bits",
+          "dominio": "padre",
+          "veredictos": [
+            "caida"
+          ],
+          "parametros": "Tras el certificado de 1024 tritos, ajustar diez bits para que T^16 sea divisible por 1024 y el descenso se produzca a más tardar en 26.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean"
+        },
+        {
+          "metodo": 14,
+          "prueba": "plano26",
+          "dominio": "padre",
+          "veredictos": [
+            "certificado"
+          ],
+          "parametros": "Frontera de una regla afín en D≥16 y b≥0 tras el ajuste. Todos los cortes entre reglas se excluyen por R2128.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "fase4_visita_intervalo": "Intervalos de candidatos usados para excluir visitas en los cortes."
+          }
+        }
+      ]
+    },
+    "alturas": {
+      "poblacion": "6800 primeros supervivientes con signo a 373 bits. Se estudia el mismo origen de la frontera",
+      "archivo": "codexB/CodexBFase5/combinado/alturas.jsonl.gz",
+      "sha256": "996928a1a9eb9aca507ebe2406f441d5c84e5c4d57dcbf11c396f5374b85542e",
+      "casos": 6800,
+      "pruebas": 13600,
+      "ruta": "codexB/CodexBFase5/combinado/alturas.py",
+      "lecturas": [
+        {
+          "metodo": 2,
+          "prueba": "primer_precio",
+          "dominio": "padre",
+          "veredictos": [
+            "positivo"
+          ],
+          "parametros": "Cita de la primera esquina y comparación de pendientes por pesos. La minimalidad a reloj libre incorpora el récord externo 722.",
+          "evidencia": "Dos controles enteros. Conclusión a reloj libre condicional al récord",
+          "referencias": {
+            "fase4_primer_precio_ley": "Sentido de la condición sobre el primer precio."
+          }
+        },
+        {
+          "metodo": 5,
+          "prueba": "vecinos",
+          "dominio": "padre",
+          "veredictos": [
+            "despues16",
+            "hasta16",
+            "inmediato"
+          ],
+          "parametros": "Si H>0, descensos bajo x de todos los vecinos candidatos a fecha H−1. H=0 no requiere vecinos. R2132 exige además el récord externo.",
+          "evidencia": "Dos controles enteros. Conclusión a reloj libre condicional al récord",
+          "referencias": {
+            "fase4_visita_sin_reloj": "Se usa el primer descenso para recortar la visita de un menor."
+          }
+        }
+      ]
+    },
+    "ternas": {
+      "poblacion": "Un ejemplo a fecha 23 y 264 padres a fecha 16 con tres reglas. Selección por búsqueda dirigida",
+      "archivo": "codexB/CodexBFase5/combinado/ternas.jsonl.gz",
+      "sha256": "cb8f03fdb43dbbbe23b834d57a2d5fe1f680ca38f1ac5b934160c01667aab59e",
+      "casos": 265,
+      "pruebas": 530,
+      "ruta": "codexB/CodexBFase5/combinado/ternas.py",
+      "lecturas": [
+        {
+          "metodo": 14,
+          "prueba": "tres_filas",
+          "dominio": "padre",
+          "veredictos": [
+            "exacto"
+          ],
+          "parametros": "Tres socios de paso binario para las clases de índice módulo tres. Cada fila indica D, U y ambos relojes.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean"
+        },
+        {
+          "metodo": 13,
+          "prueba": "ausencia",
+          "dominio": "padre",
+          "veredictos": [
+            "sin_visita"
+          ],
+          "parametros": "Ausencia al destino hasta D+⌊log₂(3^U)⌋. El árbol inverso y los intervalos de candidatos son controles independientes.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "fase4_visita_intervalo": "Contraste por intervalos de las exclusiones del árbol."
+          }
+        }
+      ]
+    },
+    "plantillas": {
+      "poblacion": "Una progresión de 50 tritos del índice en cada padre, obtenida de cinco plantillas",
+      "archivo": "codexB/CodexBFase5/combinado/plantillas.jsonl.gz",
+      "sha256": "cd16356089a0715ce749248d65d1db06a89f8e3b9d1640a42a336cb9410108ca",
+      "casos": 6800,
+      "pruebas": 20400,
+      "ruta": "codexB/CodexBFase5/combinado/plantillas.py",
+      "lecturas": [
+        {
+          "metodo": 1,
+          "prueba": "plantilla",
+          "dominio": "padre",
+          "veredictos": [
+            "elevada"
+          ],
+          "parametros": "Elevación del origen por su resto módulo 9 y ajuste de los 15 bits siguientes dentro de cada padre.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "zorro_reduccion_6800": "Conjunto exacto de los padres."
+          }
+        },
+        {
+          "metodo": 14,
+          "prueba": "tres_en_uno",
+          "dominio": "padre",
+          "veredictos": [
+            "exacto"
+          ],
+          "parametros": "Tres identidades a fechas 1 y 85, con aumento 2^100 en cada socio al avanzar tres índices.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean"
+        },
+        {
+          "metodo": 13,
+          "prueba": "corte98",
+          "dominio": "padre",
+          "veredictos": [
+            "sin_visita"
+          ],
+          "parametros": "Para T^16 no hay visitante menor hasta 98. Junto con el salto a 100 da retraso óptimo 84 en la progresión.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "fase4_visita_intervalo": "Segundo control de la ausencia de rivales."
+          }
+        }
+      ]
+    },
+    "descuento": {
+      "poblacion": "6800 padres de F4-362 a 373 bits del índice y 50 tritos, con diez histogramas compartidos",
+      "archivo": "codexB/CodexBFase5/combinado/descuento.jsonl.gz",
+      "sha256": "4c1821181b481d2a6c86b540b68de8d7fbea24ffcd3d697ecd1ba9028957c5af",
+      "casos": 6800,
+      "pruebas": 6810,
+      "ruta": "codexB/CodexBFase5/combinado/descuento.py",
+      "lecturas": [
+        {
+          "metodo": 7,
+          "prueba": "saldo50",
+          "dominio": "padre",
+          "veredictos": [
+            "supera",
+            "pendiente"
+          ],
+          "parametros": "Cota de casillas abiertas, denominador 2^373·3^50. El piso del porcentaje se trunca a 12 decimales. Las cotas individuales fuera de los 446 pueden usar sólo el umbral.",
+          "evidencia": "Dos recuentos enteros sobre el recibo de F4-362",
+          "ley": "Casillas equiponderadas en cada padre, con cotas de conteo",
+          "referencias": {
+            "fase4_recibo_16_saldos": "Se refinan los 14 tritos del recibo heredado."
+          }
+        },
+        {
+          "metodo": 14,
+          "prueba": "columnas50",
+          "dominio": "padre",
+          "veredictos": [
+            "certificado"
+          ],
+          "parametros": "Longitudes inversas en 17 impares y ganancias en 36 tritos adicionales. Cada perfil se guarda en el primer padre de su grupo.",
+          "evidencia": "Dos recuentos enteros sobre el recibo de F4-362",
+          "ley": "Casillas equiponderadas en cada padre, con cotas de conteo",
+          "referencias": {
+            "fase4_recibo_16_saldos": "Grupos para estimar las nuevas cotas a partir de los saldos anteriores."
+          }
+        }
+      ]
+    },
+    "cinco": {
+      "poblacion": "Una progresión de 102 tritos del índice en cada padre, con una excepción cada tres posiciones",
+      "archivo": "codexB/CodexBFase5/combinado/cinco.jsonl.gz",
+      "sha256": "1db60c4dd5d552d4bf1924238eb23b57b22c87116c8a8845a981a0f67edc7278",
+      "casos": 6800,
+      "pruebas": 20400,
+      "ruta": "codexB/CodexBFase5/combinado/cinco.py",
+      "lecturas": [
+        {
+          "metodo": 1,
+          "prueba": "elevacion104",
+          "dominio": "padre",
+          "veredictos": [
+            "elevada"
+          ],
+          "parametros": "Desde cinco plantillas de precio común se ajustan 15 bits para llegar a cada resto. El índice del padre es t+3^102 q.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "zorro_reduccion_6800": "Cobertura de los 6800 restos como familias de ejemplos."
+          }
+        },
+        {
+          "metodo": 13,
+          "prueba": "excepcion",
+          "dominio": "padre",
+          "veredictos": [
+            "sin_visita"
+          ],
+          "parametros": "En el primer q de la clase excepcional e módulo tres no hay visita de un menor al destino T^16 antes de o en 182. R2155 y R2156 consumen esta premisa.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean",
+          "referencias": {
+            "fase4_visita_intervalo": "Contraste del intervalo con el cálculo del corte."
+          }
+        },
+        {
+          "metodo": 14,
+          "prueba": "cinco_filas",
+          "dominio": "padre",
+          "veredictos": [
+            "exacto"
+          ],
+          "parametros": "Cada [j,h,k,y] da q=j+h v y socio y+2^(k+15) v. Los dos k son 167 y 169. Fecha propia 1 y retraso mínimo ante todo d≤16.",
+          "evidencia": "Cálculo entero y comprobación independiente. Lemas en Lean"
+        }
+      ]
+    }
+  },
+  "resultados": [
+    [
+      "R2087",
+      "A cualquier plazo de origen hay progresiones de la casilla de 89083 con reunión efectiva de un intervalo y sin socio en ese plazo con reloj rival hasta 108013.",
+      "La progresión puede depender del plazo y del radio.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasElRelojFallaInclusoEnProgresionesConReunion.lean"
+    ],
+    [
+      "R2089",
+      "Persiste la ventaja de dos enlaces cortos frente al cuadrado directo en progresiones de tres padres.",
+      "Los relojes se componen y el total puede exceder el plazo por enlace.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasUnaRedDeDosEnlacesEnTresPadres.lean"
+    ],
+    [
+      "R2095",
+      "Una tabla local de visitas puede conservar todo el grafo de encuentros hasta un horizonte prescrito.",
+      "El orden de los viajeros se comprueba aparte.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasNingunEnlaceNuevoTrasLaMetaComun.lean"
+    ],
+    [
+      "R2097",
+      "La cadena desde 107007 a 89071 por 112731 permite relojes hasta 19 por enlace. La regla extendida ya cumple F4-76.",
+      "R2096 prueba el veto a 24 en una subprogresión de paso 6^24.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasElMismoSocioYaLoContabaLaCribaTernaria.lean"
+    ],
+    [
+      "R2099",
+      "Una sola visita antes de la primera caída permite calcular la frontera de los dos relojes.",
+      "Requiere las hipótesis de altura y borde de R2099.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasUnIntervaloPorPesoYLongitudParaElMapaEntero.lean"
+    ],
+    [
+      "R2101",
+      "Para una igualdad afín con fecha propia hasta 389, si b≤187 bastan 688 pasos del socio.",
+      "La identidad ha de valer para todo el índice con una sola pareja de relojes.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasUnaIdentidadInfinitaEquivaleAUnCuadroFinito.lean"
+    ],
+    [
+      "Mapa común",
+      "En los 6800 representantes de índice cero se conservan las dos fechas óptimas por origen al variar simultáneamente las 6800 columnas del mapa.",
+      "550 adelantos por componente en la muestra pequeña. El parámetro es único y las velocidades difieren.",
+      "Transporte en Lean, comprobaciones externas",
+      "codexB/CodexBFase5/combinado/mapa.py"
+    ],
+    [
+      "Frontera de los mínimos",
+      "En las 6800 familias ancladas en los primeros supervivientes con signo de 373 bits bastan 5916 fichas de una regla y 884 de dos reglas para decidir si toda la progresión tiene cita hasta D.",
+      "D≥16 y b≥0. Para b≤187 el cierre usa cálculos locales. Más allá se aplica la tabla 4 de Oliveira e Silva en el representante fijo. Sin afirmación sobre traslaciones arbitrarias de la casilla.",
+      "Demostración escrita con lemas en Lean y dos cálculos externos",
+      "codexB/CodexBFase5/CodexBAvocetasFronteraFinita.md"
+    ],
+    [
+      "Fecha 389",
+      "Afinar los tritos permite 87 reglas más que las 1361 hasta b=14. Las 87 están en subfamilias de casillas con H no acotada.",
+      "No se suman al porcentaje de cobertura de los padres.",
+      "Cálculo externo y demostración escrita",
+      "codexB/CodexBFase5/CodexBAvocetasFronteraFinita.md"
+    ],
+    [
+      "R2103",
+      "Una frontera finita certificada por reglas y fallos cofinales se conserva tras infinitas traslaciones del origen.",
+      "Se exige que los incrementos respeten el rectángulo de la prueba.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasCopiasDeTodoElPlanoDesdeUnRectangulo.lean"
+    ],
+    [
+      "R2117",
+      "En toda progresión con origen impar y paso 2^D 3^U, D≥1, hay una identidad de fecha uno al fijar como máximo ⌈(8(U+1)+52)/5⌉ tritos más.",
+      "La identidad cubre la subprogresión elegida.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasElLectorAceleraLaIdentidadDelPrimerPaso.lean"
+    ],
+    [
+      "R2120",
+      "Un retraso prescrito para los dos relojes es compatible con una identidad a fecha uno.",
+      "Sobre el borde se parte de la ausencia finita en el destino o de fallos cofinales en una progresión.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasLaMismaIdentidadResisteUnRetrasoPrescrito.lean"
+    ],
+    [
+      "Reserva a fecha 16",
+      "Cada padre tiene densidad relativa de fallos mayor que 3/5. Para b≥79 más de la mitad de sus clases conservan más de un tercio de fallos en cada continuación de ⌊(b+1)/20⌋−3 tritos.",
+      "Densidad natural relativa. Se permiten todos los relojes del socio y se mantiene el plazo propio 16.",
+      "Cálculos enteros independientes, lemas en Lean y argumento escrito",
+      "codexB/CodexBFase5/CodexBAvocetasRelojesEnCadaPadre.md"
+    ],
+    [
+      "Retrasos",
+      "En cada padre y para cada K hay progresiones resueltas a fecha 1 donde todo socio hasta fecha propia 16 necesita más de d+K pasos.",
+      "La progresión depende de K. Se registran certificados explícitos para 618.",
+      "Prueba escrita y lemas en Lean",
+      "codexB/CodexBFase5/CodexBAvocetasRelojesEnCadaPadre.md"
+    ],
+    [
+      "Siete reglas",
+      "Dos orígenes cambiados dan fronteras de siete reglas. La lista de una o dos de los supervivientes no basta en general.",
+      "Dos ejemplos con su traslación infinita, sin cota universal.",
+      "Construcción dirigida, verificación exacta y lemas en Lean",
+      "codexB/CodexBFase5/combinado/escalones.py"
+    ],
+    [
+      "R2122",
+      "Todo lector de s estados que decide la ausencia de socio a fecha 16 comete errores en una fracción positiva de los índices de cada padre, en ambos sentidos.",
+      "Máquinas deterministas de una pasada, base fija, s fijo. La cota depende de s y la base.",
+      "Prueba escrita, acortamiento en Lean y cotas externas de presión",
+      "codexB/CodexBFase5/CodexBAvocetasLectoresPorPadre.md"
+    ],
+    [
+      "R2128",
+      "Sobre el borde una regla cubre x+2^D·3^U q si y sólo si un menor visita T^D x con reloj a lo sumo D+⌊log₂(3^U)⌋.",
+      "U positivo, d≤D, una fórmula afín de socio y relojes fijos, desde el origen.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasLaPrimeraVisitaResuelveLaPreguntaDeLaIdentidad.lean"
+    ],
+    [
+      "R2131",
+      "En cada padre se repiten infinitos planos distintos de respuestas, incluso con descenso a más tardar en 26.",
+      "Hipótesis de fallos cofinales a fecha 16, deducida de las cotas externas. Se compara cada pregunta consigo misma.",
+      "Lean con premisa de fallos cofinales y prueba escrita",
+      "codexB/CodexBFase5/CodexBAvocetasPlanosQueVuelven.md"
+    ],
+    [
+      "R2132",
+      "De los 6800 primeros supervivientes, exactamente 868 inician una repetición del plano entero por traslaciones de paso fijo.",
+      "En los 6800 se repite cada franja de altura ternaria acotada. El plano sin cota usa Record x 722.",
+      "R2132, dos controles de los vecinos, F4-361 y récord externo de Oliveira e Silva",
+      "codexB/CodexBFase5/CodexBAvocetasPlanosQueVuelven.md"
+    ],
+    [
+      "Proyecciones",
+      "Elegir diez bits da 6792 fronteras de dos reglas afines y ocho de tres, con primera fila entre 561 y 708 tritos.",
+      "Nuevos orígenes. Una fórmula por celda afirmativa, sin clasificar la elección libre del socio en las negativas.",
+      "Dos cálculos enteros y R2128",
+      "codexB/CodexBFase5/CodexBAvocetasPlanosQueVuelven.md"
+    ],
+    [
+      "R2144",
+      "En cada padre una clase de 50 tritos de t necesita y admite tres reglas para d≤16, con retraso óptimo 84.",
+      "Los tres modelos se elevan desde la fecha 1. Una sola clase del índice por padre.",
+      "Lean en las plantillas, transporte y controles externos de las 6800 ausencias",
+      "codexB/CodexBFase5/CodexBAvocetasTresReglasNecesarias.md"
+    ],
+    [
+      "R2148",
+      "Se decide si una cola de x+2^D·3^U t se cubre con n reglas afines, incluso con pasos y relojes del socio libres.",
+      "U≥1, d≤D. Para n≥1 basta un árbol de profundidad ⌊(n−1)/2⌋. El presupuesto n se fija de antemano.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasUnArbolFinitoParaUnNumeroDadoDeReglas.lean"
+    ],
+    [
+      "R2150",
+      "Existe un catálogo afín finito en una cola si y sólo si en una cola hay un mismo tope para la visita de un menor a T^D.",
+      "U≥1, d≤D. No proporciona un tope uniforme sin premisa.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasUnPresupuestoDeReglasAcotaTodosLosRelojes.lean"
+    ],
+    [
+      "R2151",
+      "Al cerrar un hijo de un nodo sin regla eventual el presupuesto de reloj aumenta en dos y fija el retraso óptimo.",
+      "Para orígenes sobre los bordes indicados.",
+      "Lean",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasElPrimerTritoQueCierraFijaLaDiferencia.lean"
+    ],
+    [
+      "R2155",
+      "Una clase de 102 tritos de t en cada padre necesita y admite exactamente cinco reglas afines incluso para una cola.",
+      "d≤16. Dos hijos cierran, el tercero se reparte en tres. Una exclusión de visita por padre comprobada externamente.",
+      "Lean para la implicación y dos controles externos",
+      "codexB/CodexBFase5/CodexBAvocetasCincoReglasNecesarias.md"
+    ],
+    [
+      "R2156",
+      "El retraso óptimo k−d vale 166 en dos clases y 168 en la clase excepcional de q módulo tres.",
+      "Para todo q en t=t₀+3^102 q y cualquier socio con d≤16. Usa la exclusión al reloj 182.",
+      "Lean con premisa verificada externamente",
+      "codexB/CodexBFase5/cruces/CodexBAvocetasLaCifraExcepcionalFijaLosDosRetrasos.lean"
+    ],
+    [
+      "50 tritos",
+      "A 373 bits y 50 tritos del índice el piso del peor padre alcanza 99,999955784299 % y el de la media 99,999996228424 %.",
+      "Cotas sobre casillas de progresiones, media equiponderada sobre los 6800. Superan el umbral con estas cotas 6354.",
+      "Recibo de F4-362 y dos programas independientes",
+      "codexB/CodexBFase5/CodexBAvocetasCincuentaTritos.md"
+    ],
+    [
+      "R2160",
+      "La suma de los supremos de densidad de visita sobre todas las precisiones y permanentes de coordenada ≤B no supera B.",
+      "B positivo par. Una fecha libre por par de origen permanente por precio y precisión. No se afirma existencia de permanentes.",
+      "Lean para cortes y sumas finitas, paso a densidades escrito con F4-361",
+      "codexB/CodexBFase5/CodexBAvocetasTodasLasFechas.md"
+    ]
+  ]
+}

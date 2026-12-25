@@ -6,7 +6,17 @@
 
 [Balance de los padres y Avocetas](CodexBBalanceDeLosAtaques.md) ·
 [Ataque múltiple propuesto por Omar](CodexBAtaqueMultiple.md) ·
-Diseño para más adelante. La línea activa es Avocetas.
+[Datos del cruce y consultas SQL](combinado/README.md).
+
+**[R2160 · Cierre del cruce](CodexBAvocetasTodasLasFechas.md).**
+Pausa solicitada por Omar. Para un [número dado de reglas](CodexBAvocetasNumeroDeReglas.md)
+ya hay una decisión finita. En cada uno de los 6800 padres hay una
+progresión que exige [tres](CodexBAvocetasTresReglasNecesarias.md)
+y otra que exige [cinco](CodexBAvocetasCincoReglasNecesarias.md).
+En la segunda el retraso óptimo aumenta en dos en una de cada tres
+posiciones. Queda abierta la decisión sin presupuesto. El
+[refinamiento a 50 tritos](CodexBAvocetasCincuentaTritos.md)
+mantiene los 446 por debajo de la meta con estas cotas.
 
 **[R2081 · Empates cerca de la reunión](CodexBAvocetasUltimosEmpates.md).**
 Tras el [primer desacuerdo](CodexBAvocetasPrimerDesacuerdo.md) y las

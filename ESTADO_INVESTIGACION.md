@@ -5,26 +5,21 @@ la indicación de Omar para arrancar. [Las V lejanas, los nueves y las capas](de
 [Árbol](MapaDeAportacionesEInvestigaciones.html) y [fuentes](MapaDeAportacionesEInvestigaciones.md).
 
 **[Codex B · Avocetas](codexB/CodexBFase5/CodexBAvocetas.md).**
-Pausa en R2081. [Cinco fechas](codexB/CodexBFase5/CodexBAvocetasUltimosEmpates.md)
-recogen los empates finales en los últimos 108 013 pasos. Falta
-completar en Lean el [filtro cotejado por dos programas](codexB/CodexBFase5/CodexBAvocetasDistanciasImpares.md).
-R2053 deja [8 777 entradas](codexB/CodexBFase5/CodexBAvocetasCuentaDelLector.md)
-sin cota para la continuación. R653 sigue abierto.
-[Horizontes](codexB/CodexBFase5/CodexBAvocetasSumasLargas.md) ·
-[Rival real](codexB/CodexBFase5/CodexBAvocetasVisitaDelCruce.md) ·
-[Repetición conjunta](codexB/CodexBFase5/CodexBAvocetasVuelvenJuntas.md) ·
-[Primer rival](codexB/CodexBFase5/CodexBAvocetasPrimerRival.md) ·
-[Plazos de las siete tablas](codexB/CodexBFase5/CodexBAvocetasPlazosDeLasSiete.md) ·
-[Tableros](codexB/CodexBFase5/CodexBAvocetasMapas.md) hasta
-binario 36 y ternario 22.
-
-[Balance con los padres](codexB/CodexBFase5/CodexBBalanceDeLosAtaques.md) ·
+R2160 en pausa. Quedó preparada la [edición de Navidad](papers/navidad_20261225/ZENODO.md). Omar encargó el depósito a Claude.
+El [árbol ternario](codexB/CodexBFase5/CodexBAvocetasNumeroDeReglas.md)
+decide si bastan \(n\) reglas afines para cubrir una cola de
+\(x+2^D3^U t\), con \(U\ge1,\ d\le D\). En cada padre una clase
+exige [tres](codexB/CodexBFase5/CodexBAvocetasTresReglasNecesarias.md)
+y otra [cinco](codexB/CodexBFase5/CodexBAvocetasCincoReglasNecesarias.md).
+En la segunda, el retraso mínimo sube de 166 a 168 cada tres índices.
+Quedan abiertos el caso sin presupuesto y R653.
+[Criterio de fuga](codexB/CodexBFase5/CodexBAvocetasTodasLasFechas.md) ·
+[Doce lotes y SQLite](codexB/CodexBFase5/combinado/README.md) ·
 [Recibo Lean](codexB/CodexBFase5/evidencia/CodexBCrucesFase5.txt).
 
-**Collatz abierta.** Los **6800 padres** siguen abiertos y en pausa
-desde [F4-365 · Barrio · 2ª](depuracion/fase4_20261218/ESTADO.md).
-El [respaldo](README.md#consultar-la-base) permite regenerar el catálogo.
-La copia de Git LFS es del 18 de diciembre.
+**Collatz abierta.** Siguen los [6800 padres de F4-365](depuracion/fase4_20261218/ESTADO.md).
+El [catálogo](README.md#consultar-la-base) reúne 3342 afirmaciones
+y conserva las 2893 originales.
 
 [Premisa](PREMISA_DE_INVESTIGACION.md) ·
 [Fase 4 y niveles](FASE_4_NIVELES_DE_ABSTRACCION.md) ·
@@ -34,32 +29,29 @@ La copia de Git LFS es del 18 de diciembre.
 
 ## Qué se ha cubierto
 
-Se usa el atajo \(T(x)=x/2\) en pares y \(T(x)=(3x+1)/2\) en impares
-positivos. Un socio menor de \(x>1\) es un entero \(0<y<x\) con
-\(T^j x=T^\ell y\), para índices libres \(j,\ell\ge0\).
-La garantía para todo \(x>1\) permitiría concluir por inducción fuerte.
+El atajo \(T\) divide el par por dos y lleva el impar a \((3x+1)/2\).
+Por inducción basta que cada \(x>1\) tenga un entero \(0<y<x\)
+con \(T^j x=T^\ell y\), \(j,\ell\ge0\).
 
 | Datos adicionales del parámetro de cada padre | Cobertura mínima garantizada | Evidencia |
 |---|---:|---|
 | 373 bits | >99,9999509 % | [F4-162 en Lean](depuracion/fase4_20261218/PENDIENTE.md) |
 | 373 bits | >99,999952893626 % | [F4-362, recibo de B](depuracion/fase4_20261218/RECIBO_16.md) |
 | 373 bits y 14 cifras ternarias | >99,999955747328 % | [Balance y Lean parcial](depuracion/fase4_20261218/evidencia/recibo16/balance.csv) |
+| 373 bits y 50 cifras ternarias | >99,999955784299 % | [Dos cálculos sobre F4-362](codexB/CodexBFase5/CodexBAvocetasCincuentaTritos.md) |
 
-Se cuentan casillas de residuos. La garantía vale para **todos** los
-miembros mayores que 1 de cada casilla cubierta. Frente a
-[F4-218](depuracion/fase4_20261218/IGUALES.md) mejoran los 6800 padres.
-Los peores son 65535 y 262143. Con el cruce, la media uniforme
-supera el 99,999996228052 %. El 99,99999 % se supera en 6340
-padres en binario y 6354 desde doce tritos. Importa el peor.
+Cada casilla cubierta certifica **todos** sus miembros mayores que 1.
+Mejoran los 6800 frente a [F4-218](depuracion/fase4_20261218/IGUALES.md).
+Con 50 tritos, el peor es 262143 y la media uniforme supera
+el 99,999996228424 %. El 99,99999 % se supera en 6340 padres en
+binario y 6354 con estas cotas mixtas.
 
-[F4-295](depuracion/fase4_20261218/LIMITE_RELOJ.md) descarta llegar
-al umbral con fechas tope por casilla para el origen, aun con el
-reloj del socio libre. En cada uno de los cinco padres de peso 16,
-más de 100 partes por mil millones de las casillas contienen enteros
-con espera arbitrariamente larga. Vale con cualquier número fijo
-de tritos. La prueba usa el [recuento de Codex B](codexB/CodexBGlobal/CodexBGlobal.md),
-un cruce de prefijos y la [transferencia a enteros](depuracion/fase4_20261218/RELOJ_NATURAL.md).
-Ningún contraejemplo se desprende de ello.
+[F4-295](depuracion/fase4_20261218/LIMITE_RELOJ.md) descarta el
+umbral con plazos por casilla para el origen y reloj rival libre.
+En cada padre de peso 16, más de 100 partes por mil millones de las
+casillas admiten esperas arbitrariamente largas para cualquier número
+fijo de tritos. [Recuento](codexB/CodexBGlobal/CodexBGlobal.md) ·
+[Transferencia](depuracion/fase4_20261218/RELOJ_NATURAL.md).
 
 ## Cruce externo
 
